@@ -578,6 +578,150 @@ body{padding:9px}
 .world-card{flex-wrap:wrap}
 .world-card .btn{width:100%}
 }
+
+/* ===== طراحی تازه و رنگی رابط بازی ===== */
+:root{
+--bg:#090d1c;--panel:#17172f;--panel2:#222044;--gold:#ffd166;--gold2:#ffe6a3;
+--text:#f7f4ff;--muted:#b7b2d1;--border:#514879;--green:#69e6b1;--red:#ff7f91;--blue:#77c8ff;
+}
+body{
+background:
+radial-gradient(ellipse at 8% 4%,#56318c88 0,transparent 34%),
+radial-gradient(ellipse at 95% 16%,#075f7880 0,transparent 32%),
+radial-gradient(ellipse at 50% 100%,#7b3c5980 0,transparent 38%),
+linear-gradient(145deg,#090d1c,#11132b 55%,#0b1725);
+background-attachment:fixed;
+}
+.container{max-width:1020px}
+.topbar{
+position:relative;padding:16px 17px;margin-bottom:17px;border:1px solid #6c5a9a;
+border-radius:16px;background:linear-gradient(105deg,#38235fdd,#172c50e8 55%,#124c59dd);
+box-shadow:0 10px 28px #0007,inset 0 1px #ffffff20;
+}
+.logo{font-size:20px;color:#ffe7a4;text-shadow:0 2px 12px #ffbd4a55}
+.world-label{padding:7px 10px;border:1px solid #ffffff2b;border-radius:20px;background:#ffffff12;color:#e5dafa;font-weight:700}
+.panel{
+background:linear-gradient(145deg,#262044ee,#171b38f2 58%,#142b40ee);
+border:1px solid #62548b;border-radius:17px;padding:16px;margin-bottom:15px;
+box-shadow:0 12px 30px #0006,inset 0 1px #ffffff12;backdrop-filter:blur(8px);
+}
+.section-title h2,.section-title h3{color:#ffe19a;text-shadow:0 2px 12px #ffca6a30}
+.section-title small{color:#bdb2df;letter-spacing:.6px}
+.divider{background:linear-gradient(90deg,transparent,#7564a7,transparent)}
+.state-box{background:linear-gradient(135deg,#202347,#142b43);border:1px dashed #7e72ad;color:#d4ccef}
+.btn{
+border:1px solid #63588e;border-radius:10px;background:linear-gradient(135deg,#34345f,#263b5c);
+box-shadow:0 3px 9px #0003;color:#f5f0ff
+}
+.btn-primary,.btn-gold{
+background:linear-gradient(120deg,#ffcf70,#e08c49 55%,#b95d64);
+border:1px solid #ffe2a0;color:#281a2c;font-weight:900;box-shadow:0 4px 13px #d98d4940
+}
+.btn-quiet{background:linear-gradient(120deg,#28365d,#263d55);color:#d8d1f4}
+.btn-danger{background:linear-gradient(120deg,#913e60,#622d55);border-color:#d66b8e}
+.world-card,.country-card{
+background:linear-gradient(125deg,#32315e,#243a5a 55%,#174b58);
+border:1px solid #5e6b9b;border-radius:15px;box-shadow:0 7px 18px #0003
+}
+.world-info h4,.country-name{color:#ffe3a2}
+.world-count{color:#c8d7f0}
+.search,.field,.receipt,.quantity-input{
+background:#111b34;border:1px solid #5c5687;color:#fff
+}
+.search:focus,.field:focus,.receipt:focus,.quantity-input:focus{border-color:#f5c66e;box-shadow:0 0 0 3px #f5c66e20}
+.notice{background:linear-gradient(120deg,#26365a,#17434f);border-color:#557e94;color:#e0e5f6}
+.management-head{
+background:radial-gradient(circle at 5% 0%,#a15eaa88,transparent 45%),
+linear-gradient(115deg,#49316e,#244c70 58%,#17616a);
+border:1px solid #9a7ab0;border-radius:17px;box-shadow:0 10px 25px #0005,inset 0 1px #ffffff25
+}
+.management-flag{background:#172440;border-color:#ffd166;box-shadow:0 0 0 5px #ffd16618,0 5px 15px #0005}
+.management-name{color:#ffe6a3;text-shadow:0 2px 12px #ffc45a35}
+.eyebrow,.management-sub{color:#e0d9f3}
+.stats{gap:10px}
+.stat{
+background:linear-gradient(140deg,#25365b,#1a2949 58%,#173f4c);
+border:1px solid #586c9b;border-radius:13px;box-shadow:inset 0 1px #ffffff14,0 5px 13px #0002
+}
+.stat:nth-child(3){background:linear-gradient(140deg,#4b286d,#34244f);border-color:#9c70bd}
+.stat-label{color:#c8c4e3}
+.stat-value{color:#ffe19a;text-shadow:0 2px 10px #ffc65a25}
+.three-stats{gap:9px}
+.mini-stat{
+background:linear-gradient(145deg,#30305b,#1c3b55);border:1px solid #5e6392;border-radius:12px;
+box-shadow:inset 0 1px #ffffff12
+}
+.mini-stat:nth-child(1){background:linear-gradient(140deg,#174f57,#1e3c56);border-color:#438f91}
+.mini-stat:nth-child(2){background:linear-gradient(140deg,#58375f,#342d5d);border-color:#8e6ba2}
+.mini-stat:nth-child(3){background:linear-gradient(140deg,#66502d,#3d3450);border-color:#ad8a4c}
+.mini-stat strong{color:#ffe4a0}
+.season{
+background:linear-gradient(100deg,#4b3269,#243c61 55%,#15545a);
+border:1px solid #8a75ad;border-radius:12px;color:#eee7ff;
+box-shadow:inset 0 1px #ffffff1a,0 5px 14px #0003
+}
+.season strong{color:#ffe08b}
+.hq-card{
+background:linear-gradient(115deg,#44316b,#24516b 62%,#17605e);
+border:1px solid #7187b2;border-radius:15px;box-shadow:0 7px 18px #0004,inset 0 1px #ffffff15
+}
+.hq-card:nth-of-type(2n){background:linear-gradient(115deg,#59345e,#294568 65%,#18545b)}
+.hq-card h3{color:#ffe3a1}
+.hq-icon{color:#ffd477}
+.banner{
+background:linear-gradient(115deg,#563575,#264a70 60%,#17605f);
+border-color:#9279b1;border-radius:15px;box-shadow:0 7px 18px #0003
+}
+.banner h2{color:#ffe4a2}
+.tab{
+background:linear-gradient(130deg,#2c3157,#1b3d56);border-color:#59658d;color:#e5e0f6
+}
+.tab.active{
+background:linear-gradient(120deg,#f4c66b,#d98751 58%,#a84f71);border-color:#ffe5a0;color:#281b35;
+font-weight:900;box-shadow:0 5px 14px #d68a5340
+}
+.unit-card,.ammo-card,.building-card{
+background:linear-gradient(145deg,#34305c,#233c5a 62%,#17494e);
+border:1px solid #596b98;border-radius:14px;box-shadow:0 6px 15px #0003
+}
+.unit-name,.ammo-name,.building-name{color:#ffe2a0}
+.unit-info,.ammo-info,.building-info,.queue-card,.calculation,.modal-info{
+background:linear-gradient(135deg,#171f3b,#142f43);border-color:#4c6088;color:#e1def1
+}
+.unit-info b,.ammo-info b,.building-info b,.queue-card strong,.calculation strong{color:#ffdc89}
+.order-button,.ammo-order,.confirm-button{
+background:linear-gradient(110deg,#f2c56b,#d98c4e 58%,#b65b69);
+color:#291c31;border-color:#ffe2a0;font-weight:900;box-shadow:0 4px 12px #d88a4a35
+}
+.queue-card{border-radius:12px}
+.empty-queue,.locked{
+background:linear-gradient(135deg,#202443,#173447);border-color:#58668f;color:#c9c4df;border-radius:12px
+}
+.resource-card{
+background:linear-gradient(145deg,#4b326e,#285073 58%,#14615e);
+border:1px solid #8b80ae;border-radius:15px;box-shadow:0 8px 18px #0004,inset 0 1px #ffffff18
+}
+.resource-card:nth-child(4n+1){background:linear-gradient(145deg,#4d326d,#284c75)}
+.resource-card:nth-child(4n+2){background:linear-gradient(145deg,#145b60,#1d4564)}
+.resource-card:nth-child(4n+3){background:linear-gradient(145deg,#704b32,#3e3a5e)}
+.resource-card:nth-child(4n){background:linear-gradient(145deg,#56375f,#284d64)}
+.resource-card strong{color:#ffe29b;text-shadow:0 2px 12px #ffc95b35}
+.secondary-card{background:linear-gradient(145deg,#25294d,#183d50);border-color:#59658d;border-radius:12px}
+.building-category{color:#ffdf98}
+.modal{background:#080916d9;backdrop-filter:blur(7px)}
+.modal-box{
+background:linear-gradient(145deg,#30234f,#1d3152 60%,#14434a);
+border:1px solid #8876aa;border-radius:17px;box-shadow:0 18px 55px #0009
+}
+.modal-title{color:#ffe3a0}
+.close-button{background:linear-gradient(120deg,#30365e,#25445a);border-color:#65739a;color:#eee8ff}
+footer{color:#aaa2c9}
+button,.hq-card,.world-card,.country-card,.resource-card,.unit-card,.ammo-card,.building-card{transition:transform .2s ease,border-color .2s ease,filter .2s ease,box-shadow .2s ease}
+button:active{transform:scale(.985)}
+@media(max-width:520px){
+.topbar{padding:13px 11px}.logo{font-size:17px}.world-label{font-size:9px}
+.season{justify-content:flex-start}.season span{flex:1 1 44%}
+}
 </style>
 </head>
 
@@ -586,7 +730,7 @@ body{padding:9px}
 
 <header class="topbar">
 <div class="logo">WORLD AT ARMS</div>
-<div class="world-label">WORLD OF NATIONS • 1936</div>
+<div class="world-label">WORLD OF NATIONS • <span id="gameYearHeader">۱۹۳۹</span></div>
 </header>
 
 <section id="loadingPage" class="page active">
@@ -611,20 +755,19 @@ body{padding:9px}
 <input id="countrySearch" class="search" type="search" placeholder="جستجوی کشور...">
 <button id="refreshCountries" class="btn btn-quiet">↻</button>
 </div>
-<div id="countryList" class="state-box">در حال دریافت کشورها...</div>
-<div class="notice">هر بازیکن در هر جهان فقط می‌تواند یک کشور داشته باشد.</div>
+<div id="countryList" class="countries"></div>
 </div>
 </section>
 
 <section id="managementPage" class="page">
 <div class="management-head">
 <div class="management-top">
-<div class="management-flag" id="countryFlag">🏳️</div>
+<div class="management-flag" id="managementFlag">🏳️</div>
 <div>
-<div class="eyebrow">NATIONAL COMMAND CENTER</div>
-<div class="management-name" id="countryName">کشور شما</div>
-<div class="management-sub" id="countryWorld">جهان شما</div>
-<div class="owner-status">● مالکیت کشور تأیید شده</div>
+<div class="eyebrow">NATIONAL COMMAND</div>
+<div class="management-name" id="managementName">کشور</div>
+<div class="management-sub" id="managementSub">فرماندهی ملی</div>
+<div class="owner-status" id="ownerStatus">وضعیت کشور</div>
 </div>
 </div>
 </div>
@@ -645,6 +788,8 @@ body{padding:9px}
 </div>
 
 <div class="season">
+<span>سال جاری: <strong id="gameYear">۱۹۳۹</strong></span>
+<span>فصل جاری: <strong id="seasonLabel">بهار</strong></span>
 <span>زمان باقی‌مانده فصل: <strong id="seasonTimer">--:--:--</strong></span>
 <span>مدت فصل: <strong>۱۸ ساعت</strong></span>
 </div>
@@ -678,85 +823,66 @@ body{padding:9px}
 
 <div class="toolbar">
 <button class="btn btn-quiet" id="refreshState">↻ به‌روزرسانی اطلاعات کشور</button>
+<button class="btn btn-quiet" id="changeCountry">تغییر کشور</button>
 </div>
 </section>
 
 <section id="infrastructurePage" class="page">
+<div class="panel">
+<button class="back-button" data-back="managementPage">← بازگشت به کشور</button>
 <div class="banner">
 <h2>زیرساخت کشور</h2>
-<p id="infraSubtitle">مدیریت توسعه و منابع ملی</p>
+<p id="infraSubtitle">مدیریت منابع، ساختمان‌ها، برق و تولید غذا</p>
 </div>
-
-<button class="back-button" id="backInfrastructure">← بازگشت به مدیریت کشور</button>
-
-<div class="panel">
-<div class="section-title"><h3>منابع کشور</h3><small>RESOURCES</small></div>
-
-<div class="resource-grid">
-<div class="resource-card"><span>☢️ اورانیوم</span><strong id="infraUranium">۰</strong><small>موجودی</small></div>
-<div class="resource-card"><span>⛓️ آهن</span><strong id="infraIron">۰</strong><small>موجودی</small></div>
-<div class="resource-card"><span>🛢️ نفت</span><strong id="infraOil">۰</strong><small>موجودی</small></div>
-<div class="resource-card"><span>🌾 غذا</span><strong id="infraFood">۰</strong><small id="infraFoodIncome">درآمد روزانه: ۰</small></div>
-</div>
-
-<div class="resource-secondary">
-<div class="secondary-card"><span>⚡ برق کشور</span><strong id="infraElectricity">۰</strong></div>
-<div class="secondary-card"><span>💰 خزانه</span><strong id="infraBalance">۰</strong></div>
-</div>
-</div>
-
-<div class="panel">
-<div class="section-title"><h3>ساختمان‌های کشور</h3><small>BUILDINGS</small></div>
-
-<div class="tabs">
-<button class="tab active" data-infra-category="military">نظامی</button>
-<button class="tab" data-infra-category="electricity">برق</button>
-<button class="tab" data-infra-category="food">غذا</button>
-<button class="tab" data-infra-category="nuclear">هسته‌ای</button>
-</div>
-
-<div id="buildingList" class="building-grid"></div>
+<div class="resource-grid" id="resourceGrid"></div>
+<div class="resource-secondary" id="resourceSecondary"></div>
+<div class="divider"></div>
+<div class="section-title"><h3>ساختمان‌های کشور</h3><small>INFRASTRUCTURE</small></div>
+<div id="buildingList"></div>
 </div>
 </section>
 
 <section id="hqPage" class="page">
-<div class="banner"><h2>ستاد کل فرماندهی</h2><p id="hqSubtitle">فرماندهی نیروهای کشور</p></div>
-<button class="back-button" id="backHQ">← بازگشت به مدیریت کشور</button>
-
-<div class="tabs">
-<button class="tab active" data-unit-category="air">نیروی هوایی</button>
-<button class="tab" data-unit-category="armor">نیروی زرهی</button>
-<button class="tab" data-unit-category="navy">نیروی دریایی</button>
-<button class="tab" data-unit-category="support">پشتیبانی دوربرد</button>
+<div class="panel">
+<button class="back-button" data-back="managementPage">← بازگشت به کشور</button>
+<div class="banner">
+<h2>ستاد کل فرماندهی</h2>
+<p id="hqSubtitle">فرماندهی نیروهای مسلح</p>
 </div>
-
-<div id="unitList" class="unit-grid"></div>
-<div class="notice" id="categoryInfo">واحدهای کشور</div>
+<div class="tabs" id="unitTabs">
+<button class="tab active" data-unit-tab="air">نیروی هوایی</button>
+<button class="tab" data-unit-tab="ground">نیروی زمینی</button>
+<button class="tab" data-unit-tab="naval">نیروی دریایی</button>
+<button class="tab" data-unit-tab="support">پشتیبانی</button>
+</div>
+<div class="unit-grid" id="unitList"></div>
+<div class="queue-title">صف تولید نیروها</div>
+<div id="productionQueue" class="empty-queue">در حال دریافت سفارش‌ها...</div>
+</div>
 </section>
 
 <section id="arsenalPage" class="page">
-<div class="banner"><h2>زرادخانه کشور</h2><p id="arsenalSubtitle">مرکز ذخایر و سفارش تولید</p></div>
-<button class="back-button" id="backArsenal">← بازگشت به مدیریت کشور</button>
-
-<div class="tabs">
-<button class="tab active" data-ammo-category="air">مهمات هوایی</button>
-<button class="tab" data-ammo-category="ground">مهمات زمینی</button>
-<button class="tab" data-ammo-category="navy">مهمات دریایی</button>
-<button class="tab" data-ammo-category="nuclear">هسته‌ای</button>
+<div class="panel">
+<button class="back-button" data-back="managementPage">← بازگشت به کشور</button>
+<div class="banner">
+<h2>زرادخانه</h2>
+<p id="arsenalSubtitle">ذخایر و سفارش‌های تولید</p>
 </div>
-
-<div id="arsenalList" class="ammo-grid"></div>
-<div class="queue-title">صف سفارش‌های تولید</div>
-<div id="orderQueue"></div>
+<div class="tabs" id="arsenalTabs">
+<button class="tab active" data-arsenal-tab="ammo">مهمات</button>
+<button class="tab" data-arsenal-tab="orders">سفارش‌ها</button>
+</div>
+<div id="arsenalContent"></div>
+</div>
 </section>
 
 <div class="modal" id="orderModal">
 <div class="modal-box">
-<div class="modal-title" id="modalTitle">ثبت سفارش تولید</div>
+<div class="modal-title" id="modalTitle">ثبت سفارش</div>
 <div class="modal-info" id="modalInfo"></div>
-<label class="quantity-label" for="packageCount">تعداد بسته‌های موردنظر</label>
-<input class="quantity-input" id="packageCount" type="number" min="1" max="1000" value="1">
-<div class="calculation" id="calculation"></div>
+<label class="quantity-label" for="orderQuantity">تعداد مورد نظر</label>
+<input class="quantity-input" id="orderQuantity" type="number" min="1" value="1">
+<div class="calculation" id="orderCalculation"></div>
 <div class="modal-actions">
 <button class="confirm-button" id="confirmOrder">تأیید سفارش</button>
 <button class="close-button" id="closeOrder">انصراف</button>
@@ -764,312 +890,106 @@ body{padding:9px}
 </div>
 </div>
 
-<div class="modal" id="purchaseModal">
+<div class="modal" id="receiptModal">
 <div class="modal-box">
-<div class="modal-title">💳 درخواست کشور ویژه</div>
-<div class="modal-info" id="purchaseCountryName"></div>
-<div class="notice">اطلاعات محرمانه بانکی، رمز کارت، CVV2 یا رمز پویا را وارد نکن.</div>
-<label class="form-label" for="receiptText">توضیح درخواست</label>
-<textarea class="receipt" id="receiptText" maxlength="1500" placeholder="توضیحات خود را بنویس..."></textarea>
+<div class="modal-title">گزارش عملیات</div>
+<textarea class="receipt" id="receiptText" readonly></textarea>
 <div class="modal-actions">
-<button class="close-button" id="closePurchase">انصراف</button>
-<button class="confirm-button" id="sendPurchase">ارسال درخواست</button>
+<button class="confirm-button" id="copyReceipt">کپی گزارش</button>
+<button class="close-button" id="closeReceipt">بستن</button>
 </div>
 </div>
 </div>
 
-<footer>WORLD AT ARMS © 2026 • STRATEGIC COMMAND NETWORK</footer>
+<footer>WORLD AT ARMS 1936 • GLOBAL STRATEGY</footer>
 </div>
 
 <script>
-"use strict";
-
+const tg=window.Telegram?.WebApp;
 const SUPABASE_URL="https://hgaliwladnrtfdkwbtzz.supabase.co";
-const SUPABASE_KEY="sb_publishable_UNoDUa2CHIf4SUbjygOR6g__l3Q0Ezb";
-
-const CLAIM_URL=`${SUPABASE_URL}/functions/v1/dynamic-action`;
-const PURCHASE_URL=`${SUPABASE_URL}/functions/v1/dynamic-task`;
-const COMMAND_URL=`${SUPABASE_URL}/functions/v1/country-command`;
-const INFRA_URL=`${SUPABASE_URL}/functions/v1/infrastructure-command`;
-
-const tg=window.Telegram?.WebApp??null;
-
-if(tg){
-tg.ready();
-tg.expand();
-}
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const EDGE_FUNCTION_URL=SUPABASE_URL+"/functions/v1/country-command";
 
 const state={
 player:null,
 worlds:[],
 countries:[],
-activeWorld:null,
-myCountry:null,
+selectedWorld:null,
+country:null,
 snapshot:null,
-currentView:"loadingPage",
-currentUnitCategory:"air",
-currentAmmoCategory:"air",
-currentInfraCategory:"military",
-currentItem:null,
-purchaseCountryId:null,
-claiming:false,
-purchasing:false,
-commanding:false,
-refreshing:false,
-infraData:null,
-infraBusy:false
+activeUnitTab:"air",
+activeArsenalTab:"ammo",
+pendingOrder:null
 };
 
 const $=id=>document.getElementById(id);
-const fa=v=>Number(v||0).toLocaleString("fa-IR");
-const money=v=>"$"+Number(v||0).toLocaleString("en-US");
-
-function escapeHTML(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
-}
-
-function errorMessage(e){
-if(e instanceof TypeError)
-return "ارتباط با سرور برقرار نشد. اینترنت یا دسترسی تابع را بررسی کن.";
-return e?.message||"خطای نامشخص رخ داد.";
-}
-
-function setBox(id,msg,error=false){
-const el=$(id);
-el.className=`state-box${error?" error":""}`;
-el.textContent=msg;
-}
+const fa=n=>Number(n||0).toLocaleString("fa-IR");
+const money=n=>"$"+Number(n||0).toLocaleString("en-US");
 
 function showPage(id){
-document.querySelectorAll(".page").forEach(p=>{
-p.classList.toggle("active",p.id===id);
-});
-state.currentView=id;
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+$(id)?.classList.add("active");
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
-async function readResponse(r){
-const raw=await r.text();
-let data=null;
-
-try{
-data=raw?JSON.parse(raw):null;
-}catch{}
-
-if(!r.ok)
-throw new Error(data?.error||data?.message||raw||`HTTP ${r.status}`);
-
-return data;
+function setBox(id,message,error=false){
+const el=$(id);
+if(!el)return;
+el.className="state-box"+(error?" error":"");
+el.textContent=message;
 }
 
-async function dbGet(path){
-const r=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{
-headers:{
-apikey:SUPABASE_KEY,
-Authorization:`Bearer ${SUPABASE_KEY}`,
-Accept:"application/json"
-},
-cache:"no-store"
-});
-
-return readResponse(r);
+function errorMessage(e){
+return e?.message||String(e||"خطای ناشناخته");
 }
 
-async function postFunction(url,payload){
-const r=await fetch(url,{
+async function api(action,payload={}){
+const response=await fetch(EDGE_FUNCTION_URL,{
 method:"POST",
 headers:{
 "Content-Type":"application/json",
-apikey:SUPABASE_KEY
+"Authorization":"Bearer "+SUPABASE_ANON_KEY,
+"apikey":SUPABASE_ANON_KEY
 },
-body:JSON.stringify(payload)
-});
-
-return readResponse(r);
-}
-
-async function countryCommand(action,extra={}){
-if(!tg?.initData)
-throw new Error("اطلاعات ورود تلگرام در دسترس نیست.");
-
-if(!state.myCountry?.id)
-throw new Error("کشور انتخاب‌شده مشخص نیست.");
-
-const result=await postFunction(COMMAND_URL,{
-initData:tg.initData,
+body:JSON.stringify({
 action,
-country_id:state.myCountry.id,
-...extra
+initData:tg?.initData||"",
+telegram_id:String(state.player?.id||""),
+...payload
+})
 });
-
-if(result?.success!==true)
-throw new Error(result?.error||"عملیات توسط سرور تأیید نشد.");
-
+const result=await response.json();
+if(!response.ok||result.error||result.success===false){
+throw new Error(result.error||result.message||"درخواست ناموفق بود");
+}
 return result;
 }
 
-/* فرمان‌های زیرساخت */
-async function infrastructureCommand(action,buildingKey=null,extra={}){
-if(!tg?.initData)
-throw new Error("اطلاعات ورود تلگرام در دسترس نیست.");
-
-if(!state.myCountry?.id)
-throw new Error("کشور انتخاب‌شده مشخص نیست.");
-
-const result=await postFunction(INFRA_URL,{
-initData:tg.initData,
-action,
-country_id:state.myCountry.id,
-building_key:buildingKey,
-...extra
+async function dbGet(path){
+const response=await fetch(SUPABASE_URL+"/rest/v1/"+path,{
+headers:{
+"apikey":SUPABASE_ANON_KEY,
+"Authorization":"Bearer "+SUPABASE_ANON_KEY
+}
 });
-
-if(result?.success!==true)
-throw new Error(result?.error||"عملیات زیرساختی توسط سرور تأیید نشد.");
-
-state.infraData=result;
-
-if(result.country){
-state.snapshot={
-...(state.snapshot||{}),
-country:{
-...(state.snapshot?.country||{}),
-...result.country
-}
-};
+if(!response.ok)throw new Error(await response.text());
+return response.json();
 }
 
-return result;
-}
-
-/* دریافت اطلاعات کشور و الماس */
 function getCountryData(){
-return state.snapshot?.country||
-state.snapshot?.data?.country||
-state.infraData?.country||
-state.myCountry||
-{};
+return state.snapshot?.country||state.snapshot?.data?.country||state.country||null;
 }
 
 function getDiamondBalance(){
-const c=getCountryData();
-
-const candidates=[
-c.diamonds,
-state.snapshot?.diamonds,
-state.snapshot?.data?.diamonds,
-state.infraData?.diamonds,
-state.myCountry?.diamonds
-];
-
-for(const value of candidates){
-if(value!==undefined&&value!==null&&Number.isFinite(Number(value))){
-return Math.max(0,Number(value));
-}
-}
-
-return 0;
+const d=getCountryData();
+return d?.diamonds??d?.diamond_balance??0;
 }
 
 async function findMyCountry(){
-if(!state.player?.id)
-throw new Error("شناسه کاربر تلگرام پیدا نشد.");
-
-const id=encodeURIComponent(String(state.player.id));
-
-const rows=await dbGet(
-`countries?select=id,name,world_id,player_telegram_id,player_telegram_username,flag_emoji,political_system,ruler,diamonds&player_telegram_id=eq.${id}&limit=1`
-);
-
-return rows.length?rows[0]:null;
+const result=await dbGet("countries?select=*&player_telegram_id=eq."+encodeURIComponent(String(state.player.id))+"&limit=1");
+return result?.[0]||null;
 }
 
-async function openManagement(country){
-state.myCountry=country;
-state.snapshot=null;
-state.infraData=null;
-
-showPage("managementPage");
-
-$("countryName").textContent=country.name||"کشور شما";
-$("countryFlag").textContent=country.flag_emoji||"🏳️";
-$("countryWorld").textContent="در حال دریافت اطلاعات جهان...";
-
-$("constructionQueue").className="empty-queue";
-$("constructionQueue").textContent="در حال دریافت سفارش‌های ساخت...";
-
-try{
-await refreshCountryState();
-}catch(e){
-console.error(e);
-$("countryWorld").textContent="دریافت اطلاعات ناموفق بود: "+errorMessage(e);
-$("constructionQueue").className="empty-queue";
-$("constructionQueue").textContent="دریافت صف ساخت ناموفق بود. دوباره به‌روزرسانی کن.";
-}
-}
-
-async function refreshCountryState(){
-if(state.commanding)return;
-
-state.commanding=true;
-
-try{
-const result=await countryCommand("state");
-
-state.snapshot=result;
-
-if(result.country){
-state.myCountry={
-...state.myCountry,
-...result.country
-};
-}
-
-renderManagement();
-renderUnits(state.currentUnitCategory);
-renderArsenal(state.currentAmmoCategory);
-renderQueue();
-
-await refreshInfrastructureState();
-
-}catch(e){
-throw e;
-}finally{
-state.commanding=false;
-}
-}
-
-function renderManagement(){
-const d=getCountryData();
-
-if(!d||!Object.keys(d).length)return;
-
-$("countryName").textContent=d.name||state.myCountry?.name||"کشور شما";
-$("countryFlag").textContent=d.flag_emoji||state.myCountry?.flag_emoji||"🏳️";
-$("countryWorld").textContent=d.world_name||"جهان شما";
-$("politicalSystem").textContent=d.political_system||"نامشخص";
-
-$("balance").textContent=money(d.balance);
-$("dailyIncome").textContent=money(d.daily_income);
-$("diamonds").textContent=fa(getDiamondBalance());
-
-$("manpower").textContent=fa(d.manpower);
-$("armyPower").textContent=fa(d.army_power);
-$("season").textContent=d.season||"نامشخص";
-$("ruler").textContent=d.ruler||state.player?.first_name||"—";
-
-$("hqSubtitle").textContent=`فرماندهی نیروهای مسلح • ${d.name||""}`;
-$("arsenalSubtitle").textContent=`ذخایر و سفارش‌های تولید • ${d.name||""}`;
-$("infraSubtitle").textContent=`توسعه زیرساخت‌های ${d.name||""}`;
-}
-
-/* جهان‌ها */
 async function loadWorlds(){
 setBox("worldList","در حال دریافت جهان‌ها...");
 
@@ -1099,1183 +1019,331 @@ box.className="world-list";
 
 box.innerHTML=state.worlds.map(w=>{
 const list=rows.filter(c=>String(c.world_id)===String(w.id));
-const free=list.filter(c=>!c.player_telegram_id).length;
-
+const taken=list.filter(c=>c.player_telegram_id).length;
 return `
-<article class="world-card">
+<div class="world-card">
 <div class="world-symbol">🌍</div>
 <div class="world-info">
 <h4>${escapeHTML(w.name)}</h4>
-<p>${escapeHTML(w.description||"سناریوی استراتژیک")}</p>
-<div class="world-count">${fa(list.length)} کشور • ${fa(free)} کشور آزاد</div>
+<p>${escapeHTML(w.description||"جهان استراتژیک")}</p>
+<div class="world-count">${fa(list.length)} کشور • ${fa(taken)} کشور انتخاب شده</div>
 </div>
-<button class="btn btn-primary" data-world="${escapeHTML(w.id)}">ورود ←</button>
-</article>
-`;
+<button class="btn btn-primary" data-world="${w.id}">ورود به جهان</button>
+</div>`;
 }).join("");
 
-box.querySelectorAll("[data-world]").forEach(b=>{
-b.addEventListener("click",()=>openWorld(b.dataset.world));
+box.querySelectorAll("[data-world]").forEach(btn=>{
+btn.addEventListener("click",()=>selectWorld(btn.dataset.world));
 });
 }
 
-async function openWorld(id){
-const w=state.worlds.find(x=>String(x.id)===String(id));
-if(!w)return;
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[char]));
+}
 
-state.activeWorld=w;
+async function selectWorld(worldId){
+state.selectedWorld=state.worlds.find(w=>String(w.id)===String(worldId));
+if(!state.selectedWorld)return;
 
-$("worldTitle").textContent="🌍 "+w.name;
-$("worldDescription").textContent=w.description||"کشور موردنظر خود را انتخاب کن.";
-$("worldDescription").classList.toggle("hidden",!w.description);
-$("countrySearch").value="";
+$("worldTitle").textContent=state.selectedWorld.name;
+if(state.selectedWorld.description){
+$("worldDescription").textContent=state.selectedWorld.description;
+$("worldDescription").classList.remove("hidden");
+}else{
+$("worldDescription").classList.add("hidden");
+}
 
 showPage("countryPage");
 await loadCountries();
 }
 
-const isTaken=c=>Boolean(c.player_telegram_id);
-const isPremium=c=>c.is_premium===true||c.is_locked===true;
-
 async function loadCountries(){
-if(!state.activeWorld||state.refreshing)return;
-
-state.refreshing=true;
-setBox("countryList","در حال دریافت فهرست کشورها...");
+setBox("countryList","در حال دریافت کشورها...");
 
 try{
-const id=encodeURIComponent(state.activeWorld.id);
-
 state.countries=await dbGet(
-`countries?select=id,world_id,name,player_telegram_id,player_telegram_username,is_premium,price,is_locked,flag_emoji&world_id=eq.${id}&order=name.asc`
+"countries?select=*&world_id=eq."+encodeURIComponent(state.selectedWorld.id)+"&order=name.asc"
 );
-
 renderCountries();
-
 }catch(e){
 console.error(e);
 setBox("countryList","دریافت کشورها ناموفق بود: "+errorMessage(e),true);
-}finally{
-state.refreshing=false;
 }
 }
 
 function renderCountries(){
 const box=$("countryList");
-const q=$("countrySearch").value.trim().toLocaleLowerCase("fa");
+box.innerHTML="";
 
-const list=state.countries.filter(c=>
-String(c.name||"").toLocaleLowerCase("fa").includes(q)
-);
-
-if(!list.length){
-setBox("countryList","کشوری با این مشخصات پیدا نشد.");
+if(!state.countries.length){
+setBox("countryList","کشوری در این جهان ثبت نشده است.");
 return;
 }
 
-box.className="countries";
-
-box.innerHTML=list.map(c=>{
-const taken=isTaken(c);
-const premium=isPremium(c);
-
-let status="● آزاد";
-let cls="";
-
-let action=`
-<button class="btn btn-primary" data-claim="${escapeHTML(c.id)}">
-⚑ انتخاب کشور
-</button>
-`;
-
-if(taken){
-status="● تصاحب‌شده";
-cls="taken";
-action=`<button class="btn btn-quiet" disabled>در اختیار بازیکن</button>`;
-}else if(premium){
-status="● ویژه";
-cls="premium";
-action=`
-<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">
-درخواست کشور ویژه
-</button>
-`;
-}
-
+box.innerHTML=state.countries.map(c=>{
+const taken=!!c.player_telegram_id;
+const flag=c.flag||c.emoji||"🏳️";
 return `
-<article class="country-card">
+<div class="country-card">
 <div class="country-title">
-<span class="flag">${escapeHTML(c.flag_emoji||"🏳️")}</span>
-<span class="country-name">${escapeHTML(c.name)}</span>
+<div class="flag">${escapeHTML(flag)}</div>
+<div>
+<div class="country-name">${escapeHTML(c.name)}</div>
+<div class="country-status ${taken?"taken":" "}">${taken?"اشغال شده":"آزاد"}</div>
 </div>
-
-<div class="country-status ${cls}">${status}</div>
-
-${taken&&c.player_telegram_username?
-`<div class="country-owner">@${escapeHTML(c.player_telegram_username)}</div>`:""}
-
-${premium&&!taken?
-`<div class="country-owner">قیمت: ${fa(c.price||0)} تومان</div>`:""}
-
-${action}
-</article>
-`;
+</div>
+<div class="country-owner">${taken?"این کشور در اختیار بازیکن دیگری است.":"این کشور آماده انتخاب است."}</div>
+<button class="btn ${taken?"btn-quiet":"btn-primary"}" data-country="${c.id}" ${taken?"disabled":""}>
+${taken?"غیرقابل انتخاب":"انتخاب کشور"}
+</button>
+</div>`;
 }).join("");
 
-box.querySelectorAll("[data-claim]").forEach(b=>{
-b.addEventListener("click",()=>claimCountry(b.dataset.claim));
-});
-
-box.querySelectorAll("[data-purchase]").forEach(b=>{
-b.addEventListener("click",()=>openPurchase(b.dataset.purchase));
+box.querySelectorAll("[data-country]").forEach(btn=>{
+btn.addEventListener("click",()=>claimCountry(btn.dataset.country));
 });
 }
 
-async function claimCountry(id){
-if(state.claiming)return;
-
-const c=state.countries.find(x=>String(x.id)===String(id));
-
-if(!c||isTaken(c)){
-alert("این کشور دیگر آزاد نیست.");
-await loadCountries();
-return;
-}
-
-if(isPremium(c)){
-openPurchase(id);
-return;
-}
-
-if(!confirm(`کشور «${c.name}» انتخاب شود؟`))return;
-
-state.claiming=true;
-
+async function claimCountry(countryId){
 try{
-const result=await postFunction(CLAIM_URL,{
-initData:tg?.initData,
-world_id:state.activeWorld.id,
-country_id:id
-});
+const result=await api("claim",{country_id:countryId});
+state.country=result.country||result.data?.country;
+await openManagement(state.country);
+}catch(e){
+alert("انتخاب کشور ناموفق بود: "+errorMessage(e));
+await loadCountries();
+}
+}
 
-if(result?.success!==true)
-throw new Error(result?.error||"سرور انتخاب کشور را تأیید نکرد.");
+async function openManagement(country){
+state.country=country;
+showPage("managementPage");
+await refreshState();
+}
 
-const mine=await findMyCountry();
-
-if(!mine)
-throw new Error("کشور ثبت شد، اما اطلاعات مالکیت هنوز دریافت نشده است.");
-
-alert("کشور با موفقیت انتخاب شد!");
-await openManagement(mine);
-
+async function refreshState(){
+try{
+const result=await api("state",{country_id:state.country?.id});
+state.snapshot=result;
+if(result.country)state.country=result.country;
+renderManagement(result.country||result.data?.country||state.country);
+renderConstructionQueue(result.construction_orders||result.constructionOrders||[]);
+renderProductionQueue(result.orders||[]);
+renderUnits();
+renderArsenal();
 }catch(e){
 console.error(e);
-alert("انتخاب کشور انجام نشد:\n"+errorMessage(e));
-}finally{
-state.claiming=false;
+alert("دریافت اطلاعات کشور ناموفق بود: "+errorMessage(e));
 }
 }
 
-/* درخواست کشور ویژه */
-function openPurchase(id){
-const c=state.countries.find(x=>String(x.id)===String(id));
+function renderManagement(d){
+if(!d)return;
 
-if(!c||isTaken(c)||!isPremium(c))return;
+$("managementName").textContent=d.name||"کشور";
+$("managementSub").textContent=d.ruler||"فرماندهی ملی";
+$("managementFlag").textContent=d.flag||d.emoji||"🏳️";
+$("ownerStatus").textContent="وضعیت: تحت فرمان شما";
 
-state.purchaseCountryId=id;
+$("balance").textContent=money(d.balance);
+$("dailyIncome").textContent=money(d.daily_income);
+$("diamonds").textContent=fa(getDiamondBalance());
 
-$("purchaseCountryName").textContent=
-`کشور انتخابی: ${c.name} | مبلغ: ${fa(c.price||0)} تومان`;
+$("manpower").textContent=fa(d.manpower);
+$("armyPower").textContent=fa(d.army_power);
+$("season").textContent=d.season||"نامشخص";
+$("seasonLabel").textContent=d.season||"بهار";
+const currentYear=Number(d.year??d.game_year??1939);
+$("gameYear").textContent=fa(currentYear);
+$("gameYearHeader").textContent=fa(currentYear);
+$("ruler").textContent=d.ruler||state.player?.first_name||"—";
 
-$("receiptText").value="";
-$("purchaseModal").classList.add("show");
+$("hqSubtitle").textContent=`فرماندهی نیروهای مسلح • ${d.name||""}`;
+$("arsenalSubtitle").textContent=`ذخایر و سفارش‌های تولید • ${d.name||""}`;
+$("infraSubtitle").textContent=`توسعه زیرساخت‌های ${d.name||""}`;
 }
 
-function closePurchase(){
-if(state.purchasing)return;
-
-$("purchaseModal").classList.remove("show");
-state.purchaseCountryId=null;
-}
-
-async function sendPurchase(){
-if(state.purchasing)return;
-
-const c=state.countries.find(x=>
-String(x.id)===String(state.purchaseCountryId)
-);
-
-if(!c||!state.activeWorld){
-alert("کشور یا جهان انتخابی مشخص نیست.");
-return;
-}
-
-const receipt=$("receiptText").value.trim();
-
-if(receipt.length<5||receipt.length>1500){
-alert("توضیح درخواست باید بین ۵ تا ۱۵۰۰ نویسه باشد.");
-return;
-}
-
-state.purchasing=true;
-$("sendPurchase").disabled=true;
-$("sendPurchase").textContent="در حال ارسال...";
-
-try{
-const r=await postFunction(PURCHASE_URL,{
-action:"purchase",
-initData:tg?.initData,
-world_id:state.activeWorld.id,
-country_id:state.purchaseCountryId,
-receipt_text:receipt
-});
-
-if(r?.success!==true&&r?.ok!==true)
-throw new Error(r?.error||"ثبت درخواست ناموفق بود.");
-
-alert("درخواست با موفقیت ثبت شد.");
-
-$("purchaseModal").classList.remove("show");
-state.purchaseCountryId=null;
-
-await loadCountries();
-
-}catch(e){
-console.error(e);
-alert("ثبت درخواست انجام نشد:\n"+errorMessage(e));
-}finally{
-state.purchasing=false;
-$("sendPurchase").disabled=false;
-$("sendPurchase").textContent="ارسال درخواست";
-}
-}
-
-/* ساختمان‌ها */
-const buildingCatalog={
-military:[
-{key:"barracks",name:"پادگان",price:1500000,power:6,time:1200,desc:"زیرساخت آموزشی نیروهای زمینی"},
-{key:"armor_factory",name:"کارخانه زرهی",price:2000000,power:7,time:1200,desc:"زیرساخت تولید تجهیزات زرهی"},
-{key:"airfield",name:"پایگاه هوایی",price:1700000,power:7,time:1200,desc:"زیرساخت پشتیبانی نیروی هوایی"},
-{key:"aircraft_industry",name:"صنایع هواپیمایی",price:2000000,power:5,time:1200,desc:"زیرساخت تولید تجهیزات هوایی"},
-{key:"port",name:"بندر",price:1000000,power:6,time:1200,desc:"زیرساخت پشتیبانی دریایی"},
-{key:"shipyard",name:"کارخانه کشتی‌سازی",price:1300000,power:4,time:1200,desc:"زیرساخت ساخت شناورهای بازی"},
-{key:"missile_factory",name:"کارخانه موشکی",price:3000000,power:10,time:1200,desc:"زیرساخت پشتیبانی دوربرد در بازی"},
-{key:"missile_depot",name:"انبار موشکی",price:2500000,power:8,time:1200,desc:"زیرساخت ذخیره تجهیزات پشتیبانی"}
-],
-
-electricity:[
-{key:"coal_plant",name:"نیروگاه زغال‌سنگ",price:500000,power:0,effect:30,time:900,desc:"افزایش ۳۰ واحد ظرفیت برق"},
-{key:"gas_plant",name:"نیروگاه گازی",price:1000000,power:0,effect:45,time:900,desc:"افزایش ۴۵ واحد ظرفیت برق"},
-{key:"wind_plant",name:"نیروگاه بادی",price:800000,power:0,effect:40,time:900,desc:"افزایش ۴۰ واحد ظرفیت برق"}
-],
-
-food:[
-{key:"agriculture",name:"مزارع کشاورزی",price:1500000,power:3,effect:10000,time:1500,desc:"افزایش ۱۰٬۰۰۰ غذا در روز"},
-{key:"greenhouse",name:"گلخانه صنعتی",price:2000000,power:5,effect:16000,time:1500,desc:"افزایش ۱۶٬۰۰۰ غذا در روز"}
-],
-
-nuclear:[
-{key:"nuclear_reactor",name:"نیروگاه هسته‌ای",price:3000000,power:0,effect:100,uranium:3000,time:3600,desc:"افزایش ۱۰۰ واحد برق؛ مصرف روزانه ۳٬۰۰۰ اورانیوم"},
-{key:"enrichment_center",name:"مرکز پژوهش هسته‌ای",price:5000000,power:20,effect:500,uranium:40000,time:3600,desc:"تولید روزانه ۵۰۰ اورانیوم و مصرف روزانه ۴۰٬۰۰۰ اورانیوم"}
-]
-};
-
-function getInfraRows(){
-return state.infraData?.infrastructure||
-state.infraData?.buildings||
-[];
-}
-
-function getBuildingCount(key){
-const row=getInfraRows().find(x=>x.building_key===key);
-return Number(row?.quantity||0);
-}
-
-function hasBuilding(key){
-return getBuildingCount(key)>0;
-}
-
-function refreshInfrastructureResources(){
-const c=state.infraData?.country||getCountryData();
-
-$("infraUranium").textContent=fa(c.uranium);
-$("infraIron").textContent=fa(c.iron);
-$("infraOil").textContent=fa(c.oil);
-$("infraFood").textContent=fa(c.food);
-$("infraFoodIncome").textContent="درآمد روزانه: "+fa(c.daily_food_income);
-$("infraElectricity").textContent=fa(c.electricity);
-$("infraBalance").textContent=money(c.balance);
-}
-
-/* صف ساخت زیرساخت + تکمیل فوری */
-function renderConstructionQueue(){
-const orders=Array.isArray(state.infraData?.construction_orders)
-?state.infraData.construction_orders
-:Array.isArray(state.infraData?.orders)
-?state.infraData.orders
-:[];
-
+function renderConstructionQueue(orders=[]){
 const box=$("constructionQueue");
-
-const active=orders.filter(o=>
-!["completed","cancelled","canceled"].includes(String(o.status||"").toLowerCase())
-);
-
-if(!active.length){
+if(!orders.length){
 box.className="empty-queue";
-box.textContent="هنوز پروژه‌ای در حال ساخت نیست.";
+box.textContent="هیچ پروژه‌ای در حال ساخت نیست.";
+return;
+}
+box.className="";
+box.innerHTML=orders.map(o=>`
+<div class="queue-card">
+<strong>${escapeHTML(o.building_name||o.item_name||"ساختمان")}</strong>
+<div>زمان باقی‌مانده: ${escapeHTML(o.remaining_time||"در حال ساخت")}</div>
+<div class="queue-actions">
+<button class="btn btn-gold btn-small" data-instant="${o.id}">تکمیل فوری</button>
+</div>
+</div>`).join("");
+
+box.querySelectorAll("[data-instant]").forEach(btn=>{
+btn.addEventListener("click",()=>instantComplete(btn.dataset.instant));
+});
+}
+
+async function instantComplete(orderId){
+if(!confirm("آیا می‌خواهی این پروژه را با الماس تکمیل کنی؟"))return;
+try{
+await api("instant_complete",{order_id:orderId,country_id:state.country.id});
+alert("پروژه با موفقیت تکمیل شد.");
+await refreshState();
+}catch(e){
+alert("تکمیل فوری ناموفق بود: "+errorMessage(e));
+}
+}
+
+function renderProductionQueue(orders=[]){
+const box=$("productionQueue");
+if(!box)return;
+
+if(!orders.length){
+box.className="empty-queue";
+box.textContent="هیچ سفارشی در صف تولید نیست.";
 return;
 }
 
 box.className="";
-
-box.innerHTML=active.map(o=>{
-const end=new Date(o.completes_at).getTime();
-
-const remaining=Number.isFinite(end)
-?Math.max(0,Math.ceil((end-Date.now())/1000))
-:Math.max(0,Number(o.remaining_seconds??o.time_remaining??o.remaining??0));
-
-const normalizedStatus=String(o.status||"").toLowerCase();
-const isTerminal=["completed","cancelled","canceled","failed"].includes(normalizedStatus);
-const orderId=o.id??o.order_id??o.construction_order_id??null;
-
-const status=normalizedStatus==="queued"||normalizedStatus==="pending"
-?"در صف ساخت"
-:isTerminal
-?"پایان‌یافته"
-:remaining===0
-?"آماده تکمیل"
-:"در حال ساخت";
-
-const diamondCost=remaining>0
-?Math.max(1,Math.ceil(remaining/900))
-:0;
-
-/* هر سفارش دارای شناسه و زمان باقی‌مانده، تا وقتی پایان نیافته، قابل تکمیل فوری است. */
-const canInstant=!isTerminal&&remaining>0&&Boolean(orderId);
-
-return `
-<article class="queue-card">
-<strong>${escapeHTML(o.building_name||o.item_name||o.name||"پروژه زیرساختی")}</strong><br>
-
-وضعیت:
-<strong>${status}</strong><br>
-
-هزینه:
-${money(o.price)}<br>
-
-زمان باقی‌مانده:
-<strong>${formatDuration(remaining)}</strong>
-
-${canInstant?`
-<div class="queue-actions" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-<span style="color:var(--gold2)">💎 هزینه: ${fa(diamondCost)} الماس</span>
-
-<button
-class="btn btn-gold btn-small"
-data-instant-construction="${escapeHTML(orderId)}"
-data-cost="${diamondCost}">
-⚡ تکمیل فوری
-</button>
-</div>
-`:""}
-
-</article>
-`;
-}).join("");
-
-box.querySelectorAll("[data-instant-construction]").forEach(button=>{
-button.addEventListener("click",()=>{
-instantCompleteConstruction(
-button.dataset.instantConstruction,
-Number(button.dataset.cost),
-button
-);
-});
-});
+box.innerHTML=orders.map(o=>`
+<div class="queue-card">
+<strong>${escapeHTML(o.item_name||o.name||"سفارش تولید")}</strong>
+<div>تعداد: ${fa(o.quantity||1)}</div>
+<div>وضعیت: ${escapeHTML(o.status||"در حال تولید")}</div>
+</div>`).join("");
 }
 
-async function refreshInfrastructureState(){
-if(state.infraBusy)return;
-
-state.infraBusy=true;
-
-try{
-const result=await infrastructureCommand("state");
-
-state.infraData=result;
-
-if(result.country){
-state.snapshot={
-...(state.snapshot||{}),
-country:{
-...(state.snapshot?.country||{}),
-...result.country
-}
-};
-}
-
-refreshInfrastructureResources();
-renderConstructionQueue();
-renderBuildings(state.currentInfraCategory);
-renderManagement();
-
-}catch(e){
-throw e;
-}finally{
-state.infraBusy=false;
-}
-}
-
-/* تکمیل فوری ساختمان با الماس */
-async function instantCompleteConstruction(orderId,cost,button){
-if(state.infraBusy||!orderId)return;
-
-const diamonds=getDiamondBalance();
-
-if(!Number.isFinite(cost)||cost<1){
-alert("هزینه تکمیل فوری معتبر نیست.");
-return;
-}
-
-if(diamonds<cost){
-alert(
-`الماس کافی نیست!
-
-هزینه تکمیل فوری: ${fa(cost)} الماس
-موجودی شما: ${fa(diamonds)} الماس`
-);
-return;
-}
-
-if(!confirm(
-`این ساختمان فوراً تکمیل شود؟
-
-هزینه: ${fa(cost)} الماس
-موجودی فعلی: ${fa(diamonds)} الماس
-موجودی پس از پرداخت: ${fa(diamonds-cost)} الماس`
-))return;
-
-state.infraBusy=true;
-
-button.disabled=true;
-button.textContent="در حال تکمیل...";
-
-try{
-/* سرور باید مالکیت سفارش، هزینه و موجودی الماس را دوباره بررسی کند. */
-
-const result=await infrastructureCommand(
-"instant_complete",
-null,
-{order_id:orderId}
-);
-
-if(result.country){
-state.snapshot={
-...(state.snapshot||{}),
-country:{
-...(state.snapshot?.country||{}),
-...result.country
-}
-};
-}
-
-/* دریافت دوباره وضعیت واقعی از سرور */
-const latest=await infrastructureCommand("state");
-
-state.infraData=latest;
-
-if(latest.country){
-state.snapshot={
-...(state.snapshot||{}),
-country:{
-...(state.snapshot?.country||{}),
-...latest.country
-}
-};
-}
-
-refreshInfrastructureResources();
-renderConstructionQueue();
-renderBuildings(state.currentInfraCategory);
-renderManagement();
-
-const spent=Number(result.diamonds_spent??cost);
-
-alert(
-`ساختمان با موفقیت تکمیل شد.
-الماس مصرف‌شده: ${fa(spent)}`
-);
-
-}catch(e){
-console.error("CONSTRUCTION INSTANT COMPLETE ERROR",e);
-
-alert(
-"تکمیل فوری ساختمان انجام نشد:\n"+
-errorMessage(e)
-);
-
-}finally{
-state.infraBusy=false;
-button.disabled=false;
-button.textContent="⚡ تکمیل فوری";
-}
-}
-
-/* نمایش ساختمان‌ها */
-function renderBuildings(category){
-state.currentInfraCategory=category;
-
-document.querySelectorAll("[data-infra-category]").forEach(t=>{
-t.classList.toggle("active",t.dataset.infraCategory===category);
-});
-
-const list=buildingCatalog[category]||[];
-const box=$("buildingList");
-
-box.innerHTML=list.map(b=>{
-const count=getBuildingCount(b.key);
-
-let details=`
-هزینه: <b>${money(b.price)}</b><br>
-برق موردنیاز: <b>${fa(b.power||0)}</b><br>
-زمان ساخت: <b>${formatDuration(b.time)}</b>
-`;
-
-if(b.effect){
-const label=
-b.key==="agriculture"||b.key==="greenhouse"
-?"تولید روزانه غذا"
-:b.key==="enrichment_center"
-?"تولید روزانه اورانیوم"
-:"افزایش ظرفیت برق";
-
-details+=`<br>${label}: <b>${fa(b.effect)}</b>`;
-}
-
-if(b.uranium)
-details+=`<br>مصرف روزانه اورانیوم: <b>${fa(b.uranium)}</b>`;
-
-return `
-<article class="building-card">
-<div class="building-name">${escapeHTML(b.name)}</div>
-<span class="building-tag">ساخته‌شده: ${fa(count)}</span>
-<div class="building-info">
-${escapeHTML(b.desc)}<br>
-${details}
-</div>
-<button class="btn btn-primary" data-build="${b.key}">ساخت ساختمان</button>
-</article>
-`;
-}).join("");
-
-box.querySelectorAll("[data-build]").forEach(btn=>{
-btn.addEventListener("click",()=>buildInfrastructure(btn.dataset.build));
-});
-}
-
-/* ثبت سفارش ساخت زیرساخت */
-async function buildInfrastructure(key){
-const item=Object.values(buildingCatalog).flat().find(b=>b.key===key);
-
-if(!item||state.infraBusy)return;
-
-if(!confirm(`ساخت «${item.name}» با هزینه ${money(item.price)} ثبت شود؟`))
-return;
-
-state.infraBusy=true;
-
-document.querySelectorAll("[data-build]").forEach(b=>{
-b.disabled=true;
-});
-
-try{
-await infrastructureCommand("build",key);
-
-const latest=await infrastructureCommand("state");
-
-state.infraData=latest;
-
-if(latest.country){
-state.snapshot={
-...(state.snapshot||{}),
-country:{
-...(state.snapshot?.country||{}),
-...latest.country
-}
-};
-}
-
-refreshInfrastructureResources();
-renderConstructionQueue();
-renderBuildings(state.currentInfraCategory);
-renderManagement();
-
-showPage("managementPage");
-
-alert("سفارش ساخت ثبت شد و صف از سرور به‌روزرسانی شد.");
-
-}catch(e){
-console.error("BUILD ERROR",e);
-alert("ثبت یا دریافت سفارش ساخت ناموفق بود:\n"+errorMessage(e));
-
-}finally{
-state.infraBusy=false;
-
-document.querySelectorAll("[data-build]").forEach(b=>{
-b.disabled=false;
-});
-}
-}
-
-/* واحدهای بازی */
-const units={
+const unitCatalog={
 air:[
-{key:"fighter",name:"جنگنده",iron:50,oil:20,people:50,price:10000,time:30,attack:30,defense:40},
-{key:"bomber",name:"بمب‌افکن",iron:100,oil:50,people:100,price:15000,time:45,attack:40,defense:10}
+{key:"fighter",name:"جنگنده",icon:"✈️",cost:120000,time:"۴ ساعت",info:"جنگنده تاکتیکی برای دفاع هوایی و برتری هوایی"},
+{key:"bomber",name:"بمب‌افکن",icon:"🛩️",cost:180000,time:"۶ ساعت",info:"بمب‌افکن راهبردی برای عملیات دوربرد"}
 ],
-
-armor:[
-{key:"infantry",name:"پیاده‌نظام",iron:10,oil:1,people:2,price:200,time:2,attack:5,defense:3},
-{key:"tank",name:"تانک",iron:40,oil:120,people:10,price:5000,time:30,attack:30,defense:25},
-{key:"artillery",name:"توپخانه",iron:15,oil:10,people:5,price:3000,time:25,attack:35,defense:20},
-{key:"anti_air",name:"ضد هوایی",iron:10,oil:5,people:3,price:2000,time:35,attack:5,defense:50}
+ground:[
+{key:"infantry",name:"پیاده‌نظام",icon:"🪖",cost:30000,time:"۲ ساعت",info:"نیروی زمینی پایه"},
+{key:"tank",name:"تانک",icon:"🚜",cost:90000,time:"۴ ساعت",info:"واحد زرهی سنگین"},
+{key:"artillery",name:"توپخانه",icon:"💥",cost:75000,time:"۳ ساعت",info:"پشتیبانی آتش زمینی"},
+{key:"anti_air",name:"ضدهوایی",icon:"🎯",cost:65000,time:"۳ ساعت",info:"دفاع در برابر هواگردها"}
 ],
-
-navy:[
-{key:"warship",name:"ناو دریایی",iron:1000,oil:500,people:1000,price:50000,time:120,attack:60,defense:40},
-{key:"submarine",name:"زیردریایی",iron:200,oil:250,people:200,price:14000,time:60,attack:50,defense:25},
-{key:"transport",name:"ناو ترابری",iron:100,oil:150,people:110,price:8000,time:60,attack:0,defense:0},
-{key:"carrier",name:"ناو هواپیمابر",iron:5000,oil:3000,people:4500,price:1000000,time:3600,attack:20,defense:15}
+naval:[
+{key:"warship",name:"ناو جنگی",icon:"🚢",cost:250000,time:"۸ ساعت",info:"شناور رزمی سنگین"},
+{key:"submarine",name:"زیردریایی",icon:"🛥️",cost:200000,time:"۷ ساعت",info:"شناور زیرسطحی"},
+{key:"carrier",name:"ناو هواپیمابر",icon:"🛳️",cost:500000,time:"۱۲ ساعت",info:"پایگاه هوایی شناور"}
 ],
-
 support:[
-{key:"rocket",name:"راکت",iron:20,oil:15,people:18,price:1000,time:40,attack:30,defense:0},
-{key:"drone",name:"پهپاد",iron:60,oil:20,people:100,price:10000,time:60,attack:100,defense:0},
-{key:"ballistic_missile",name:"سامانه پشتیبانی دوربرد",iron:3000,oil:5000,people:2500,price:100000,time:1800,attack:300,defense:0}
+{key:"transport",name:"هواپیمای ترابری",icon:"🛫",cost:100000,time:"۴ ساعت",info:"انتقال نیرو و تجهیزات"},
+{key:"rocket",name:"راکت",icon:"🚀",cost:150000,time:"۵ ساعت",info:"سامانه موشکی"},
+{key:"drone",name:"پهپاد",icon:"🛸",cost:80000,time:"۳ ساعت",info:"شناسایی و پشتیبانی"}
 ]
 };
 
-const unitCategoryNames={
-air:"نیروی هوایی",
-armor:"نیروی زرهی",
-navy:"نیروی دریایی",
-support:"پشتیبانی دوربرد"
-};
-
-function formatDuration(sec){
-sec=Math.max(0,Math.floor(Number(sec)||0));
-
-const h=Math.floor(sec/3600);
-const m=Math.floor(sec%3600/60);
-const s=sec%60;
-
-if(h)return `${fa(h)} ساعت و ${fa(m)} دقیقه`;
-if(m)return `${fa(m)} دقیقه و ${fa(s)} ثانیه`;
-
-return `${fa(s)} ثانیه`;
-}
-
-function unitUnlocked(category){
-if(category==="air")
-return hasBuilding("airfield")&&hasBuilding("aircraft_industry");
-
-if(category==="armor")
-return hasBuilding("barracks")&&hasBuilding("armor_factory");
-
-if(category==="navy")
-return hasBuilding("port")&&hasBuilding("shipyard");
-
-if(category==="support")
-return hasBuilding("missile_depot")&&hasBuilding("missile_factory");
-
-return false;
-}
-
-function renderUnits(category){
-state.currentUnitCategory=category;
-
-document.querySelectorAll("[data-unit-category]").forEach(t=>{
-t.classList.toggle("active",t.dataset.unitCategory===category);
-});
-
+function renderUnits(){
 const box=$("unitList");
+if(!box)return;
+const list=unitCatalog[state.activeUnitTab]||[];
 
-if(!unitUnlocked(category)){
-const requirements={
-air:"پایگاه هوایی و صنایع هواپیمایی",
-armor:"پادگان و کارخانه زرهی",
-navy:"بندر و کارخانه کشتی‌سازی",
-support:"انبار موشکی و کارخانه موشکی"
-};
-
-box.innerHTML=`
-<div class="locked">
-<strong>این بخش هنوز فعال نیست</strong>
-برای بازشدن ${unitCategoryNames[category]} باید ${requirements[category]} را بسازی.
-</div>
-`;
-
-$("categoryInfo").textContent="پیش‌نیازهای زیرساختی تکمیل نشده‌اند.";
-return;
-}
-
-const owned=state.snapshot?.units||[];
-
-box.innerHTML=units[category].map(u=>{
-const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
-
-return `
-<article class="unit-card">
-<div class="unit-name">${escapeHTML(u.name)}</div>
+box.innerHTML=list.map(item=>`
+<div class="unit-card">
+<div class="unit-name">${item.icon} ${item.name}</div>
 <div class="unit-info">
-موجودی فعلی: <b>${fa(current)}</b><br>
-آهن موردنیاز: <b>${fa(u.iron)}</b><br>
-نفت موردنیاز: <b>${fa(u.oil)}</b><br>
-نیروی انسانی: <b>${fa(u.people)}</b><br>
-هزینه: <b>${money(u.price)}</b><br>
-زمان تولید: <b>${formatDuration(u.time)}</b><br>
-حمله: <b>${fa(u.attack)}</b><br>
-دفاع: <b>${fa(u.defense)}</b>
+${item.info}<br>
+<b>هزینه:</b> ${money(item.cost)}<br>
+<b>زمان تولید:</b> ${item.time}
 </div>
-<button class="order-button" data-unit-order="${u.key}">سفارش ساخت</button>
-</article>
-`;
-}).join("");
+<button class="order-button" data-unit="${item.key}">ثبت سفارش تولید</button>
+</div>`).join("");
 
-box.querySelectorAll("[data-unit-order]").forEach(b=>{
-b.addEventListener("click",()=>{
-const u=units[category].find(x=>x.key===b.dataset.unitOrder);
-if(u)openOrder({...u,kind:"unit"});
+box.querySelectorAll("[data-unit]").forEach(btn=>{
+btn.addEventListener("click",()=>openOrderModal(btn.dataset.unit));
 });
-});
-
-$("categoryInfo").textContent=`بخش ${unitCategoryNames[category]} فعال است.`;
 }
 
-/* مهمات بازی */
-const ammunition={
-air:[
-{key:"air_shell",name:"گلوله توپ جنگنده",batch:10000,iron:200,oil:100,price:5000,time:300},
-{key:"air_bomb",name:"مهمات هوایی",batch:100,iron:500,oil:200,price:6000,time:300}
-],
+function renderArsenal(){
+const box=$("arsenalContent");
+if(!box)return;
 
-ground:[
-{key:"ground_shell",name:"مهمات زمینی",batch:1000,iron:400,oil:150,price:5500,time:300},
-{key:"small_arms",name:"تجهیزات سبک",batch:10000,iron:200,oil:100,price:2000,time:300}
-],
-
-navy:[
-{key:"torpedo",name:"تجهیزات دریایی",batch:100,iron:100,oil:50,price:3000,time:300}
-],
-
-nuclear:[]
-};
-
-function renderArsenal(category){
-state.currentAmmoCategory=category;
-
-document.querySelectorAll("[data-ammo-category]").forEach(t=>{
-t.classList.toggle("active",t.dataset.ammoCategory===category);
-});
-
-const box=$("arsenalList");
-
-if(category==="nuclear"){
-const unlocked=Boolean(
-state.infraData?.country?.nuclear_permission_unlocked||
-state.snapshot?.country?.nuclear_permission_unlocked
-);
-
-box.innerHTML=unlocked
-?`
-<div class="locked">
-<strong>دسترسی پژوهشی هسته‌ای فعال است</strong>
-این بخش در نسخه فعلی صرفاً وضعیت مجوز پژوهشی بازی را نمایش می‌دهد.
-</div>
-`
-:`
-<div class="locked">
-<strong>دسترسی پژوهشی فعال نیست</strong>
-برای بازشدن این بخش، مرکز پژوهش هسته‌ای را از قسمت زیرساخت بساز.
-</div>
-`;
-
+if(state.activeArsenalTab==="orders"){
+box.innerHTML=`<div class="empty-queue">سفارش‌های مهمات و تولید در این بخش نمایش داده می‌شوند.</div>`;
 return;
 }
 
-const stock=state.snapshot?.ammunition||[];
+const ammo=[
+{key:"ammo_small",name:"مهمات سبک",icon:"🔸",cost:1000},
+{key:"ammo_medium",name:"مهمات متوسط",icon:"🔹",cost:2500},
+{key:"ammo_heavy",name:"مهمات سنگین",icon:"🔶",cost:5000}
+];
 
-box.innerHTML=ammunition[category].map(a=>{
-const current=stock.find(x=>x.ammo_key===a.key)?.quantity||0;
+box.innerHTML=`<div class="ammo-grid">${ammo.map(a=>`
+<div class="ammo-card">
+<div class="ammo-name">${a.icon} ${a.name}</div>
+<div class="ammo-info">هزینه هر واحد: <b>${money(a.cost)}</b></div>
+<button class="ammo-order" data-ammo="${a.key}">سفارش مهمات</button>
+</div>`).join("")}</div>`;
 
-return `
-<article class="ammo-card">
-<div class="ammo-name">${escapeHTML(a.name)}</div>
-<div class="ammo-info">
-موجودی فعلی: <b>${fa(current)}</b><br>
-تعداد هر بسته: <b>${fa(a.batch)}</b><br>
-آهن موردنیاز: <b>${fa(a.iron)}</b><br>
-نفت موردنیاز: <b>${fa(a.oil)}</b><br>
-هزینه هر بسته: <b>${money(a.price)}</b><br>
-زمان تولید: <b>${formatDuration(a.time)}</b>
-</div>
-<button class="ammo-order" data-ammo-order="${a.key}">ثبت سفارش تولید</button>
-</article>
-`;
-}).join("");
-
-box.querySelectorAll("[data-ammo-order]").forEach(b=>{
-b.addEventListener("click",()=>{
-const a=ammunition[category].find(x=>x.key===b.dataset.ammoOrder);
-if(a)openOrder({...a,kind:"ammo"});
+box.querySelectorAll("[data-ammo]").forEach(btn=>{
+btn.addEventListener("click",()=>openOrderModal(btn.dataset.ammo));
 });
-});
-
-renderQueue();
 }
 
-/* سفارش تولید */
-function openOrder(item){
-state.currentItem=item;
+function openOrderModal(key){
+const all=[...Object.values(unitCatalog).flat(),
+{key:"ammo_small",name:"مهمات سبک",cost:1000},
+{key:"ammo_medium",name:"مهمات متوسط",cost:2500},
+{key:"ammo_heavy",name:"مهمات سنگین",cost:5000}];
+const item=all.find(x=>x.key===key);
+if(!item)return;
 
-$("packageCount").value=1;
-$("modalTitle").textContent="سفارش تولید "+item.name;
-
-$("modalInfo").innerHTML=`
-تعداد هر بسته: ${fa(item.batch||1)}<br>
-هزینه هر بسته: ${money(item.price)}<br>
-زمان تولید هر بسته: ${formatDuration(item.time)}
-`;
-
-updateCalculation();
+state.pendingOrder=item;
+$("modalTitle").textContent="ثبت سفارش: "+item.name;
+$("modalInfo").textContent="هزینه هر واحد: "+money(item.cost);
+$("orderQuantity").value=1;
+updateOrderCalculation();
 $("orderModal").classList.add("show");
 }
 
-function updateCalculation(){
-const i=state.currentItem;
-if(!i)return;
-
-let n=parseInt($("packageCount").value,10);
-
-if(!Number.isFinite(n)||n<1)n=1;
-if(n>1000)n=1000;
-
-$("calculation").innerHTML=`
-تعداد بسته‌ها: <strong>${fa(n)}</strong><br>
-مجموع تولید: <strong>${fa((i.batch||1)*n)}</strong><br>
-آهن موردنیاز: <strong>${fa((i.iron||0)*n)}</strong><br>
-نفت موردنیاز: <strong>${fa((i.oil||0)*n)}</strong><br>
-نیروی انسانی: <strong>${fa((i.people||0)*n)}</strong><br>
-هزینه نهایی: <strong>${money(i.price*n)}</strong><br>
-زمان کل تولید: <strong>${formatDuration(i.time*n)}</strong>
-`;
+function updateOrderCalculation(){
+const item=state.pendingOrder;
+if(!item)return;
+const quantity=Math.max(1,Number($("orderQuantity").value||1));
+$("orderCalculation").innerHTML=
+`تعداد: <strong>${fa(quantity)}</strong><br>هزینه کل: <strong>${money(item.cost*quantity)}</strong>`;
 }
 
-async function confirmProduction(){
-const item=state.currentItem;
+async function confirmOrder(){
+const item=state.pendingOrder;
+if(!item)return;
 
-if(!item||state.commanding)return;
-
-const count=parseInt($("packageCount").value,10);
-
-if(!Number.isInteger(count)||count<1||count>1000){
-alert("تعداد بسته‌ها باید بین ۱ تا ۱۰۰۰ باشد.");
-return;
-}
-
-if(!confirm(`سفارش تولید ${item.name} با تعداد ${count} بسته ثبت شود؟`))
-return;
-
-$("confirmOrder").disabled=true;
-$("confirmOrder").textContent="در حال ثبت...";
+const quantity=Math.max(1,Math.floor(Number($("orderQuantity").value||1)));
 
 try{
-await countryCommand("queue",{
+await api("queue",{
+country_id:state.country.id,
 item_key:item.key,
-quantity:count
+quantity
 });
-
 $("orderModal").classList.remove("show");
-state.currentItem=null;
-
-await refreshCountryState();
-
-alert("سفارش با موفقیت در صف تولید ثبت شد.");
-
+alert("سفارش با موفقیت ثبت شد.");
+await refreshState();
 }catch(e){
-console.error(e);
-alert("ثبت سفارش ناموفق بود:\n"+errorMessage(e));
-
-}finally{
-$("confirmOrder").disabled=false;
-$("confirmOrder").textContent="تأیید سفارش";
+alert("ثبت سفارش ناموفق بود: "+errorMessage(e));
 }
 }
 
-/* صف سفارش‌های تولید */
-function renderQueue(){
-const orders=Array.isArray(state.snapshot?.orders)
-?state.snapshot.orders
-:Array.isArray(state.snapshot?.country?.orders)
-?state.snapshot.country.orders
-:[];
-
-const box=$("orderQueue");
-
-if(!orders.length){
-box.innerHTML='<div class="empty-queue">هنوز هیچ سفارشی ثبت نشده است.</div>';
-return;
-}
-
-box.innerHTML=orders.map(o=>{
-const end=new Date(o.completes_at).getTime();
-
-const remaining=Number.isFinite(end)
-?Math.max(0,Math.ceil((end-Date.now())/1000))
-:Math.max(0,Number(o.remaining_seconds||o.time_remaining||0));
-
-const status=o.status==="completed"
-?"تولید تکمیل شد"
-:o.status==="cancelled"
-?"لغو شده"
-:o.status==="queued"
-?"در صف تولید"
-:"در حال تولید";
-
-const start=new Date(o.starts_at).getTime();
-
-const canCancel=
-o.status==="queued"&&
-Number.isFinite(start)&&
-start>Date.now();
-
-const active=["queued","producing","in_progress"].includes(o.status);
-
-const canInstant=active&&remaining>0&&Boolean(o.id);
-
-const diamondCost=canInstant
-?Math.max(1,Math.ceil(remaining/900))
-:0;
-
-return `
-<article class="queue-card">
-<strong>${escapeHTML(o.item_name||"سفارش تولید")}</strong><br>
-تعداد بسته‌ها: ${fa(o.quantity)}<br>
-مجموع تولید: ${fa(o.total_output)}<br>
-هزینه: ${money(o.money_cost)}<br>
-وضعیت: <strong>${status}</strong><br>
-زمان باقی‌مانده:
-<strong>${o.status==="completed"?"تکمیل‌شده":formatDuration(remaining)}</strong>
-
-${canInstant?`
-<div class="queue-actions" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-<span style="color:var(--gold2)">💎 هزینه: ${fa(diamondCost)} الماس</span>
-<button class="btn btn-gold btn-small"
-data-instant-complete="${escapeHTML(o.id)}"
-data-cost="${diamondCost}">
-⚡ تکمیل فوری
-</button>
-</div>
-`:""}
-
-${canCancel?`
-<div class="queue-actions">
-<button class="btn btn-danger btn-small"
-data-cancel-order="${escapeHTML(o.id)}">
-لغو سفارش
-</button>
-</div>
-`:""}
-</article>
-`;
-}).join("");
-
-box.querySelectorAll("[data-cancel-order]").forEach(b=>{
-b.addEventListener("click",()=>cancelOrder(b.dataset.cancelOrder));
-});
-
-box.querySelectorAll("[data-instant-complete]").forEach(b=>{
-b.addEventListener("click",()=>{
-instantCompleteOrder(
-b.dataset.instantComplete,
-Number(b.dataset.cost),
-b
-);
-});
-});
-}
-
-async function cancelOrder(id){
-if(!confirm("این سفارش لغو شود؟"))return;
-
-try{
-await countryCommand("cancel",{order_id:id});
-await refreshCountryState();
-alert("سفارش لغو شد.");
-
-}catch(e){
-console.error(e);
-alert("لغو سفارش انجام نشد:\n"+errorMessage(e));
-}
-}
-
-/* تکمیل فوری سفارش تولید */
-async function instantCompleteOrder(orderId,cost,button){
-if(state.commanding||!orderId)return;
-
-const diamonds=getDiamondBalance();
-
-if(!Number.isFinite(cost)||cost<1){
-alert("هزینه تکمیل فوری معتبر نیست.");
-return;
-}
-
-if(diamonds<cost){
-alert(
-`الماس کافی نیست!
-
-هزینه تکمیل فوری: ${fa(cost)} الماس
-موجودی شما: ${fa(diamonds)} الماس`
-);
-return;
-}
-
-if(!confirm(
-`این سفارش فوراً تکمیل شود؟
-
-هزینه: ${fa(cost)} الماس
-موجودی فعلی: ${fa(diamonds)} الماس
-موجودی پس از پرداخت: ${fa(diamonds-cost)} الماس`
-))return;
-
-button.disabled=true;
-button.textContent="در حال تکمیل...";
-
-try{
-const result=await countryCommand("instant_complete",{
-order_id:orderId
-});
-
-await refreshCountryState();
-
-const spent=Number(result.diamonds_spent??cost);
-
-alert(
-`سفارش با موفقیت تکمیل شد.
-الماس مصرف‌شده: ${fa(spent)}`
-);
-
-}catch(e){
-console.error("INSTANT COMPLETE ERROR",e);
-alert("تکمیل فوری انجام نشد:\n"+errorMessage(e));
-
-}finally{
-button.disabled=false;
-button.textContent="⚡ تکمیل فوری";
-}
-}
-
-/* رویدادها */
-$("backWorld").addEventListener("click",()=>{
-state.activeWorld=null;
-showPage("worldPage");
-loadWorlds();
-});
-
-$("countrySearch").addEventListener("input",renderCountries);
-$("refreshCountries").addEventListener("click",loadCountries);
-
-$("openInfrastructure").addEventListener("click",async()=>{
-showPage("infrastructurePage");
-
-try{
-await refreshInfrastructureState();
-}catch(e){
-alert("دریافت اطلاعات زیرساخت ناموفق بود:\n"+errorMessage(e));
-}
-});
-
-$("backInfrastructure").addEventListener("click",()=>{
-showPage("managementPage");
-renderConstructionQueue();
-});
-
-$("openHQ").addEventListener("click",()=>{
-showPage("hqPage");
-renderUnits(state.currentUnitCategory);
-});
-
-$("openArsenal").addEventListener("click",()=>{
-showPage("arsenalPage");
-renderArsenal(state.currentAmmoCategory);
-});
-
-$("backHQ").addEventListener("click",()=>{
-showPage("managementPage");
-renderConstructionQueue();
-});
-
-$("backArsenal").addEventListener("click",()=>{
-showPage("managementPage");
-renderConstructionQueue();
-});
-
-document.querySelectorAll("[data-infra-category]").forEach(t=>{
-t.addEventListener("click",()=>{
-renderBuildings(t.dataset.infraCategory);
-});
-});
-
-document.querySelectorAll("[data-unit-category]").forEach(t=>{
-t.addEventListener("click",()=>{
-renderUnits(t.dataset.unitCategory);
-});
-});
-
-document.querySelectorAll("[data-ammo-category]").forEach(t=>{
-t.addEventListener("click",()=>{
-renderArsenal(t.dataset.ammoCategory);
-});
-});
-
-$("packageCount").addEventListener("input",updateCalculation);
-
-$("closeOrder").addEventListener("click",()=>{
-$("orderModal").classList.remove("show");
-state.currentItem=null;
-});
-
-$("confirmOrder").addEventListener("click",confirmProduction);
-
-$("orderModal").addEventListener("click",e=>{
-if(e.target===$("orderModal")){
-$("orderModal").classList.remove("show");
-state.currentItem=null;
-}
-});
-
-$("closePurchase").addEventListener("click",closePurchase);
-$("sendPurchase").addEventListener("click",sendPurchase);
-
-$("purchaseModal").addEventListener("click",e=>{
-if(e.target===$("purchaseModal"))closePurchase();
-});
-
-$("refreshState").addEventListener("click",async()=>{
-try{
-await refreshCountryState();
-alert("اطلاعات کشور به‌روزرسانی شد.");
-}catch(e){
-alert(errorMessage(e));
-}
-});
-
-/* تایمر فصل */
 function updateSeasonTimer(){
-const end=state.snapshot?.country?.season_ends_at;
+const country=state.snapshot?.country;
+const end=country?.season_ends_at;
+const currentYear=Number(country?.year??country?.game_year??1939);
+
+if(Number.isFinite(currentYear)&&currentYear>=1939){
+$("gameYear").textContent=fa(currentYear);
+$("gameYearHeader").textContent=fa(currentYear);
+}
+if(country?.season){
+$("seasonLabel").textContent=country.season;
+}
 
 if(!end){
 $("seasonTimer").textContent="--:--:--";
@@ -2326,43 +1394,110 @@ setBox("worldList","ورود به بازی ناموفق بود: "+errorMessage(e
 }
 }
 
-/* به‌روزرسانی تایمرها */
-setInterval(()=>{
-updateSeasonTimer();
-renderQueue();
-renderConstructionQueue();
-},1000);
+/* رویدادها */
+$("backWorld")?.addEventListener("click",()=>{
+showPage("worldPage");
+});
 
-/* به‌روزرسانی خودکار اطلاعات */
-setInterval(async()=>{
-if(state.myCountry){
+$("refreshCountries")?.addEventListener("click",loadCountries);
+$("refreshState")?.addEventListener("click",refreshState);
 
-if(
-!state.commanding&&
-!state.infraBusy&&
-!state.claiming&&
-!state.purchasing&&
-["managementPage","hqPage","arsenalPage","infrastructurePage"].includes(state.currentView)
-){
+$("changeCountry")?.addEventListener("click",async()=>{
+showPage("worldPage");
+await loadWorlds();
+});
+
+$("openInfrastructure")?.addEventListener("click",()=>{
+showPage("infrastructurePage");
+renderInfrastructure();
+});
+
+$("openHQ")?.addEventListener("click",()=>{
+showPage("hqPage");
+renderUnits();
+});
+
+$("openArsenal")?.addEventListener("click",()=>{
+showPage("arsenalPage");
+renderArsenal();
+});
+
+document.querySelectorAll("[data-back]").forEach(btn=>{
+btn.addEventListener("click",()=>showPage(btn.dataset.back));
+});
+
+document.querySelectorAll("[data-unit-tab]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+state.activeUnitTab=btn.dataset.unitTab;
+document.querySelectorAll("[data-unit-tab]").forEach(b=>b.classList.toggle("active",b===btn));
+renderUnits();
+});
+});
+
+document.querySelectorAll("[data-arsenal-tab]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+state.activeArsenalTab=btn.dataset.arsenalTab;
+document.querySelectorAll("[data-arsenal-tab]").forEach(b=>b.classList.toggle("active",b===btn));
+renderArsenal();
+});
+});
+
+$("orderQuantity")?.addEventListener("input",updateOrderCalculation);
+$("confirmOrder")?.addEventListener("click",confirmOrder);
+$("closeOrder")?.addEventListener("click",()=>$("orderModal").classList.remove("show"));
+$("closeReceipt")?.addEventListener("click",()=>$("receiptModal").classList.remove("show"));
+
+$("copyReceipt")?.addEventListener("click",async()=>{
 try{
-await refreshCountryState();
+await navigator.clipboard.writeText($("receiptText").value);
+alert("گزارش کپی شد.");
 }catch(e){
-console.warn("AUTO REFRESH",e);
+alert("کپی گزارش امکان‌پذیر نبود.");
+}
+});
+
+$("countrySearch")?.addEventListener("input",()=>{
+const query=$("countrySearch").value.trim().toLowerCase();
+document.querySelectorAll("#countryList .country-card").forEach(card=>{
+card.style.display=card.textContent.toLowerCase().includes(query)?"":"none";
+});
+});
+
+async function renderInfrastructure(){
+const box=$("resourceGrid");
+const secondary=$("resourceSecondary");
+if(!box||!secondary)return;
+
+const d=getCountryData()||{};
+box.innerHTML=`
+<div class="resource-card"><span>⛏️ آهن</span><strong>${fa(d.iron)}</strong><small>ذخیره کشور</small></div>
+<div class="resource-card"><span>🛢️ نفت</span><strong>${fa(d.oil)}</strong><small>ذخیره کشور</small></div>
+<div class="resource-card"><span>☢️ اورانیوم</span><strong>${fa(d.uranium)}</strong><small>ذخیره کشور</small></div>
+<div class="resource-card"><span>⚡ برق</span><strong>${fa(d.electricity)}</strong><small>ظرفیت برق</small></div>`;
+
+secondary.innerHTML=`
+<div class="secondary-card"><span>🍞 غذا</span><strong>${fa(d.food)}</strong></div>
+<div class="secondary-card"><span>💎 الماس</span><strong>${fa(getDiamondBalance())}</strong></div>
+<div class="secondary-card"><span>👥 نیروی انسانی</span><strong>${fa(d.manpower)}</strong></div>
+<div class="secondary-card"><span>💰 درآمد روزانه</span><strong>${money(d.daily_income)}</strong></div>`;
+
+const buildings=$("buildingList");
+if(buildings){
+buildings.innerHTML=`<div class="empty-queue">فهرست ساختمان‌ها از اطلاعات کشور دریافت می‌شود.</div>`;
 }
 }
 
-return;
+/* اجرای اولیه */
+if(tg){
+tg.ready();
+tg.expand();
 }
-
-if(state.activeWorld){
-if(!state.refreshing&&!state.claiming&&!state.purchasing)
-loadCountries();
-}else if(state.currentView==="worldPage"){
-loadWorlds();
-}
-},15000);
 
 init();
+setInterval(updateSeasonTimer,1000);
+setInterval(()=>{
+if(state.country)refreshState();
+},15000);
 </script>
 </body>
 </html>
