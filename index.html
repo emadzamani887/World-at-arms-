@@ -823,9 +823,23 @@ body{padding:9px 9px 100px}
 <button class="tab" data-infra-category="resources">منابع</button>
 </div>
 <div id="nuclearFacilitiesInfo" class="notice hidden">
-  ☢️ برای فعال‌شدن زیرساخت هسته‌ای کشور، هر دو ساختمان «نیروگاه هسته‌ای» و «مرکز پژوهش هسته‌ای» باید ساخته و تکمیل شده باشند. نیروگاه ظرفیت برق ایجاد می‌کند و مرکز پژوهش، تولید و مصرف روزانه اورانیوم دارد.
+  ☢️ مرکز پژوهش هسته‌ای فقط مجوز فناوری‌های ویژهٔ بازی را فعال می‌کند. سایت هسته‌ای یک ساختمان مستقل با سه سطح است و سامانهٔ پردازش آن از «مادهٔ ویژه»ٔ کاملاً خیالی بازی استفاده می‌کند.
 </div>
 <div id="buildingList" class="building-grid"></div>
+<div id="specialProcessingPanel" class="panel hidden" style="margin-top:14px">
+  <div class="section-title"><h3>پردازش مادهٔ ویژه ☢️</h3><small>GAME RESOURCE</small></div>
+  <div class="notice">این منبع صرفاً یک امتیاز خیالی در بازی است و هیچ ارتباطی با مواد یا فرایندهای واقعی ندارد.</div>
+  <div class="resource-grid">
+    <div class="resource-card"><span>موجودی مادهٔ ویژه</span><strong id="specialMaterialStock">۰</strong><small>واحد</small></div>
+    <div class="resource-card"><span>آهن در دسترس (هزینه پردازش)</span><strong id="specialProcessingIron">۰</strong><small>واحد</small></div>
+    <div class="resource-card"><span>ظرفیت سایت</span><strong id="specialMaterialCapacity">۰</strong><small>واحد در هر نوبت</small></div>
+  </div>
+  <label for="specialProcessAmount">مقدار موردنظر برای پردازش</label>
+  <input id="specialProcessAmount" class="quantity-input" type="number" min="1" value="1" step="1">
+  <div class="calculation" id="specialProcessInfo">ابتدا سایت هسته‌ای را بساز.</div>
+  <div class="notice" id="specialProcessStatus">هر واحد پردازش، یک واحد آهن مصرف می‌کند و پس از پایان زمان به مادهٔ ویژهٔ خیالی تبدیل می‌شود.</div>
+  <button class="btn btn-primary" id="specialProcessButton" type="button" disabled>شروع پردازش</button>
+</div>
 </div>
 </section>
 
@@ -1457,8 +1471,8 @@ food:[
 {key:"greenhouse",name:"گلخانه صنعتی",price:2000000,power:5,effect:16000,time:1500,desc:"افزایش ۱۶٬۰۰۰ غذا در روز"}
 ],
 nuclear:[
-{key:"nuclear_reactor",name:"نیروگاه هسته‌ای",price:3000000,power:0,effect:100,uranium:3000,time:3600,desc:"افزایش ۱۰۰ واحد برق؛ مصرف روزانه ۳٬۰۰۰ اورانیوم"},
-{key:"enrichment_center",name:"مرکز پژوهش هسته‌ای",price:5000000,power:20,effect:500,uranium:39500,time:3600,desc:"تولید روزانه ۵۰۰ اورانیوم و مصرف روزانه ۳۹٬۵۰۰ اورانیوم"}
+{key:"nuclear_research_center",name:"مرکز پژوهش هسته‌ای",price:5000000,power:20,time:3600,desc:"ساختمان تک‌مرحله‌ای؛ با تکمیل ساخت، مجوز فناوری‌های ویژهٔ بازی را فعال می‌کند.",noUpgrade:true},
+{key:"nuclear_site",name:"سایت هسته‌ای",price:3000000,power:10,time:3600,effect:250,desc:"سایت پردازش مادهٔ ویژهٔ خیالی بازی؛ دارای سه سطح و ظرفیت قابل ارتقا."}
 ],
 resources:[
 {key:"oil_platform",name:"سکوی نفت",price:500000,power:6,effect:3000,time:900,desc:"تولید روزانه ۳٬۰۰۰ نفت"},
@@ -1763,6 +1777,9 @@ document.querySelectorAll("[data-infra-category]").forEach(t=>{
 t.classList.toggle("active",t.dataset.infraCategory===category);
 });
 const list=buildingCatalog[category]||[];
+const processingPanel=$("specialProcessingPanel");
+if(processingPanel)processingPanel.classList.toggle("hidden",category!=="nuclear");
+if(category==="nuclear")refreshSpecialProcessingPanel();
 const box=$("buildingList");
 if(!box)return;
 box.innerHTML=list.map(b=>{
@@ -1779,22 +1796,25 @@ const nextPrice=b.price*nextMultiplier;
 const nextPower=(Number(b.power)||0)+(nextLevel===2?3:6);
 let details=`هزینه ساخت: <b>${money(b.price)}</b><br>برق موردنیاز سطح ۱: <b>${fa(b.power||0)}</b><br>زمان ساخت: <b>${formatDuration(b.time)}</b>`;
 if(b.effect){
-const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="enrichment_center"||b.key==="uranium_mine"?"تولید/اثر روزانه اورانیوم":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":"افزایش ظرفیت برق";
+const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="nuclear_site"?"ظرفیت پردازش مادهٔ ویژه":b.key==="uranium_mine"?"تولید روزانه اورانیوم":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":"افزایش ظرفیت برق";
 details+=`<br>${label} در سطح ۱: <b>${fa(b.effect)}</b>`;
 }
-if(b.uranium)details+=`<br>مصرف روزانه اورانیوم: <b>${fa(b.uranium)}</b>`;
+if(b.key==="nuclear_site")details+=`<br>ظرفیت پردازش در سطح ۱: <b>۲۵۰ واحد مادهٔ ویژه</b>`;
 let button="";
 let stateText="ساخته نشده";
 if(!built){
 button=`<button class="btn btn-primary" data-build="${b.key}" ${active?"disabled":""}>${active?"در صف ساخت":"ساخت ساختمان"}</button>`;
-}else if(level<3){
+}else if(level<3 && !b.noUpgrade){
 stateText=`سطح فعلی: ${fa(level)} • برق مصرفی ثبت‌شده: ${fa(powerNow)}`;
 button=`<button class="btn btn-primary" data-upgrade="${b.key}" ${active?"disabled":""}>${active?"در حال ارتقا":"ارتقا به سطح "+fa(nextLevel)}</button>`;
 details+=`<br>هزینه ارتقای بعدی: <b>${money(nextPrice)}</b><br>برق اضافه موردنیاز: <b>${fa(3)}</b><br>زمان ارتقا: <b>${formatDuration(b.time*nextMultiplier)}</b>`;
 if(b.effect)details+=`<br>اثر در سطح فعلی: <b>${fa(b.effect*multiplier)}</b> • پس از ارتقا: <b>${fa(b.effect*nextMultiplier)}</b>`;
 }else{
-stateText="به حداکثر سطح ۳ رسیده است";
-button=`<button class="btn btn-quiet" disabled>حداکثر سطح</button>`;
+stateText=b.noUpgrade?"ساختمان تک‌مرحله‌ای؛ ارتقا ندارد":"به حداکثر سطح ۳ رسیده است";
+button=b.noUpgrade?`<button class="btn btn-quiet" disabled>بدون ارتقا</button>`:`<button class="btn btn-quiet" disabled>حداکثر سطح</button>`;
+}
+if(b.key==="nuclear_site" && built){
+button+=`<button class="btn btn-primary" type="button" data-open-special-processing>غنی‌سازی ☢️</button>`;
 }
 return `<article class="building-card">
 <div class="building-name">${escapeHTML(b.name)} ${built?`<span class="building-level">سطح ${fa(level)}</span>`:""}</div>
@@ -1806,6 +1826,11 @@ ${button}
 }).join("");
 box.querySelectorAll("[data-build]").forEach(btn=>btn.addEventListener("click",()=>buildInfrastructure(btn.dataset.build)));
 box.querySelectorAll("[data-upgrade]").forEach(btn=>btn.addEventListener("click",()=>upgradeInfrastructure(btn.dataset.upgrade)));
+box.querySelectorAll("[data-open-special-processing]").forEach(btn=>btn.addEventListener("click",()=>{
+  const panel=$("specialProcessingPanel");
+  if(panel){panel.classList.remove("hidden");panel.scrollIntoView({behavior:"smooth",block:"start"});}
+  refreshSpecialProcessingPanel();
+}));
 }
 
 async function buildInfrastructure(key){
@@ -1828,6 +1853,7 @@ finally{state.infraBusy=false;document.querySelectorAll("[data-build],[data-upgr
 
 async function upgradeInfrastructure(key){
 const item=Object.values(buildingCatalog).flat().find(b=>b.key===key);
+if(item?.noUpgrade){alert("مرکز پژوهش هسته‌ای فقط یک‌بار ساخته می‌شود و ارتقا ندارد.");return;}
 if(!item||state.infraBusy)return;
 const level=getBuildingLevel(key);
 if(!hasBuilding(key)||level>=3){alert("این ساختمان قابل ارتقا نیست.");return;}
@@ -1848,6 +1874,74 @@ refreshInfrastructureResources();renderConstructionQueue();renderBuildings(state
 alert("سفارش ارتقا ثبت شد.");
 }catch(e){console.error("UPGRADE ERROR",e);alert("ثبت ارتقا ناموفق بود:\n"+errorMessage(e));}
 finally{state.infraBusy=false;document.querySelectorAll("[data-build],[data-upgrade]").forEach(b=>b.disabled=false);}
+}
+
+
+function refreshSpecialProcessingPanel(){
+  const site=getBuildingRow("nuclear_site");
+  const level=site?getBuildingLevel("nuclear_site"):0;
+  const capacities={1:250,2:375,3:525};
+  const durations={1:5400,2:7200,3:10800};
+  const capacity=capacities[level]||0;
+  const country=state.infraData?.country||getCountryData();
+  const iron=Number(country?.iron||0);
+  setText("specialMaterialStock",fa(Number(country?.special_material||0)));
+  setText("specialProcessingIron",fa(iron));
+  setText("specialMaterialCapacity",fa(capacity));
+  const input=$("specialProcessAmount");
+  if(input){input.max=String(capacity||1);input.value=String(Math.min(Math.max(1,Number(input.value||1)),capacity||1));}
+  const info=$("specialProcessInfo");
+  if(info)info.textContent=site?`سطح ${fa(level)} • ظرفیت هر نوبت ${fa(capacity)} واحد • زمان ظرفیت کامل: ${level===1?"۱ ساعت و ۳۰ دقیقه":level===2?"۲ ساعت":"۳ ساعت"} • هر واحد: یک آهن` :"ابتدا سایت هسته‌ای را بساز.";
+  const orders=state.infraData?.special_processing_orders||[];
+  const active=orders.find(o=>o.status==="processing");
+  const status=$("specialProcessStatus");
+  if(status){
+    if(active){
+      const remaining=Math.max(0,Math.ceil((new Date(active.completes_at).getTime()-Date.now())/1000));
+      status.textContent=`عملیات در حال انجام: ${fa(active.amount)} واحد • زمان باقی‌مانده: ${formatDuration(remaining)}. با مراجعه دوباره به این بخش، وضعیت به‌روزرسانی می‌شود.`;
+    }else{
+      const last=orders.find(o=>o.status==="completed");
+      status.textContent=last?`آخرین پردازش تکمیل شد: ${fa(last.amount)} واحد مادهٔ ویژه. هر واحد پردازش، یک واحد آهن مصرف می‌کند.`:"هر واحد پردازش، یک واحد آهن مصرف می‌کند و پس از پایان زمان به مادهٔ ویژهٔ خیالی تبدیل می‌شود.";
+    }
+  }
+  const btn=$("specialProcessButton");
+  if(btn){
+    btn.disabled=!site||!!active||iron<1;
+    btn.textContent=active?"پردازش در حال انجام است":"شروع پردازش";
+    btn.onclick=processSpecialMaterial;
+  }
+}
+
+async function processSpecialMaterial(){
+  if(state.infraBusy)return;
+  const input=$("specialProcessAmount");
+  const amount=Math.floor(Number(input?.value||0));
+  const level=getBuildingLevel("nuclear_site");
+  const capacity=({1:250,2:375,3:525})[level]||0;
+  const iron=Number((state.infraData?.country||getCountryData())?.iron||0);
+  if(!hasBuilding("nuclear_site")){alert("ابتدا سایت هسته‌ای را بساز.");return;}
+  if(!Number.isInteger(amount)||amount<1||amount>capacity){alert(`مقدار باید بین ۱ تا ${fa(capacity)} باشد.`);return;}
+  if(iron<amount){alert(`آهن کافی نیست. آهن لازم: ${fa(amount)} | موجودی: ${fa(iron)}`);return;}
+  if(!confirm(`پردازش ${fa(amount)} واحد مادهٔ ویژه آغاز شود؟\n\nهزینه: ${fa(amount)} آهن\nظرفیت سایت: ${fa(capacity)} واحد`))return;
+  const btn=$("specialProcessButton");
+  state.infraBusy=true;
+  if(btn){btn.disabled=true;btn.textContent="در حال ثبت عملیات...";}
+  try{
+    await infrastructureCommand("process_special_material",null,{amount});
+    const latest=await infrastructureCommand("state");
+    state.infraData=latest;
+    if(latest.country)state.snapshot={...(state.snapshot||{}),country:{...(state.snapshot?.country||{}),...latest.country}};
+    refreshInfrastructureResources();
+    refreshSpecialProcessingPanel();
+    alert("عملیات پردازش ثبت شد و پس از پایان زمان، مادهٔ ویژه به موجودی اضافه می‌شود.");
+  }catch(e){
+    console.error("SPECIAL PROCESS ERROR",e);
+    alert("ثبت عملیات پردازش ناموفق بود:\n"+errorMessage(e));
+    refreshSpecialProcessingPanel();
+  }finally{
+    state.infraBusy=false;
+    refreshSpecialProcessingPanel();
+  }
 }
 
 /* واحدهای بازی */
@@ -1985,7 +2079,8 @@ const box=$("arsenalList");
 if(!box)return;
 
 if(category==="nuclear"){
-box.innerHTML=`<div class="locked"><strong>بخش فناوری هسته‌ای</strong>این بخش در نسخه فعلی فقط می‌تواند با منابع و امتیازهای کاملاً انتزاعیِ بازی طراحی شود؛ دستور ساخت، فرایند غنی‌سازی یا مقادیر مواد واقعی در آن قرار نمی‌گیرد.</div>`;
+const unlocked=hasBuilding("nuclear_research_center");
+box.innerHTML=unlocked?`<div class="locked"><strong>فناوری‌های ویژهٔ بازی فعال شد ☢️</strong>مرکز پژوهش تکمیل شده است. این بخش برای تجهیزات کاملاً خیالی بازی آماده است؛ تعریف آیتم‌ها و سفارش‌های آن باید با منابع انتزاعی بازی انجام شود.</div>`:`<div class="locked"><strong>بخش فناوری‌های ویژه قفل است</strong>برای فعال‌شدن این بخش، ابتدا «مرکز پژوهش هسته‌ای» را در زیرساخت کشور بساز و منتظر تکمیل آن بمان.</div>`;
 return;
 }
 
