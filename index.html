@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d2b">
+<meta name="theme-color" content="#eaf4ff">
 <title>WORLD AT ARMS 1936</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -11,797 +11,555 @@
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 
 :root{
---bg:#101b28;
---panel:#1b2b3b;
---panel2:#243b50;
---gold:#e4b85e;
---gold2:#ffe0a0;
---text:#edf4fa;
---muted:#a9bdcc;
---border:#405c73;
---green:#77dda0;
---red:#ef8580;
---blue:#76c8f2
+--bg:#f3f7ff;
+--panel:#ffffff;
+--panel2:#f7effa;
+--gold:#d98db7;
+--gold2:#805777;
+--text:#34445f;
+--muted:#75849e;
+--border:#d7dced;
+--green:#438f83;
+--red:#c96e89;
+--blue:#79bce8;
+--pink:#efb8d2;
+--soft-blue:#e3f2ff;
+--soft-pink:#ffedf5;
 }
 
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
 margin:0;
-padding:13px;
+padding:12px 12px 105px;
 min-height:100vh;
 background:
-radial-gradient(ellipse at 50% 0%,#34536b 0%,transparent 55%),
-radial-gradient(ellipse at 100% 100%,#1d3548 0%,transparent 50%),
-var(--bg);
+radial-gradient(ellipse at 5% 0%,#d9edff 0%,transparent 42%),
+radial-gradient(ellipse at 100% 20%,#ffe4f0 0%,transparent 38%),
+linear-gradient(145deg,#f5f9ff,#fff4f8 55%,#eef7ff);
+background-attachment:fixed;
 color:var(--text);
-font-family:Vazirmatn,Tahoma,sans-serif
+font-family:Vazirmatn,Tahoma,sans-serif;
 }
-
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.55;cursor:not-allowed}
 .container{max-width:980px;margin:auto}
 
 .topbar{
 display:flex;
 justify-content:space-between;
 align-items:center;
-padding:12px 3px 17px;
+gap:10px;
+padding:14px 15px;
 margin-bottom:15px;
-border-bottom:1px solid var(--border)
+border:1px solid #d5d9ef;
+border-radius:17px;
+background:linear-gradient(110deg,#e1f2ff,#fce8f2 60%,#e9f4ff);
+box-shadow:0 7px 22px #8da6c326,inset 0 1px #fff;
 }
-
-.logo{font-size:19px;font-weight:900;color:var(--gold2);letter-spacing:.5px}
-.world-label{font-size:10px;color:var(--muted)}
+.logo{font-size:19px;font-weight:900;color:#526b91;letter-spacing:.4px}
+.world-label{
+font-size:10px;
+color:#6e7898;
+padding:7px 10px;
+border-radius:20px;
+background:#ffffffa8;
+border:1px solid #ffffff;
+font-weight:700;
+}
 
 .panel{
-background:linear-gradient(145deg,#263f54,#192b3c);
-border:1px solid var(--border);
-border-radius:14px;
-padding:16px;
+background:linear-gradient(145deg,#ffffffed,#f8f4fc);
+border:1px solid #dce0ef;
+border-radius:16px;
+padding:15px;
 margin-bottom:14px;
-box-shadow:0 9px 28px #0005
+box-shadow:0 7px 22px #8d9bb51c,inset 0 1px #fff;
 }
-
 .section-title{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:10px;
-margin:4px 0 14px
+margin:4px 0 14px;
 }
-
 .section-title h2,.section-title h3{
 margin:0;
-color:var(--gold2);
-font-size:16px
+color:#775b83;
+font-size:16px;
 }
-
-.section-title small{color:var(--muted);font-size:10px}
+.section-title small{color:#8790a8;font-size:10px}
 .page{display:none}
 .page.active{display:block}
 .hidden{display:none!important}
-
-.divider{height:1px;background:var(--border);margin:14px 0}
+.divider{height:1px;background:#e2d9eb;margin:14px 0}
 
 .state-box{
-background:#142536;
-border:1px dashed #54738b;
-border-radius:10px;
+background:linear-gradient(135deg,#edf6ff,#fff0f6);
+border:1px dashed #c5cde3;
+border-radius:11px;
 padding:18px;
 text-align:center;
-color:var(--muted);
+color:#75839d;
 font-size:13px;
-line-height:2
+line-height:2;
 }
-
-.state-box.error{color:#ffb5a7;border-color:#98584c}
+.state-box.error{color:#b85f7c;border-color:#e4a6bd}
 
 .btn{
-border:1px solid var(--border);
-border-radius:9px;
+border:1px solid #d2d8e9;
+border-radius:10px;
 padding:9px 13px;
 font-size:12px;
-color:var(--text);
-background:#29465d;
-transition:.2s
+color:#52627f;
+background:linear-gradient(135deg,#f1f5ff,#fceef5);
+transition:.2s;
+box-shadow:0 2px 6px #9caac51c;
 }
-
-.btn:hover{filter:brightness(1.2)}
-.btn-primary{
-background:linear-gradient(145deg,#c59b4c,#88642d);
-color:#fff5d8;
-border-color:#f0cc7d
+.btn:hover{filter:brightness(.98);transform:translateY(-1px)}
+.btn-primary,.btn-gold{
+background:linear-gradient(120deg,#b9def8,#f2c8dc);
+color:#435a7a;
+border-color:#d6c6e2;
+font-weight:900;
 }
-.btn-gold{
-background:linear-gradient(145deg,#e1b85f,#9b7436);
-color:#fff5d8;
-border-color:#f0cc7d
-}
-.btn-quiet{background:#20384d;color:var(--muted)}
-.btn-danger{background:#673b40;color:#ffe0dc;border-color:#a65d60}
+.btn-quiet{background:#edf3fc;color:#687b99}
+.btn-danger{background:#fbe5ed;color:#a94e6d;border-color:#e9bfd0}
 .btn-small{padding:6px 9px;font-size:10px}
 
 .world-list,.countries{display:grid;gap:11px}
-
 .world-card,.country-card{
-background:linear-gradient(145deg,#2b465d,#192e41);
-border:1px solid #4d6b83;
-border-radius:12px;
+background:linear-gradient(135deg,#f0f7ff,#fff0f6);
+border:1px solid #d5dced;
+border-radius:14px;
 padding:14px;
-transition:.2s
+transition:.2s;
+box-shadow:0 4px 12px #9caac51c;
 }
-
 .world-card:hover,.country-card:hover{
-border-color:var(--gold);
-transform:translateY(-1px)
+border-color:#d9b8d1;
+transform:translateY(-1px);
 }
-
 .world-card{display:flex;align-items:center;gap:12px}
 .world-symbol{font-size:28px}
 .world-info{flex:1;min-width:0}
-.world-info h4{margin:0 0 4px;color:var(--gold2);font-size:15px}
-.world-info p{margin:0;color:var(--muted);font-size:11px}
-.world-count{color:#c7d7e3;font-size:11px;margin-top:6px}
-
+.world-info h4{margin:0 0 4px;color:#755e8b;font-size:15px}
+.world-info p{margin:0;color:#7e8ba2;font-size:11px}
+.world-count{color:#7285a2;font-size:11px;margin-top:6px}
 .toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 
-.search,.field,.receipt{
+.search,.field,.receipt,.quantity-input{
 width:100%;
-background:#122334;
-color:var(--text);
-border:1px solid var(--border);
-border-radius:9px;
+background:#f8fbff;
+color:#40516d;
+border:1px solid #d7ddec;
+border-radius:10px;
 padding:11px;
 outline:none;
-font-size:13px
+font-size:13px;
 }
-
-.search:focus,.field:focus,.receipt:focus{border-color:var(--gold)}
-
+.search:focus,.field:focus,.receipt:focus,.quantity-input:focus{
+border-color:#b9c9ed;
+box-shadow:0 0 0 3px #dcecff;
+}
 .country-card{
 display:flex;
 flex-wrap:wrap;
 align-items:center;
 justify-content:space-between;
-gap:10px
+gap:10px;
 }
-
 .country-title{display:flex;align-items:center;gap:9px}
-
 .flag{
-width:38px;
-height:38px;
-border-radius:50%;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-background:#122334;
-border:2px solid #8da7b9;
-font-size:22px;
-overflow:hidden;
-box-shadow:0 3px 9px #0005
+width:38px;height:38px;border-radius:50%;
+display:inline-flex;align-items:center;justify-content:center;
+background:#fff;border:2px solid #d3d9e8;
+font-size:22px;overflow:hidden;
+box-shadow:0 3px 8px #8798b51c;
 }
-
-.country-name{font-weight:800;color:var(--gold2)}
+.country-name{font-weight:800;color:#765c88}
 .country-status{font-size:11px;color:var(--green)}
 .country-status.taken{color:var(--red)}
-.country-status.premium{color:var(--gold2)}
-.country-owner{width:100%;font-size:11px;color:var(--muted)}
+.country-status.premium{color:#b47b9d}
+.country-owner{width:100%;font-size:11px;color:#7b89a0}
 
 .notice{
-background:#172d40;
-border:1px solid #45647b;
-border-radius:9px;
+background:linear-gradient(120deg,#edf6ff,#fff0f6);
+border:1px solid #d9dced;
+border-radius:10px;
 padding:11px;
-color:#c5d3dd;
+color:#687993;
 font-size:12px;
 line-height:2;
-margin-top:11px
+margin-top:11px;
 }
 
 .management-head{
 background:
-radial-gradient(circle at left top,#547b94 0%,transparent 58%),
-linear-gradient(120deg,#31566f,#1a3043);
-border:1px solid #7192a8;
-border-radius:14px;
+radial-gradient(circle at 5% 0%,#ffffffa8,transparent 45%),
+linear-gradient(115deg,#cce8fb,#f7dce9 60%,#dceeff);
+border:1px solid #cbd9ed;
+border-radius:17px;
 padding:18px;
 margin-bottom:13px;
-box-shadow:0 8px 24px #0004
+box-shadow:0 8px 22px #8da6c326,inset 0 1px #fff;
 }
-
 .management-top{display:flex;align-items:center;gap:13px}
-
 .management-flag{
-width:58px;
-height:58px;
-border-radius:50%;
-background:#142536;
-border:2px solid var(--gold);
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:28px;
-overflow:hidden
+width:58px;height:58px;border-radius:50%;
+background:#ffffffbd;
+border:2px solid #d5b6d2;
+display:flex;align-items:center;justify-content:center;
+font-size:28px;overflow:hidden;
+box-shadow:0 3px 10px #8da6c326;
 }
-
-.eyebrow{font-size:10px;color:#c4d2dc;letter-spacing:1px}
-.management-name{color:#ffe0a0;font-size:22px;font-weight:900;margin:2px 0}
-.management-sub{font-size:11px;color:#c4d2dc}
-.owner-status{font-size:11px;color:var(--green);margin-top:7px}
+.eyebrow{font-size:10px;color:#71829e;letter-spacing:1px}
+.management-name{color:#6e5c83;font-size:22px;font-weight:900;margin:2px 0}
+.management-sub{font-size:11px;color:#687d99}
+.owner-status{font-size:11px;color:#438f83;margin-top:7px}
 
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-
 .stat{
-background:linear-gradient(145deg,#1b3449,#142536);
-border:1px solid #405d74;
-border-radius:10px;
+background:linear-gradient(145deg,#edf6ff,#fff1f6);
+border:1px solid #d8dced;
+border-radius:11px;
 padding:12px;
-min-width:0
+min-width:0;
 }
-
-.stat-label{font-size:11px;color:var(--muted)}
+.stat-label{font-size:11px;color:#7d8ba2}
 .stat-value{
-font-size:18px;
-font-weight:900;
-color:var(--gold2);
-margin-top:5px;
-overflow-wrap:anywhere
+font-size:18px;font-weight:900;color:#755c89;
+margin-top:5px;overflow-wrap:anywhere;
 }
 .stat-value.money{font-size:17px}
-
 .three-stats{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:8px;
-margin-top:10px
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;margin-top:10px;
 }
-
 .mini-stat{
-background:#1b3043;
-border:1px solid #456078;
-border-radius:9px;
-text-align:center;
-padding:11px 4px
+background:linear-gradient(145deg,#e6f3ff,#fceaf3);
+border:1px solid #d6dcec;
+border-radius:10px;text-align:center;padding:11px 4px;
 }
-
-.mini-stat strong{display:block;color:var(--gold2);font-size:16px}
-.mini-stat span{font-size:10px;color:var(--muted)}
+.mini-stat strong{display:block;color:#765b87;font-size:16px}
+.mini-stat span{font-size:10px;color:#7b89a0}
 
 .season{
-display:flex;
-justify-content:space-between;
-flex-wrap:wrap;
-gap:8px;
-background:#122334;
-border:1px solid var(--border);
-border-radius:9px;
-padding:11px;
-margin-top:12px;
-font-size:11px
+display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+background:linear-gradient(100deg,#e4f3ff,#fcebf4);
+border:1px solid #d5dcec;border-radius:10px;
+padding:11px;margin-top:12px;font-size:11px;color:#657b98;
 }
-
-.season strong{color:var(--gold2)}
-.stock-line{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
-.stock-line strong{color:var(--gold2)}
+.season strong{color:#765b87}
+.stock-line{
+display:flex;justify-content:space-between;align-items:center;
+font-size:12px;color:#7c8aa0;
+}
+.stock-line strong{color:#765b87}
 
 .hq-card{
-background:linear-gradient(120deg,#2c5069,#1a3043);
-border:1px solid #587b94;
-border-radius:12px;
-padding:16px;
-cursor:pointer;
-margin-bottom:10px;
-transition:.2s;
-box-shadow:0 5px 15px #0003
+background:linear-gradient(120deg,#e3f2ff,#f9eaf3);
+border:1px solid #d4dced;
+border-radius:14px;padding:16px;cursor:pointer;
+margin-bottom:10px;transition:.2s;
+box-shadow:0 5px 14px #9caac51c;
 }
-
-.hq-card:hover{
-border-color:var(--gold);
-transform:translateY(-2px);
-background:linear-gradient(120deg,#385e78,#20394e)
-}
-
-.hq-card h3{margin:0 0 5px;color:#ffe0a0;font-size:16px}
-.hq-card p{margin:0;color:#c4d2dc;font-size:11px}
-.hq-icon{float:left;font-size:25px;color:var(--gold2)}
-
+.hq-card:hover{border-color:#d7b6d1;transform:translateY(-2px)}
+.hq-card h3{margin:0 0 5px;color:#705b85;font-size:16px}
+.hq-card p{margin:0;color:#7c8ba2;font-size:11px}
+.hq-icon{float:left;font-size:25px;color:#9a78a6}
 .back-button{
-background:#20364a;
-color:var(--gold2);
-border:1px solid var(--border);
-border-radius:8px;
-padding:10px 14px;
-margin-bottom:13px;
-font-size:12px
+background:linear-gradient(120deg,#e7f3ff,#fcecf4);
+color:#6b668d;border:1px solid #d5dced;
+border-radius:9px;padding:10px 14px;margin-bottom:13px;font-size:12px;
 }
-
 .banner{
-background:linear-gradient(120deg,#31566f,#1a3043);
-border:1px solid #66849a;
-border-radius:12px;
-padding:16px;
-margin-bottom:13px
+background:linear-gradient(115deg,#d9efff,#f8e4f0);
+border:1px solid #d4dced;border-radius:14px;
+padding:16px;margin-bottom:13px;
 }
-
-.banner h2{margin:0 0 5px;color:var(--gold2);font-size:18px}
-.banner p{margin:0;color:var(--muted);font-size:11px}
+.banner h2{margin:0 0 5px;color:#735d87;font-size:18px}
+.banner p{margin:0;color:#7e8ba1;font-size:11px}
 
 .tabs{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:8px;
-margin:13px 0
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:8px;margin:13px 0;
 }
-
 .tab{
-background:#1b3043;
-color:#c5d3dd;
-border:1px solid #456078;
-border-radius:9px;
-padding:11px 5px;
-font-size:12px;
-transition:.2s
+background:linear-gradient(130deg,#edf5ff,#fff0f6);
+color:#71809a;border:1px solid #d8ddec;
+border-radius:10px;padding:11px 5px;font-size:12px;transition:.2s;
 }
-
 .tab.active{
-background:linear-gradient(145deg,#a77e3b,#71552b);
-color:#fff3d4;
-border-color:var(--gold);
-box-shadow:0 3px 10px #0003
+background:linear-gradient(120deg,#b8def8,#f0c4da);
+border-color:#d8c0df;color:#4f5879;font-weight:900;
+box-shadow:0 4px 10px #b8c5dc40;
 }
 
-.unit-grid,.ammo-grid,.building-grid{display:grid;grid-template-columns:1fr;gap:10px}
-
+.unit-grid,.ammo-grid,.building-grid{
+display:grid;grid-template-columns:1fr;gap:10px;
+}
 .unit-card,.ammo-card,.building-card{
-background:linear-gradient(145deg,#2b465d,#192e41);
-border:1px solid #45627a;
-border-radius:11px;
-padding:13px;
-transition:.2s
+background:linear-gradient(145deg,#edf6ff,#fff0f6);
+border:1px solid #d6ddec;border-radius:13px;
+padding:13px;transition:.2s;
+box-shadow:0 4px 12px #9caac51c;
 }
-
-.unit-card:hover,.ammo-card:hover,.building-card:hover{border-color:#c49b52}
-
+.unit-card:hover,.ammo-card:hover,.building-card:hover{border-color:#d8b8d3}
 .unit-name,.ammo-name,.building-name{
-color:var(--gold2);
-font-size:15px;
-font-weight:800;
-margin-bottom:9px
+color:#765d89;font-size:15px;font-weight:800;margin-bottom:9px;
 }
-
 .unit-info,.ammo-info,.building-info{
-background:#142536;
-border:1px solid #38536a;
-border-radius:8px;
-padding:10px;
-color:#c5d3dd;
-font-size:11px;
-line-height:2
+background:#ffffffb8;border:1px solid #e0e3ef;
+border-radius:9px;padding:10px;color:#71809a;
+font-size:11px;line-height:2;
 }
-
-.unit-info b,.ammo-info b,.building-info b{color:var(--gold2)}
-
+.unit-info b,.ammo-info b,.building-info b{color:#735a86}
 .order-button,.ammo-order{
-width:100%;
-margin-top:9px;
-padding:10px;
-background:linear-gradient(145deg,#bd9449,#85632e);
-color:#fff3d4;
-border:1px solid var(--gold);
-border-radius:8px;
-font-size:12px
+width:100%;margin-top:9px;padding:10px;
+background:linear-gradient(110deg,#b9def8,#f1c7dc);
+color:#465a78;border:1px solid #d6c6e2;
+border-radius:9px;font-size:12px;font-weight:900;
 }
-
-.queue-title{color:var(--gold2);font-size:15px;font-weight:800;margin-top:17px}
-
+.queue-title{color:#765c89;font-size:15px;font-weight:800;margin-top:17px}
 .queue-card{
-background:#142536;
-border:1px solid #456078;
-border-radius:9px;
-padding:12px;
-margin-top:9px;
-font-size:11px;
-line-height:2
+background:#f4f7ff;border:1px solid #d8ddec;
+border-radius:10px;padding:12px;margin-top:9px;font-size:11px;line-height:2;
 }
-
-.queue-card strong{color:var(--gold2)}
-
-.queue-actions{
-display:flex;
-justify-content:flex-end;
-margin-top:8px
-}
-
+.queue-card strong{color:#765c89}
+.queue-actions{display:flex;justify-content:flex-end;margin-top:8px}
 .empty-queue{
-text-align:center;
-color:var(--muted);
-background:#142536;
-border:1px dashed #456078;
-padding:15px;
-border-radius:9px;
-font-size:12px;
-margin-top:9px
+text-align:center;color:#7b89a0;
+background:linear-gradient(135deg,#f0f7ff,#fff1f6);
+border:1px dashed #d4dced;padding:15px;border-radius:10px;
+font-size:12px;margin-top:9px;
 }
-
 .locked{
-text-align:center;
-padding:23px 14px;
-background:#142536;
-border:1px solid #456078;
-border-radius:10px;
-color:var(--muted);
-line-height:2;
-grid-column:1/-1
+text-align:center;padding:23px 14px;
+background:linear-gradient(135deg,#f0f7ff,#fff1f6);
+border:1px solid #d8ddec;border-radius:11px;
+color:#7b89a0;line-height:2;grid-column:1/-1;
 }
-
-.locked strong{display:block;color:var(--gold2);font-size:16px}
+.locked strong{display:block;color:#765c89;font-size:16px}
 
 .resource-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
-margin-bottom:13px
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;margin-bottom:13px;
 }
-
 .resource-card{
 aspect-ratio:1/1;
-background:linear-gradient(145deg,#34556d,#1b3043);
-border:1px solid #66869d;
-border-radius:13px;
-padding:13px;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-box-shadow:0 5px 14px #0003;
-transition:.2s
+background:linear-gradient(145deg,#dcefff,#f8e7f1);
+border:1px solid #d0dced;border-radius:14px;padding:13px;
+display:flex;flex-direction:column;justify-content:space-between;
+box-shadow:0 5px 13px #9caac51c;transition:.2s;
 }
-
-.resource-card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.resource-card span{font-size:12px;color:#d4e0e8}
-.resource-card strong{font-size:21px;color:var(--gold2);overflow-wrap:anywhere}
-.resource-card small{font-size:10px;color:#adc2d0}
-
+.resource-card:hover{border-color:#d5b5d2;transform:translateY(-2px)}
+.resource-card span{font-size:12px;color:#627b98}
+.resource-card strong{font-size:21px;color:#765b89;overflow-wrap:anywhere}
+.resource-card small{font-size:10px;color:#8290a6}
 .resource-secondary{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:9px;
-margin-top:5px
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:9px;margin-top:5px;
 }
-
 .secondary-card{
-background:#142536;
-border:1px solid #405d74;
-border-radius:10px;
-padding:12px
+background:linear-gradient(145deg,#edf6ff,#fff0f6);
+border:1px solid #d9ddec;border-radius:11px;padding:12px;
 }
-
-.secondary-card span{display:block;font-size:11px;color:var(--muted)}
-.secondary-card strong{display:block;color:var(--gold2);font-size:17px;margin-top:5px}
-
-.building-category{margin:15px 0 9px;color:var(--gold2);font-size:14px;font-weight:800}
+.secondary-card span{display:block;font-size:11px;color:#7d8ba2}
+.secondary-card strong{display:block;color:#765c89;font-size:17px;margin-top:5px}
+.building-category{margin:15px 0 9px;color:#765c89;font-size:14px;font-weight:800}
 .building-info{margin-bottom:8px}
 .building-card .btn{width:100%;margin-top:8px}
-.building-card .building-tag{display:inline-block;font-size:10px;color:var(--green);margin-bottom:6px}
+.building-card .building-tag{display:inline-block;font-size:10px;color:#438f83;margin-bottom:6px}
 
 .modal{
-display:none;
-position:fixed;
-inset:0;
-z-index:1000;
-background:#000b;
-align-items:center;
-justify-content:center;
-padding:14px
+display:none;position:fixed;inset:0;z-index:1000;
+background:#47516a66;backdrop-filter:blur(7px);
+align-items:center;justify-content:center;padding:14px;
 }
-
 .modal.show{display:flex}
-
 .modal-box{
-width:100%;
-max-width:440px;
-max-height:90vh;
-overflow-y:auto;
-background:linear-gradient(145deg,#263f54,#172839);
-border:1px solid #66849a;
-border-radius:14px;
-padding:17px
+width:100%;max-width:440px;max-height:90vh;overflow-y:auto;
+background:linear-gradient(145deg,#f4f9ff,#fff0f6);
+border:1px solid #d6d9eb;border-radius:16px;padding:17px;
+box-shadow:0 18px 45px #66718c35;
 }
-
-.modal-title{color:var(--gold2);font-size:18px;font-weight:900;margin-bottom:13px}
-
+.modal-title{color:#765b89;font-size:18px;font-weight:900;margin-bottom:13px}
 .modal-info{
-background:#142536;
-border:1px solid #38536a;
-border-radius:9px;
-padding:11px;
-color:#c5d3dd;
-font-size:11px;
-line-height:2
+background:#ffffffb8;border:1px solid #dfe3ef;
+border-radius:10px;padding:11px;color:#71809a;
+font-size:11px;line-height:2;
 }
-
 .quantity-label,.form-label{
-display:block;
-color:var(--muted);
-font-size:12px;
-margin:14px 0 7px
+display:block;color:#7b89a0;font-size:12px;margin:14px 0 7px;
 }
-
-.quantity-input{
-width:100%;
-background:#122334;
-color:var(--text);
-border:1px solid var(--border);
-border-radius:8px;
-padding:12px;
-font-size:16px
-}
-
 .calculation{
-background:#142536;
-border:1px solid #38536a;
-border-radius:9px;
-padding:11px;
-margin-top:12px;
-font-size:11px;
-line-height:2.1;
-color:#c5d3dd
+background:#ffffffb8;border:1px solid #dfe3ef;
+border-radius:10px;padding:11px;margin-top:12px;
+font-size:11px;line-height:2.1;color:#71809a;
 }
-
-.calculation strong{color:var(--gold2)}
-
-.modal-actions{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:9px;
-margin-top:14px
+.calculation strong{color:#765b89}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.confirm-button,.close-button{padding:11px;border-radius:9px;font-size:12px}
+.confirm-button{
+background:linear-gradient(110deg,#b9def8,#f1c7dc);
+color:#465a78;border:1px solid #d6c6e2;font-weight:900;
 }
-
-.confirm-button,.close-button{padding:11px;border-radius:8px;font-size:12px}
-.confirm-button{background:linear-gradient(145deg,#bd9449,#85632e);color:#fff3d4;border:1px solid var(--gold)}
-.close-button{background:#29445b;color:var(--muted);border:1px solid var(--border)}
+.close-button{
+background:#edf3fc;color:#71809a;border:1px solid #d7ddec;
+}
 .receipt{min-height:100px;resize:vertical}
+footer{text-align:center;color:#98a1b5;font-size:10px;padding:20px 5px 8px}
 
-footer{text-align:center;color:#7890a2;font-size:10px;padding:20px 5px 8px}
+.treasury-summary{margin:0 0 12px}
+.treasury-main{
+position:relative;overflow:hidden;padding:15px 18px 11px;
+border-radius:16px;border:1px solid #b8d9ed;
+background:linear-gradient(125deg,#dff3ff 0%,#f8e4f1 52%,#e4f3ff 100%);
+box-shadow:0 7px 18px #8da6c326,inset 0 1px #fff;
+color:#315875;
+}
+.treasury-main:after{
+content:"";position:absolute;width:155px;height:155px;left:-42px;top:-78px;
+border-radius:50%;background:#ffffff55;pointer-events:none;
+}
+.treasury-label{font-size:12px;font-weight:800;color:#58738f;position:relative;z-index:1}
+.treasury-balance{font-size:31px;font-weight:900;line-height:1.35;color:#476d94;position:relative;z-index:1}
+.treasury-details{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:3px;position:relative;z-index:1}
+.daily-income{display:flex;align-items:center;gap:7px;font-size:10px;color:#607b96}
+.daily-income strong{font-size:11px;color:#4c6e91}
+.diamond-balance{display:flex;align-items:center;gap:5px;font-size:9px;color:#6b6d98}
+.diamond-balance #diamonds{font-size:10px;font-weight:900;color:#80638e}
+.diamond-balance small{font-size:9px;color:#8b7c9e}
+.diamond-icon{font-size:12px;color:#8a9bd0}
+
+.power-oval{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+align-items:center;margin-top:12px;padding:13px 10px;border-radius:999px;
+background:linear-gradient(110deg,#e1f3ff,#fbe8f2 52%,#e4f3ff);
+border:1px solid #cbdced;box-shadow:0 5px 14px #8da6c326,inset 0 1px #fff;
+}
+.power-oval-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
+.power-oval-item strong{font-size:17px;color:#526d91;font-weight:900;overflow-wrap:anywhere}
+.power-oval-item span{font-size:9px;color:#75849e;font-weight:700;white-space:nowrap}
+
+.hq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:2px 0 13px}
+.hq-grid .hq-card{
+aspect-ratio:1/1;min-width:0;margin:0;padding:12px 10px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+text-align:center;border-radius:17px;cursor:pointer;overflow:hidden;
+}
+.hq-grid .hq-card h3{font-size:13px;margin:8px 0 5px;line-height:1.6}
+.hq-grid .hq-card p{font-size:10px;line-height:1.8;max-width:100%}
+.hq-grid .hq-icon{float:none;font-size:29px;margin:0;line-height:1.2}
+
+.construction-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.construction-pill,.order-pill{
+display:flex;align-items:center;justify-content:space-between;gap:9px;
+min-height:54px;padding:7px 12px;border-radius:999px;
+background:linear-gradient(100deg,#e4f2ff,#fcebf4 60%,#e9f5ff);
+border:1px solid #d1dcec;box-shadow:0 4px 10px #9caac51c;
+font-size:10px;line-height:1.55;min-width:0;
+}
+.construction-main,.order-pill-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.construction-symbol{
+width:33px;height:33px;flex:0 0 33px;border-radius:50%;
+display:grid;place-items:center;background:#ffffffb8;border:1px solid #d9ddec;font-size:15px;
+}
+.construction-copy{min-width:0;display:flex;flex-direction:column}
+.construction-name,.order-pill-name{
+display:block;color:#765b89;font-size:10px;font-weight:900;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.construction-meta,.order-pill-meta{
+display:block;color:#7d8ba2;font-size:8px;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.construction-time{white-space:nowrap;color:#687c98;font-size:9px;text-align:center;flex:0 0 auto}
+.construction-actions,.order-pill-actions{
+display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:0 0 auto;margin:0;
+}
+.construction-actions .btn,.order-pill-actions .btn{border-radius:999px;padding:5px 8px;font-size:8px;white-space:nowrap}
+.construction-cost,.order-pill-cost{display:block;color:#916c9d;font-size:8px;white-space:nowrap}
+.order-pill-status{display:flex;flex-direction:column;align-items:center;gap:1px;flex:0 0 auto;color:#71809a;font-size:8px;white-space:nowrap}
+.order-pill-status strong{color:#765b89;font-size:9px}
+
+.bottom-nav{
+position:fixed;z-index:900;bottom:0;left:0;right:0;
+display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+background:linear-gradient(120deg,#e5f3ffed,#fceaf4f5);
+border-top:1px solid #d1dced;box-shadow:0 -7px 20px #8da6c326;backdrop-filter:blur(14px);
+}
+.bottom-nav.visible{display:grid}
+.nav-item{
+border:1px solid transparent;border-radius:12px;background:transparent;color:#73829c;
+min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;
+}
+.nav-item span{
+width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+background:linear-gradient(145deg,#dcefff,#f8e6f1);color:#627c9c;
+border:1px solid #d1dced;font-size:16px;
+}
+.nav-item small{font-size:9px}
+.nav-item.active{background:#ffffff80;border-color:#d6dced;color:#765b89}
+.nav-item.active span{background:linear-gradient(145deg,#cceaff,#f5d9e9);color:#6e668e}
+
+.world-season-pill{
+display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:8px;align-items:center;
+padding:15px 13px;border-radius:999px;
+background:linear-gradient(110deg,#e2f3ff,#fbeaf3 55%,#e7f4ff);
+border:1px solid #d2dced;color:#526c8c;
+}
+.world-season-pill>div{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:center}
+.world-season-pill small{font-size:9px;color:#8290a6}
+.world-season-pill strong{font-size:13px;color:#6d5f86;overflow-wrap:anywhere}
+.world-player-pill{
+margin-top:13px;padding:16px 18px;border-radius:20px;
+background:linear-gradient(125deg,#e3f3ff,#fbeaf3 55%,#e8f4ff);
+border:1px solid #d2dced;box-shadow:0 5px 14px #9caac51c;color:#526c8c;
+}
+.world-player-heading{font-size:12px;font-weight:900;color:#765e8a;margin-bottom:10px}
+.world-player-row{
+display:flex;justify-content:space-between;align-items:center;gap:12px;
+padding:8px 0;border-bottom:1px solid #dce0ed;
+}
+.world-player-row:last-child{border-bottom:0}
+.world-player-row span{font-size:10px;color:#7c8ba2;flex:0 0 auto}
+.world-player-row strong{font-size:10px;color:#586e8d;text-align:left;overflow-wrap:anywhere;direction:ltr}
+
+.world-map-card{
+border:1px solid #d1dced;border-radius:16px;padding:12px;
+background:linear-gradient(145deg,#e2f2ff,#f8eaf3);overflow:hidden;
+}
+.world-map-heading{display:flex;justify-content:space-between;gap:8px;color:#765b89;font-size:11px}
+.world-map-heading span{color:#7c8ba2;font-size:9px}
+.world-map-art{display:block;width:100%;height:auto;margin:8px auto;max-height:340px}
+.map-caption{font-size:9px;line-height:1.9;color:#7b89a0;text-align:center}
+.shop-placeholder{text-align:center;padding:32px 18px}
+.shop-gem{font-size:42px;color:#9c91d4;text-shadow:0 0 15px #b5c6ee80}
+.shop-placeholder h3{font-size:14px;color:#765b89;margin:12px 0 6px}
+.shop-placeholder p{font-size:10px;color:#7d8ba2;line-height:2}
+.shop-diamonds{
+display:inline-flex;gap:7px;align-items:center;margin-top:12px;
+padding:8px 13px;border-radius:30px;background:#f0f5ff;border:1px solid #d6dced;
+color:#6d7f9b;font-size:10px;
+}
+.shop-diamonds strong{color:#856b9e}
 
 @media(min-width:650px){
 .unit-grid,.ammo-grid,.building-grid,.countries{grid-template-columns:repeat(2,minmax(0,1fr))}
 .resource-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-
-@media(max-width:420px){
-body{padding:9px}
+@media(max-width:520px){
+body{padding:9px 9px 100px}
 .panel{padding:12px}
+.logo{font-size:17px}
+.world-label{font-size:9px}
 .management-name{font-size:19px}
-.stat-value{font-size:16px}
-.world-card{flex-wrap:wrap}
-.world-card .btn{width:100%}
-}
-
-/* ===== تم رنگی و زنده رابط بازی ===== */
-:root{
---bg:#090d1c;--panel:#17172f;--panel2:#222044;--gold:#ffd166;--gold2:#ffe6a3;
---text:#f7f4ff;--muted:#b7b2d1;--border:#514879;--green:#69e6b1;--red:#ff7f91;--blue:#77c8ff;
-}
-body{
-background:
-radial-gradient(ellipse at 8% 4%,#56318c88 0,transparent 34%),
-radial-gradient(ellipse at 95% 16%,#075f7880 0,transparent 32%),
-radial-gradient(ellipse at 50% 100%,#7b3c5980 0,transparent 38%),
-linear-gradient(145deg,#090d1c,#11132b 55%,#0b1725);
-background-attachment:fixed;
-}
-.container{max-width:1020px}
-.topbar{
-position:relative;padding:16px 17px;margin-bottom:17px;border:1px solid #6c5a9a;
-border-radius:16px;background:linear-gradient(105deg,#38235fdd,#172c50e8 55%,#124c59dd);
-box-shadow:0 10px 28px #0007,inset 0 1px #ffffff20;
-}
-.logo{font-size:20px;color:#ffe7a4;text-shadow:0 2px 12px #ffbd4a55}
-.world-label{padding:7px 10px;border:1px solid #ffffff2b;border-radius:20px;background:#ffffff12;color:#e5dafa;font-weight:700}
-.panel{
-background:linear-gradient(145deg,#262044ee,#171b38f2 58%,#142b40ee);
-border:1px solid #62548b;border-radius:17px;padding:16px;margin-bottom:15px;
-box-shadow:0 12px 30px #0006,inset 0 1px #ffffff12;backdrop-filter:blur(8px);
-}
-.section-title h2,.section-title h3{color:#ffe19a;text-shadow:0 2px 12px #ffca6a30}
-.section-title small{color:#bdb2df;letter-spacing:.6px}
-.divider{background:linear-gradient(90deg,transparent,#7564a7,transparent)}
-.state-box{background:linear-gradient(135deg,#202347,#142b43);border:1px dashed #7e72ad;color:#d4ccef}
-.btn{
-border:1px solid #63588e;border-radius:10px;background:linear-gradient(135deg,#34345f,#263b5c);
-box-shadow:0 3px 9px #0003;color:#f5f0ff
-}
-.btn-primary,.btn-gold{
-background:linear-gradient(120deg,#ffcf70,#e08c49 55%,#b95d64);
-border:1px solid #ffe2a0;color:#281a2c;font-weight:900;box-shadow:0 4px 13px #d98d4940
-}
-.btn-quiet{background:linear-gradient(120deg,#28365d,#263d55);color:#d8d1f4}
-.btn-danger{background:linear-gradient(120deg,#913e60,#622d55);border-color:#d66b8e}
-.world-card,.country-card{
-background:linear-gradient(125deg,#32315e,#243a5a 55%,#174b58);
-border:1px solid #5e6b9b;border-radius:15px;box-shadow:0 7px 18px #0003
-}
-.world-info h4,.country-name{color:#ffe3a2}
-.world-count{color:#c8d7f0}
-.search,.field,.receipt,.quantity-input{background:#111b34;border:1px solid #5c5687;color:#fff}
-.search:focus,.field:focus,.receipt:focus,.quantity-input:focus{border-color:#f5c66e;box-shadow:0 0 0 3px #f5c66e20}
-.notice{background:linear-gradient(120deg,#26365a,#17434f);border-color:#557e94;color:#e0e5f6}
-.management-head{
-background:radial-gradient(circle at 5% 0%,#a15eaa88,transparent 45%),
-linear-gradient(115deg,#49316e,#244c70 58%,#17616a);
-border:1px solid #9a7ab0;border-radius:17px;box-shadow:0 10px 25px #0005,inset 0 1px #ffffff25
-}
-.management-flag{background:#172440;border-color:#ffd166;box-shadow:0 0 0 5px #ffd16618,0 5px 15px #0005}
-.management-name{color:#ffe6a3;text-shadow:0 2px 12px #ffc45a35}
-.eyebrow,.management-sub{color:#e0d9f3}
-.stats{gap:10px}
-.stat{
-background:linear-gradient(140deg,#25365b,#1a2949 58%,#173f4c);
-border:1px solid #586c9b;border-radius:13px;box-shadow:inset 0 1px #ffffff14,0 5px 13px #0002
-}
-.stat:nth-child(3){background:linear-gradient(140deg,#4b286d,#34244f);border-color:#9c70bd}
-.stat-label{color:#c8c4e3}
-.stat-value{color:#ffe19a;text-shadow:0 2px 10px #ffc65a25}
-.three-stats{gap:9px}
-.mini-stat{
-background:linear-gradient(145deg,#30305b,#1c3b55);border:1px solid #5e6392;border-radius:12px;
-box-shadow:inset 0 1px #ffffff12
-}
-.mini-stat:nth-child(1){background:linear-gradient(140deg,#174f57,#1e3c56);border-color:#438f91}
-.mini-stat:nth-child(2){background:linear-gradient(140deg,#58375f,#342d5d);border-color:#8e6ba2}
-.mini-stat:nth-child(3){background:linear-gradient(140deg,#66502d,#3d3450);border-color:#ad8a4c}
-.mini-stat strong{color:#ffe4a0}
-.season{
-background:linear-gradient(100deg,#4b3269,#243c61 55%,#15545a);
-border:1px solid #8a75ad;border-radius:12px;color:#eee7ff;
-box-shadow:inset 0 1px #ffffff1a,0 5px 14px #0003
-}
-.season strong{color:#ffe08b}
-.hq-card{
-background:linear-gradient(115deg,#44316b,#24516b 62%,#17605e);
-border:1px solid #7187b2;border-radius:15px;box-shadow:0 7px 18px #0004,inset 0 1px #ffffff15
-}
-.hq-card:nth-of-type(2n){background:linear-gradient(115deg,#59345e,#294568 65%,#18545b)}
-.hq-card h3{color:#ffe3a1}
-.hq-icon{color:#ffd477}
-.banner{
-background:linear-gradient(115deg,#563575,#264a70 60%,#17605f);
-border-color:#9279b1;border-radius:15px;box-shadow:0 7px 18px #0003
-}
-.banner h2{color:#ffe4a2}
-.tab{background:linear-gradient(130deg,#2c3157,#1b3d56);border-color:#59658d;color:#e5e0f6}
-.tab.active{
-background:linear-gradient(120deg,#f4c66b,#d98751 58%,#a84f71);border-color:#ffe5a0;color:#281b35;
-font-weight:900;box-shadow:0 5px 14px #d68a5340
-}
-.unit-card,.ammo-card,.building-card{
-background:linear-gradient(145deg,#34305c,#233c5a 62%,#17494e);
-border:1px solid #596b98;border-radius:14px;box-shadow:0 6px 15px #0003
-}
-.unit-name,.ammo-name,.building-name{color:#ffe2a0}
-.unit-info,.ammo-info,.building-info,.queue-card,.calculation,.modal-info{
-background:linear-gradient(135deg,#171f3b,#142f43);border-color:#4c6088;color:#e1def1
-}
-.unit-info b,.ammo-info b,.building-info b,.queue-card strong,.calculation strong{color:#ffdc89}
-.order-button,.ammo-order,.confirm-button{
-background:linear-gradient(110deg,#f2c56b,#d98c4e 58%,#b65b69);
-color:#291c31;border-color:#ffe2a0;font-weight:900;box-shadow:0 4px 12px #d88a4a35
-}
-.queue-card{border-radius:12px}
-.empty-queue,.locked{
-background:linear-gradient(135deg,#202443,#173447);border-color:#58668f;color:#c9c4df;border-radius:12px
-}
-.resource-card{
-background:linear-gradient(145deg,#4b326e,#285073 58%,#14615e);
-border:1px solid #8b80ae;border-radius:15px;box-shadow:0 8px 18px #0004,inset 0 1px #ffffff18
-}
-.resource-card:nth-child(4n+1){background:linear-gradient(145deg,#4d326d,#284c75)}
-.resource-card:nth-child(4n+2){background:linear-gradient(145deg,#145b60,#1d4564)}
-.resource-card:nth-child(4n+3){background:linear-gradient(145deg,#704b32,#3e3a5e)}
-.resource-card:nth-child(4n){background:linear-gradient(145deg,#56375f,#284d64)}
-.resource-card strong{color:#ffe29b;text-shadow:0 2px 12px #ffc95b35}
-.secondary-card{background:linear-gradient(145deg,#25294d,#183d50);border-color:#59658d;border-radius:12px}
-.building-category{color:#ffdf98}
-.modal{background:#080916d9;backdrop-filter:blur(7px)}
-.modal-box{
-background:linear-gradient(145deg,#30234f,#1d3152 60%,#14434a);
-border:1px solid #8876aa;border-radius:17px;box-shadow:0 18px 55px #0009
-}
-.modal-title{color:#ffe3a0}
-.close-button{background:linear-gradient(120deg,#30365e,#25445a);border-color:#65739a;color:#eee8ff}
-footer{color:#aaa2c9}
-button,.hq-card,.world-card,.country-card,.resource-card,.unit-card,.ammo-card,.building-card{
-transition:transform .2s ease,border-color .2s ease,filter .2s ease,box-shadow .2s ease
-}
-button:active{transform:scale(.985)}
-@media(max-width:520px){
-.topbar{padding:13px 11px}.logo{font-size:17px}.world-label{font-size:9px}
-.season{justify-content:flex-start}.season span{flex:1 1 44%}
-}
-
-/* ===== بازطراحی رابط اصلی و منوی پایین ===== */
-body{padding-bottom:104px}
-.treasury-summary{margin:0 0 12px}
-.treasury-main{
-position:relative;overflow:hidden;padding:15px 18px 11px;
-border-radius:16px;border:1px solid #a9dff7;
-background:linear-gradient(125deg,#e1f5ff 0%,#b8e4fa 48%,#94d4f3 100%);
-box-shadow:0 8px 22px #071a3040,inset 0 1px #ffffffc9;color:#183d5a
-}
-.treasury-main:after{
-content:"";position:absolute;width:155px;height:155px;left:-42px;top:-78px;
-border-radius:50%;background:#ffffff38;pointer-events:none
-}
-.treasury-label{font-size:12px;font-weight:800;color:#315b79;position:relative;z-index:1}
-.treasury-balance{font-size:31px;font-weight:900;line-height:1.35;color:#15527b;text-shadow:0 1px #ffffffa0;position:relative;z-index:1}
-.treasury-details{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:3px;position:relative;z-index:1}
-.daily-income{display:flex;align-items:center;gap:7px;font-size:10px;color:#315b79}
-.daily-income strong{font-size:11px;color:#174e73}
-.diamond-balance{display:flex;align-items:center;gap:5px;font-size:9px;color:#245b7e}
-.diamond-balance #diamonds{font-size:10px;font-weight:900;color:#164d72}
-.diamond-balance small{font-size:9px;color:#47718c}
-.diamond-icon{font-size:12px;color:#1689c8;text-shadow:0 1px #fff}
-.hq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:2px 0 13px}
-.hq-grid .hq-card{
-aspect-ratio:1/1;min-width:0;margin:0;padding:12px 10px;
-display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-border-radius:19px;cursor:pointer;overflow:hidden
-}
-.hq-grid .hq-card h3{font-size:13px;margin:8px 0 5px;line-height:1.6}
-.hq-grid .hq-card p{font-size:10px;line-height:1.8;max-width:100%}
-.hq-grid .hq-icon{float:none;font-size:29px;margin:0;line-height:1.2}
-.construction-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.construction-pill,.order-pill{
-display:flex;align-items:center;justify-content:space-between;gap:9px;
-min-height:54px;padding:7px 12px;border-radius:999px;
-background:linear-gradient(100deg,#203b59,#19394a 60%,#1d4a53);
-border:1px solid #6584a0;box-shadow:0 4px 12px #0003,inset 0 1px #ffffff14;
-font-size:10px;line-height:1.55;min-width:0
-}
-.construction-main,.order-pill-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-.construction-symbol{width:33px;height:33px;flex:0 0 33px;border-radius:50%;display:grid;place-items:center;background:#ffffff13;border:1px solid #ffffff20;font-size:15px}
-.construction-copy{min-width:0;display:flex;flex-direction:column}
-.construction-name,.order-pill-name{display:block;color:#ffe2a0;font-size:10px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.construction-meta,.order-pill-meta{display:block;color:#c5d5e5;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.construction-time{white-space:nowrap;color:#d9e8f4;font-size:9px;text-align:center;flex:0 0 auto}
-.construction-actions,.order-pill-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:0 0 auto;margin:0}
-.construction-actions .btn,.order-pill-actions .btn{border-radius:999px;padding:5px 8px;font-size:8px;white-space:nowrap}
-.construction-cost,.order-pill-cost{display:block;color:#f5d783;font-size:8px;white-space:nowrap}
-.order-pill-status{display:flex;flex-direction:column;align-items:center;gap:1px;flex:0 0 auto;color:#dbe8f2;font-size:8px;white-space:nowrap}
-.order-pill-status strong{color:#ffe2a0;font-size:9px}
-.bottom-nav{
-position:fixed;z-index:900;bottom:0;left:0;right:0;
-display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
-padding:7px 10px calc(7px + env(safe-area-inset-bottom));
-background:linear-gradient(120deg,#17172ff5,#102c40f7);
-border-top:1px solid #6b6795;box-shadow:0 -8px 24px #0006;backdrop-filter:blur(14px)
-}
-.bottom-nav.visible{display:grid}
-.nav-item{
-border:1px solid transparent;border-radius:12px;background:transparent;color:#c7c4e3;
-min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px
-}
-.nav-item span{font-size:19px;line-height:1.2}
-.nav-item small{font-size:9px}
-.nav-item.active{background:linear-gradient(140deg,#3b3567,#1b5261);border-color:#7776a8;color:#ffe3a0}
-.world-map-card{border:1px solid #61799b;border-radius:17px;padding:12px;background:radial-gradient(ellipse at 50% 20%,#2f6680,#1b2b4d 70%);overflow:hidden}
-.world-map-heading{display:flex;justify-content:space-between;gap:8px;color:#ffe2a0;font-size:11px}
-.world-map-heading span{color:#c3d6e5;font-size:9px}
-.world-map-art{display:block;width:100%;height:auto;margin:8px auto;max-height:340px}
-.map-caption{font-size:9px;line-height:1.9;color:#c4d2e3;text-align:center}
-.shop-placeholder{text-align:center;padding:32px 18px}
-.shop-gem{font-size:42px;color:#75d5ff;text-shadow:0 0 20px #5ecbff80}
-.shop-placeholder h3{font-size:14px;color:#ffe3a0;margin:12px 0 6px}
-.shop-placeholder p{font-size:10px;color:#c4c0dd;line-height:2}
-.shop-diamonds{display:inline-flex;gap:7px;align-items:center;margin-top:12px;padding:8px 13px;border-radius:30px;background:#172e49;border:1px solid #59799a;color:#cbd9ea;font-size:10px}
-.shop-diamonds strong{color:#7ed4ff}
-@media(max-width:520px){
-body{padding:10px 10px 100px}
-.treasury-balance{font-size:27px}
 .hq-grid{gap:8px}
-.hq-grid .hq-card{padding:8px 6px;border-radius:16px}
+.hq-grid .hq-card{padding:8px 6px;border-radius:15px}
 .hq-grid .hq-card h3{font-size:11px}
 .hq-grid .hq-card p{font-size:8px;line-height:1.7}
 .hq-grid .hq-icon{font-size:25px}
@@ -811,102 +569,25 @@ body{padding:10px 10px 100px}
 .construction-meta,.order-pill-meta{font-size:7px}
 .order-pill-status{font-size:7px}
 .order-pill-status strong{font-size:8px}
+.power-oval{padding:11px 6px;gap:2px}
+.power-oval-item strong{font-size:14px}
+.power-oval-item span{font-size:8px}
+.world-season-pill{padding:12px 9px;gap:4px}
+.world-season-pill strong{font-size:11px}
+.world-player-pill{padding:13px 12px}
+.world-player-row{gap:7px}
+.world-player-row span,.world-player-row strong{font-size:9px}
+.unit-grid,.ammo-grid,.building-grid{gap:7px}
+.unit-card,.ammo-card,.building-card{padding:9px}
+.unit-name,.ammo-name,.building-name{font-size:12px}
+.unit-info,.ammo-info,.building-info{font-size:9px;padding:8px;line-height:1.8}
+.unit-card .order-button,.ammo-card .ammo-order,.building-card .btn{font-size:10px;padding:8px 5px}
 }
 @media(max-width:360px){
 .construction-time{display:none}
 .construction-pill,.order-pill{gap:4px;padding:6px 7px}
 .construction-actions .btn,.order-pill-actions .btn{padding:4px 5px}
 }
-
-/* ===== چیدمان تازه: فصل، تاریخ، وضعیت ملی و منوی آبی ===== */
-.campaign-summary{
-  display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;gap:8px;
-  margin:0 0 13px;padding:12px 13px;border-radius:20px;
-  background:linear-gradient(120deg,#dff3ff,#c8e8fa 55%,#e7f5ff);
-  border:1px solid #a8d7f0;box-shadow:0 7px 20px #06182e55,inset 0 1px #fff;
-}
-.campaign-summary>div{display:flex;flex-direction:column;gap:3px;min-width:0}
-.campaign-summary span{font-size:9px;color:#52728c;font-weight:700}
-.campaign-summary strong{font-size:13px;color:#244967;font-weight:900;white-space:nowrap}
-.campaign-summary small{font-size:9px;color:#607d94}
-.campaign-summary small b{color:#315d7e}
-.campaign-date{text-align:center;align-items:center;border-right:1px solid #a6cde3;border-left:1px solid #a6cde3;padding:0 5px}
-.campaign-date strong{font-size:13px;color:#344e70;letter-spacing:.1px}
-.campaign-timer{align-items:flex-end;text-align:left}
-.campaign-timer strong{font-size:12px;color:#315d7e;direction:ltr}
-.power-oval{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:center;
-  margin-top:12px;padding:13px 10px;border-radius:999px;
-  background:linear-gradient(110deg,#dff4ff,#b9e2f8 52%,#d7f0ff);
-  border:1px solid #9ed1ee;box-shadow:0 6px 17px #071a3040,inset 0 1px #fff;
-}
-.power-oval-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
-.power-oval-item strong{font-size:17px;color:#194f76;font-weight:900;overflow-wrap:anywhere}
-.power-oval-item span{font-size:9px;color:#416c89;font-weight:700;white-space:nowrap}
-.world-season-pill{
-  display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:8px;align-items:center;
-  padding:15px 13px;border-radius:999px;
-  background:linear-gradient(110deg,#dff4ff,#b8e3f8 55%,#d8f1ff);
-  border:1px solid #9ed1ee;color:#244967;
-}
-.world-season-pill>div{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:center}
-.world-season-pill small{font-size:9px;color:#547a96}
-.world-season-pill strong{font-size:13px;color:#214f73;overflow-wrap:anywhere}
-.world-player-pill{
-  margin-top:13px;padding:16px 18px;border-radius:24px;
-  background:linear-gradient(125deg,#dff4ff,#c5e8fa 55%,#e5f5ff);
-  border:1px solid #a5d5ef;box-shadow:0 6px 17px #071a3030;color:#244967;
-}
-.world-player-heading{font-size:12px;font-weight:900;color:#315e7c;margin-bottom:10px}
-.world-player-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #a8cfe4}
-.world-player-row:last-child{border-bottom:0}
-.world-player-row span{font-size:10px;color:#55758d;flex:0 0 auto}
-.world-player-row strong{font-size:10px;color:#234f70;text-align:left;overflow-wrap:anywhere;direction:ltr}
-.bottom-nav .nav-item span{
-  width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
-  background:linear-gradient(145deg,#dff4ff,#a9dcf5);color:#315f80;
-  border:1px solid #9bcce7;box-shadow:0 2px 7px #071a3030;font-size:16px;
-}
-.bottom-nav .nav-item.active span{background:linear-gradient(145deg,#c8edff,#8ac9ee);border-color:#72b9e1;color:#174e75}
-.bottom-nav .nav-item{color:#d8eaff}
-.bottom-nav .nav-item.active{background:#dff4ff20;border-color:#8ec9e9;color:#e3f5ff}
-.unit-grid,.ammo-grid,.building-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
-.unit-card,.ammo-card,.building-card{
-  min-width:0;background:linear-gradient(145deg,#dff3ff,#b9e2f7 65%,#d4efff)!important;
-  border:1px solid #91c9e8!important;border-radius:17px!important;
-  box-shadow:0 6px 16px #071a3030,inset 0 1px #fff!important;color:#244967;
-}
-.unit-name,.ammo-name,.building-name{color:#245b80!important}
-.unit-info,.ammo-info,.building-info{
-  background:#eaf7ff!important;border:1px solid #b1d9ed!important;color:#456982!important;
-}
-.unit-info b,.ammo-info b,.building-info b{color:#194f76!important}
-.building-card .building-tag{color:#287b72}
-.unit-card .order-button,.ammo-card .ammo-order,.building-card .btn{
-  background:linear-gradient(110deg,#8ecdf0,#65b5e3)!important;color:#123e5e!important;
-  border:1px solid #a6def8!important;border-radius:11px;font-weight:900;
-}
-@media(max-width:520px){
-  .campaign-summary{padding:10px 8px;gap:4px}
-  .campaign-summary span{font-size:8px}
-  .campaign-summary strong{font-size:11px}
-  .campaign-date strong{font-size:11px}
-  .campaign-timer strong{font-size:10px}
-  .power-oval{padding:11px 6px;gap:2px}
-  .power-oval-item strong{font-size:14px}
-  .power-oval-item span{font-size:8px}
-  .world-season-pill{padding:12px 9px;gap:4px}
-  .world-season-pill strong{font-size:11px}
-  .world-player-pill{padding:13px 12px}
-  .world-player-row{gap:7px}
-  .world-player-row span,.world-player-row strong{font-size:9px}
-  .unit-grid,.ammo-grid,.building-grid{gap:7px}
-  .unit-card,.ammo-card,.building-card{padding:9px!important}
-  .unit-name,.ammo-name,.building-name{font-size:12px}
-  .unit-info,.ammo-info,.building-info{font-size:9px;padding:8px;line-height:1.8}
-  .unit-card .order-button,.ammo-card .ammo-order,.building-card .btn{font-size:10px;padding:8px 5px}
-}
-
 </style>
 </head>
 
@@ -932,25 +613,22 @@ body{padding:10px 10px 100px}
 <section id="worldInfoPage" class="page">
 <div class="banner"><h2>🌍 اطلاعات جهان</h2><p>مشخصات جهان و فرمانده</p></div>
 <div class="panel">
-  <div class="world-season-pill">
-    <div><small>جهان انتخاب‌شده</small><strong id="infoWorldName">—</strong></div>
-    <div><small>فصل جاری</small><strong id="infoSeason">—</strong></div>
-    <div><small>سال بازی</small><strong id="infoYear">—</strong></div>
-  </div>
-  <div class="world-player-pill">
-    <div class="world-player-heading">اطلاعات فرمانده</div>
-    <div class="world-player-row"><span>شناسه عددی تلگرام</span><strong id="infoTelegramId">—</strong></div>
-    <div class="world-player-row"><span>شناسه متنی تلگرام</span><strong id="infoTelegramUsername">—</strong></div>
-    <div class="world-player-row"><span>کشور انتخاب‌شده</span><strong id="infoCountryName">—</strong></div>
-  </div>
+<div class="world-season-pill">
+<div><small>جهان انتخاب‌شده</small><strong id="infoWorldName">—</strong></div>
+<div><small>فصل جاری</small><strong id="infoSeason">—</strong></div>
+<div><small>سال بازی</small><strong id="infoYear">—</strong></div>
+</div>
+<div class="world-player-pill">
+<div class="world-player-heading">اطلاعات فرمانده</div>
+<div class="world-player-row"><span>شناسه عددی تلگرام</span><strong id="infoTelegramId">—</strong></div>
+<div class="world-player-row"><span>شناسه متنی تلگرام</span><strong id="infoTelegramUsername">—</strong></div>
+<div class="world-player-row"><span>کشور انتخاب‌شده</span><strong id="infoCountryName">—</strong></div>
+</div>
 </div>
 </section>
 
 <section id="mapPage" class="page">
-<div class="banner">
-<h2>🗺️ نقشه جهان</h2>
-<p id="mapSubtitle">نمای کلی جهان بازی</p>
-</div>
+<div class="banner"><h2>🗺️ نقشه جهان</h2><p id="mapSubtitle">نمای کلی جهان بازی</p></div>
 <div class="panel">
 <div class="world-map-card">
 <div class="world-map-heading">
@@ -960,14 +638,14 @@ body{padding:10px 10px 100px}
 <svg class="world-map-art" viewBox="0 0 900 430" role="img" aria-label="نقشه شماتیک جهان">
 <defs>
 <linearGradient id="oceanGradient" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#173a58"/><stop offset="1" stop-color="#10253e"/>
+<stop offset="0" stop-color="#d7efff"/><stop offset="1" stop-color="#b9d9ee"/>
 </linearGradient>
 <linearGradient id="landGradient" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#75b7a0"/><stop offset="1" stop-color="#397c79"/>
+<stop offset="0" stop-color="#f0cbdc"/><stop offset="1" stop-color="#c5d9e9"/>
 </linearGradient>
 </defs>
 <rect x="0" y="0" width="900" height="430" rx="18" fill="url(#oceanGradient)"/>
-<g fill="url(#landGradient)" stroke="#b2ddc7" stroke-width="2.5" stroke-linejoin="round">
+<g fill="url(#landGradient)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round">
 <path d="M80 105l30-35 55-16 38 14 33-7 32 19 43-2 24 24-12 25 19 18-12 28-35 4-20 27-36 4-20 27-29-8-20-30-31-7-13-25-28-9-11-29-28-9z"/>
 <path d="M235 245l31 7 22 25-7 33-18 29-10 45-22 26-18-22-5-42-17-31 8-34z"/>
 <path d="M385 100l30-20 48 7 29 20 40-6 28 18 42-7 38 20-8 22-33 5-15 26-33 2-20 20-36-8-19 18-26-10-11-27-31-5-10-26-25-8-13-24z"/>
@@ -977,11 +655,11 @@ body{padding:10px 10px 100px}
 <path d="M340 65l18-11 20 7-5 18-22 5z"/>
 <path d="M560 75l15-8 18 7-4 13-19 3z"/>
 </g>
-<g fill="none" stroke="#75bde0" stroke-opacity=".22" stroke-width="1">
+<g fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="1">
 <path d="M0 140H900M0 215H900M0 290H900M0 365H900"/>
 <path d="M150 0V430M300 0V430M450 0V430M600 0V430M750 0V430"/>
 </g>
-<g fill="#ffe3a0" stroke="#7c5631" stroke-width="2">
+<g fill="#c58da9" stroke="#ffffff" stroke-width="2">
 <circle cx="475" cy="151" r="7"/><circle cx="520" cy="190" r="6"/><circle cx="280" cy="150" r="6"/>
 </g>
 </svg>
@@ -1031,7 +709,6 @@ body{padding:10px 10px 100px}
 
 <div class="panel">
 <div class="section-title"><h3>وضعیت کشور</h3><small id="politicalSystem">نظام سیاسی</small></div>
-
 <div class="treasury-summary">
 <div class="treasury-main">
 <div class="treasury-label">موجودی خزانه</div>
@@ -1044,12 +721,12 @@ body{padding:10px 10px 100px}
 </div>
 
 <div class="power-oval">
-  <div class="power-oval-item"><strong id="manpower">۰</strong><span>نیروی انسانی</span></div>
-  <div class="power-oval-item"><strong id="armyPower">۰</strong><span>قدرت نظامی</span></div>
-  <div class="power-oval-item"><strong id="managementElectricity">۰</strong><span>برق موجود</span></div>
+<div class="power-oval-item"><strong id="manpower">۰</strong><span>نیروی انسانی</span></div>
+<div class="power-oval-item"><strong id="armyPower">۰</strong><span>قدرت نظامی</span></div>
+<div class="power-oval-item"><strong id="managementElectricity">۰</strong><span>برق موجود</span></div>
 </div>
 <div class="hidden" aria-hidden="true">
-  <span id="gameYear">۱۹۳۹</span><span id="seasonLabel">بهار</span><span id="seasonTimer">--:--:--</span>
+<span id="gameYear">۱۹۳۹</span><span id="seasonLabel">بهار</span><span id="seasonTimer">--:--:--</span>
 </div>
 
 <div class="divider"></div>
@@ -1063,20 +740,15 @@ body{padding:10px 10px 100px}
 
 <div class="hq-grid">
 <div class="hq-card" id="openInfrastructure">
-<div class="hq-icon">🏗️</div>
-<h3>زیرساخت کشور</h3>
+<div class="hq-icon">🏗️</div><h3>زیرساخت کشور</h3>
 <p>مدیریت منابع، ساختمان‌ها، برق و تولید غذا</p>
 </div>
-
 <div class="hq-card" id="openHQ">
-<div class="hq-icon">⚙️</div>
-<h3>ستاد کل فرماندهی</h3>
+<div class="hq-icon">⚙️</div><h3>ستاد کل فرماندهی</h3>
 <p>مدیریت نیروهای هوایی، زرهی، دریایی و پشتیبانی</p>
 </div>
-
 <div class="hq-card" id="openArsenal">
-<div class="hq-icon">⚒️</div>
-<h3>زرادخانه</h3>
+<div class="hq-icon">⚒️</div><h3>زرادخانه</h3>
 <p>مدیریت ذخایر و سفارش‌های تولید</p>
 </div>
 </div>
@@ -1088,22 +760,17 @@ body{padding:10px 10px 100px}
 
 <section id="infrastructurePage" class="page">
 <div class="banner">
-<h2>زیرساخت کشور</h2>
-<p id="infraSubtitle">مدیریت توسعه و منابع ملی</p>
+<h2>زیرساخت کشور</h2><p id="infraSubtitle">مدیریت توسعه و منابع ملی</p>
 </div>
-
 <button class="back-button" id="backInfrastructure">← بازگشت به مدیریت کشور</button>
-
 <div class="panel">
 <div class="section-title"><h3>منابع کشور</h3><small>RESOURCES</small></div>
-
 <div class="resource-grid">
 <div class="resource-card"><span>☢️ اورانیوم</span><strong id="infraUranium">۰</strong><small>موجودی</small></div>
 <div class="resource-card"><span>⛓️ آهن</span><strong id="infraIron">۰</strong><small>موجودی</small></div>
 <div class="resource-card"><span>🛢️ نفت</span><strong id="infraOil">۰</strong><small>موجودی</small></div>
 <div class="resource-card"><span>🌾 غذا</span><strong id="infraFood">۰</strong><small id="infraFoodIncome">درآمد روزانه: ۰</small></div>
 </div>
-
 <div class="resource-secondary">
 <div class="secondary-card"><span>⚡ برق کشور</span><strong id="infraElectricity">۰</strong></div>
 <div class="secondary-card"><span>💰 خزانه</span><strong id="infraBalance">۰</strong></div>
@@ -1112,14 +779,12 @@ body{padding:10px 10px 100px}
 
 <div class="panel">
 <div class="section-title"><h3>ساختمان‌های کشور</h3><small>BUILDINGS</small></div>
-
 <div class="tabs">
 <button class="tab active" data-infra-category="military">نظامی</button>
 <button class="tab" data-infra-category="electricity">برق</button>
 <button class="tab" data-infra-category="food">غذا</button>
 <button class="tab" data-infra-category="nuclear">هسته‌ای</button>
 </div>
-
 <div id="buildingList" class="building-grid"></div>
 </div>
 </section>
@@ -1127,14 +792,12 @@ body{padding:10px 10px 100px}
 <section id="hqPage" class="page">
 <div class="banner"><h2>ستاد کل فرماندهی</h2><p id="hqSubtitle">فرماندهی نیروهای کشور</p></div>
 <button class="back-button" id="backHQ">← بازگشت به مدیریت کشور</button>
-
 <div class="tabs">
 <button class="tab active" data-unit-category="air">نیروی هوایی</button>
 <button class="tab" data-unit-category="armor">نیروی زرهی</button>
 <button class="tab" data-unit-category="navy">نیروی دریایی</button>
 <button class="tab" data-unit-category="support">پشتیبانی دوربرد</button>
 </div>
-
 <div id="unitList" class="unit-grid"></div>
 <div class="notice" id="categoryInfo">واحدهای کشور</div>
 </section>
@@ -1142,14 +805,12 @@ body{padding:10px 10px 100px}
 <section id="arsenalPage" class="page">
 <div class="banner"><h2>زرادخانه کشور</h2><p id="arsenalSubtitle">مرکز ذخایر و سفارش تولید</p></div>
 <button class="back-button" id="backArsenal">← بازگشت به مدیریت کشور</button>
-
 <div class="tabs">
 <button class="tab active" data-ammo-category="air">مهمات هوایی</button>
 <button class="tab" data-ammo-category="ground">مهمات زمینی</button>
 <button class="tab" data-ammo-category="navy">مهمات دریایی</button>
 <button class="tab" data-ammo-category="nuclear">هسته‌ای</button>
 </div>
-
 <div id="arsenalList" class="ammo-grid"></div>
 <div class="queue-title">صف سفارش‌های تولید</div>
 <div id="orderQueue"></div>
@@ -1205,11 +866,7 @@ const COMMAND_URL=`${SUPABASE_URL}/functions/v1/country-command`;
 const INFRA_URL=`${SUPABASE_URL}/functions/v1/infrastructure-command`;
 
 const tg=window.Telegram?.WebApp??null;
-
-if(tg){
-tg.ready();
-tg.expand();
-}
+if(tg){tg.ready();tg.expand();}
 
 const state={
 player:null,
@@ -1238,24 +895,29 @@ const money=v=>"$"+Number(v||0).toLocaleString("en-US");
 
 function escapeHTML(v){
 return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
 
+/* خطای جاوااسکریپت را با خطای واقعی شبکه اشتباه نمی‌گیریم. */
 function errorMessage(e){
-if(e instanceof TypeError)
+const message=String(e?.message||"");
+if(e instanceof TypeError&&/failed to fetch|fetch failed|networkerror|load failed|network request failed/i.test(message)){
 return "ارتباط با سرور برقرار نشد. اینترنت یا دسترسی تابع را بررسی کن.";
-return e?.message||"خطای نامشخص رخ داد.";
+}
+return message||"خطای نامشخص رخ داد.";
 }
 
 function setBox(id,msg,error=false){
 const el=$(id);
+if(!el)return;
 el.className=`state-box${error?" error":""}`;
 el.textContent=msg;
+}
+
+function setText(id,value){
+const el=$(id);
+if(el)el.textContent=value;
 }
 
 function showPage(id){
@@ -1266,7 +928,7 @@ state.currentView=id;
 
 const nav=$("bottomNav");
 if(nav){
-const shouldShow=Boolean(state.myCountry)&&! ["loadingPage","countryPage"].includes(id);
+const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage"].includes(id);
 nav.classList.toggle("visible",shouldShow);
 const homePages=["managementPage","infrastructurePage","hqPage","arsenalPage"];
 nav.querySelectorAll("[data-nav]").forEach(button=>{
@@ -1281,14 +943,8 @@ window.scrollTo({top:0,behavior:"smooth"});
 async function readResponse(r){
 const raw=await r.text();
 let data=null;
-
-try{
-data=raw?JSON.parse(raw):null;
-}catch{}
-
-if(!r.ok)
-throw new Error(data?.error||data?.message||raw||`HTTP ${r.status}`);
-
+try{data=raw?JSON.parse(raw):null;}catch{}
+if(!r.ok)throw new Error(data?.error||data?.message||raw||`HTTP ${r.status}`);
 return data;
 }
 
@@ -1301,7 +957,6 @@ Accept:"application/json"
 },
 cache:"no-store"
 });
-
 return readResponse(r);
 }
 
@@ -1314,16 +969,12 @@ apikey:SUPABASE_KEY
 },
 body:JSON.stringify(payload)
 });
-
 return readResponse(r);
 }
 
 async function countryCommand(action,extra={}){
-if(!tg?.initData)
-throw new Error("اطلاعات ورود تلگرام در دسترس نیست.");
-
-if(!state.myCountry?.id)
-throw new Error("کشور انتخاب‌شده مشخص نیست.");
+if(!tg?.initData)throw new Error("اطلاعات ورود تلگرام در دسترس نیست.");
+if(!state.myCountry?.id)throw new Error("کشور انتخاب‌شده مشخص نیست.");
 
 const result=await postFunction(COMMAND_URL,{
 initData:tg.initData,
@@ -1332,19 +983,13 @@ country_id:state.myCountry.id,
 ...extra
 });
 
-if(result?.success!==true)
-throw new Error(result?.error||"عملیات توسط سرور تأیید نشد.");
-
+if(result?.success!==true)throw new Error(result?.error||"عملیات توسط سرور تأیید نشد.");
 return result;
 }
 
-/* فرمان‌های زیرساخت */
 async function infrastructureCommand(action,buildingKey=null,extra={}){
-if(!tg?.initData)
-throw new Error("اطلاعات ورود تلگرام در دسترس نیست.");
-
-if(!state.myCountry?.id)
-throw new Error("کشور انتخاب‌شده مشخص نیست.");
+if(!tg?.initData)throw new Error("اطلاعات ورود تلگرام در دسترس نیست.");
+if(!state.myCountry?.id)throw new Error("کشور انتخاب‌شده مشخص نیست.");
 
 const result=await postFunction(INFRA_URL,{
 initData:tg.initData,
@@ -1354,25 +999,18 @@ building_key:buildingKey,
 ...extra
 });
 
-if(result?.success!==true)
-throw new Error(result?.error||"عملیات زیرساختی توسط سرور تأیید نشد.");
+if(result?.success!==true)throw new Error(result?.error||"عملیات زیرساختی توسط سرور تأیید نشد.");
 
 state.infraData=result;
-
 if(result.country){
 state.snapshot={
 ...(state.snapshot||{}),
-country:{
-...(state.snapshot?.country||{}),
-...result.country
-}
+country:{...(state.snapshot?.country||{}),...result.country}
 };
 }
-
 return result;
 }
 
-/* دریافت اطلاعات کشور و الماس */
 function getCountryData(){
 return state.snapshot?.country||
 state.snapshot?.data?.country||
@@ -1383,7 +1021,6 @@ state.myCountry||
 
 function getDiamondBalance(){
 const c=getCountryData();
-
 const candidates=[
 c.diamonds,
 state.snapshot?.diamonds,
@@ -1391,26 +1028,20 @@ state.snapshot?.data?.diamonds,
 state.infraData?.diamonds,
 state.myCountry?.diamonds
 ];
-
 for(const value of candidates){
 if(value!==undefined&&value!==null&&Number.isFinite(Number(value))){
 return Math.max(0,Number(value));
 }
 }
-
 return 0;
 }
 
 async function findMyCountry(){
-if(!state.player?.id)
-throw new Error("شناسه کاربر تلگرام پیدا نشد.");
-
+if(!state.player?.id)throw new Error("شناسه کاربر تلگرام پیدا نشد.");
 const id=encodeURIComponent(String(state.player.id));
-
 const rows=await dbGet(
 `countries?select=id,name,world_id,player_telegram_id,player_telegram_username,flag_emoji,political_system,ruler,diamonds&player_telegram_id=eq.${id}&limit=1`
 );
-
 return rows.length?rows[0]:null;
 }
 
@@ -1421,47 +1052,40 @@ state.infraData=null;
 await loadSelectedWorldInfo();
 
 showPage("managementPage");
-
-$("countryName").textContent=country.name||"کشور شما";
-$("countryFlag").textContent=country.flag_emoji||"🏳️";
-$("countryWorld").textContent="در حال دریافت اطلاعات جهان...";
-
-$("constructionQueue").className="empty-queue";
-$("constructionQueue").textContent="در حال دریافت سفارش‌های ساخت...";
+setText("countryName",country.name||"کشور شما");
+setText("countryFlag",country.flag_emoji||"🏳️");
+setText("countryWorld","در حال دریافت اطلاعات جهان...");
+setText("constructionQueue","در حال دریافت سفارش‌های ساخت...");
 
 try{
 await refreshCountryState();
 }catch(e){
 console.error(e);
-$("countryWorld").textContent="دریافت اطلاعات ناموفق بود: "+errorMessage(e);
-$("constructionQueue").className="empty-queue";
-$("constructionQueue").textContent="دریافت صف ساخت ناموفق بود. دوباره به‌روزرسانی کن.";
+setText("countryWorld","دریافت اطلاعات ناموفق بود: "+errorMessage(e));
+const queue=$("constructionQueue");
+if(queue){
+queue.className="empty-queue";
+queue.textContent="دریافت صف ساخت ناموفق بود. دوباره به‌روزرسانی کن.";
+}
 }
 }
 
 async function refreshCountryState(){
 if(state.commanding)return;
-
 state.commanding=true;
 
 try{
 const result=await countryCommand("state");
-
 state.snapshot=result;
 
 if(result.country){
-state.myCountry={
-...state.myCountry,
-...result.country
-};
-  };
+state.myCountry={...state.myCountry,...result.country};
 }
 
 renderManagement();
 renderUnits(state.currentUnitCategory);
 renderArsenal(state.currentAmmoCategory);
 renderQueue();
-
 await refreshInfrastructureState();
 
 }catch(e){
@@ -1471,41 +1095,45 @@ state.commanding=false;
 }
 }
 
+/* این تابع فقط عنصرهایی را تغییر می‌دهد که واقعاً در صفحه وجود دارند. */
 function renderManagement(){
 const d=getCountryData();
-
 if(!d||!Object.keys(d).length)return;
 
-$("countryName").textContent=d.name||state.myCountry?.name||"کشور شما";
-$("countryFlag").textContent=d.flag_emoji||state.myCountry?.flag_emoji||"🏳️";
-$("countryWorld").textContent=d.world_name||"جهان شما";
-$("politicalSystem").textContent=d.political_system||"نامشخص";
-if($("mapWorldName"))$("mapWorldName").textContent=d.world_name||"WORLD AT ARMS 1936";
-if($("mapCountryName"))$("mapCountryName").textContent=d.name||state.myCountry?.name||"نقشه راهبردی";
-if($("mapSubtitle"))$("mapSubtitle").textContent=`نقشه راهبردی جهان • ${d.world_name||"جهان شما"}`;
-if($("shopDiamonds"))$("shopDiamonds").textContent=fa(getDiamondBalance());
+setText("countryName",d.name||state.myCountry?.name||"کشور شما");
+setText("countryFlag",d.flag_emoji||state.myCountry?.flag_emoji||"🏳️");
+setText("countryWorld",d.world_name||state.activeWorld?.name||"جهان شما");
+setText("politicalSystem",d.political_system||"نامشخص");
+setText("mapWorldName",d.world_name||"WORLD AT ARMS 1936");
+setText("mapCountryName",d.name||state.myCountry?.name||"نقشه راهبردی");
+setText("mapSubtitle",`نقشه راهبردی جهان • ${d.world_name||"جهان شما"}`);
+setText("shopDiamonds",fa(getDiamondBalance()));
 
-$("balance").textContent=money(d.balance);
-$("dailyIncome").textContent=money(d.daily_income);
-$("diamonds").textContent=fa(getDiamondBalance());
+setText("balance",money(d.balance));
+setText("dailyIncome",money(d.daily_income));
+setText("diamonds",fa(getDiamondBalance()));
+setText("manpower",fa(d.manpower));
+setText("armyPower",fa(d.army_power));
 
-$("manpower").textContent=fa(d.manpower);
-$("armyPower").textContent=fa(d.army_power);
 const electricity=d.electricity??state.infraData?.country?.electricity??0;
-$("managementElectricity").textContent=fa(electricity);
-$("seasonLabel").textContent=d.season||"بهار";
+setText("managementElectricity",fa(electricity));
+
+setText("seasonLabel",d.season||"بهار");
 const currentYear=Number(d.year??d.game_year??1939);
-$("gameYear").textContent=fa(currentYear);
-$("gameYearHeader").textContent=fa(currentYear);
-$("topSeason").textContent=d.season||"بهار";
-$("topGameYear").textContent=fa(currentYear);
+setText("gameYear",fa(currentYear));
+setText("gameYearHeader",fa(currentYear));
+
+/* این سه شناسه در نسخه قبلی در HTML نبودند؛ حالا امن به‌روزرسانی می‌شوند. */
+setText("topSeason",d.season||"بهار");
+setText("topGameYear",fa(currentYear));
+setText("ruler",d.ruler||state.player?.first_name||"—");
+
 updateGameDate();
-$("ruler").textContent=d.ruler||state.player?.first_name||"—";
 renderWorldInfo();
 
-$("hqSubtitle").textContent=`فرماندهی نیروهای مسلح • ${d.name||""}`;
-$("arsenalSubtitle").textContent=`ذخایر و سفارش‌های تولید • ${d.name||""}`;
-$("infraSubtitle").textContent=`توسعه زیرساخت‌های ${d.name||""}`;
+setText("hqSubtitle",`فرماندهی نیروهای مسلح • ${d.name||""}`);
+setText("arsenalSubtitle",`ذخایر و سفارش‌های تولید • ${d.name||""}`);
+setText("infraSubtitle",`توسعه زیرساخت‌های ${d.name||""}`);
 }
 
 function renderWorldInfo(){
@@ -1513,12 +1141,13 @@ const d=getCountryData();
 const worldName=d.world_name||state.activeWorld?.name||"جهان شما";
 const season=d.season||"نامشخص";
 const year=Number(d.year??d.game_year??1939);
-if($("infoWorldName"))$("infoWorldName").textContent=worldName;
-if($("infoSeason"))$("infoSeason").textContent=season;
-if($("infoYear"))$("infoYear").textContent=fa(year);
-if($("infoTelegramId"))$("infoTelegramId").textContent=state.player?.id?String(state.player.id):"—";
-if($("infoTelegramUsername"))$("infoTelegramUsername").textContent=state.player?.username?"@"+state.player.username:"ندارد";
-if($("infoCountryName"))$("infoCountryName").textContent=d.name||state.myCountry?.name||"—";
+
+setText("infoWorldName",worldName);
+setText("infoSeason",season);
+setText("infoYear",fa(year));
+setText("infoTelegramId",state.player?.id?String(state.player.id):"—");
+setText("infoTelegramUsername",state.player?.username?"@"+state.player.username:"ندارد");
+setText("infoCountryName",d.name||state.myCountry?.name||"—");
 }
 
 async function loadSelectedWorldInfo(){
@@ -1534,16 +1163,10 @@ renderWorldInfo();
 /* جهان‌ها */
 async function loadWorlds(){
 setBox("worldList","در حال دریافت جهان‌ها...");
-
 try{
-state.worlds=await dbGet(
-"worlds?select=id,name,description,status,created_at&status=eq.active&order=created_at.desc"
-);
-
+state.worlds=await dbGet("worlds?select=id,name,description,status,created_at&status=eq.active&order=created_at.desc");
 const rows=await dbGet("countries?select=id,world_id,player_telegram_id");
-
 renderWorlds(rows);
-
 }catch(e){
 console.error(e);
 setBox("worldList","دریافت جهان‌ها ناموفق بود: "+errorMessage(e),true);
@@ -1555,14 +1178,12 @@ if(!state.worlds.length){
 setBox("worldList","در حال حاضر هیچ جهان فعالی وجود ندارد.");
 return;
 }
-
 const box=$("worldList");
+if(!box)return;
 box.className="world-list";
-
 box.innerHTML=state.worlds.map(w=>{
 const list=rows.filter(c=>String(c.world_id)===String(w.id));
 const free=list.filter(c=>!c.player_telegram_id).length;
-
 return `
 <article class="world-card">
 <div class="world-symbol">🌍</div>
@@ -1572,8 +1193,7 @@ return `
 <div class="world-count">${fa(list.length)} کشور • ${fa(free)} کشور آزاد</div>
 </div>
 <button class="btn btn-primary" data-world="${escapeHTML(w.id)}">ورود ←</button>
-</article>
-`;
+</article>`;
 }).join("");
 
 box.querySelectorAll("[data-world]").forEach(b=>{
@@ -1586,11 +1206,10 @@ const w=state.worlds.find(x=>String(x.id)===String(id));
 if(!w)return;
 
 state.activeWorld=w;
-
-$("worldTitle").textContent="🌍 "+w.name;
-$("worldDescription").textContent=w.description||"کشور موردنظر خود را انتخاب کن.";
-$("worldDescription").classList.toggle("hidden",!w.description);
-$("countrySearch").value="";
+setText("worldTitle","🌍 "+w.name);
+setText("worldDescription",w.description||"کشور موردنظر خود را انتخاب کن.");
+$("worldDescription")?.classList.toggle("hidden",!w.description);
+if($("countrySearch"))$("countrySearch").value="";
 
 showPage("countryPage");
 await loadCountries();
@@ -1601,19 +1220,15 @@ const isPremium=c=>c.is_premium===true||c.is_locked===true;
 
 async function loadCountries(){
 if(!state.activeWorld||state.refreshing)return;
-
 state.refreshing=true;
 setBox("countryList","در حال دریافت فهرست کشورها...");
 
 try{
 const id=encodeURIComponent(state.activeWorld.id);
-
 state.countries=await dbGet(
 `countries?select=id,world_id,name,player_telegram_id,player_telegram_username,is_premium,price,is_locked,flag_emoji&world_id=eq.${id}&order=name.asc`
 );
-
 renderCountries();
-
 }catch(e){
 console.error(e);
 setBox("countryList","دریافت کشورها ناموفق بود: "+errorMessage(e),true);
@@ -1624,11 +1239,11 @@ state.refreshing=false;
 
 function renderCountries(){
 const box=$("countryList");
-const q=$("countrySearch").value.trim().toLocaleLowerCase("fa");
+const search=$("countrySearch");
+if(!box||!search)return;
 
-const list=state.countries.filter(c=>
-String(c.name||"").toLocaleLowerCase("fa").includes(q)
-);
+const q=search.value.trim().toLocaleLowerCase("fa");
+const list=state.countries.filter(c=>String(c.name||"").toLocaleLowerCase("fa").includes(q));
 
 if(!list.length){
 setBox("countryList","کشوری با این مشخصات پیدا نشد.");
@@ -1636,19 +1251,11 @@ return;
 }
 
 box.className="countries";
-
 box.innerHTML=list.map(c=>{
 const taken=isTaken(c);
 const premium=isPremium(c);
-
-let status="● آزاد";
-let cls="";
-
-let action=`
-<button class="btn btn-primary" data-claim="${escapeHTML(c.id)}">
-⚑ انتخاب کشور
-</button>
-`;
+let status="● آزاد",cls="";
+let action=`<button class="btn btn-primary" data-claim="${escapeHTML(c.id)}">⚑ انتخاب کشور</button>`;
 
 if(taken){
 status="● تصاحب‌شده";
@@ -1657,11 +1264,7 @@ action=`<button class="btn btn-quiet" disabled>در اختیار بازیکن</b
 }else if(premium){
 status="● ویژه";
 cls="premium";
-action=`
-<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">
-درخواست کشور ویژه
-</button>
-`;
+action=`<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">درخواست کشور ویژه</button>`;
 }
 
 return `
@@ -1670,24 +1273,16 @@ return `
 <span class="flag">${escapeHTML(c.flag_emoji||"🏳️")}</span>
 <span class="country-name">${escapeHTML(c.name)}</span>
 </div>
-
 <div class="country-status ${cls}">${status}</div>
-
-${taken&&c.player_telegram_username?
-`<div class="country-owner">@${escapeHTML(c.player_telegram_username)}</div>`:""}
-
-${premium&&!taken?
-`<div class="country-owner">قیمت: ${fa(c.price||0)} تومان</div>`:""}
-
+${taken&&c.player_telegram_username?`<div class="country-owner">@${escapeHTML(c.player_telegram_username)}</div>`:""}
+${premium&&!taken?`<div class="country-owner">قیمت: ${fa(c.price||0)} تومان</div>`:""}
 ${action}
-</article>
-`;
+</article>`;
 }).join("");
 
 box.querySelectorAll("[data-claim]").forEach(b=>{
 b.addEventListener("click",()=>claimCountry(b.dataset.claim));
 });
-
 box.querySelectorAll("[data-purchase]").forEach(b=>{
 b.addEventListener("click",()=>openPurchase(b.dataset.purchase));
 });
@@ -1695,7 +1290,6 @@ b.addEventListener("click",()=>openPurchase(b.dataset.purchase));
 
 async function claimCountry(id){
 if(state.claiming)return;
-
 const c=state.countries.find(x=>String(x.id)===String(id));
 
 if(!c||isTaken(c)){
@@ -1703,34 +1297,26 @@ alert("این کشور دیگر آزاد نیست.");
 await loadCountries();
 return;
 }
-
 if(isPremium(c)){
 openPurchase(id);
 return;
 }
-
 if(!confirm(`کشور «${c.name}» انتخاب شود؟`))return;
 
 state.claiming=true;
-
 try{
 const result=await postFunction(CLAIM_URL,{
 initData:tg?.initData,
 world_id:state.activeWorld.id,
 country_id:id
 });
-
-if(result?.success!==true)
-throw new Error(result?.error||"سرور انتخاب کشور را تأیید نکرد.");
+if(result?.success!==true)throw new Error(result?.error||"سرور انتخاب کشور را تأیید نکرد.");
 
 const mine=await findMyCountry();
-
-if(!mine)
-throw new Error("کشور ثبت شد، اما اطلاعات مالکیت هنوز دریافت نشده است.");
+if(!mine)throw new Error("کشور ثبت شد، اما اطلاعات مالکیت هنوز دریافت نشده است.");
 
 alert("کشور با موفقیت انتخاب شد!");
 await openManagement(mine);
-
 }catch(e){
 console.error(e);
 alert("انتخاب کشور انجام نشد:\n"+errorMessage(e));
@@ -1742,21 +1328,16 @@ state.claiming=false;
 /* درخواست کشور ویژه */
 function openPurchase(id){
 const c=state.countries.find(x=>String(x.id)===String(id));
-
 if(!c||isTaken(c)||!isPremium(c))return;
 
 state.purchaseCountryId=id;
-
-$("purchaseCountryName").textContent=
-`کشور انتخابی: ${c.name} | مبلغ: ${fa(c.price||0)} تومان`;
-
+setText("purchaseCountryName",`کشور انتخابی: ${c.name} | مبلغ: ${fa(c.price||0)} تومان`);
 $("receiptText").value="";
 $("purchaseModal").classList.add("show");
 }
 
 function closePurchase(){
 if(state.purchasing)return;
-
 $("purchaseModal").classList.remove("show");
 state.purchaseCountryId=null;
 }
@@ -1764,17 +1345,13 @@ state.purchaseCountryId=null;
 async function sendPurchase(){
 if(state.purchasing)return;
 
-const c=state.countries.find(x=>
-String(x.id)===String(state.purchaseCountryId)
-);
-
+const c=state.countries.find(x=>String(x.id)===String(state.purchaseCountryId));
 if(!c||!state.activeWorld){
 alert("کشور یا جهان انتخابی مشخص نیست.");
 return;
 }
 
 const receipt=$("receiptText").value.trim();
-
 if(receipt.length<5||receipt.length>1500){
 alert("توضیح درخواست باید بین ۵ تا ۱۵۰۰ نویسه باشد.");
 return;
@@ -1793,16 +1370,12 @@ country_id:state.purchaseCountryId,
 receipt_text:receipt
 });
 
-if(r?.success!==true&&r?.ok!==true)
-throw new Error(r?.error||"ثبت درخواست ناموفق بود.");
+if(r?.success!==true&&r?.ok!==true)throw new Error(r?.error||"ثبت درخواست ناموفق بود.");
 
 alert("درخواست با موفقیت ثبت شد.");
-
 $("purchaseModal").classList.remove("show");
 state.purchaseCountryId=null;
-
 await loadCountries();
-
 }catch(e){
 console.error(e);
 alert("ثبت درخواست انجام نشد:\n"+errorMessage(e));
@@ -1812,8 +1385,7 @@ $("sendPurchase").disabled=false;
 $("sendPurchase").textContent="ارسال درخواست";
 }
 }
-
-/* ساختمان‌ها */
+  /* ساختمان‌ها */
 const buildingCatalog={
 military:[
 {key:"barracks",name:"پادگان",price:1500000,power:6,time:1200,desc:"زیرساخت آموزشی نیروهای زمینی"},
@@ -1825,18 +1397,15 @@ military:[
 {key:"missile_factory",name:"کارخانه موشکی",price:3000000,power:10,time:1200,desc:"زیرساخت پشتیبانی دوربرد در بازی"},
 {key:"missile_depot",name:"انبار موشکی",price:2500000,power:8,time:1200,desc:"زیرساخت ذخیره تجهیزات پشتیبانی"}
 ],
-
 electricity:[
 {key:"coal_plant",name:"نیروگاه زغال‌سنگ",price:500000,power:0,effect:30,time:900,desc:"افزایش ۳۰ واحد ظرفیت برق"},
 {key:"gas_plant",name:"نیروگاه گازی",price:1000000,power:0,effect:45,time:900,desc:"افزایش ۴۵ واحد ظرفیت برق"},
 {key:"wind_plant",name:"نیروگاه بادی",price:800000,power:0,effect:40,time:900,desc:"افزایش ۴۰ واحد ظرفیت برق"}
 ],
-
 food:[
 {key:"agriculture",name:"مزارع کشاورزی",price:1500000,power:3,effect:10000,time:1500,desc:"افزایش ۱۰٬۰۰۰ غذا در روز"},
 {key:"greenhouse",name:"گلخانه صنعتی",price:2000000,power:5,effect:16000,time:1500,desc:"افزایش ۱۶٬۰۰۰ غذا در روز"}
 ],
-
 nuclear:[
 {key:"nuclear_reactor",name:"نیروگاه هسته‌ای",price:3000000,power:0,effect:100,uranium:3000,time:3600,desc:"افزایش ۱۰۰ واحد برق؛ مصرف روزانه ۳٬۰۰۰ اورانیوم"},
 {key:"enrichment_center",name:"مرکز پژوهش هسته‌ای",price:5000000,power:20,effect:500,uranium:40000,time:3600,desc:"تولید روزانه ۵۰۰ اورانیوم و مصرف روزانه ۴۰٬۰۰۰ اورانیوم"}
@@ -1860,14 +1429,13 @@ return getBuildingCount(key)>0;
 
 function refreshInfrastructureResources(){
 const c=state.infraData?.country||getCountryData();
-
-$("infraUranium").textContent=fa(c.uranium);
-$("infraIron").textContent=fa(c.iron);
-$("infraOil").textContent=fa(c.oil);
-$("infraFood").textContent=fa(c.food);
-$("infraFoodIncome").textContent="درآمد روزانه: "+fa(c.daily_food_income);
-$("infraElectricity").textContent=fa(c.electricity);
-$("infraBalance").textContent=money(c.balance);
+setText("infraUranium",fa(c.uranium));
+setText("infraIron",fa(c.iron));
+setText("infraOil",fa(c.oil));
+setText("infraFood",fa(c.food));
+setText("infraFoodIncome","درآمد روزانه: "+fa(c.daily_food_income));
+setText("infraElectricity",fa(c.electricity));
+setText("infraBalance",money(c.balance));
 }
 
 /* جمع‌آوری سفارش‌های ساخت از پاسخ‌های مختلف سرور */
@@ -1901,6 +1469,7 @@ if(Array.isArray(root?.[key]))found.push(...root[key]);
 function scan(node,depth=0){
 if(!node||typeof node!=="object"||depth>4)return;
 if(Array.isArray(node))return;
+
 for(const [key,value] of Object.entries(node)){
 if(Array.isArray(value)&&/(construction.*(order|queue)|building.*orders?|infrastructure.*orders?|build.*queue|active_constructions?)/i.test(key)){
 found.push(...value);
@@ -1912,14 +1481,17 @@ scan(value,depth+1);
 scan(state.infraData);
 
 const unique=new Map();
+
 for(const order of found){
 if(!order||typeof order!=="object")continue;
+
 const id=order.id??order.order_id??order.construction_order_id??order.uuid;
 const fallback=[
 order.building_key||order.item_key||order.building_name||order.item_name||order.name||"project",
 order.starts_at||order.created_at||order.started_at||"",
 order.completes_at||order.finish_at||""
 ].join("_");
+
 const key=id!==undefined&&id!==null?String(id):fallback;
 if(!unique.has(key))unique.set(key,order);
 }
@@ -1927,23 +1499,26 @@ if(!unique.has(key))unique.set(key,order);
 return [...unique.values()];
 }
 
-/* لیست ساخت زیرساخت؛ سفارش‌های فعال سرور را به شکل بیضی نمایش می‌دهد */
+/* صف ساخت زیرساخت */
 function renderConstructionQueue(){
 const box=$("constructionQueue");
 if(!box)return;
 
 const orders=getConstructionOrders();
 const terminal=["completed","complete","done","finished","cancelled","canceled","failed","rejected"];
+
 const active=orders.filter(order=>{
 const status=String(order.status||order.state||"").toLowerCase();
 if(terminal.includes(status))return false;
+
 const endValue=order.completes_at??order.completion_at??order.finish_at??order.ends_at;
 const endTime=endValue?new Date(endValue).getTime():NaN;
 const rawRemaining=order.remaining_seconds??order.time_remaining??order.remaining??order.seconds_remaining;
-const remaining=Number.isFinite(endTime)?Math.max(0,Math.ceil((endTime-Date.now())/1000)):Math.max(0,Number(rawRemaining||0));
+
 if(["queued","pending","waiting","building","constructing","in_progress","processing","started","active"].includes(status))return true;
 if(Number.isFinite(endTime)&&endTime>Date.now())return true;
 if(rawRemaining!==undefined&&rawRemaining!==null&&Number(rawRemaining)>0)return true;
+
 return !status&&Boolean(order.id||order.order_id||order.building_key);
 });
 
@@ -1954,17 +1529,22 @@ return;
 }
 
 box.className="construction-list";
+
 box.innerHTML=active.map(order=>{
 const endValue=order.completes_at??order.completion_at??order.finish_at??order.ends_at;
 const endTime=endValue?new Date(endValue).getTime():NaN;
 const rawRemaining=order.remaining_seconds??order.time_remaining??order.remaining??order.seconds_remaining;
+
 const remaining=Number.isFinite(endTime)
 ?Math.max(0,Math.ceil((endTime-Date.now())/1000))
 :Math.max(0,Number(rawRemaining||0));
+
 const normalizedStatus=String(order.status||order.state||"").toLowerCase();
+
 const status=["queued","pending","waiting"].includes(normalizedStatus)
 ?"در صف ساخت"
 :remaining===0?"آماده تکمیل":"در حال ساخت";
+
 const orderId=order.id??order.order_id??order.construction_order_id??order.uuid??null;
 const diamondCost=remaining>0?Math.max(1,Math.ceil(remaining/900)):0;
 const canInstant=remaining>0&&Boolean(orderId)&&!terminal.includes(normalizedStatus);
@@ -2005,16 +1585,12 @@ state.infraBusy=true;
 
 try{
 const result=await infrastructureCommand("state");
-
 state.infraData=result;
 
 if(result.country){
 state.snapshot={
 ...(state.snapshot||{}),
-country:{
-...(state.snapshot?.country||{}),
-...result.country
-}
+country:{...(state.snapshot?.country||{}),...result.country}
 };
 }
 
@@ -2060,13 +1636,10 @@ if(!confirm(
 ))return;
 
 state.infraBusy=true;
-
 button.disabled=true;
 button.textContent="در حال تکمیل...";
 
 try{
-/* سرور باید مالکیت سفارش، هزینه و موجودی الماس را دوباره بررسی کند. */
-
 const result=await infrastructureCommand(
 "instant_complete",
 null,
@@ -2076,25 +1649,17 @@ null,
 if(result.country){
 state.snapshot={
 ...(state.snapshot||{}),
-country:{
-...(state.snapshot?.country||{}),
-...result.country
-}
+country:{...(state.snapshot?.country||{}),...result.country}
 };
 }
 
-/* دریافت دوباره وضعیت واقعی از سرور */
 const latest=await infrastructureCommand("state");
-
 state.infraData=latest;
 
 if(latest.country){
 state.snapshot={
 ...(state.snapshot||{}),
-country:{
-...(state.snapshot?.country||{}),
-...latest.country
-}
+country:{...(state.snapshot?.country||{}),...latest.country}
 };
 }
 
@@ -2104,20 +1669,12 @@ renderBuildings(state.currentInfraCategory);
 renderManagement();
 
 const spent=Number(result.diamonds_spent??cost);
-
-alert(
-`ساختمان با موفقیت تکمیل شد.
-الماس مصرف‌شده: ${fa(spent)}`
-);
+alert(`ساختمان با موفقیت تکمیل شد.
+الماس مصرف‌شده: ${fa(spent)}`);
 
 }catch(e){
 console.error("CONSTRUCTION INSTANT COMPLETE ERROR",e);
-
-alert(
-"تکمیل فوری ساختمان انجام نشد:\n"+
-errorMessage(e)
-);
-
+alert("تکمیل فوری ساختمان انجام نشد:\n"+errorMessage(e));
 }finally{
 state.infraBusy=false;
 button.disabled=false;
@@ -2135,6 +1692,7 @@ t.classList.toggle("active",t.dataset.infraCategory===category);
 
 const list=buildingCatalog[category]||[];
 const box=$("buildingList");
+if(!box)return;
 
 box.innerHTML=list.map(b=>{
 const count=getBuildingCount(b.key);
@@ -2152,12 +1710,10 @@ b.key==="agriculture"||b.key==="greenhouse"
 :b.key==="enrichment_center"
 ?"تولید روزانه اورانیوم"
 :"افزایش ظرفیت برق";
-
 details+=`<br>${label}: <b>${fa(b.effect)}</b>`;
 }
 
-if(b.uranium)
-details+=`<br>مصرف روزانه اورانیوم: <b>${fa(b.uranium)}</b>`;
+if(b.uranium)details+=`<br>مصرف روزانه اورانیوم: <b>${fa(b.uranium)}</b>`;
 
 return `
 <article class="building-card">
@@ -2168,8 +1724,7 @@ ${escapeHTML(b.desc)}<br>
 ${details}
 </div>
 <button class="btn btn-primary" data-build="${b.key}">ساخت ساختمان</button>
-</article>
-`;
+</article>`;
 }).join("");
 
 box.querySelectorAll("[data-build]").forEach(btn=>{
@@ -2180,32 +1735,22 @@ btn.addEventListener("click",()=>buildInfrastructure(btn.dataset.build));
 /* ثبت سفارش ساخت زیرساخت */
 async function buildInfrastructure(key){
 const item=Object.values(buildingCatalog).flat().find(b=>b.key===key);
-
 if(!item||state.infraBusy)return;
 
-if(!confirm(`ساخت «${item.name}» با هزینه ${money(item.price)} ثبت شود؟`))
-return;
+if(!confirm(`ساخت «${item.name}» با هزینه ${money(item.price)} ثبت شود؟`))return;
 
 state.infraBusy=true;
-
-document.querySelectorAll("[data-build]").forEach(b=>{
-b.disabled=true;
-});
+document.querySelectorAll("[data-build]").forEach(b=>b.disabled=true);
 
 try{
 await infrastructureCommand("build",key);
-
 const latest=await infrastructureCommand("state");
-
 state.infraData=latest;
 
 if(latest.country){
 state.snapshot={
 ...(state.snapshot||{}),
-country:{
-...(state.snapshot?.country||{}),
-...latest.country
-}
+country:{...(state.snapshot?.country||{}),...latest.country}
 };
 }
 
@@ -2216,19 +1761,14 @@ renderManagement();
 
 showPage("managementPage");
 renderConstructionQueue();
-
 alert("سفارش ساخت ثبت شد و صف از سرور به‌روزرسانی شد.");
 
 }catch(e){
 console.error("BUILD ERROR",e);
 alert("ثبت یا دریافت سفارش ساخت ناموفق بود:\n"+errorMessage(e));
-
 }finally{
 state.infraBusy=false;
-
-document.querySelectorAll("[data-build]").forEach(b=>{
-b.disabled=false;
-});
+document.querySelectorAll("[data-build]").forEach(b=>b.disabled=false);
 }
 }
 
@@ -2238,21 +1778,18 @@ air:[
 {key:"fighter",name:"جنگنده",iron:50,oil:20,people:50,price:10000,time:30,attack:30,defense:40},
 {key:"bomber",name:"بمب‌افکن",iron:100,oil:50,people:100,price:15000,time:45,attack:40,defense:10}
 ],
-
 armor:[
 {key:"infantry",name:"پیاده‌نظام",iron:10,oil:1,people:2,price:200,time:2,attack:5,defense:3},
 {key:"tank",name:"تانک",iron:40,oil:120,people:10,price:5000,time:30,attack:30,defense:25},
 {key:"artillery",name:"توپخانه",iron:15,oil:10,people:5,price:3000,time:25,attack:35,defense:20},
 {key:"anti_air",name:"ضد هوایی",iron:10,oil:5,people:3,price:2000,time:35,attack:5,defense:50}
 ],
-
 navy:[
 {key:"warship",name:"ناو دریایی",iron:1000,oil:500,people:1000,price:50000,time:120,attack:60,defense:40},
 {key:"submarine",name:"زیردریایی",iron:200,oil:250,people:200,price:14000,time:60,attack:50,defense:25},
 {key:"transport",name:"ناو ترابری",iron:100,oil:150,people:110,price:8000,time:60,attack:0,defense:0},
 {key:"carrier",name:"ناو هواپیمابر",iron:5000,oil:3000,people:4500,price:1000000,time:3600,attack:20,defense:15}
 ],
-
 support:[
 {key:"rocket",name:"راکت",iron:20,oil:15,people:18,price:1000,time:40,attack:30,defense:0},
 {key:"drone",name:"پهپاد",iron:60,oil:20,people:100,price:10000,time:60,attack:100,defense:0},
@@ -2269,30 +1806,19 @@ support:"پشتیبانی دوربرد"
 
 function formatDuration(sec){
 sec=Math.max(0,Math.floor(Number(sec)||0));
-
 const h=Math.floor(sec/3600);
 const m=Math.floor(sec%3600/60);
 const s=sec%60;
-
 if(h)return `${fa(h)} ساعت و ${fa(m)} دقیقه`;
 if(m)return `${fa(m)} دقیقه و ${fa(s)} ثانیه`;
-
 return `${fa(s)} ثانیه`;
 }
 
 function unitUnlocked(category){
-if(category==="air")
-return hasBuilding("airfield")&&hasBuilding("aircraft_industry");
-
-if(category==="armor")
-return hasBuilding("barracks")&&hasBuilding("armor_factory");
-
-if(category==="navy")
-return hasBuilding("port")&&hasBuilding("shipyard");
-
-if(category==="support")
-return hasBuilding("missile_depot")&&hasBuilding("missile_factory");
-
+if(category==="air")return hasBuilding("airfield")&&hasBuilding("aircraft_industry");
+if(category==="armor")return hasBuilding("barracks")&&hasBuilding("armor_factory");
+if(category==="navy")return hasBuilding("port")&&hasBuilding("shipyard");
+if(category==="support")return hasBuilding("missile_depot")&&hasBuilding("missile_factory");
 return false;
 }
 
@@ -2304,6 +1830,7 @@ t.classList.toggle("active",t.dataset.unitCategory===category);
 });
 
 const box=$("unitList");
+if(!box)return;
 
 if(!unitUnlocked(category)){
 const requirements={
@@ -2317,10 +1844,8 @@ box.innerHTML=`
 <div class="locked">
 <strong>این بخش هنوز فعال نیست</strong>
 برای بازشدن ${unitCategoryNames[category]} باید ${requirements[category]} را بسازی.
-</div>
-`;
-
-$("categoryInfo").textContent="پیش‌نیازهای زیرساختی تکمیل نشده‌اند.";
+</div>`;
+setText("categoryInfo","پیش‌نیازهای زیرساختی تکمیل نشده‌اند.");
 return;
 }
 
@@ -2328,7 +1853,6 @@ const owned=state.snapshot?.units||[];
 
 box.innerHTML=units[category].map(u=>{
 const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
-
 return `
 <article class="unit-card">
 <div class="unit-name">${escapeHTML(u.name)}</div>
@@ -2343,8 +1867,7 @@ return `
 دفاع: <b>${fa(u.defense)}</b>
 </div>
 <button class="order-button" data-unit-order="${u.key}">سفارش ساخت</button>
-</article>
-`;
+</article>`;
 }).join("");
 
 box.querySelectorAll("[data-unit-order]").forEach(b=>{
@@ -2354,7 +1877,7 @@ if(u)openOrder({...u,kind:"unit"});
 });
 });
 
-$("categoryInfo").textContent=`بخش ${unitCategoryNames[category]} فعال است.`;
+setText("categoryInfo",`بخش ${unitCategoryNames[category]} فعال است.`);
 }
 
 /* مهمات بازی */
@@ -2363,16 +1886,13 @@ air:[
 {key:"air_shell",name:"گلوله توپ جنگنده",batch:10000,iron:200,oil:100,price:5000,time:300},
 {key:"air_bomb",name:"مهمات هوایی",batch:100,iron:500,oil:200,price:6000,time:300}
 ],
-
 ground:[
 {key:"ground_shell",name:"مهمات زمینی",batch:1000,iron:400,oil:150,price:5500,time:300},
 {key:"small_arms",name:"تجهیزات سبک",batch:10000,iron:200,oil:100,price:2000,time:300}
 ],
-
 navy:[
 {key:"torpedo",name:"تجهیزات دریایی",batch:100,iron:100,oil:50,price:3000,time:300}
 ],
-
 nuclear:[]
 };
 
@@ -2384,6 +1904,7 @@ t.classList.toggle("active",t.dataset.ammoCategory===category);
 });
 
 const box=$("arsenalList");
+if(!box)return;
 
 if(category==="nuclear"){
 const unlocked=Boolean(
@@ -2392,19 +1913,8 @@ state.snapshot?.country?.nuclear_permission_unlocked
 );
 
 box.innerHTML=unlocked
-?`
-<div class="locked">
-<strong>دسترسی پژوهشی هسته‌ای فعال است</strong>
-این بخش در نسخه فعلی صرفاً وضعیت مجوز پژوهشی بازی را نمایش می‌دهد.
-</div>
-`
-:`
-<div class="locked">
-<strong>دسترسی پژوهشی فعال نیست</strong>
-برای بازشدن این بخش، مرکز پژوهش هسته‌ای را از قسمت زیرساخت بساز.
-</div>
-`;
-
+?`<div class="locked"><strong>دسترسی پژوهشی هسته‌ای فعال است</strong>این بخش در نسخه فعلی صرفاً وضعیت مجوز پژوهشی بازی را نمایش می‌دهد.</div>`
+:`<div class="locked"><strong>دسترسی پژوهشی فعال نیست</strong>برای بازشدن این بخش، مرکز پژوهش هسته‌ای را از قسمت زیرساخت بساز.</div>`;
 return;
 }
 
@@ -2412,7 +1922,6 @@ const stock=state.snapshot?.ammunition||[];
 
 box.innerHTML=ammunition[category].map(a=>{
 const current=stock.find(x=>x.ammo_key===a.key)?.quantity||0;
-
 return `
 <article class="ammo-card">
 <div class="ammo-name">${escapeHTML(a.name)}</div>
@@ -2425,8 +1934,7 @@ return `
 زمان تولید: <b>${formatDuration(a.time)}</b>
 </div>
 <button class="ammo-order" data-ammo-order="${a.key}">ثبت سفارش تولید</button>
-</article>
-`;
+</article>`;
 }).join("");
 
 box.querySelectorAll("[data-ammo-order]").forEach(b=>{
@@ -2442,9 +1950,8 @@ renderQueue();
 /* سفارش تولید */
 function openOrder(item){
 state.currentItem=item;
-
 $("packageCount").value=1;
-$("modalTitle").textContent="سفارش تولید "+item.name;
+setText("modalTitle","سفارش تولید "+item.name);
 
 $("modalInfo").innerHTML=`
 تعداد هر بسته: ${fa(item.batch||1)}<br>
@@ -2461,7 +1968,6 @@ const i=state.currentItem;
 if(!i)return;
 
 let n=parseInt($("packageCount").value,10);
-
 if(!Number.isFinite(n)||n<1)n=1;
 if(n>1000)n=1000;
 
@@ -2478,39 +1984,28 @@ $("calculation").innerHTML=`
 
 async function confirmProduction(){
 const item=state.currentItem;
-
 if(!item||state.commanding)return;
 
 const count=parseInt($("packageCount").value,10);
-
 if(!Number.isInteger(count)||count<1||count>1000){
 alert("تعداد بسته‌ها باید بین ۱ تا ۱۰۰۰ باشد.");
 return;
 }
 
-if(!confirm(`سفارش تولید ${item.name} با تعداد ${count} بسته ثبت شود؟`))
-return;
+if(!confirm(`سفارش تولید ${item.name} با تعداد ${count} بسته ثبت شود؟`))return;
 
 $("confirmOrder").disabled=true;
 $("confirmOrder").textContent="در حال ثبت...";
 
 try{
-await countryCommand("queue",{
-item_key:item.key,
-quantity:count
-});
-
+await countryCommand("queue",{item_key:item.key,quantity:count});
 $("orderModal").classList.remove("show");
 state.currentItem=null;
-
 await refreshCountryState();
-
 alert("سفارش با موفقیت در صف تولید ثبت شد.");
-
 }catch(e){
 console.error(e);
 alert("ثبت سفارش ناموفق بود:\n"+errorMessage(e));
-
 }finally{
 $("confirmOrder").disabled=false;
 $("confirmOrder").textContent="تأیید سفارش";
@@ -2526,6 +2021,7 @@ const orders=Array.isArray(state.snapshot?.orders)
 :[];
 
 const box=$("orderQueue");
+if(!box)return;
 
 if(!orders.length){
 box.innerHTML='<div class="empty-queue">هنوز هیچ سفارشی ثبت نشده است.</div>';
@@ -2534,7 +2030,6 @@ return;
 
 box.innerHTML=orders.map(o=>{
 const end=new Date(o.completes_at).getTime();
-
 const remaining=Number.isFinite(end)
 ?Math.max(0,Math.ceil((end-Date.now())/1000))
 :Math.max(0,Number(o.remaining_seconds||o.time_remaining||0));
@@ -2548,19 +2043,10 @@ const status=o.status==="completed"
 :"در حال تولید";
 
 const start=new Date(o.starts_at).getTime();
-
-const canCancel=
-o.status==="queued"&&
-Number.isFinite(start)&&
-start>Date.now();
-
+const canCancel=o.status==="queued"&&Number.isFinite(start)&&start>Date.now();
 const active=["queued","producing","in_progress"].includes(o.status);
-
 const canInstant=active&&remaining>0&&Boolean(o.id);
-
-const diamondCost=canInstant
-?Math.max(1,Math.ceil(remaining/900))
-:0;
+const diamondCost=canInstant?Math.max(1,Math.ceil(remaining/900)):0;
 
 return `
 <article class="order-pill">
@@ -2575,12 +2061,10 @@ return `
 <div class="order-pill-actions">
 ${canInstant?`
 <span class="order-pill-cost">◆ ${fa(diamondCost)}</span>
-<button class="btn btn-gold btn-small" data-instant-complete="${escapeHTML(o.id)}" data-cost="${diamondCost}">⚡ فوری</button>
-`:""}
+<button class="btn btn-gold btn-small" data-instant-complete="${escapeHTML(o.id)}" data-cost="${diamondCost}">⚡ فوری</button>`:""}
 ${canCancel?`<button class="btn btn-danger btn-small" data-cancel-order="${escapeHTML(o.id)}">لغو</button>`:""}
 </div>
-</article>
-`;
+</article>`;
 }).join("");
 
 box.querySelectorAll("[data-cancel-order]").forEach(b=>{
@@ -2589,11 +2073,7 @@ b.addEventListener("click",()=>cancelOrder(b.dataset.cancelOrder));
 
 box.querySelectorAll("[data-instant-complete]").forEach(b=>{
 b.addEventListener("click",()=>{
-instantCompleteOrder(
-b.dataset.instantComplete,
-Number(b.dataset.cost),
-b
-);
+instantCompleteOrder(b.dataset.instantComplete,Number(b.dataset.cost),b);
 });
 });
 }
@@ -2605,7 +2085,6 @@ try{
 await countryCommand("cancel",{order_id:id});
 await refreshCountryState();
 alert("سفارش لغو شد.");
-
 }catch(e){
 console.error(e);
 alert("لغو سفارش انجام نشد:\n"+errorMessage(e));
@@ -2617,51 +2096,37 @@ async function instantCompleteOrder(orderId,cost,button){
 if(state.commanding||!orderId)return;
 
 const diamonds=getDiamondBalance();
-
 if(!Number.isFinite(cost)||cost<1){
 alert("هزینه تکمیل فوری معتبر نیست.");
 return;
 }
-
 if(diamonds<cost){
-alert(
-`الماس کافی نیست!
+alert(`الماس کافی نیست!
 
 هزینه تکمیل فوری: ${fa(cost)} الماس
-موجودی شما: ${fa(diamonds)} الماس`
-);
+موجودی شما: ${fa(diamonds)} الماس`);
 return;
 }
 
-if(!confirm(
-`این سفارش فوراً تکمیل شود؟
+if(!confirm(`این سفارش فوراً تکمیل شود؟
 
 هزینه: ${fa(cost)} الماس
 موجودی فعلی: ${fa(diamonds)} الماس
-موجودی پس از پرداخت: ${fa(diamonds-cost)} الماس`
-))return;
+موجودی پس از پرداخت: ${fa(diamonds-cost)} الماس`))return;
 
 button.disabled=true;
 button.textContent="در حال تکمیل...";
 
 try{
-const result=await countryCommand("instant_complete",{
-order_id:orderId
-});
-
+const result=await countryCommand("instant_complete",{order_id:orderId});
 await refreshCountryState();
 
 const spent=Number(result.diamonds_spent??cost);
-
-alert(
-`سفارش با موفقیت تکمیل شد.
-الماس مصرف‌شده: ${fa(spent)}`
-);
-
+alert(`سفارش با موفقیت تکمیل شد.
+الماس مصرف‌شده: ${fa(spent)}`);
 }catch(e){
 console.error("INSTANT COMPLETE ERROR",e);
 alert("تکمیل فوری انجام نشد:\n"+errorMessage(e));
-
 }finally{
 button.disabled=false;
 button.textContent="⚡ تکمیل فوری";
@@ -2680,7 +2145,6 @@ $("refreshCountries").addEventListener("click",loadCountries);
 
 $("openInfrastructure").addEventListener("click",async()=>{
 showPage("infrastructurePage");
-
 try{
 await refreshInfrastructureState();
 }catch(e){
@@ -2714,26 +2178,21 @@ renderConstructionQueue();
 });
 
 document.querySelectorAll("[data-infra-category]").forEach(t=>{
-t.addEventListener("click",()=>{
-renderBuildings(t.dataset.infraCategory);
-});
+t.addEventListener("click",()=>renderBuildings(t.dataset.infraCategory));
 });
 
 document.querySelectorAll("[data-unit-category]").forEach(t=>{
-t.addEventListener("click",()=>{
-renderUnits(t.dataset.unitCategory);
-});
+t.addEventListener("click",()=>renderUnits(t.dataset.unitCategory));
 });
 
 document.querySelectorAll("[data-ammo-category]").forEach(t=>{
-t.addEventListener("click",()=>{
-renderArsenal(t.dataset.ammoCategory);
-});
+t.addEventListener("click",()=>renderArsenal(t.dataset.ammoCategory));
 });
 
 document.querySelectorAll("[data-nav]").forEach(button=>{
 button.addEventListener("click",async()=>{
 const target=button.dataset.nav;
+
 if(target==="managementPage"){
 showPage("managementPage");
 renderManagement();
@@ -2756,7 +2215,7 @@ return;
 }
 if(target==="shopPage"){
 showPage("shopPage");
-if($("shopDiamonds"))$("shopDiamonds").textContent=fa(getDiamondBalance());
+setText("shopDiamonds",fa(getDiamondBalance()));
 }
 });
 });
@@ -2793,48 +2252,48 @@ alert(errorMessage(e));
 }
 });
 
-/* تایمر فصل */
+/* تایمر فصل؛ هیچ عنصر اختیاری بدون بررسی استفاده نمی‌شود. */
 function updateSeasonTimer(){
 const country=getCountryData();
 const end=country?.season_ends_at;
 const currentYear=Number(country?.year??country?.game_year??1939);
 
 if(Number.isFinite(currentYear)&&currentYear>=1939){
-$("gameYear").textContent=fa(currentYear);
-$("gameYearHeader").textContent=fa(currentYear);
+setText("gameYear",fa(currentYear));
+setText("gameYearHeader",fa(currentYear));
 }
 
 if(country?.season){
-$("seasonLabel").textContent=country.season;
-$("topSeason").textContent=country.season;
+setText("seasonLabel",country.season);
+setText("topSeason",country.season);
 }
-$("topGameYear").textContent=fa(currentYear);
-$("topSeasonTimer").textContent=$("seasonTimer").textContent;
+
+setText("topGameYear",fa(currentYear));
 updateGameDate();
 
+const timer=$("seasonTimer");
+if(!timer)return;
+
 if(!end){
-$("seasonTimer").textContent="--:--:--";
-$("topSeasonTimer").textContent="--:--:--";
+timer.textContent="--:--:--";
+setText("topSeasonTimer","--:--:--");
 return;
 }
 
 const time=new Date(end).getTime();
-
 if(!Number.isFinite(time)){
-$("seasonTimer").textContent="--:--:--";
-$("topSeasonTimer").textContent="--:--:--";
+timer.textContent="--:--:--";
+setText("topSeasonTimer","--:--:--");
 return;
 }
 
 const sec=Math.max(0,Math.floor((time-Date.now())/1000));
-
 const h=Math.floor(sec/3600);
 const m=Math.floor(sec%3600/60);
 const s=sec%60;
 
-$("seasonTimer").textContent=
-[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
-$("topSeasonTimer").textContent=$("seasonTimer").textContent;
+timer.textContent=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+setText("topSeasonTimer",timer.textContent);
 }
 
 function updateGameDate(){
@@ -2842,7 +2301,7 @@ const now=new Date();
 const formatted=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
 year:"numeric",month:"long",day:"numeric"
 }).format(now);
-if($("gameDate"))$("gameDate").textContent=formatted;
+setText("gameDate",formatted);
 }
 
 /* راه‌اندازی بازی */
@@ -2850,11 +2309,11 @@ async function init(){
 showPage("loadingPage");
 
 try{
-if(!tg?.initData||!tg?.initDataUnsafe?.user)
+if(!tg?.initData||!tg?.initDataUnsafe?.user){
 throw new Error("بازی را فقط از داخل مینی‌اپ تلگرام باز کن.");
+}
 
 state.player=tg.initDataUnsafe.user;
-
 const mine=await findMyCountry();
 
 if(mine){
@@ -2874,16 +2333,20 @@ setBox("worldList","ورود به بازی ناموفق بود: "+errorMessage(e
 
 /* به‌روزرسانی تایمرها */
 updateGameDate();
+
 setInterval(()=>{
+try{
 updateSeasonTimer();
 renderQueue();
 renderConstructionQueue();
+}catch(e){
+console.error("TIMER UPDATE ERROR",e);
+}
 },1000);
 
 /* به‌روزرسانی خودکار اطلاعات */
 setInterval(async()=>{
 if(state.myCountry){
-
 if(
 !state.commanding&&
 !state.infraBusy&&
@@ -2897,13 +2360,11 @@ await refreshCountryState();
 console.warn("AUTO REFRESH",e);
 }
 }
-
 return;
 }
 
 if(state.activeWorld){
-if(!state.refreshing&&!state.claiming&&!state.purchasing)
-loadCountries();
+if(!state.refreshing&&!state.claiming&&!state.purchasing)loadCountries();
 }else if(state.currentView==="worldPage"){
 loadWorlds();
 }
