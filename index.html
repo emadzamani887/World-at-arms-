@@ -754,10 +754,42 @@ body{padding:9px 9px 100px}
 <div class="hq-icon">⚒️</div><h3>زرادخانه</h3>
 <p>مدیریت ذخایر و سفارش‌های تولید</p>
 </div>
+<div class="hq-card" id="openWarRoom">
+<div class="hq-icon">🗺️</div><h3>اتاق جنگ</h3>
+<p>نمای کلی وضعیت کشور و مرکز برنامه‌ریزی راهبردی</p>
+</div>
 </div>
 
 <div class="toolbar">
 <button class="btn btn-quiet" id="refreshState">↻ به‌روزرسانی اطلاعات کشور</button>
+</div>
+</section>
+
+<section id="warRoomPage" class="page">
+<div class="banner">
+<h2>🗺️ اتاق جنگ</h2>
+<p>مرکز برنامه‌ریزی و بررسی وضعیت راهبردی کشور</p>
+</div>
+<button class="back-button" id="backWarRoom">← بازگشت به خانه</button>
+<div class="panel">
+<div class="section-title"><h3>گزارش وضعیت کشور</h3><small>WAR ROOM</small></div>
+<div class="resource-grid">
+<div class="resource-card"><span>🌍 جهان</span><strong id="warRoomWorld">—</strong></div>
+<div class="resource-card"><span>🏳️ کشور</span><strong id="warRoomCountry">—</strong></div>
+<div class="resource-card"><span>💰 خزانه</span><strong id="warRoomBalance">—</strong></div>
+<div class="resource-card"><span>⚔️ قدرت نظامی بازی</span><strong id="warRoomPower">—</strong></div>
+</div>
+<div class="notice" style="margin-top:12px">
+اتاق جنگ، نمایی یکپارچه از وضعیت کشور است. بخش‌های عملیاتی و گزارش‌های بیشتر در به‌روزرسانی‌های بعدی به آن اضافه می‌شوند.
+</div>
+</div>
+<div class="panel">
+<div class="section-title"><h3>دسترسی سریع</h3><small>COMMAND LINKS</small></div>
+<div class="hq-grid">
+<div class="hq-card" id="warRoomToHQ"><div class="hq-icon">⚙️</div><h3>ستاد کل فرماندهی</h3><p>مشاهده وضعیت نیروها</p></div>
+<div class="hq-card" id="warRoomToArsenal"><div class="hq-icon">⚒️</div><h3>زرادخانه</h3><p>مشاهده ذخایر بازی</p></div>
+<div class="hq-card" id="warRoomToInfra"><div class="hq-icon">🏗️</div><h3>زیرساخت کشور</h3><p>مشاهده ساختمان‌ها</p></div>
+</div>
 </div>
 </section>
 
@@ -938,7 +970,7 @@ const nav=$("bottomNav");
 if(nav){
 const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage"].includes(id);
 nav.classList.toggle("visible",shouldShow);
-const homePages=["managementPage","infrastructurePage","hqPage","arsenalPage"];
+const homePages=["managementPage","infrastructurePage","hqPage","arsenalPage","warRoomPage"];
 nav.querySelectorAll("[data-nav]").forEach(button=>{
 const target=button.dataset.nav;
 const active=target===id||(target==="managementPage"&&homePages.includes(id));
@@ -1091,6 +1123,7 @@ state.myCountry={...state.myCountry,...result.country};
 }
 
 renderManagement();
+renderWarRoom();
 renderUnits(state.currentUnitCategory);
 renderArsenal(state.currentAmmoCategory);
 renderQueue();
@@ -1157,6 +1190,15 @@ setText("infoTelegramId",state.player?.id?String(state.player.id):"—");
 setText("infoTelegramUsername",state.player?.username?"@"+state.player.username:"ندارد");
 setText("infoCountryName",d.name||state.myCountry?.name||"—");
 }
+
+function renderWarRoom(){
+const d=getCountryData();
+setText("warRoomWorld",d.world_name||state.activeWorld?.name||"—");
+setText("warRoomCountry",d.name||state.myCountry?.name||"—");
+setText("warRoomBalance",money(d.balance||0));
+setText("warRoomPower",fa(d.army_power||0));
+}
+
 
 async function loadSelectedWorldInfo(){
 const worldId=state.myCountry?.world_id;
@@ -1943,19 +1985,8 @@ const box=$("arsenalList");
 if(!box)return;
 
 if(category==="nuclear"){
-const unlocked=Boolean(state.infraData?.country?.nuclear_infrastructure||state.snapshot?.country?.nuclear_infrastructure);
-if(!unlocked){box.innerHTML=`<div class="locked"><strong>زرادخانه هسته‌ای قفل است</strong>برای فعال‌سازی، نیروگاه هسته‌ای و مرکز پژوهش هسته‌ای را بساز.</div>`;return;}
-const nuclearItems=[
-{key:"fat_man",name:"بمب فتمن",iron:4000,uranium:3000,price:20000000,power:3000,time:43200},
-{key:"little_boy",name:"بمب لیتل بوی",iron:2500,uranium:5000,price:10000000,power:2000,time:43200}
-];
-const stock=state.snapshot?.ammunition||[];
-box.innerHTML=nuclearItems.map(a=>{
-const current=stock.find(x=>x.ammo_key===a.key)?.quantity||0;
-return `<article class="ammo-card"><div class="ammo-name">☢️ ${escapeHTML(a.name)}</div><div class="ammo-info">موجودی: <b>${fa(current)}</b><br>آهن موردنیاز: <b>${fa(a.iron)}</b><br>اورانیوم موردنیاز: <b>${fa(a.uranium)}</b><br>هزینه: <b>${money(a.price)}</b><br>قدرت بازی: <b>${fa(a.power)}</b><br>زمان تولید: <b>${formatDuration(a.time)}</b></div><button class="ammo-order" data-ammo-order="${a.key}">ثبت سفارش تولید</button></article>`;
-}).join("");
-box.querySelectorAll("[data-ammo-order]").forEach(btn=>btn.addEventListener("click",()=>{const a=nuclearItems.find(x=>x.key===btn.dataset.ammoOrder);if(a)openOrder({...a,batch:1,oil:0,people:0,kind:"ammo"});}));
-renderQueue();return;
+box.innerHTML=`<div class="locked"><strong>بخش فناوری هسته‌ای</strong>این بخش در نسخه فعلی فقط می‌تواند با منابع و امتیازهای کاملاً انتزاعیِ بازی طراحی شود؛ دستور ساخت، فرایند غنی‌سازی یا مقادیر مواد واقعی در آن قرار نمی‌گیرد.</div>`;
+return;
 }
 
 const stock=state.snapshot?.ammunition||[];
@@ -2209,6 +2240,28 @@ $("openArsenal").addEventListener("click",()=>{
 showPage("arsenalPage");
 renderArsenal(state.currentAmmoCategory);
 });
+$("openWarRoom").addEventListener("click",()=>{
+showPage("warRoomPage");
+renderWarRoom();
+});
+$("backWarRoom").addEventListener("click",()=>{
+showPage("managementPage");
+renderManagement();
+});
+$("warRoomToHQ").addEventListener("click",()=>{
+showPage("hqPage");
+renderUnits(state.currentUnitCategory);
+});
+$("warRoomToArsenal").addEventListener("click",()=>{
+showPage("arsenalPage");
+renderArsenal(state.currentAmmoCategory);
+});
+$("warRoomToInfra").addEventListener("click",async()=>{
+showPage("infrastructurePage");
+try{await refreshInfrastructureState();}
+catch(e){alert("دریافت اطلاعات زیرساخت ناموفق بود:\\n"+errorMessage(e));}
+});
+
 
 $("backHQ").addEventListener("click",()=>{
 showPage("managementPage");
@@ -2395,7 +2448,7 @@ if(
 !state.infraBusy&&
 !state.claiming&&
 !state.purchasing&&
-["managementPage","hqPage","arsenalPage","infrastructurePage"].includes(state.currentView)
+["managementPage","hqPage","arsenalPage","infrastructurePage","warRoomPage"].includes(state.currentView)
 ){
 try{
 await refreshCountryState();
