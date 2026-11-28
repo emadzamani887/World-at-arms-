@@ -1044,8 +1044,7 @@ const rows=await dbGet(
 );
 return rows.length?rows[0]:null;
 }
-
-async function openManagement(country){
+  async function openManagement(country){
 state.myCountry=country;
 state.snapshot=null;
 state.infraData=null;
@@ -1385,7 +1384,8 @@ $("sendPurchase").disabled=false;
 $("sendPurchase").textContent="ارسال درخواست";
 }
 }
-  /* ساختمان‌ها */
+
+/* ساختمان‌ها */
 const buildingCatalog={
 military:[
 {key:"barracks",name:"پادگان",price:1500000,power:6,time:1200,desc:"زیرساخت آموزشی نیروهای زمینی"},
@@ -1599,6 +1599,9 @@ renderConstructionQueue();
 renderBuildings(state.currentInfraCategory);
 renderManagement();
 
+/* بعد از دریافت اطلاعات ساختمان‌ها، قفل زرادخانه هم دوباره بررسی می‌شود. */
+renderArsenal(state.currentAmmoCategory);
+
 }catch(e){
 throw e;
 }finally{
@@ -1667,6 +1670,7 @@ refreshInfrastructureResources();
 renderConstructionQueue();
 renderBuildings(state.currentInfraCategory);
 renderManagement();
+renderArsenal(state.currentAmmoCategory);
 
 const spent=Number(result.diamonds_spent??cost);
 alert(`ساختمان با موفقیت تکمیل شد.
@@ -1758,6 +1762,7 @@ refreshInfrastructureResources();
 renderConstructionQueue();
 renderBuildings(state.currentInfraCategory);
 renderManagement();
+renderArsenal(state.currentAmmoCategory);
 
 showPage("managementPage");
 renderConstructionQueue();
@@ -1884,14 +1889,14 @@ setText("categoryInfo",`بخش ${unitCategoryNames[category]} فعال است.`)
 const ammunition={
 air:[
 {key:"air_shell",name:"گلوله توپ جنگنده",batch:10000,iron:200,oil:100,price:5000,time:300},
-{key:"air_bomb",name:"مهمات هوایی",batch:100,iron:500,oil:200,price:6000,time:300}
+{key:"air_bomb",name:"بمب",batch:100,iron:500,oil:200,price:6000,time:300}
 ],
 ground:[
-{key:"ground_shell",name:"مهمات زمینی",batch:1000,iron:400,oil:150,price:5500,time:300},
-{key:"small_arms",name:"تجهیزات سبک",batch:10000,iron:200,oil:100,price:2000,time:300}
+{key:"ground_shell",name:"گلوله توپ",batch:1000,iron:400,oil:150,price:5500,time:300},
+{key:"small_arms",name:"فشنگ",batch:10000,iron:200,oil:100,price:2000,time:300}
 ],
 navy:[
-{key:"torpedo",name:"تجهیزات دریایی",batch:100,iron:100,oil:50,price:3000,time:300}
+{key:"torpedo",name:"اژدر",batch:100,iron:100,oil:50,price:3000,time:300}
 ],
 nuclear:[]
 };
@@ -1907,13 +1912,16 @@ const box=$("arsenalList");
 if(!box)return;
 
 if(category==="nuclear"){
-const unlocked=Boolean(
+/* ساخت مرکز پژوهش هسته‌ای، یا مجوز ثبت‌شده در سرور، این بخش را باز می‌کند. */
+const unlocked=
+hasBuilding("enrichment_center")||
+Boolean(
 state.infraData?.country?.nuclear_permission_unlocked||
 state.snapshot?.country?.nuclear_permission_unlocked
 );
 
 box.innerHTML=unlocked
-?`<div class="locked"><strong>دسترسی پژوهشی هسته‌ای فعال است</strong>این بخش در نسخه فعلی صرفاً وضعیت مجوز پژوهشی بازی را نمایش می‌دهد.</div>`
+?`<div class="locked"><strong>دسترسی پژوهشی هسته‌ای فعال است</strong>مرکز پژوهش هسته‌ای ساخته شده و این بخش در زرادخانه باز است.</div>`
 :`<div class="locked"><strong>دسترسی پژوهشی فعال نیست</strong>برای بازشدن این بخش، مرکز پژوهش هسته‌ای را از قسمت زیرساخت بساز.</div>`;
 return;
 }
