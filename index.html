@@ -721,6 +721,123 @@ button:active{transform:scale(.985)}
 .season{justify-content:flex-start}.season span{flex:1 1 44%}
 }
 
+
+/* ===== لیست ساخت؛ کارت‌های پویا با نوار پیشرفت ===== */
+.construction-list{
+ display:grid;
+ gap:12px;
+ padding:12px;
+ border:1px solid #62548b;
+ border-radius:18px;
+ background:
+  linear-gradient(135deg,#ffffff12,#ffffff04),
+  radial-gradient(ellipse at 10% 0%,#8060a533,transparent 55%),
+  #111426aa;
+ box-shadow:inset 0 1px #ffffff18,0 8px 22px #0004;
+}
+.construction-item{
+ position:relative;
+ overflow:hidden;
+ padding:13px;
+ border:1px solid #77649a99;
+ border-radius:15px;
+ background:
+  linear-gradient(115deg,#17182bdc,#29233fdc 58%,#302347d9);
+ box-shadow:inset 0 1px #ffffff14,0 5px 13px #0003;
+}
+.construction-item-top{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;
+ gap:9px;
+ margin-bottom:11px;
+}
+.construction-item-name{
+ min-width:0;
+ color:#f8e9ff;
+ font-size:14px;
+ font-weight:900;
+ overflow-wrap:anywhere;
+}
+.construction-item-count{
+ color:#d7c6f4;
+ font-size:11px;
+ font-weight:800;
+ white-space:nowrap;
+}
+.construction-item-actions{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ flex-wrap:wrap;
+}
+.construction-action{
+ min-height:34px;
+ padding:6px 10px;
+ border-radius:11px;
+ font-size:11px;
+ font-weight:800;
+ white-space:nowrap;
+}
+.construction-cancel{
+ color:#ffc0c5;
+ border:1px solid #b75d75;
+ background:linear-gradient(120deg,#74364f,#482b49);
+}
+.construction-instant{
+ color:#f4eaff;
+ border:1px solid #9a7bc0;
+ background:linear-gradient(120deg,#594078,#7951a7);
+}
+.construction-diamond{
+ color:#d9c8ff;
+ font-size:11px;
+ font-weight:900;
+ white-space:nowrap;
+}
+.construction-progress{
+ position:relative;
+ height:28px;
+ margin-top:10px;
+ overflow:hidden;
+ border:1px solid #6f6483;
+ border-radius:30px;
+ background:#393744;
+ box-shadow:inset 0 2px 5px #0008;
+}
+.construction-progress-fill{
+ position:absolute;
+ inset:0 auto 0 0;
+ width:0%;
+ border-radius:30px;
+ background:linear-gradient(90deg,#d9b4ff,#a77ae0 55%,#8650c5);
+ box-shadow:0 0 14px #b58ae766;
+ transition:width .5s linear;
+}
+.construction-progress-label{
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#fff;
+ font-size:11px;
+ font-weight:900;
+ text-shadow:0 1px 3px #24152f;
+}
+.construction-item-status{
+ margin-top:7px;
+ color:#c8bfdc;
+ font-size:10px;
+}
+@media(max-width:420px){
+ .construction-list{padding:9px}
+ .construction-item{padding:11px}
+ .construction-item-top{grid-template-columns:1fr;gap:6px}
+ .construction-item-actions{gap:6px}
+ .construction-action{padding:6px 8px;font-size:10px}
+}
+
 </style>
 </head>
 
@@ -799,8 +916,8 @@ button:active{transform:scale(.985)}
 </div>
 
 <div class="panel">
-<div class="section-title"><h3>صف ساخت زیرساخت</h3><small>CONSTRUCTION</small></div>
-<div id="constructionQueue" class="empty-queue">در حال دریافت سفارش‌های ساخت...</div>
+<div class="section-title"><h3>🏗️ لیست ساخت</h3><small id="constructionCount">۰ پروژه</small></div>
+<div id="constructionQueue" class="construction-list"><div class="empty-queue">در حال دریافت سفارش‌های ساخت...</div></div>
 </div>
 
 <div class="hq-card" id="openInfrastructure">
@@ -1557,93 +1674,94 @@ $("infraElectricity").textContent=fa(c.electricity);
 $("infraBalance").textContent=money(c.balance);
 }
 
-/* صف ساخت زیرساخت + تکمیل فوری */
+/* لیست ساخت پویا + نوار پیشرفت + تکمیل فوری */
 function renderConstructionQueue(){
-const orders=Array.isArray(state.infraData?.construction_orders)
-?state.infraData.construction_orders
-:Array.isArray(state.infraData?.orders)
-?state.infraData.orders
-:[];
+ const orders=Array.isArray(state.infraData?.construction_orders)
+  ?state.infraData.construction_orders
+  :Array.isArray(state.infraData?.orders)
+   ?state.infraData.orders
+   :[];
 
-const box=$("constructionQueue");
+ const box=$("constructionQueue");
+ const active=orders.filter(o=>
+  !["completed","cancelled","canceled","failed"].includes(String(o.status||"").toLowerCase())
+ );
 
-const active=orders.filter(o=>
-!["completed","cancelled","canceled"].includes(String(o.status||"").toLowerCase())
-);
+ $("constructionCount").textContent=fa(active.length)+" پروژه";
 
-if(!active.length){
-box.className="empty-queue";
-box.textContent="هنوز پروژه‌ای در حال ساخت نیست.";
-return;
-}
+ if(!active.length){
+  box.className="construction-list";
+  box.innerHTML='<div class="empty-queue">هنوز پروژه‌ای در لیست ساخت وجود ندارد.</div>';
+  return;
+ }
 
-box.className="";
+ box.className="construction-list";
 
-box.innerHTML=active.map(o=>{
-const end=new Date(o.completes_at).getTime();
+ box.innerHTML=active.map(o=>{
+  const end=new Date(o.completes_at).getTime();
+  const remaining=Number.isFinite(end)
+   ?Math.max(0,Math.ceil((end-Date.now())/1000))
+   :Math.max(0,Number(o.remaining_seconds??o.time_remaining??o.remaining??0));
 
-const remaining=Number.isFinite(end)
-?Math.max(0,Math.ceil((end-Date.now())/1000))
-:Math.max(0,Number(o.remaining_seconds??o.time_remaining??o.remaining??0));
+  const normalizedStatus=String(o.status||"").toLowerCase();
+  const orderId=o.id??o.order_id??o.construction_order_id??null;
+  const name=o.building_name||o.item_name||o.name||"پروژه زیرساختی";
+  const catalogItem=Object.values(buildingCatalog).flat().find(b=>b.name===name||b.key===o.building_key||b.key===o.item_key);
+  const totalRaw=Number(
+   o.duration_seconds??o.build_time_seconds??o.total_seconds??
+   o.required_seconds??o.time_seconds??catalogItem?.time??0
+  );
+  const total=totalRaw>0?totalRaw:Math.max(remaining,1);
+  const progress=Math.max(0,Math.min(100,Math.round((1-remaining/total)*100)));
+  const diamondCost=remaining>0?Math.max(1,Math.ceil(remaining/900)):0;
+  const canInstant=remaining>0&&Boolean(orderId);
+  const count=Number(o.quantity??o.count??o.amount??1);
+  const hours=Math.floor(remaining/3600);
+  const minutes=Math.floor((remaining%3600)/60);
+  const seconds=remaining%60;
+  const timerLabel=hours>0
+   ?`${fa(hours)}:${fa(minutes).padStart(2,"۰")}:${fa(seconds).padStart(2,"۰")}`
+   :`${fa(minutes)}:${fa(seconds).padStart(2,"۰")}`;
+  const status=normalizedStatus==="queued"||normalizedStatus==="pending"
+   ?"در صف ساخت"
+   :remaining===0
+    ?"آماده تکمیل"
+    :"در حال ساخت";
 
-const normalizedStatus=String(o.status||"").toLowerCase();
-const isTerminal=["completed","cancelled","canceled","failed"].includes(normalizedStatus);
-const orderId=o.id??o.order_id??o.construction_order_id??null;
+  return `
+   <article class="construction-item">
+    <div class="construction-item-top">
+     <div class="construction-item-name">${escapeHTML(name)}</div>
+     <div class="construction-item-count">${fa(count)} / ${fa(o.capacity??o.max_quantity??count)}</div>
+    </div>
 
-const status=normalizedStatus==="queued"||normalizedStatus==="pending"
-?"در صف ساخت"
-:isTerminal
-?"پایان‌یافته"
-:remaining===0
-?"آماده تکمیل"
-:"در حال ساخت";
+    <div class="construction-item-actions">
+     <span class="construction-item-status">${status}</span>
+     ${canInstant?`
+      <span class="construction-diamond">💎 ${fa(diamondCost)}</span>
+      <button class="construction-action construction-instant"
+       data-instant-construction="${escapeHTML(orderId)}"
+       data-cost="${diamondCost}">⚡ تکمیل فوری</button>
+     `:""}
+    </div>
 
-const diamondCost=remaining>0
-?Math.max(1,Math.ceil(remaining/900))
-:0;
+    <div class="construction-progress" role="progressbar" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100">
+     <div class="construction-progress-fill" style="width:${progress}%"></div>
+     <div class="construction-progress-label">${timerLabel}</div>
+    </div>
+   </article>
+  `;
+ }).join("");
 
-/* هر سفارش دارای شناسه و زمان باقی‌مانده، تا وقتی پایان نیافته، قابل تکمیل فوری است. */
-const canInstant=!isTerminal&&remaining>0&&Boolean(orderId);
-
-return `
-<article class="queue-card">
-<strong>${escapeHTML(o.building_name||o.item_name||o.name||"پروژه زیرساختی")}</strong><br>
-
-وضعیت:
-<strong>${status}</strong><br>
-
-هزینه:
-${money(o.price)}<br>
-
-زمان باقی‌مانده:
-<strong>${formatDuration(remaining)}</strong>
-
-${canInstant?`
-<div class="queue-actions" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-<span style="color:var(--gold2)">💎 هزینه: ${fa(diamondCost)} الماس</span>
-
-<button
-class="btn btn-gold btn-small"
-data-instant-construction="${escapeHTML(orderId)}"
-data-cost="${diamondCost}">
-⚡ تکمیل فوری
-</button>
-</div>
-`:""}
-
-</article>
-`;
-}).join("");
-
-box.querySelectorAll("[data-instant-construction]").forEach(button=>{
-button.addEventListener("click",()=>{
-instantCompleteConstruction(
-button.dataset.instantConstruction,
-Number(button.dataset.cost),
-button
-);
-});
-});
+ box.querySelectorAll("[data-instant-construction]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   instantCompleteConstruction(
+    button.dataset.instantConstruction,
+    Number(button.dataset.cost),
+    button
+   );
+  });
+ });
 }
 
 async function refreshInfrastructureState(){
