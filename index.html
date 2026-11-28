@@ -728,6 +728,16 @@ body{padding:9px 9px 100px}
 <div class="power-oval-item"><strong id="armyPower">۰</strong><span>قدرت نظامی</span></div>
 <div class="power-oval-item"><strong id="managementElectricity">۰</strong><span>برق موجود</span></div>
 </div>
+
+<div class="panel">
+<div class="section-title"><h3>منابع لحظه‌ای کشور</h3><small>LIVE RESOURCES</small></div>
+<div class="resource-grid">
+<div class="resource-card"><span>☢️ اورانیوم</span><strong id="liveUranium">۰</strong><small>موجودی فعلی</small></div>
+<div class="resource-card"><span>⛓️ آهن</span><strong id="liveIron">۰</strong><small>موجودی فعلی</small></div>
+<div class="resource-card"><span>🛢️ نفت</span><strong id="liveOil">۰</strong><small>موجودی فعلی</small></div>
+<div class="resource-card"><span>🌾 غذا</span><strong id="liveFood">۰</strong><small>موجودی فعلی</small></div>
+</div>
+</div>
 <div class="hidden" aria-hidden="true">
 <span id="gameYear">۱۹۳۹</span><span id="seasonLabel">بهار</span><span id="seasonTimer">--:--:--</span>
 </div>
@@ -1169,6 +1179,10 @@ setText("dailyIncome",money(d.daily_income));
 setText("diamonds",fa(getDiamondBalance()));
 setText("manpower",fa(d.manpower));
 setText("armyPower",fa(d.army_power));
+setText("liveUranium",fa(d.uranium??state.infraData?.country?.uranium??0));
+setText("liveIron",fa(d.iron??state.infraData?.country?.iron??0));
+setText("liveOil",fa(d.oil??state.infraData?.country?.oil??0));
+setText("liveFood",fa(d.food??state.infraData?.country?.food??0));
 
 const electricity=d.electricity??state.infraData?.country?.electricity??0;
 setText("managementElectricity",fa(electricity));
