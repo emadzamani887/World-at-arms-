@@ -722,15 +722,6 @@ body{padding:9px 9px 100px}
 <div class="power-oval-item"><strong id="managementElectricity">۰</strong><span>برق موجود</span></div>
 </div>
 
-<div class="panel">
-<div class="section-title"><h3>منابع لحظه‌ای کشور</h3><small>LIVE RESOURCES</small></div>
-<div class="resource-grid">
-<div class="resource-card"><span>☢️ اورانیوم</span><strong id="liveUranium">۰</strong><small>موجودی فعلی</small></div>
-<div class="resource-card"><span>⛓️ آهن</span><strong id="liveIron">۰</strong><small>موجودی فعلی</small></div>
-<div class="resource-card"><span>🛢️ نفت</span><strong id="liveOil">۰</strong><small>موجودی فعلی</small></div>
-<div class="resource-card"><span>🌾 غذا</span><strong id="liveFood">۰</strong><small>موجودی فعلی</small></div>
-</div>
-</div>
 <div class="hidden" aria-hidden="true">
 <span id="gameYear">۱۹۳۹</span><span id="seasonLabel">بهار</span><span id="seasonTimer">--:--:--</span>
 </div>
@@ -759,7 +750,8 @@ body{padding:9px 9px 100px}
 </div>
 <div class="hq-card" id="openWarRoom">
 <div class="hq-icon">🗺️</div><h3>اتاق جنگ</h3>
-<p>نمای کلی وضعیت کشور و مرکز برنامه‌ریزی راهبردی</p>
+<p>نمای کلی
+     وضعیت کشور و مرکز برنامه‌ریزی راهبردی</p>
 </div>
 </div>
 
@@ -823,7 +815,9 @@ body{padding:9px 9px 100px}
 <button class="tab" data-infra-category="electricity">برق</button>
 <button class="tab" data-infra-category="food">غذا</button>
 <button class="tab" data-infra-category="resources">منابع</button>
+<button class="tab" data-infra-category="economy">اقتصاد</button>
 </div>
+<div class="notice" id="infraEconomyIncome" style="display:none">درآمد روزانه اقتصاد: ۰</div>
 <div id="buildingList" class="building-grid"></div>
 </div>
 </section>
@@ -1437,7 +1431,7 @@ $("sendPurchase").disabled=false;
 $("sendPurchase").textContent="ارسال درخواست";
 }
 }
-    /* ساختمان‌ها */
+        /* ساختمان‌ها */
 const buildingCatalog={
 military:[
 {key:"barracks",name:"پادگان",price:1500000,power:6,time:1200,desc:"زیرساخت آموزشی نیروهای زمینی"},
@@ -1462,6 +1456,15 @@ resources:[
 {key:"oil_platform",name:"سکوی نفت",price:500000,power:6,effect:3000,time:900,desc:"تولید روزانه ۳٬۰۰۰ نفت"},
 {key:"uranium_mine",name:"معدن اورانیوم",price:3000000,power:10,effect:700,time:900,desc:"تولید روزانه ۷۰۰ اورانیوم"},
 {key:"iron_mine",name:"معدن آهن",price:750000,power:4,effect:4000,time:900,desc:"تولید روزانه ۴٬۰۰۰ آهن"}
+],
+economy:[
+{category:"economy",key:"information_technology",name:"فناوری و اطلاعات",price:700000,power:2,effect:500000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
+{category:"economy",key:"steel_factory",name:"کارخانه فولاد",price:100000,power:3,effect:800000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
+{category:"economy",key:"pharmaceutical",name:"داروسازی",price:2000000,power:4,effect:1500000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
+{category:"economy",key:"oil_refinery",name:"پالایشگاه نفت",price:2200000,power:4,effect:2000000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
+{category:"economy",key:"automobile_factory",name:"خودروسازی",price:3700000,power:6,effect:3000000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
+{category:"economy",key:"investment_fund",name:"صندوق سرمایه‌گذاری",price:4100000,power:3,effect:4000000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
+{category:"economy",key:"central_bank",name:"بانک مرکزی",price:6000000,power:7,effect:4500000,time:1500,desc:"افزایش درآمد روزانه خزانه"}
 ]
 };
 
@@ -1503,6 +1506,9 @@ setText("infraElectricity",fa(c.electricity));
 const incomeLabels=[`آهن: ${fa(c.daily_iron_income||0)}`,`نفت: ${fa(c.daily_oil_income||0)}`,`اورانیوم: ${fa(c.daily_uranium_income||0)}`];
 const incomeEl=$("infraResourceIncome");
 if(incomeEl)incomeEl.textContent="درآمد روزانه منابع: "+incomeLabels.join(" • ");
+const economyIncome=Number(c.economy_daily_income||0);
+const economyEl=$("infraEconomyIncome");
+if(economyEl)economyEl.textContent="درآمد روزانه ساختمان‌های اقتصادی: +"+money(economyIncome);
 setText("infraBalance",money(c.balance));
 }
 
@@ -1755,6 +1761,12 @@ button.textContent="⚡ تکمیل فوری";
 /* نمایش ساختمان‌ها؛ هر نوع ساختمان فقط یک‌بار ساخته می‌شود و سپس ارتقا می‌گیرد. */
 function renderBuildings(category){
 state.currentInfraCategory=category;
+const economyNotice=$("infraEconomyIncome");
+if(economyNotice){
+const country=state.infraData?.country||getCountryData();
+economyNotice.style.display=category==="economy"?"block":"none";
+economyNotice.textContent="درآمد روزانه ساختمان‌های اقتصادی: +"+money(country.economy_daily_income||0);
+}
 document.querySelectorAll("[data-infra-category]").forEach(t=>{
 t.classList.toggle("active",t.dataset.infraCategory===category);
 });
@@ -1775,7 +1787,7 @@ const nextPrice=b.price*nextMultiplier;
 const nextPower=(Number(b.power)||0)+(nextLevel===2?3:6);
 let details=`هزینه ساخت: <b>${money(b.price)}</b><br>برق موردنیاز سطح ۱: <b>${fa(b.power||0)}</b><br>زمان ساخت: <b>${formatDuration(b.time)}</b>`;
 if(b.effect){
-const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="uranium_mine"?"تولید روزانه اورانیوم":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":"افزایش ظرفیت برق";
+const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="uranium_mine"?"تولید روزانه اورانیوم":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":b.category==="economy"?"افزایش درآمد روزانه خزانه":"افزایش ظرفیت برق";
 details+=`<br>${label} در سطح ۱: <b>${fa(b.effect)}</b>`;
 }
 let button="";
@@ -2452,7 +2464,7 @@ if(!state.refreshing&&!state.claiming&&!state.purchasing)loadCountries();
 }else if(state.currentView==="worldPage"){
 loadWorlds();
 }
-},15000);
+},5000);
 
 init();
 </script>
