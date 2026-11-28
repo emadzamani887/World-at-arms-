@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -178,6 +177,33 @@ tbody tr:hover{background:#ffffff08}
  .grid2{grid-template-columns:1fr}
  .search{max-width:none;flex:1}
 }
+
+/* ===== PASTEL COMMAND THEME ===== */
+:root{--bg:#f4f8ff;--panel:#fff;--panel2:#edf4ff;--line:#dce7f5;--text:#25364d;--muted:#75859b;--blue:#79b8f5;--cyan:#83d9df;--purple:#d9b8e9;--green:#77c9ad;--red:#e99bad;--gold:#e8c47d}
+body{background:#f4f8ff;color:var(--text)}
+body:before{background:radial-gradient(ellipse at 12% 10%,#dceeff 0,transparent 42%),radial-gradient(ellipse at 88% 78%,#fbe3ef 0,transparent 42%),linear-gradient(140deg,#f8fbff,#edf5ff 55%,#fff5fa)}
+.orb{opacity:.18;filter:blur(110px)}.orb.one{background:#9acbfa}.orb.two{background:#f2b8d3}
+.login{background:#ffffffed;border-color:#dbe8f7;box-shadow:0 25px 80px #9bb9d522}
+.logo{background:linear-gradient(135deg,#9acafa,#e8bfdc);box-shadow:0 8px 24px #a9c9e855;color:#fff}
+input,select,textarea{background:#f8fbff;color:#30435c;border-color:#dce7f5}
+input:focus,select:focus,textarea:focus{border-color:#9bc8f1;box-shadow:0 0 0 3px #a8d1f522}
+option{background:#fff;color:#30435c}
+.btn{background:#edf4fc;color:#425875;border-color:#d8e5f3}
+.btn.primary{background:linear-gradient(120deg,#91c5f3,#d9b5dc);color:#fff}
+.btn.good{background:#e2f5ee;color:#39876c;border-color:#c3e9db}
+.btn.danger{background:#fff0f3;color:#b85f75;border-color:#f1d0da}
+.btn.gold{background:#fff6e5;color:#9b7838;border-color:#f0dfb8}
+.side{background:#ffffffed;border-color:#e1eaf5}
+.nav button{color:#71839b}
+.nav button:hover,.nav button.active{background:linear-gradient(90deg,#e7f2ff,#f9eaf2);border-color:#cbdff3;color:#3e5878}
+.stat,.panel{background:linear-gradient(145deg,#fff,#f8fbff);border-color:#e0eaf5;box-shadow:0 12px 32px #9bb8d51c}
+.stat:after{background:#b9d9f51f}
+th{color:#526b88;background:#edf4fc}td,th{border-bottom-color:#e8eef6}tbody tr:hover{background:#f5f9ff}
+.pill{background:#e9f2fc;color:#58789b}.green{background:#e1f5ed;color:#43896f}.red{background:#fff0f3;color:#b45e73}.gold{background:#fff5e3;color:#98783d}
+.notice{border-color:#f0dfb8;background:#fff9ec;color:#92763f}
+.toast{background:#fff;color:#3c536f;border-color:#d9e7f5;box-shadow:0 10px 35px #9bb8d533}
+.modal-bg{background:#637a9580}.modal{background:#fff;border-color:#dce7f5;box-shadow:0 25px 70px #7892ad44}
+*{scrollbar-color:#c5d8eb transparent}
 </style>
 </head>
 <body>
@@ -204,6 +230,7 @@ tbody tr:hover{background:#ffffff08}
    <button class="active" data-page="dashboard"><span>◈</span>داشبورد مرکزی</button>
    <button data-page="worlds"><span>🌐</span>جهان‌ها</button>
    <button data-page="countries"><span>🏳</span>کشورها</button>
+   <button data-page="resources"><span>⚙</span>مدیریت منابع</button>
    <button data-page="players"><span>👤</span>بازیکنان</button>
    <button data-page="purchases"><span>💳</span>درخواست خرید</button>
    <button data-page="economy"><span>◉</span>اقتصاد و تراکنش‌ها</button>
@@ -302,6 +329,7 @@ const titles={
  dashboard:['داشبورد مرکزی','وضعیت کلی جهان‌ها و سامانه'],
  worlds:['مدیریت جهان‌ها','ساخت، ویرایش، ریست و حذف جهان'],
  countries:['مدیریت کشورها','مالکیت، وضعیت و اقتصاد کشورها'],
+ resources:['مدیریت منابع','کنترل اورانیوم، آهن، نفت و غذا در کشورها'],
  players:['مدیریت بازیکنان','بازیکنان ثبت‌شده در جهان‌ها'],
  purchases:['درخواست خرید','بررسی و تصمیم‌گیری درخواست‌ها'],
  economy:['اقتصاد و تراکنش‌ها','کنترل موجودی و سوابق مالی'],
@@ -404,12 +432,28 @@ async function renderPage(page){
    </div></td></tr>`)),
    `<input class="search" id="countrySearch" placeholder="جستجوی کشور...">`);
  }
+
+ if(page==='resources'){
+  const resourceRows=countries.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.uranium)}</td><td>${fa(c.iron)}</td><td>${fa(c.oil)}</td><td>${fa(c.food)}</td></tr>`);
+  html=panel('تغییر موجودی منابع',`<div class="grid2">
+   <div class="field"><label>جهان</label>${worldSelect('resWorld')}</div>
+   <div class="field"><label>کشور</label>${countrySelect('resCountry')}</div>
+   <div class="field"><label>منبع</label><select id="resType"><option value="uranium">اورانیوم</option><option value="iron">آهن</option><option value="oil">نفت</option><option value="food">غذا</option></select></div>
+   <div class="field"><label>نوع عملیات</label><select id="resOperation"><option value="credit">افزایش موجودی</option><option value="debit">کاهش موجودی</option></select></div>
+   <div class="field"><label>مقدار</label><input id="resAmount" type="number" min="1" step="1" placeholder="مقدار صحیح"></div>
+   <div class="field"><label>دلیل تغییر</label><input id="resReason" maxlength="250" placeholder="مثلاً اصلاح موجودی یا پاداش"></div>
+  </div>
+  <div class="notice" id="resCurrentBalance">ابتدا کشور را انتخاب کن تا موجودی فعلی نمایش داده شود.</div>
+  <button class="btn primary" id="resSubmit">ثبت تغییر منابع</button>
+  <p class="muted">تغییرات از طریق تابع امن دیتابیس انجام می‌شود و در گزارش فعالیت مدیران ثبت خواهد شد.</p>`);
+  html+=panel('موجودی منابع کشورها',tableHTML(['کشور','جهان','اورانیوم','آهن','نفت','غذا'],resourceRows),'<input class="search" id="resourceSearch" placeholder="جستجوی کشور یا جهان...">');
+ }
  if(page==='players'){
   const players=countries.filter(c=>c.player_telegram_id);
   html=panel('انتقال مالکیت بازیکن',`<div class="grid2"><div class="field"><label>جهان</label>${worldSelect('transferWorld')}</div><div class="field"><label>شناسه تلگرام بازیکن</label><input id="transferPlayer" placeholder="Telegram ID"></div><div class="field"><label>کشور مقصد آزاد</label>${countrySelect('transferCountry')}</div></div><button class="btn primary" id="transferBtn">انتقال بازیکن</button><p class="muted">کشور مقصد باید آزاد و متعلق به همان جهان باشد.</p>`);
   html+=panel('بازیکنان ثبت‌شده',tableHTML(['شناسه تلگرام','نام کاربری','کشور','جهان','موجودی','انتخاب‌شده در'],
    players.map(c=>`<tr><td>${esc(c.player_telegram_id)}</td><td>${esc(c.player_telegram_username||'—')}</td><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.balance)}</td><td>${date(c.selected_at)}</td></tr>`)));
- }
+   }
  if(page==='purchases'){
   const rows=await table('purchase_requests');
   html=panel('درخواست‌های خرید',tableHTML(['بازیکن','جهان','کشور','مبلغ','وضعیت','رسید','تاریخ','عملیات'],
@@ -634,6 +678,32 @@ async function changeDiamonds(id){
 }
 
 /* =========================
+   RESOURCE MANAGEMENT
+========================= */
+const resourceLabels={uranium:'اورانیوم',iron:'آهن',oil:'نفت',food:'غذا'};
+function updateResourceBalance(){
+ const countryId=$('#resCountry')?.value,type=$('#resType')?.value;
+ const c=countries.find(x=>x.id===countryId),box=$('#resCurrentBalance');
+ if(box)box.textContent=c&&type?'موجودی فعلی '+resourceLabels[type]+': '+fa(c[type]):'ابتدا کشور را انتخاب کن تا موجودی فعلی نمایش داده شود.';
+}
+async function submitResourceAdjustment(){
+ const countryId=$('#resCountry').value,resource=$('#resType').value;
+ const amount=Number($('#resAmount').value),reason=$('#resReason').value.trim();
+ const operation=$('#resOperation').value,country=countries.find(x=>x.id===countryId);
+ if(!countryId||!country)return toast('ابتدا کشور را انتخاب کن.');
+ if(!Number.isSafeInteger(amount)||amount<=0)return toast('مقدار باید عدد صحیح و بزرگ‌تر از صفر باشد.');
+ if(!reason)return toast('دلیل تغییر را وارد کن.');
+ const action=operation==='credit'?'به موجودی اضافه':'از موجودی کم';
+ if(!ask(`${fa(amount)} واحد ${resourceLabels[resource]} ${action} کشور «${country.name}» شود؟`))return;
+ const button=$('#resSubmit');button.disabled=true;button.textContent='در حال ثبت...';
+ try{
+  const {error}=await db.rpc('admin_adjust_resource',{p_country_id:countryId,p_resource:resource,p_amount:amount,p_reason:reason,p_operation:operation});
+  if(error)throw error;
+  toast('موجودی منبع با موفقیت تغییر کرد.');await renderPage('resources');
+ }finally{if(button.isConnected){button.disabled=false;button.textContent='ثبت تغییر منابع'}}
+}
+
+/* =========================
    PLAYER / PURCHASE / ECONOMY
 ========================= */
 async function transferPlayer(){
@@ -733,6 +803,23 @@ function bindPageEvents(page){
   const search=$('#countrySearch');if(search)search.oninput=()=>{
    const q=search.value.toLowerCase();
    document.querySelectorAll('#pageContent tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none');
+  };
+ }
+ if(page==='resources'){
+  const w=$('#resWorld'),c=$('#resCountry');
+  w.onchange=()=>{
+   c.innerHTML=countrySelect('unused',w.value).replace('<select id="unused">','').replace('</select>','');
+   updateResourceBalance();
+  };
+  c.onchange=updateResourceBalance;
+  $('#resType').onchange=updateResourceBalance;
+  on('#resSubmit',submitResourceAdjustment);
+  const search=$('#resourceSearch');
+  if(search)search.oninput=()=>{
+   const q=search.value.toLowerCase();
+   document.querySelectorAll('#pageContent tbody tr').forEach(row=>{
+    row.style.display=row.textContent.toLowerCase().includes(q)?'':'none';
+   });
   };
  }
  if(page==='players')on('#transferBtn',transferPlayer);
