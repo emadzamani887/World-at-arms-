@@ -787,8 +787,11 @@ body{padding:9px 9px 100px}
 <button class="tab active" data-infra-category="military">نظامی</button>
 <button class="tab" data-infra-category="electricity">برق</button>
 <button class="tab" data-infra-category="food">غذا</button>
-<button class="tab" data-infra-category="nuclear">هسته‌ای</button>
+<button class="tab" data-infra-category="nuclear">تأسیسات هسته‌ای</button>
 <button class="tab" data-infra-category="resources">منابع</button>
+</div>
+<div id="nuclearFacilitiesInfo" class="notice hidden">
+  ☢️ برای فعال‌شدن زیرساخت هسته‌ای کشور، هر دو ساختمان «نیروگاه هسته‌ای» و «مرکز پژوهش هسته‌ای» باید ساخته و تکمیل شده باشند. نیروگاه ظرفیت برق ایجاد می‌کند و مرکز پژوهش، تولید و مصرف روزانه اورانیوم دارد.
 </div>
 <div id="buildingList" class="building-grid"></div>
 </div>
@@ -1413,7 +1416,7 @@ food:[
 ],
 nuclear:[
 {key:"nuclear_reactor",name:"نیروگاه هسته‌ای",price:3000000,power:0,effect:100,uranium:3000,time:3600,desc:"افزایش ۱۰۰ واحد برق؛ مصرف روزانه ۳٬۰۰۰ اورانیوم"},
-{key:"enrichment_center",name:"مرکز پژوهش هسته‌ای",price:5000000,power:20,effect:500,uranium:40000,time:3600,desc:"تولید روزانه ۵۰۰ اورانیوم و مصرف روزانه ۴۰٬۰۰۰ اورانیوم"}
+{key:"enrichment_center",name:"مرکز پژوهش هسته‌ای",price:5000000,power:20,effect:500,uranium:39500,time:3600,desc:"تولید روزانه ۵۰۰ اورانیوم و مصرف روزانه ۳۹٬۵۰۰ اورانیوم"}
 ],
 resources:[
 {key:"oil_platform",name:"سکوی نفت",price:500000,power:6,effect:3000,time:900,desc:"تولید روزانه ۳٬۰۰۰ نفت"},
@@ -1712,6 +1715,8 @@ button.textContent="⚡ تکمیل فوری";
 /* نمایش ساختمان‌ها؛ هر نوع ساختمان فقط یک‌بار ساخته می‌شود و سپس ارتقا می‌گیرد. */
 function renderBuildings(category){
 state.currentInfraCategory=category;
+const nuclearInfo=$("nuclearFacilitiesInfo");
+if(nuclearInfo)nuclearInfo.classList.toggle("hidden",category!=="nuclear");
 document.querySelectorAll("[data-infra-category]").forEach(t=>{
 t.classList.toggle("active",t.dataset.infraCategory===category);
 });
