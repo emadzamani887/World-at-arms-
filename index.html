@@ -820,6 +820,97 @@ body{padding:10px 10px 100px}
 .construction-actions .btn,.order-pill-actions .btn{padding:4px 5px}
 }
 
+
+
+/* ===== چیدمان تازه: فصل، تاریخ، وضعیت ملی و منوی آبی ===== */
+.campaign-summary{
+  display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;gap:8px;
+  margin:0 0 13px;padding:12px 13px;border-radius:20px;
+  background:linear-gradient(120deg,#dff3ff,#c8e8fa 55%,#e7f5ff);
+  border:1px solid #a8d7f0;box-shadow:0 7px 20px #06182e55,inset 0 1px #fff;
+}
+.campaign-summary>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.campaign-summary span{font-size:9px;color:#52728c;font-weight:700}
+.campaign-summary strong{font-size:13px;color:#244967;font-weight:900;white-space:nowrap}
+.campaign-summary small{font-size:9px;color:#607d94}
+.campaign-summary small b{color:#315d7e}
+.campaign-date{text-align:center;align-items:center;border-right:1px solid #a6cde3;border-left:1px solid #a6cde3;padding:0 5px}
+.campaign-date strong{font-size:13px;color:#344e70;letter-spacing:.1px}
+.campaign-timer{align-items:flex-end;text-align:left}
+.campaign-timer strong{font-size:12px;color:#315d7e;direction:ltr}
+.power-oval{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:center;
+  margin-top:12px;padding:13px 10px;border-radius:999px;
+  background:linear-gradient(110deg,#dff4ff,#b9e2f8 52%,#d7f0ff);
+  border:1px solid #9ed1ee;box-shadow:0 6px 17px #071a3040,inset 0 1px #fff;
+}
+.power-oval-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
+.power-oval-item strong{font-size:17px;color:#194f76;font-weight:900;overflow-wrap:anywhere}
+.power-oval-item span{font-size:9px;color:#416c89;font-weight:700;white-space:nowrap}
+.world-season-pill{
+  display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:8px;align-items:center;
+  padding:15px 13px;border-radius:999px;
+  background:linear-gradient(110deg,#dff4ff,#b8e3f8 55%,#d8f1ff);
+  border:1px solid #9ed1ee;color:#244967;
+}
+.world-season-pill>div{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:center}
+.world-season-pill small{font-size:9px;color:#547a96}
+.world-season-pill strong{font-size:13px;color:#214f73;overflow-wrap:anywhere}
+.world-player-pill{
+  margin-top:13px;padding:16px 18px;border-radius:24px;
+  background:linear-gradient(125deg,#dff4ff,#c5e8fa 55%,#e5f5ff);
+  border:1px solid #a5d5ef;box-shadow:0 6px 17px #071a3030;color:#244967;
+}
+.world-player-heading{font-size:12px;font-weight:900;color:#315e7c;margin-bottom:10px}
+.world-player-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #a8cfe4}
+.world-player-row:last-child{border-bottom:0}
+.world-player-row span{font-size:10px;color:#55758d;flex:0 0 auto}
+.world-player-row strong{font-size:10px;color:#234f70;text-align:left;overflow-wrap:anywhere;direction:ltr}
+.bottom-nav .nav-item span{
+  width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(145deg,#dff4ff,#a9dcf5);color:#315f80;
+  border:1px solid #9bcce7;box-shadow:0 2px 7px #071a3030;font-size:16px;
+}
+.bottom-nav .nav-item.active span{background:linear-gradient(145deg,#c8edff,#8ac9ee);border-color:#72b9e1;color:#174e75}
+.bottom-nav .nav-item{color:#d8eaff}
+.bottom-nav .nav-item.active{background:#dff4ff20;border-color:#8ec9e9;color:#e3f5ff}
+.unit-grid,.ammo-grid,.building-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+.unit-card,.ammo-card,.building-card{
+  min-width:0;background:linear-gradient(145deg,#dff3ff,#b9e2f7 65%,#d4efff)!important;
+  border:1px solid #91c9e8!important;border-radius:17px!important;
+  box-shadow:0 6px 16px #071a3030,inset 0 1px #fff!important;color:#244967;
+}
+.unit-name,.ammo-name,.building-name{color:#245b80!important}
+.unit-info,.ammo-info,.building-info{
+  background:#eaf7ff!important;border:1px solid #b1d9ed!important;color:#456982!important;
+}
+.unit-info b,.ammo-info b,.building-info b{color:#194f76!important}
+.building-card .building-tag{color:#287b72}
+.unit-card .order-button,.ammo-card .ammo-order,.building-card .btn{
+  background:linear-gradient(110deg,#8ecdf0,#65b5e3)!important;color:#123e5e!important;
+  border:1px solid #a6def8!important;border-radius:11px;font-weight:900;
+}
+@media(max-width:520px){
+  .campaign-summary{padding:10px 8px;gap:4px}
+  .campaign-summary span{font-size:8px}
+  .campaign-summary strong{font-size:11px}
+  .campaign-date strong{font-size:11px}
+  .campaign-timer strong{font-size:10px}
+  .power-oval{padding:11px 6px;gap:2px}
+  .power-oval-item strong{font-size:14px}
+  .power-oval-item span{font-size:8px}
+  .world-season-pill{padding:12px 9px;gap:4px}
+  .world-season-pill strong{font-size:11px}
+  .world-player-pill{padding:13px 12px}
+  .world-player-row{gap:7px}
+  .world-player-row span,.world-player-row strong{font-size:9px}
+  .unit-grid,.ammo-grid,.building-grid{gap:7px}
+  .unit-card,.ammo-card,.building-card{padding:9px!important}
+  .unit-name,.ammo-name,.building-name{font-size:12px}
+  .unit-info,.ammo-info,.building-info{font-size:9px;padding:8px;line-height:1.8}
+  .unit-card .order-button,.ammo-card .ammo-order,.building-card .btn{font-size:10px;padding:8px 5px}
+}
+
 </style>
 </head>
 
@@ -839,6 +930,23 @@ body{padding:10px 10px 100px}
 <div class="panel">
 <div class="section-title"><h2>🌍 انتخاب جهان</h2><small>WORLD SELECTION</small></div>
 <div id="worldList" class="state-box">در حال دریافت جهان‌ها...</div>
+</div>
+</section>
+
+<section id="worldInfoPage" class="page">
+<div class="banner"><h2>🌍 اطلاعات جهان</h2><p>مشخصات جهان و فرمانده</p></div>
+<div class="panel">
+  <div class="world-season-pill">
+    <div><small>جهان انتخاب‌شده</small><strong id="infoWorldName">—</strong></div>
+    <div><small>فصل جاری</small><strong id="infoSeason">—</strong></div>
+    <div><small>سال بازی</small><strong id="infoYear">—</strong></div>
+  </div>
+  <div class="world-player-pill">
+    <div class="world-player-heading">اطلاعات فرمانده</div>
+    <div class="world-player-row"><span>شناسه عددی تلگرام</span><strong id="infoTelegramId">—</strong></div>
+    <div class="world-player-row"><span>شناسه متنی تلگرام</span><strong id="infoTelegramUsername">—</strong></div>
+    <div class="world-player-row"><span>کشور انتخاب‌شده</span><strong id="infoCountryName">—</strong></div>
+  </div>
 </div>
 </section>
 
@@ -939,17 +1047,13 @@ body{padding:10px 10px 100px}
 </div>
 </div>
 
-<div class="three-stats">
-<div class="mini-stat"><strong id="manpower">0</strong><span>نیروی انسانی</span></div>
-<div class="mini-stat"><strong id="armyPower">0</strong><span>قدرت نظامی</span></div>
-<div class="mini-stat"><strong id="season">بهار</strong><span>فصل جاری</span></div>
+<div class="power-oval">
+  <div class="power-oval-item"><strong id="manpower">۰</strong><span>نیروی انسانی</span></div>
+  <div class="power-oval-item"><strong id="armyPower">۰</strong><span>قدرت نظامی</span></div>
+  <div class="power-oval-item"><strong id="managementElectricity">۰</strong><span>برق موجود</span></div>
 </div>
-
-<div class="season">
-<span>سال جاری: <strong id="gameYear">۱۹۳۹</strong></span>
-<span>فصل جاری: <strong id="seasonLabel">بهار</strong></span>
-<span>زمان باقی‌مانده فصل: <strong id="seasonTimer">--:--:--</strong></span>
-<span>مدت فصل: <strong>۱۸ ساعت</strong></span>
+<div class="hidden" aria-hidden="true">
+  <span id="gameYear">۱۹۳۹</span><span id="seasonLabel">بهار</span><span id="seasonTimer">--:--:--</span>
 </div>
 
 <div class="divider"></div>
@@ -1088,7 +1192,7 @@ body{padding:10px 10px 100px}
 
 <nav class="bottom-nav" id="bottomNav" aria-label="منوی اصلی">
 <button class="nav-item" type="button" data-nav="mapPage"><span>🗺️</span><small>نقشه</small></button>
-<button class="nav-item" type="button" data-nav="worldPage"><span>🌍</span><small>جهان</small></button>
+<button class="nav-item" type="button" data-nav="worldInfoPage"><span>🌍</span><small>جهان</small></button>
 <button class="nav-item" type="button" data-nav="shopPage"><span>🛒</span><small>فروشگاه</small></button>
 <button class="nav-item active" type="button" data-nav="managementPage"><span>⌂</span><small>خانه</small></button>
 </nav>
@@ -1318,6 +1422,7 @@ async function openManagement(country){
 state.myCountry=country;
 state.snapshot=null;
 state.infraData=null;
+await loadSelectedWorldInfo();
 
 showPage("managementPage");
 
@@ -1389,16 +1494,44 @@ $("diamonds").textContent=fa(getDiamondBalance());
 
 $("manpower").textContent=fa(d.manpower);
 $("armyPower").textContent=fa(d.army_power);
-$("season").textContent=d.season||"نامشخص";
+const electricity=d.electricity??state.infraData?.country?.electricity??0;
+$("managementElectricity").textContent=fa(electricity);
 $("seasonLabel").textContent=d.season||"بهار";
 const currentYear=Number(d.year??d.game_year??1939);
 $("gameYear").textContent=fa(currentYear);
 $("gameYearHeader").textContent=fa(currentYear);
+$("topSeason").textContent=d.season||"بهار";
+$("topGameYear").textContent=fa(currentYear);
+updateGameDate();
 $("ruler").textContent=d.ruler||state.player?.first_name||"—";
+renderWorldInfo();
 
 $("hqSubtitle").textContent=`فرماندهی نیروهای مسلح • ${d.name||""}`;
 $("arsenalSubtitle").textContent=`ذخایر و سفارش‌های تولید • ${d.name||""}`;
 $("infraSubtitle").textContent=`توسعه زیرساخت‌های ${d.name||""}`;
+}
+
+function renderWorldInfo(){
+const d=getCountryData();
+const worldName=d.world_name||state.activeWorld?.name||"جهان شما";
+const season=d.season||"نامشخص";
+const year=Number(d.year??d.game_year??1939);
+if($("infoWorldName"))$("infoWorldName").textContent=worldName;
+if($("infoSeason"))$("infoSeason").textContent=season;
+if($("infoYear"))$("infoYear").textContent=fa(year);
+if($("infoTelegramId"))$("infoTelegramId").textContent=state.player?.id?String(state.player.id):"—";
+if($("infoTelegramUsername"))$("infoTelegramUsername").textContent=state.player?.username?"@"+state.player.username:"ندارد";
+if($("infoCountryName"))$("infoCountryName").textContent=d.name||state.myCountry?.name||"—";
+}
+
+async function loadSelectedWorldInfo(){
+const worldId=state.myCountry?.world_id;
+if(!worldId)return;
+try{
+const rows=await dbGet(`worlds?select=id,name,description,status,created_at&id=eq.${encodeURIComponent(String(worldId))}&limit=1`);
+if(rows?.length)state.activeWorld=rows[0];
+}catch(e){console.warn("WORLD INFO",e);}
+renderWorldInfo();
 }
 
 /* جهان‌ها */
@@ -2610,6 +2743,11 @@ renderManagement();
 renderConstructionQueue();
 return;
 }
+if(target==="worldInfoPage"){
+showPage("worldInfoPage");
+renderWorldInfo();
+return;
+}
 if(target==="worldPage"){
 showPage("worldPage");
 await loadWorlds();
@@ -2671,10 +2809,15 @@ $("gameYearHeader").textContent=fa(currentYear);
 
 if(country?.season){
 $("seasonLabel").textContent=country.season;
+$("topSeason").textContent=country.season;
 }
+$("topGameYear").textContent=fa(currentYear);
+$("topSeasonTimer").textContent=$("seasonTimer").textContent;
+updateGameDate();
 
 if(!end){
 $("seasonTimer").textContent="--:--:--";
+$("topSeasonTimer").textContent="--:--:--";
 return;
 }
 
@@ -2682,6 +2825,7 @@ const time=new Date(end).getTime();
 
 if(!Number.isFinite(time)){
 $("seasonTimer").textContent="--:--:--";
+$("topSeasonTimer").textContent="--:--:--";
 return;
 }
 
@@ -2693,6 +2837,15 @@ const s=sec%60;
 
 $("seasonTimer").textContent=
 [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+$("topSeasonTimer").textContent=$("seasonTimer").textContent;
+}
+
+function updateGameDate(){
+const now=new Date();
+const formatted=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+year:"numeric",month:"long",day:"numeric"
+}).format(now);
+if($("gameDate"))$("gameDate").textContent=formatted;
 }
 
 /* راه‌اندازی بازی */
@@ -2723,6 +2876,7 @@ setBox("worldList","ورود به بازی ناموفق بود: "+errorMessage(e
 }
 
 /* به‌روزرسانی تایمرها */
+updateGameDate();
 setInterval(()=>{
 updateSeasonTimer();
 renderQueue();
