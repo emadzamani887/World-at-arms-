@@ -897,6 +897,53 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
  #worldPage .world-oval-card .world-enter{padding:7px 10px;font-size:10px}
 }
 
+
+/* فقط کارت‌های کشور در صفحه انتخاب کشور: بیضی آبی پاستیلی و زرد */
+#countryPage .country-card{
+  min-height:88px;
+  padding:13px 20px;
+  border-radius:999px!important;
+  background:linear-gradient(112deg,#c8e8fa 0%,#dcecf0 48%,#f6e8a8 100%)!important;
+  border:1px solid #b8d5d9!important;
+  box-shadow:0 7px 18px rgba(67,119,145,.14),inset 0 1px 0 #ffffffc9!important;
+  color:#31566b!important;
+  align-items:center;
+  gap:8px 12px;
+}
+#countryPage .country-card:hover{
+  border-color:#a8c9bc!important;
+  box-shadow:0 10px 22px rgba(67,119,145,.2),inset 0 1px 0 #ffffffd9!important;
+}
+#countryPage .country-card .flag{
+  background:linear-gradient(145deg,#ffffff,#fff4c9)!important;
+  border:1px solid #b8d5df!important;
+  flex:0 0 38px;
+}
+#countryPage .country-card .country-name{color:#285d79!important}
+#countryPage .country-card .country-status{color:#397b67!important;font-weight:800}
+#countryPage .country-card .country-status.taken{color:#9a665b!important}
+#countryPage .country-card .country-status.premium{color:#8c7435!important}
+#countryPage .country-card .country-owner{color:#597c83!important}
+#countryPage .country-card .btn{
+  border-radius:999px!important;
+  background:linear-gradient(115deg,#9ed4f1,#f0d77b)!important;
+  border:1px solid #a9cbd0!important;
+  color:#244e65!important;
+  box-shadow:0 3px 9px #5c91a022!important;
+}
+#countryPage .country-card .btn:disabled{
+  background:linear-gradient(115deg,#d9e7eb,#e9e1c4)!important;
+  color:#687b7e!important;
+  opacity:.9;
+}
+@media(max-width:520px){
+  #countryPage .country-card{min-height:80px;padding:11px 13px;gap:7px 9px}
+  #countryPage .country-card .flag{flex-basis:32px;width:32px;height:32px;font-size:19px}
+  #countryPage .country-card .btn{font-size:9px;padding:7px 10px}
+  #countryPage .country-card .country-name{font-size:12px}
+  #countryPage .country-card .country-status{font-size:9px}
+}
+
 </style>
 </head>
 
