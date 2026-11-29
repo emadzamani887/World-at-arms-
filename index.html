@@ -1508,7 +1508,7 @@ setText("gameYearHeader",String(currentYear));
 /* این سه شناسه در نسخه قبلی در HTML نبودند؛ حالا امن به‌روزرسانی می‌شوند. */
 setText("topSeason",d.season||"بهار");
 setText("topGameYear",fa(currentYear));
-setText("ruler",d.ruler||state.player?.first_name||"—");
+setText("ruler",state.player?.id?String(state.player.id):(d.ruler||"—"));
 
 updateGameDate();
 renderWorldInfo();
