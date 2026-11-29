@@ -207,12 +207,18 @@ box-shadow:0 8px 22px #8da6c326,inset 0 1px #fff;
 }
 .management-top{display:flex;align-items:center;gap:13px}
 .management-flag{
-width:82px;height:56px;flex:0 0 82px;border-radius:9px;
-background:#e9eef4;border:2px solid #d5b6d2;
+width:64px;height:64px;flex:0 0 64px;border-radius:50%;
+background:#e9eef4;border:3px solid rgba(255,255,255,.9);
 display:flex;align-items:center;justify-content:center;
 font-size:20px;overflow:hidden;
-box-shadow:0 3px 10px #26384b55;
+box-shadow:0 4px 14px #101d2c66;
 }
+.management-flag img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.management-head{position:relative;overflow:hidden;background-color:#283747;background-size:cover;background-position:center;background-repeat:no-repeat}
+.management-head:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,32,.24),rgba(9,20,32,.12) 55%,rgba(9,20,32,.06));pointer-events:none}
+.management-head .management-top{position:relative;z-index:1}
+.management-head .eyebrow,.management-head .management-name,.management-head .management-sub,.management-head .owner-status{color:#fff;text-shadow:0 2px 5px #000b}
+.management-head .management-name{font-size:22px}
 .management-flag img{display:block;width:100%;height:100%;object-fit:cover}
 .management-head{position:relative;overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat}
 .management-head:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,32,.70),rgba(9,20,32,.48) 55%,rgba(9,20,32,.26));pointer-events:none}
@@ -1730,8 +1736,30 @@ return "";
 
 /* تصاویر آرشیوی متناسب با فضای تاریخی سال ۱۹۳۹؛ برای سایر کشورها بافت تاریخی حفظ می‌شود. */
 const HISTORICAL_BACKDROP_FILES={
-"آلمان":"30 January 1939 Reichstag session in colour.png",
-"اتحاد جماهیر شوروی":"Soviets entering Wilno.jpg"
+"آلمان":"Brandenburger Tor-Berlin.jpg",
+"اتحاد جماهیر شوروی":"Kremlin complex in Moscow.jpg",
+"ایران":"Persepolis Iran-1.jpg",
+"آمریکا":"United States Capitol - west front.jpg",
+"بریتانیا":"Big Ben, London.jpg",
+"فرانسه":"Eiffel Tower from Trocadero, Paris, France.jpg",
+"ایتالیا":"Colosseum in Rome, Italy - April 2007.jpg",
+"ژاپن":"Tokyo Tower and Zojoji Temple.jpg",
+"چین":"Forbidden City Beijing Shenwumen Gate.jpg",
+"یونان":"The Parthenon in Athens.jpg",
+"ترکیه":"Hagia Sophia Mars 2013.jpg",
+"اسپانیا":"Plaza de Cibeles Madrid Spain.jpg",
+"هلند":"Amsterdam Rijksmuseum 2012.jpg",
+"بلژیک":"Grand Place Brussels Belgium.jpg",
+"رومانی":"Palace of the Parliament Bucharest Romania.jpg",
+"لهستان":"Warsaw Royal Castle.jpg",
+"اتریش":"Schonbrunn Palace Vienna Austria.jpg",
+"نروژ":"Oslo Royal Palace Norway.jpg",
+"دانمارک":"Amalienborg Copenhagen Denmark.jpg",
+"فنلاند":"Helsinki Cathedral Finland.jpg",
+"بلغارستان":"Alexander Nevsky Cathedral Sofia Bulgaria.jpg",
+"مجارستان":"Hungarian Parliament Building Budapest.jpg",
+"کانادا":"Parliament Hill Ottawa Canada.jpg",
+"ترکیه":"Hagia Sophia Mars 2013.jpg"
 };
 function renderCountryHeritage(country){
 const flag=$("countryFlag");
