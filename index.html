@@ -207,13 +207,18 @@ box-shadow:0 8px 22px #8da6c326,inset 0 1px #fff;
 }
 .management-top{display:flex;align-items:center;gap:13px}
 .management-flag{
-width:58px;height:58px;border-radius:50%;
-background:#ffffffbd;
-border:2px solid #d5b6d2;
+width:82px;height:56px;flex:0 0 82px;border-radius:9px;
+background:#e9eef4;border:2px solid #d5b6d2;
 display:flex;align-items:center;justify-content:center;
-font-size:28px;overflow:hidden;
-box-shadow:0 3px 10px #8da6c326;
+font-size:20px;overflow:hidden;
+box-shadow:0 3px 10px #26384b55;
 }
+.management-flag img{display:block;width:100%;height:100%;object-fit:cover}
+.management-head{position:relative;overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat}
+.management-head:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,32,.70),rgba(9,20,32,.48) 55%,rgba(9,20,32,.26));pointer-events:none}
+.management-head .management-top{position:relative;z-index:1}
+.management-head .eyebrow,.management-head .management-name,.management-head .management-sub,.management-head .owner-status{color:#fff;text-shadow:0 1px 4px #0009}
+.management-head .management-name{font-size:22px}
 .eyebrow{font-size:10px;color:#71829e;letter-spacing:1px}
 .management-name{color:#6e5c83;font-size:22px;font-weight:900;margin:2px 0}
 .management-sub{font-size:11px;color:#687d99}
@@ -1496,7 +1501,7 @@ await loadSelectedWorldInfo();
 
 showPage("managementPage");
 setText("countryName",country.name||"کشور شما");
-setText("countryFlag",country.flag_emoji||"🏳️");
+renderCountryHeritage(country);
 setText("countryWorld","در حال دریافت اطلاعات جهان...");
 setText("constructionQueue","در حال دریافت سفارش‌های ساخت...");
 
@@ -1545,7 +1550,7 @@ const d=getCountryData();
 if(!d||!Object.keys(d).length)return;
 
 setText("countryName",d.name||state.myCountry?.name||"کشور شما");
-setText("countryFlag",d.flag_emoji||state.myCountry?.flag_emoji||"🏳️");
+renderCountryHeritage({...state.myCountry,...d});
 setText("countryWorld",d.world_name||state.activeWorld?.name||"جهان شما");
 setText("politicalSystem",d.political_system||"نامشخص");
 setText("mapWorldName",d.world_name||"WORLD AT ARMS 1936");
@@ -1721,6 +1726,37 @@ const name=String(country?.name||"").trim();
 if(name==="آلمان")return "object-position:center center;";
 if(name==="اتحاد جماهیر شوروی")return "object-position:left center;";
 return "";
+}
+
+/* تصاویر آرشیوی متناسب با فضای تاریخی سال ۱۹۳۹؛ برای سایر کشورها بافت تاریخی حفظ می‌شود. */
+const HISTORICAL_BACKDROP_FILES={
+"آلمان":"30 January 1939 Reichstag session in colour.png",
+"اتحاد جماهیر شوروی":"Soviets entering Wilno.jpg"
+};
+function renderCountryHeritage(country){
+const flag=$("countryFlag");
+const head=document.querySelector(".management-head");
+const name=String(country?.name||"").trim();
+const flagUrl=historicalFlagUrl(country)||fallbackFlagUrl(country);
+const fallback=String(country?.flag_emoji||"").trim();
+const safeFallback=(fallback&&fallback!=="🏳️"&&fallback!=="🏳"&&fallback!=="⚪")?fallback:(name.slice(0,1)||"—");
+if(flag){
+flag.innerHTML=flagUrl
+? `<img src="${escapeHTML(flagUrl)}" alt="پرچم تاریخی ${escapeHTML(name)} در سال ۱۹۳۹" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${escapeHTML(safeFallback)}'">`
+: escapeHTML(safeFallback);
+flag.setAttribute("aria-label","پرچم تاریخی "+name);
+}
+if(head){
+const file=HISTORICAL_BACKDROP_FILES[name];
+if(file){
+const url="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=1400";
+head.style.backgroundImage="linear-gradient(90deg,rgba(9,20,32,.76),rgba(9,20,32,.54) 55%,rgba(9,20,32,.34)),url('"+url+"')";
+head.dataset.historicalImage="true";
+}else{
+head.style.backgroundImage="";
+delete head.dataset.historicalImage;
+}
+}
 }
 
 const isTaken=c=>Boolean(c.player_telegram_id);
