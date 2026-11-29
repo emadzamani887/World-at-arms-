@@ -769,6 +769,58 @@ input:focus,textarea:focus,select:focus,.search:focus,.field:focus{
   .logo{font-size:16px}
 }
 
+
+/* FINAL VISUAL POLISH — high-contrast tactical information panels */
+.unit-info,.ammo-info,.building-info{
+  background:linear-gradient(145deg,#14272d 0%,#1d3437 58%,#292f2a 100%)!important;
+  color:#f1ead8!important;
+  border:1px solid #71806a!important;
+  border-right:3px solid #d5aa55!important;
+  border-radius:10px!important;
+  box-shadow:inset 0 1px #ffffff12,0 5px 13px #0004!important;
+  line-height:2.15!important;
+}
+.unit-info b,.ammo-info b,.building-info b{
+  color:#f2ce78!important;
+  font-weight:900!important;
+}
+.building-tag{
+  color:#a9d59d!important;
+  background:#243c32!important;
+  border:1px solid #5b8060!important;
+  border-radius:20px!important;
+  padding:3px 8px!important;
+}
+.building-state{
+  color:#d0c9b5!important;
+  line-height:1.9!important;
+}
+.building-level{
+  background:linear-gradient(120deg,#4b4934,#665037)!important;
+  border:1px solid #b69a5a!important;
+  color:#ffe19a!important;
+}
+.unit-name,.ammo-name,.building-name{
+  text-shadow:0 1px 9px #e4b85c22;
+}
+.unit-card,.ammo-card,.building-card{
+  position:relative;
+  overflow:hidden;
+}
+.unit-card::before,.ammo-card::before,.building-card::before{
+  content:"";
+  display:block;
+  height:2px;
+  margin:-13px -13px 11px;
+  background:linear-gradient(90deg,transparent,#c99b4d 22%,#76988a 68%,transparent);
+  opacity:.9;
+}
+@media(max-width:520px){
+  .unit-card::before,.ammo-card::before,.building-card::before{
+    margin:-9px -9px 9px;
+  }
+}
+
 </style>
 </head>
 
