@@ -1706,9 +1706,14 @@ const HISTORICAL_FLAG_FILES={
 "یوگسلاوی":"Flag of Yugoslavia (1918–1941).svg",
 "یونان":"Flag of Greece (1822–1978).svg"
 };
+const COUNTRY_FLAG_CODES={"آلمان":"de","آمریکا":"us","اتحاد جماهیر شوروی":"su","اتریش":"at","اسپانیا":"es","ایتالیا":"it","ایران":"ir","بریتانیا":"gb","بلژیک":"be","بلغارستان":"bg","ترکیه":"tr","چکسلواکی":"cz","چین":"cn","دانمارک":"dk","رومانی":"ro","ژاپن":"jp","فرانسه":"fr","فنلاند":"fi","کانادا":"ca","لهستان":"pl","مجارستان":"hu","نروژ":"no","هلند":"nl","یوگسلاوی":"yu","یونان":"gr"};
 function historicalFlagUrl(country){
 const file=HISTORICAL_FLAG_FILES[String(country?.name||"").trim()];
 return file?"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=160":"";
+}
+function fallbackFlagUrl(country){
+const code=COUNTRY_FLAG_CODES[String(country?.name||"").trim()];
+return code?"https://flagcdn.com/w320/"+code+".png":"";
 }
 
 const isTaken=c=>Boolean(c.player_telegram_id);
@@ -1766,7 +1771,7 @@ action=`<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">درخ�
 return `
 <article class="country-card">
 <div class="country-title">
-<span class="flag">${historicalFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c))}" alt="پرچم تاریخی ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:""}<span class="flag-fallback">${escapeHTML(c.flag_emoji||"🏳️")}</span></span>
+<span class="flag">${historicalFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" alt="پرچم تاریخی ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='inline';}">`:""}<span class="flag-fallback" style="display:none">⚑</span></span>
 <span class="country-name">${escapeHTML(c.name)}</span>
 </div>
 <div class="country-status ${cls}">${status}</div>
