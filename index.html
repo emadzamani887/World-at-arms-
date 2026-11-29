@@ -3021,11 +3021,8 @@ console.warn("AUTO REFRESH",e);
 return;
 }
 
-if(state.activeWorld){
-if(!state.refreshing&&!state.claiming&&!state.purchasing)loadCountries();
-}else if(state.currentView==="worldPage"){
-loadWorlds();
-}
+/* صفحه‌های انتخاب جهان و انتخاب کشور به‌صورت خودکار بازخوانی نمی‌شوند.
+   دریافت اطلاعات فقط هنگام ورود، بازگشت یا فشردن دکمه به‌روزرسانی انجام می‌شود. */
 },5000);
 
 init();
