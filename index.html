@@ -1011,7 +1011,7 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 .resolution-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101b25e8,#14232bd9 65%,#14232bbf);z-index:-1}
 .resolution-card strong{font-size:15px;color:#f1d99b}.resolution-card p{white-space:pre-wrap;line-height:1.9;margin:10px 0;color:#f5f1e7;font-size:13px}
 .resolution-byline{display:flex;align-items:center;gap:8px;color:#e3e5dc;font-size:12px;margin-bottom:8px}
-.resolution-byline .flag{font-size:23px}
+.resolution-byline .flag{font-size:23px}.resolution-byline .flag img{width:30px;height:22px;object-fit:cover;border-radius:50%;vertical-align:middle;border:1px solid #ffffff88}.resolution-voter .voter-flag img{width:19px;height:14px;object-fit:cover;border-radius:50%;vertical-align:middle;border:1px solid #ffffff88}
 .resolution-vote-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 10px}
 .resolution-vote-btn{border:1px solid #d5d9d4;border-radius:999px;background:transparent;color:#f5f1e7;padding:8px 4px;font-size:11px;font-weight:800;transition:.18s}
 .resolution-vote-btn.vote-positive.selected{background:#218b50;border-color:#218b50;color:#fff}
@@ -1831,6 +1831,13 @@ const resolutionBackgrounds={
  parchment:"https://content-historia.nationalgeographic.com.es/medio/2025/03/28/conferencia-ginebra-1932_2aaea0ba_250328135002_1200x630.webp",
  council:"https://wedge.ismcdn.jp/mwimgs/3/5/600mw/img_3523ab8aa52c650b2162ca84a802ba83833253.jpg"
 };
+function communicationsFlagMarkup(country,cls){
+ const name=String(country?.name||"کشور").trim();
+ const url=historicalFlagUrl(country);
+ if(url)return '<span class="'+cls+'"><img src="'+escapeHTML(url)+'" alt="پرچم '+escapeHTML(name)+'" style="'+escapeHTML(flagImageStyle(country))+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=this.alt.slice(7,8)"></span>';
+ const fallback=String(country?.flag_emoji||"").trim();
+ return '<span class="'+cls+'">'+escapeHTML(fallback&&fallback!=="🏳️"?fallback:(name.slice(0,1)||"—"))+'</span>';
+}
 function renderCommunications(){
  const data=state.communicationsData||{};
  const resolutionsBox=$("resolutionsList");
@@ -1842,14 +1849,14 @@ function renderCommunications(){
   const voteLabels={positive:"مثبت",abstain:"ممتنع",negative:"منفی"};
   const voterHTML=votes.slice(0,3).map(v=>{
    const voter=v.country||{},kind=v.vote||"";
-   return '<span class="resolution-voter vote-'+kind+'"><span class="voter-flag">'+escapeHTML(voter.flag_emoji||"🏳️")+'</span><strong>'+escapeHTML(voter.name||"کشور ناشناس")+'</strong><small>'+voteLabels[kind]+'</small></span>';
+   return '<span class="resolution-voter vote-'+kind+'"><span class="voter-flag">'+communicationsFlagMarkup(voter,'voter-flag')+'</span><strong>'+escapeHTML(voter.name||"کشور ناشناس")+'</strong><small>'+voteLabels[kind]+'</small></span>';
   }).join("");
   const extraHTML=votes.length>3?'<button class="vote-more" type="button" data-vote-expand="'+escapeHTML(r.id)+'">+'+fa(votes.length-3)+'</button>':"";
   const hiddenHTML=votes.length>3?votes.slice(3).map(v=>{
    const voter=v.country||{},kind=v.vote||"";
    return '<span class="resolution-voter vote-'+kind+'"><span class="voter-flag">'+escapeHTML(voter.flag_emoji||"🏳️")+'</span><strong>'+escapeHTML(voter.name||"کشور ناشناس")+'</strong><small>'+voteLabels[kind]+'</small></span>';
   }).join(""):"";
-  return '<article class="resolution-card" style="background-image:url(\''+bg+'\')"><div class="resolution-byline"><span class="flag">'+escapeHTML(country.flag_emoji||"🏳️")+'</span><strong>'+escapeHTML(country.name||"کشور ناشناس")+'</strong><span>•</span><small>'+escapeHTML(new Date(r.created_at).toLocaleString("fa-IR"))+'</small></div><strong>'+escapeHTML(r.title)+'</strong><p>'+escapeHTML(r.description)+'</p><span class="comm-status">'+status+'</span><div class="resolution-vote-actions"><button type="button" class="resolution-vote-btn vote-positive '+(r.my_vote==="positive"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="positive">رأی مثبت</button><button type="button" class="resolution-vote-btn vote-abstain '+(r.my_vote==="abstain"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="abstain">رأی ممتنع</button><button type="button" class="resolution-vote-btn vote-negative '+(r.my_vote==="negative"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="negative">رأی منفی</button></div><div class="resolution-voters">'+(votes.length?voterHTML+extraHTML:'<span class="vote-empty">هنوز کشوری رأی نداده است.</span>')+'</div><div class="resolution-voters hidden" data-vote-extra="'+escapeHTML(r.id)+'">'+hiddenHTML+'</div></article>';
+  return '<article class="resolution-card" style="background-image:url(\''+bg+'\')"><div class="resolution-byline"><span class="flag">'+communicationsFlagMarkup(country,'flag')+'</span><strong>'+escapeHTML(country.name||"کشور ناشناس")+'</strong><span>•</span><small>'+escapeHTML(new Date(r.created_at).toLocaleString("fa-IR"))+'</small></div><strong>'+escapeHTML(r.title)+'</strong><p>'+escapeHTML(r.description)+'</p><span class="comm-status">'+status+'</span><div class="resolution-vote-actions"><button type="button" class="resolution-vote-btn vote-positive '+(r.my_vote==="positive"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="positive">رأی مثبت</button><button type="button" class="resolution-vote-btn vote-abstain '+(r.my_vote==="abstain"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="abstain">رأی ممتنع</button><button type="button" class="resolution-vote-btn vote-negative '+(r.my_vote==="negative"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="negative">رأی منفی</button></div><div class="resolution-voters">'+(votes.length?voterHTML+extraHTML:'<span class="vote-empty">هنوز کشوری رأی نداده است.</span>')+'</div><div class="resolution-voters hidden" data-vote-extra="'+escapeHTML(r.id)+'">'+hiddenHTML+'</div></article>';
  }).join(""):'<div class="comm-empty">هنوز قطعنامه‌ای در این جهان ثبت نشده است.</div>';
  if(resolutionsBox){
   resolutionsBox.querySelectorAll("[data-resolution-vote]").forEach(b=>b.addEventListener("click",()=>castResolutionVote(b.dataset.resolutionVote,b.dataset.vote,b)));
