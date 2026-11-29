@@ -1171,9 +1171,13 @@ const sdkData=typeof tg?.initData==="string"?tg.initData.trim():"";
 if(sdkData)return sdkData;
 try{
 const hash=String(window.location.hash||"").replace(/^#/,"");
-const params=new URLSearchParams(hash);
-const hashData=params.get("tgWebAppData");
-return typeof hashData==="string"?hashData.trim():"";
+const search=String(window.location.search||"").replace(/^\\?/,"");
+for(const source of [hash,search]){
+const params=new URLSearchParams(source);
+const data=params.get("tgWebAppData");
+if(typeof data==="string"&&data.trim())return data.trim();
+}
+return "";
 }catch(e){
 console.warn("TELEGRAM INIT DATA",e);
 return "";
@@ -1642,8 +1646,12 @@ if(!confirm(`کشور «${c.name}» انتخاب شود؟`))return;
 
 state.claiming=true;
 try{
+const signedInitData=getTelegramInitData();
+if(!signedInitData){
+throw new Error("اطلاعات امضاشده تلگرام دریافت نشده است. بازی را از دکمه ورود ربات باز کن؛ باز کردن لینک مستقیم کافی نیست.");
+}
 const result=await postFunction(CLAIM_URL,{
-initData:getTelegramInitData(),
+initData:signedInitData,
 world_id:state.activeWorld.id,
 country_id:id
 });
