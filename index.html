@@ -2085,12 +2085,20 @@ t.classList.toggle("active",t.dataset.infraCategory===category);
 const list=buildingCatalog[category]||[];
 const box=$("buildingList");
 if(!box)return;
-box.innerHTML=list.map(b=>{
-const row=getBuildingRow(b.key);
-const count=Number(row?.quantity||0);
-const level=getBuildingLevel(b.key);
-const active=hasActiveBuildingOrder(b.key);
-const built=count>0;
+
+/* ساختمان‌های تکمیل‌شده و سفارش‌های در حال ساخت فقط در صف ساخت/وضعیت منابع مدیریت می‌شوند؛
+   این فهرست فقط گزینه‌های واقعاً قابل سفارش را نشان می‌دهد. */
+const available=list.filter(b=>!hasBuilding(b.key)&&!hasActiveBuildingOrder(b.key));
+if(!available.length){
+box.className="empty-queue";
+box.textContent="در این دسته ساختمان جدیدی برای ساخت وجود ندارد.";
+return;
+}
+box.className="building-list";
+box.innerHTML=available.map(b=>{
+const active=false;
+const built=false;
+const level=1;
 const multiplier=level===1?1:level===2?1.5:2;
 const nextLevel=level+1;
 const nextMultiplier=nextLevel===2?1.5:nextLevel===3?2:0;
@@ -2126,7 +2134,6 @@ ${button}
 </article>`;
 }).join("");
 box.querySelectorAll("[data-build]").forEach(btn=>btn.addEventListener("click",()=>buildInfrastructure(btn.dataset.build)));
-box.querySelectorAll("[data-upgrade]").forEach(btn=>btn.addEventListener("click",()=>upgradeInfrastructure(btn.dataset.upgrade)));
 }
 
 async function buildInfrastructure(key){
