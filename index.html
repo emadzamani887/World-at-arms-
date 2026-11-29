@@ -970,6 +970,16 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
   #countryPage .country-card .country-status{font-size:9px}
 }
 
+
+/* اتاق جنگ: فضای کیهانی، محدود به همین صفحه */
+#warRoomPage{border-radius:20px;overflow:hidden;padding:10px;background:#061522 url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1600&q=85') center/cover fixed!important;position:relative;isolation:isolate}
+#warRoomPage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,13,25,.72),rgba(4,21,34,.88));z-index:-1}
+.warroom-space{color:#eaf4ff}.warroom-heading{padding:18px 14px 13px;text-align:center}.warroom-kicker{font-size:9px;letter-spacing:2px;color:#e5c779}.warroom-heading h2{margin:5px 0;color:#ffe29a;font-size:23px;text-shadow:0 0 14px #f4c86b88}.warroom-heading p{margin:0;color:#c5d6e8;font-size:11px}
+#warRoomPage .back-button{background:#102c40d9;color:#e7d59e;border-color:#58758b}
+.warroom-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}.warroom-tab{padding:12px 5px;border-radius:11px;border:1px solid #6c8494;background:#102b40e8;color:#d4e5f2;font-weight:800;font-size:12px}.warroom-tab.active{background:linear-gradient(120deg,#d9b866,#f2dfa5);border-color:#f5d98b;color:#1b2b36;box-shadow:0 0 16px #e4c46b55}
+.warroom-content{background:#071b2bd9;border:1px solid #526d80;border-radius:16px;padding:12px;backdrop-filter:blur(8px)}.warroom-pane{display:none}.warroom-pane.active{display:block}.warroom-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.warroom-stats>div{background:#123149d9;border:1px solid #41647a;border-radius:11px;padding:11px}.warroom-stats small{display:block;color:#a8c0d0;font-size:10px}.warroom-stats strong{display:block;color:#ffe19a;font-size:15px;margin-top:5px;overflow-wrap:anywhere}.warroom-section-title{color:#f5d98b;font-size:15px;font-weight:900;margin:15px 0 8px}.warroom-help{color:#b5c9d8;font-size:11px;line-height:1.9;margin:0 0 10px}.warroom-list{display:grid;gap:8px}.warroom-empty{border:1px dashed #5c7688;border-radius:10px;padding:13px;text-align:center;color:#a9bdca;font-size:11px}.warroom-item{background:#102c40;border:1px solid #456579;border-radius:11px;padding:11px;color:#e8f2f8}.warroom-item strong{color:#ffe09a;font-size:13px}.warroom-item small{display:block;color:#a9c1d1;font-size:10px;margin-top:4px;line-height:1.8}.warroom-item button{margin-top:8px;width:100%;padding:9px;border-radius:9px;border:1px solid #e1c477;background:linear-gradient(110deg,#d8b45d,#f2dfa4);color:#25303a;font-weight:900;font-size:11px}.warroom-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}.warroom-shortcuts button{padding:10px 4px;border-radius:9px;background:#15354b;border:1px solid #52758a;color:#d9e8f0;font-size:10px}.warroom-location{margin-top:13px;padding:11px;background:#0d293c;border:1px solid #456579;border-radius:12px}.warroom-location h3{margin:0;color:#ffdf91;font-size:14px}.warroom-location>p{margin:3px 0 9px;color:#abc1cf;font-size:10px}.warroom-station-row{display:grid;grid-template-columns:1fr 82px;gap:8px;align-items:center;background:#17384d;border-radius:9px;padding:9px;margin-top:7px}.warroom-station-row strong{font-size:11px;color:#f5e1b0}.warroom-station-row small{display:block;color:#b1c7d4;font-size:9px;margin-top:3px}.warroom-station-row input{width:100%;min-width:0;padding:8px;border-radius:8px;border:1px solid #607c8e;background:#081e2d;color:#fff;text-align:center}.warroom-station-row button{grid-column:1/-1;margin:0}.warroom-note{margin-top:12px;padding:10px;border:1px dashed #8a794e;border-radius:10px;color:#e2d4a9;font-size:10px;line-height:1.9}
+#warRoomPage .notice,#warRoomPage .panel,#warRoomPage .hq-card{background:#102c40!important;color:#e6f0f7!important}
+
 </style>
 </head>
 
@@ -1142,29 +1152,36 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
 </section>
 
 <section id="warRoomPage" class="page">
-<div class="banner">
-<h2>🗺️ اتاق جنگ</h2>
-<p>مرکز برنامه‌ریزی و بررسی وضعیت راهبردی کشور</p>
-</div>
+<div class="warroom-space">
+<div class="warroom-heading"><div class="warroom-kicker">WORLD AT ARMS • 1939</div><h2>🌍 اتاق جنگ</h2><p>مرکز فرماندهی و مدیریت وضعیت کشور</p></div>
 <button class="back-button" id="backWarRoom">← بازگشت به خانه</button>
-<div class="panel">
-<div class="section-title"><h3>گزارش وضعیت کشور</h3><small>WAR ROOM</small></div>
-<div class="resource-grid">
-<div class="resource-card"><span>🌍 جهان</span><strong id="warRoomWorld">—</strong></div>
-<div class="resource-card"><span>🏳️ کشور</span><strong id="warRoomCountry">—</strong></div>
-<div class="resource-card"><span>💰 خزانه</span><strong id="warRoomBalance">—</strong></div>
-<div class="resource-card"><span>⚔️ قدرت نظامی بازی</span><strong id="warRoomPower">—</strong></div>
+<div class="warroom-tabs" role="tablist">
+<button class="warroom-tab active" data-war-tab="war">⚔️ جنگ</button>
+<button class="warroom-tab" data-war-tab="declare">📜 اعلان جنگ</button>
+<button class="warroom-tab" data-war-tab="forces">🪖 نیروها</button>
 </div>
-<div class="notice" style="margin-top:12px">
-اتاق جنگ، نمایی یکپارچه از وضعیت کشور است. بخش‌های عملیاتی و گزارش‌های بیشتر در به‌روزرسانی‌های بعدی به آن اضافه می‌شوند.
+<div class="warroom-content">
+<div class="warroom-pane active" id="warPane">
+<div class="warroom-stats">
+<div><small>جهان</small><strong id="warRoomWorld">—</strong></div><div><small>کشور</small><strong id="warRoomCountry">—</strong></div>
+<div><small>خزانه</small><strong id="warRoomBalance">—</strong></div><div><small>قدرت بازی</small><strong id="warRoomPower">—</strong></div>
 </div>
+<div class="warroom-section-title">وضعیت جنگ‌های کشور</div><div id="warDeclarationsList" class="warroom-list"><div class="warroom-empty">در حال دریافت اطلاعات...</div></div>
+<div class="warroom-shortcuts"><button id="warRoomToHQ">⚙️ ستاد کل</button><button id="warRoomToArsenal">⚒️ زرادخانه</button><button id="warRoomToInfra">🏗️ زیرساخت</button></div>
 </div>
-<div class="panel">
-<div class="section-title"><h3>دسترسی سریع</h3><small>COMMAND LINKS</small></div>
-<div class="hq-grid">
-<div class="hq-card" id="warRoomToHQ"><div class="hq-icon">⚙️</div><h3>ستاد کل فرماندهی</h3><p>مشاهده وضعیت نیروها</p></div>
-<div class="hq-card" id="warRoomToArsenal"><div class="hq-icon">⚒️</div><h3>زرادخانه</h3><p>مشاهده ذخایر بازی</p></div>
-<div class="hq-card" id="warRoomToInfra"><div class="hq-icon">🏗️</div><h3>زیرساخت کشور</h3><p>مشاهده ساختمان‌ها</p></div>
+<div class="warroom-pane" id="declarePane">
+<div class="warroom-section-title">کشورهای فعال این جهان</div>
+<p class="warroom-help">فقط کشورهایی نمایش داده می‌شوند که بازیکن فعال دارند.</p>
+<div id="warTargetsList" class="warroom-list"><div class="warroom-empty">در حال دریافت کشورها...</div></div>
+</div>
+<div class="warroom-pane" id="forcesPane">
+<div class="warroom-section-title">اعزام و استقرار نیروها</div>
+<p class="warroom-help">تعداد نیروهای مستقر در هر محل را تعیین کن. مجموع استقرارها نمی‌تواند از موجودی واقعی کشور بیشتر شود.</p>
+<div class="warroom-location"><h3>⚓ بندر</h3><p>واحدهای نیروی دریایی</p><div id="portStations" class="warroom-list"></div></div>
+<div class="warroom-location"><h3>✈️ فرودگاه</h3><p>واحدهای نیروی هوایی</p><div id="airfieldStations" class="warroom-list"></div></div>
+<div class="warroom-location"><h3>🏛️ پایتخت</h3><p>واحدهای زمینی و پشتیبانی</p><div id="capitalStations" class="warroom-list"></div></div>
+<div class="warroom-note">ناو ترابری در این مرحله فقط به‌عنوان واحد دریایی در بندر ثبت می‌شود. قابلیت حمل نیرو و انتقال بین مناطق برای به‌روزرسانی بعدی در نظر گرفته شده است.</div>
+</div>
 </div>
 </div>
 </section>
@@ -1279,6 +1296,8 @@ const CLAIM_URL=`${SUPABASE_URL}/functions/v1/dynamic-action`;
 const PURCHASE_URL=`${SUPABASE_URL}/functions/v1/dynamic-task`;
 const COMMAND_URL=`${SUPABASE_URL}/functions/v1/country-command`;
 const INFRA_URL=`${SUPABASE_URL}/functions/v1/infrastructure-command`;
+const WAR_URL=`${SUPABASE_URL}/functions/v1/war-command`;
+const STATION_URL=`${SUPABASE_URL}/functions/v1/unit-station-command`;
 
 const tg=window.Telegram?.WebApp??null;
 if(tg){tg.ready();tg.expand();}
@@ -1611,6 +1630,75 @@ setText("warRoomWorld",d.world_name||state.activeWorld?.name||"—");
 setText("warRoomCountry",d.name||state.myCountry?.name||"—");
 setText("warRoomBalance",money(d.balance||0));
 setText("warRoomPower",fa(d.army_power||0));
+loadWarDeclarations();
+loadWarTargets();
+}
+function selectWarTab(tab){
+document.querySelectorAll("[data-war-tab]").forEach(b=>b.classList.toggle("active",b.dataset.warTab===tab));
+document.querySelectorAll(".warroom-pane").forEach(p=>p.classList.toggle("active",p.id===(tab==="war"?"warPane":tab==="declare"?"declarePane":"forcesPane")));
+if(tab==="forces")loadUnitStations();
+if(tab==="declare")loadWarTargets();
+}
+async function loadWarTargets(){
+const box=$("warTargetsList");if(!box||!state.myCountry?.world_id)return;
+box.innerHTML='<div class="warroom-empty">در حال دریافت کشورها...</div>';
+try{
+const rows=await dbGet("countries?select=id,name,player_telegram_id&world_id=eq."+encodeURIComponent(state.myCountry.world_id)+"&player_telegram_id=not.is.null&id=neq."+encodeURIComponent(state.myCountry.id)+"&order=name.asc");
+if(!rows?.length){box.innerHTML='<div class="warroom-empty">کشور فعال دیگری در این جهان پیدا نشد.</div>';return;}
+box.innerHTML=rows.map(c=>'<article class="warroom-item"><strong>'+escapeHTML(c.name||"کشور بدون نام")+'</strong><small>بازیکن فعال • همین جهان</small><button data-declare-war="'+escapeHTML(c.id)+'">ثبت اعلان جنگ</button></article>').join("");
+box.querySelectorAll("[data-declare-war]").forEach(b=>b.addEventListener("click",()=>declareWar(b.dataset.declareWar)));
+}catch(e){box.innerHTML='<div class="warroom-empty">دریافت کشورها ناموفق بود: '+escapeHTML(errorMessage(e))+'</div>';}
+}
+async function declareWar(targetId){
+const target=String(targetId||"");if(!target||!state.myCountry?.id)return;
+if(!confirm("اعلان جنگ برای این کشور ثبت شود؟"))return;
+try{
+const result=await postFunction(WAR_URL,{initData:getTelegramInitData(),country_id:state.myCountry.id,target_country_id:target});
+if(result?.success!==true)throw new Error(result?.error||"ثبت اعلان جنگ ناموفق بود.");
+alert("اعلان جنگ ثبت شد.");
+await loadWarDeclarations();selectWarTab("war");
+}catch(e){alert("ثبت اعلان جنگ ناموفق بود:\n"+errorMessage(e));}
+}
+async function loadWarDeclarations(){
+const box=$("warDeclarationsList");if(!box||!state.myCountry?.id||!state.myCountry?.world_id)return;
+try{
+const rows=await dbGet("war_declarations?select=id,status,created_at,target:countries!war_declarations_target_country_id_fkey(name)&world_id=eq."+encodeURIComponent(state.myCountry.world_id)+"&attacker_country_id=eq."+encodeURIComponent(state.myCountry.id)+"&order=created_at.desc");
+if(!rows?.length){box.innerHTML='<div class="warroom-empty">هنوز اعلان جنگی ثبت نشده است.</div>';return;}
+box.innerHTML=rows.map(w=>'<article class="warroom-item"><strong>'+escapeHTML(w.target?.name||"کشور هدف")+'</strong><small>وضعیت: '+(w.status==="active"?"فعال":"پایان‌یافته")+' • '+escapeHTML(new Date(w.created_at).toLocaleString("fa-IR"))+'</small></article>').join("");
+}catch(e){box.innerHTML='<div class="warroom-empty">دریافت وضعیت جنگ‌ها ناموفق بود.</div>';}
+}
+async function stationApi(action,extra={}){
+return postFunction(STATION_URL,{initData:getTelegramInitData(),country_id:state.myCountry?.id,action,...extra});
+}
+async function loadUnitStations(){
+const ids={port:"portStations",airfield:"airfieldStations",capital:"capitalStations"};
+Object.values(ids).forEach(id=>{if($(id))$(id).innerHTML='<div class="warroom-empty">در حال دریافت نیروها...</div>';});
+try{
+const result=await stationApi("state");if(result?.success!==true)throw new Error(result?.error||"دریافت نیروها ناموفق بود.");
+const unitsList=result.units||[],stations=result.stations||[];
+const groups={port:unitsList.filter(u=>u.category==="navy"),airfield:unitsList.filter(u=>u.category==="air"),capital:unitsList.filter(u=>["armor","support"].includes(u.category))};
+for(const [location,id] of Object.entries(ids)){
+const box=$(id),list=groups[location]||[];
+if(!box)continue;
+if(!list.length){box.innerHTML='<div class="warroom-empty">هنوز واحدی از این گروه در موجودی نیست.</div>';continue;}
+box.innerHTML=list.map(u=>{
+const total=Number(u.quantity||0),assigned=Number(stations.find(x=>x.unit_key===u.unit_key&&x.location_type===location)?.quantity||0);
+const other=stations.filter(x=>x.unit_key===u.unit_key&&x.location_type!==location).reduce((n,x)=>n+Number(x.quantity||0),0);
+const free=Math.max(0,total-assigned-other);
+return '<div class="warroom-station-row"><div><strong>'+escapeHTML(u.unit_name||u.unit_key)+'</strong><small>کل: '+fa(total)+' • مستقر اینجا: '+fa(assigned)+' • آزاد: '+fa(free)+'</small></div><input type="number" min="0" max="'+(total-other)+'" value="'+assigned+'" id="station-'+location+'-'+escapeHTML(u.unit_key)+'"><button data-station-save="'+escapeHTML(u.unit_key)+'" data-station-location="'+location+'">ثبت استقرار</button></div>';
+}).join("");
+box.querySelectorAll("[data-station-save]").forEach(b=>b.addEventListener("click",()=>saveUnitStation(b.dataset.stationSave,b.dataset.stationLocation)));
+}
+}catch(e){Object.values(ids).forEach(id=>{if($(id))$(id).innerHTML='<div class="warroom-empty">'+escapeHTML(errorMessage(e))+'</div>';});}
+}
+async function saveUnitStation(unitKey,location){
+const input=$("station-"+location+"-"+unitKey),quantity=Number(input?.value);
+if(!Number.isSafeInteger(quantity)||quantity<0){alert("تعداد معتبر نیست.");return;}
+try{
+const result=await stationApi("set_station",{unit_key:unitKey,location_type:location,quantity});
+if(result?.success!==true)throw new Error(result?.error||"ثبت استقرار ناموفق بود.");
+alert("استقرار نیرو ثبت شد.");await loadUnitStations();
+}catch(e){alert("ثبت استقرار ناموفق بود:\n"+errorMessage(e));}
 }
 
 
@@ -2443,7 +2531,7 @@ armor:[
 navy:[
 {key:"warship",name:"ناو دریایی",iron:1000,oil:500,people:1000,price:50000,time:120,attack:60,defense:40},
 {key:"submarine",name:"زیردریایی",iron:200,oil:250,people:200,price:14000,time:60,attack:50,defense:25},
-{key:"transport",name:"ناو ترابری",iron:100,oil:150,people:110,price:8000,time:60,attack:0,defense:0},
+{key:"transport",name:"ناو ترابری",iron:0,oil:500,people:500,food:500,capacity:100,price:150000,time:60,attack:0,defense:0},
 {key:"carrier",name:"ناو هواپیمابر",iron:5000,oil:3000,people:4500,price:1000000,time:3600,attack:20,defense:15}
 ],
 support:[
@@ -2517,6 +2605,8 @@ return `
 آهن موردنیاز: <b>${fa(u.iron)}</b><br>
 نفت موردنیاز: <b>${fa(u.oil)}</b><br>
 نیروی انسانی: <b>${fa(u.people)}</b><br>
+${u.food?`غذا: <b>${fa(u.food)}</b><br>`:""}
+${u.capacity?`ظرفیت حمل: <b>${fa(u.capacity)}</b><br>`:""}
 هزینه: <b>${money(u.price)}</b><br>
 زمان تولید: <b>${formatDuration(u.time)}</b><br>
 حمله: <b>${fa(u.attack)}</b><br>
@@ -2603,6 +2693,8 @@ $("modalInfo").innerHTML=`
 هزینه هر بسته: ${money(item.price)}<br>
 زمان تولید هر بسته: ${formatDuration(item.time)}<br>
 ${item.uranium?`اورانیوم هر بسته: ${fa(item.uranium)}<br>`:""}
+${item.food?`غذا هر بسته: ${fa(item.food)}<br>`:""}
+${item.capacity?`ظرفیت حمل: ${fa(item.capacity)}<br>`:""}
 ${item.power?`قدرت بازی: ${fa(item.power)}<br>`:""}
 `;
 
@@ -2625,6 +2717,7 @@ $("calculation").innerHTML=`
 نفت موردنیاز: <strong>${fa((i.oil||0)*n)}</strong><br>
 اورانیوم موردنیاز: <strong>${fa((i.uranium||0)*n)}</strong><br>
 نیروی انسانی: <strong>${fa((i.people||0)*n)}</strong><br>
+غذا: <strong>${fa((i.food||0)*n)}</strong><br>
 هزینه نهایی: <strong>${money(i.price*n)}</strong><br>
 زمان کل تولید: <strong>${formatDuration(i.time*n)}</strong>
 `;
@@ -2796,6 +2889,7 @@ $("openWarRoom").addEventListener("click",()=>{
 showPage("warRoomPage");
 renderWarRoom();
 });
+document.querySelectorAll("[data-war-tab]").forEach(b=>b.addEventListener("click",()=>selectWarTab(b.dataset.warTab)));
 $("backWarRoom").addEventListener("click",()=>{
 showPage("managementPage");
 renderManagement();
