@@ -1901,7 +1901,7 @@ async function submitResolution(){
   const result=await communicationsApi("submit_resolution",{title,description,background_key:state.resolutionBackground});
   if(result?.success!==true)throw new Error(result?.error||"ثبت قطعنامه ناموفق بود.");
   $("resolutionTitle").value="";$("resolutionDescription").value="";
-  alert("قطعنامه کشور شما ثبت شد و در انتظار بررسی مدیریت است.");
+  alert("قطعنامه کشور شما با موفقیت ثبت و منتشر شد.");
   await loadCommunications();
  }catch(e){alert("ثبت قطعنامه ناموفق بود:\n"+errorMessage(e));}
  finally{button.disabled=false;button.textContent="ثبت و انتشار قطعنامه";}
