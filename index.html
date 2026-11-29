@@ -2781,7 +2781,7 @@ function buildReadableCountryLabels(features){
     const p=feature.properties||{};
     return {
       lat:center.lat,lng:center.lng,
-      text:p.NAME_2||p.NAME||p.ADMIN||"کشور",
+      text:p.NAME||p.NAME_2||p.ADMIN||"کشور",
       rank:Number(p.LABELRANK??p.labelrank??99)
     };
   }).filter(Boolean).sort((a,b)=>a.rank-b.rank);
@@ -2810,18 +2810,39 @@ async function initWorldGlobe(){
   worldGlobeLoading=true;
   host.innerHTML='<div class="globe-fallback">در حال بارگذاری اطلس…</div>';
   try{
-    let features=null;
-    {
-      // Cache-busting + no-store: مانع نمایش لایهٔ قدیمی پس از انتشار نسخهٔ جدید می‌شود.
-      const response=await fetch("https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Historic_National_Boundaries_NEW/FeatureServer/4/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson&v=1939-20261129",{cache:"no-store"});
-      if(!response.ok)throw new Error("دریافت داده‌های نقشه ناموفق بود.");
+    // دریافت همهٔ شناسه‌ها و سپس بارگیری قطعه‌ای؛ از ناقص ماندن نقشه به‌خاطر سقف رکورد ArcGIS جلوگیری می‌کند.
+    const historicalLayer="https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Historic_National_Boundaries_NEW/FeatureServer/4";
+    const idsUrl=historicalLayer+"/query?where=1%3D1&returnIdsOnly=true&f=json&v=1939-20261129";
+    const idsResponse=await fetch(idsUrl,{cache:"no-store"});
+    if(!idsResponse.ok)throw new Error("فهرست مرزهای تاریخی دریافت نشد.");
+    const idsData=await idsResponse.json();
+    if(idsData.error)throw new Error(idsData.error.message||"خطای دریافت شناسه‌های مرز تاریخی.");
+    const objectIds=Array.isArray(idsData.objectIds)?idsData.objectIds:[];
+    if(!objectIds.length)throw new Error("لایهٔ مرزهای تاریخی ۱۹۳۹ هیچ محدوده‌ای برنگرداند.");
+    const features=[];
+    for(let offset=0;offset<objectIds.length;offset+=150){
+      const params=new URLSearchParams({
+        objectIds:objectIds.slice(offset,offset+150).join(","),
+        outFields:"*",
+        returnGeometry:"true",
+        outSR:"4326",
+        f:"geojson",
+        v:"1939-20261129"
+      });
+      const response=await fetch(historicalLayer+"/query?"+params.toString(),{cache:"no-store"});
+      if(!response.ok)throw new Error("دریافت بخشی از مرزهای تاریخی ناموفق بود.");
       const geo=await response.json();
-      if(!Array.isArray(geo.features)||!geo.features.length)throw new Error("لایهٔ مرزهای تاریخی ۱۹۳۹ خالی است.");
-      features=geo.features;
-      if(!features.some(f=>f.properties&&(f.properties.NAME_2||f.properties.NAME||f.properties.ADMIN))){
-        throw new Error("نام کشورهای لایهٔ تاریخی دریافت نشد.");
-      }
+      if(geo.error)throw new Error(geo.error.message||"خطا در داده‌های مرز تاریخی.");
+      if(Array.isArray(geo.features))features.push(...geo.features);
     }
+    const validFeatures=features.filter(f=>
+      f&&f.geometry&&["Polygon","MultiPolygon"].includes(f.geometry.type)&&
+      f.properties&&(f.properties.NAME||f.properties.NAME_2||f.properties.ADMIN)
+    );
+    if(!validFeatures.length)throw new Error("دادهٔ ۱۹۳۹ دریافت شد اما هندسهٔ قابل‌نمایش ندارد.");
+    if(validFeatures.length<objectIds.length*0.9)console.warn("1939 boundary data incomplete",validFeatures.length,objectIds.length);
+    features.splice(0,features.length,...validFeatures);
+    console.info("WORLD AT ARMS • Historical boundary layer: Year_1939",features.length,"features");
     const capitals=await loadWorldCityData();
     const countryLabels=buildReadableCountryLabels(features);
     host.innerHTML="";
@@ -2845,7 +2866,7 @@ async function initWorldGlobe(){
       .polygonAltitude(d=>selectedCountryMatches(d)?0.012:0.004)
       .polygonLabel(d=>{
         const p=d.properties||{};
-        return '<div style="padding:7px 10px;border:1px solid #65bce8;border-radius:9px;background:#071a2aee;color:#e8f7ff;font-family:Tahoma,sans-serif">'+safeMapText(p.NAME_2||p.NAME||p.ADMIN||"کشور")+'</div>';
+        return '<div style="padding:7px 10px;border:1px solid #65bce8;border-radius:9px;background:#071a2aee;color:#e8f7ff;font-family:Tahoma,sans-serif">'+safeMapText(p.NAME||p.NAME_2||p.ADMIN||"کشور")+'</div>';
       })
       .labelsData(countryLabels)
       .labelLat(d=>d.lat)
@@ -2875,7 +2896,7 @@ async function initWorldGlobe(){
       })
       .onPolygonClick(d=>{
         const p=d?.properties||{};
-        setText("globeSelectedCountry",p.NAME_2||p.NAME||p.ADMIN||"کشور");
+        setText("globeSelectedCountry",p.NAME||p.NAME_2||p.ADMIN||"کشور");
       })
       .onPolygonHover(d=>{
         if(!d)return;
