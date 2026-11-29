@@ -1171,7 +1171,7 @@ const sdkData=typeof tg?.initData==="string"?tg.initData.trim():"";
 if(sdkData)return sdkData;
 try{
 const hash=String(window.location.hash||"").replace(/^#/,"");
-const search=String(window.location.search||"").replace(/^\\?/,"");
+const search=String(window.location.search||"").replace("?","");
 for(const source of [hash,search]){
 const params=new URLSearchParams(source);
 const data=params.get("tgWebAppData");
