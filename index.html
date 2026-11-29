@@ -1556,8 +1556,8 @@ $("seasonLabel").textContent=d.season||"بهار";
 const currentYear=Number(d.year??d.game_year??1939);
 $("gameYear").textContent=fa(currentYear);
 $("gameYearHeader").textContent=fa(currentYear);
-$("topSeason").textContent=d.season||"بهار";
-$("topGameYear").textContent=fa(currentYear);
+if($("topSeason"))$("topSeason").textContent=d.season||"بهار";
+if($("topGameYear"))$("topGameYear").textContent=fa(currentYear);
 updateGameDate();
 $("ruler").textContent=d.ruler||state.player?.first_name||"—";
 renderWorldInfo();
@@ -2864,12 +2864,12 @@ $("seasonLabel").textContent=country.season;
 $("topSeason").textContent=country.season;
 }
 $("topGameYear").textContent=fa(currentYear);
-$("topSeasonTimer").textContent=$("seasonTimer").textContent;
+if($("topSeasonTimer")&&$("seasonTimer"))if($("topSeasonTimer")&&$("seasonTimer"))$("topSeasonTimer").textContent=$("seasonTimer").textContent;
 updateGameDate();
 
 if(!end){
 $("seasonTimer").textContent="--:--:--";
-$("topSeasonTimer").textContent="--:--:--";
+if($("topSeasonTimer"))$("topSeasonTimer").textContent="--:--:--";
 return;
 }
 
