@@ -1261,9 +1261,16 @@ return String(v??"").replace(/[&<>"']/g,c=>({
 }
 
 function errorMessage(e){
-if(e instanceof TypeError)
-return "ارتباط با سرور برقرار نشد. اینترنت یا دسترسی تابع را بررسی کن.";
-return e?.message||"خطای نامشخص رخ داد.";
+const message=String(e?.message||"").trim();
+
+/* فقط خطاهای واقعی شبکه را به‌عنوان مشکل اتصال نمایش بده.
+   TypeErrorهای زمان رندر/نمایش اطلاعات نباید به‌اشتباه خطای اینترنت معرفی شوند. */
+if(e instanceof TypeError&&/failed to fetch|networkerror|load failed|fetch failed/i.test(message)){
+return "اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.";
+}
+
+if(message)return message;
+return "خطای نامشخص رخ داد.";
 }
 
 function setBox(id,msg,error=false){
