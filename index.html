@@ -1334,7 +1334,7 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
   </div>
   <div class="comm-panel active" id="commPaneResolutions">
     <h3>ثبت قطعنامه جدید</h3>
-    <div class="muted" style="font-size:12px;line-height:1.8">قطعنامه با نام و پرچم کشور شما در فهرست عمومی همین جهان منتشر می‌شود و برای بررسی مدیریت ثبت خواهد شد.</div>
+    <div class="muted" style="font-size:12px;line-height:1.8">قطعنامه با نام و پرچم کشور شما فوراً در فهرست عمومی همین جهان منتشر می‌شود و کشورهای دیگر می‌توانند به آن رأی بدهند.</div>
     <input class="comm-field" id="resolutionTitle" placeholder="عنوان قطعنامه">
     <textarea class="comm-field" id="resolutionDescription" rows="7" placeholder="متن کامل و قاطعانه قطعنامه را اینجا بنویسید..."></textarea>
     <strong>تصویر پس‌زمینه قطعنامه را انتخاب کنید:</strong>
@@ -1852,6 +1852,7 @@ function commReadIds(kind){
  try{return new Set(JSON.parse(localStorage.getItem(commReadStorageKey(kind))||"[]"));}catch{return new Set();}
 }
 function markCommunicationsRead(kind){
+ if(kind!=="resolutions"&&kind!=="messages")return;
  const data=state.communicationsData||{};
  const items=kind==="resolutions"?(data.resolutions||[]):(data.warnings||[]);
  const ids=items.map(x=>String(x.id)).filter(Boolean);
@@ -1942,7 +1943,7 @@ async function loadCommunications(){
   state.communicationsData=result;
   renderCommunications();
   updateCommunicationsUnread();
-  markCommunicationsRead(state.commTab||"resolutions");
+  if(state.commTab==="messages"||state.commTab==="resolutions")markCommunicationsRead(state.commTab);
  }catch(e){
   const msg='<div class="comm-empty">'+escapeHTML(errorMessage(e))+'</div>';
   ["resolutionsList","alliancesList","adminMessagesList"].forEach(id=>{if($(id))$(id).innerHTML=msg;});
@@ -3161,7 +3162,7 @@ button.textContent="⚡ فوری";
 }
 
 /* ثبت مستقل رویدادهای ارتباطات در زمان بارگذاری */
-document.querySelectorAll("[data-comm-tab]").forEach(b=>b.addEventListener("click",()=>{selectCommunicationTab(b.dataset.commTab);markCommunicationsRead(b.dataset.commTab==="messages"?"messages":b.dataset.commTab);}));
+document.querySelectorAll("[data-comm-tab]").forEach(b=>b.addEventListener("click",()=>{selectCommunicationTab(b.dataset.commTab);if(b.dataset.commTab==="messages"||b.dataset.commTab==="resolutions")markCommunicationsRead(b.dataset.commTab);}));
 document.querySelectorAll("[data-resolution-bg]").forEach(b=>b.addEventListener("click",()=>{
  state.resolutionBackground=b.dataset.resolutionBg;
  document.querySelectorAll("[data-resolution-bg]").forEach(x=>x.classList.toggle("active",x===b));
