@@ -3170,6 +3170,13 @@ if(target==="mapPage"){
 if(target==="shopPage"){
 showPage("shopPage");
 setText("shopDiamonds",fa(getDiamondBalance()));
+return;
+}
+if(target==="communicationsPage"){
+showPage("communicationsPage");
+selectCommunicationTab(state.commTab||"resolutions");
+await loadCommunications();
+return;
 }
 });
 });
