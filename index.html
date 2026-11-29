@@ -500,7 +500,7 @@ display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:0 0 auto;m
 
 .bottom-nav{
 position:fixed;z-index:900;bottom:0;left:0;right:0;
-display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
 padding:7px 10px calc(7px + env(safe-area-inset-bottom));
 background:linear-gradient(120deg,#e5f3ffed,#fceaf4f5);
 border-top:1px solid #d1dced;box-shadow:0 -7px 20px #8da6c326;backdrop-filter:blur(14px);
@@ -1622,18 +1622,17 @@ showPage("managementPage");
 setText("countryName",country.name||"کشور شما");
 renderCountryHeritage(country);
 setText("countryWorld","در حال دریافت اطلاعات جهان...");
-setText("constructionQueue","در حال دریافت سفارش‌های ساخت...");
+setText("constructionOrders","در حال دریافت پروژه‌های زیرساختی...");
+setText("productionOrders","در حال دریافت سفارش‌های تولید...");
 
 try{
 await refreshCountryState();
 }catch(e){
 console.error(e);
 setText("countryWorld","دریافت اطلاعات ناموفق بود: "+errorMessage(e));
-const queue=$("constructionQueue");
-if(queue){
-queue.className="empty-queue";
-queue.textContent="دریافت صف ساخت ناموفق بود. دوباره به‌روزرسانی کن.";
-}
+const constructionQueue=$("constructionOrders"),productionQueue=$("productionOrders");
+if(constructionQueue){constructionQueue.className="empty-queue";constructionQueue.textContent="دریافت صف ساخت ناموفق بود. دوباره به‌روزرسانی کن."}
+if(productionQueue){productionQueue.className="empty-queue";productionQueue.textContent="دریافت صف تولید ناموفق بود. دوباره به‌روزرسانی کن."}
 }
 }
 
