@@ -1718,7 +1718,9 @@ return file?"https://commons.wikimedia.org/wiki/Special:Redirect/file/"+encodeUR
 }
 function flagImageStyle(country){
 const name=String(country?.name||"").trim();
-return name==="آلمان"||name==="اتحاد جماهیر شوروی"?"object-position:left center;":"";
+if(name==="آلمان")return "object-position:center center;";
+if(name==="اتحاد جماهیر شوروی")return "object-position:left center;";
+return "";
 }
 
 const isTaken=c=>Boolean(c.player_telegram_id);
