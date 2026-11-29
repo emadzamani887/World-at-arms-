@@ -1713,8 +1713,10 @@ const file=HISTORICAL_FLAG_FILES[String(country?.name||"").trim()];
 return file?"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=160":"";
 }
 function fallbackFlagUrl(country){
-const code=COUNTRY_FLAG_CODES[String(country?.name||"").trim()];
-return code?"https://flagcdn.com/w320/"+code+".png":"";
+const name=String(country?.name||"").trim();
+if(name==="اتحاد جماهیر شوروی")return "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Soviet_Union_(1925).svg?width=160";
+const code=COUNTRY_FLAG_CODES[name];
+return code&&code!=="su"?"https://flagcdn.com/w320/"+code+".png":"";
 }
 
 const isTaken=c=>Boolean(c.player_telegram_id);
@@ -1772,7 +1774,7 @@ action=`<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">درخ�
 return `
 <article class="country-card">
 <div class="country-title">
-<span class="flag">${historicalFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" alt="پرچم تاریخی ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.remove();}">`:""}</span></span>
+<span class="flag">${historicalFlagUrl(c)||fallbackFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c)||fallbackFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" alt="پرچم ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.remove();}">`:""}</span></span>
 <span class="country-name">${escapeHTML(c.name)}</span>
 </div>
 <div class="country-status ${cls}">${status}</div>
