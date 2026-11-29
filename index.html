@@ -1013,21 +1013,50 @@ body:before{
 }
 
 
-/* برچسب‌های همیشگی کشورها و شهرها و نشان پایتخت */
+/* نشانگرهای پایتخت؛ چسبیده به سطح و فقط در نیم‌کرهٔ قابل مشاهده */
 .capital-map-sticker{
-  display:flex;flex-direction:column;align-items:center;gap:1px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
   transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
-  filter:drop-shadow(0 2px 5px #000b);font-family:Tahoma,sans-serif;
+  opacity:1;transition:opacity .12s ease;filter:drop-shadow(0 2px 5px #000d);
+  font-family:Vazirmatn,Tahoma,sans-serif;
 }
 .capital-map-sticker .capital-star{
-  width:22px;height:22px;display:grid;place-items:center;border-radius:50%;
-  color:#18202a;background:linear-gradient(145deg,#fff1ad,#e8a93f);
-  border:1px solid #fff0b0;font-size:13px;box-shadow:0 0 0 3px #ffc65b30,0 0 15px #ffcf69aa;
+  width:19px;height:19px;display:grid;place-items:center;border-radius:50%;
+  color:#1b2630;background:linear-gradient(145deg,#fff4c4,#e8a43a);
+  border:1px solid #fff0b0;font-size:12px;box-shadow:0 0 0 2px #ffc65b30,0 0 10px #ffcf69aa;
 }
 .capital-map-sticker .capital-caption{
-  padding:2px 5px;border-radius:5px;background:#081827eF;border:1px solid #e8b65b;
-  color:#ffe4a8;font-size:8px;font-weight:900;
+  padding:2px 6px;border-radius:6px;background:#071522ed;border:1px solid #d5ad5c;
+  color:#ffe7b0;font-size:8px;font-weight:900;box-shadow:0 2px 8px #0008;
 }
+/* اطلس سینمایی‌تر و خلوت‌تر */
+.atlas-top{
+  position:relative;overflow:hidden;padding:22px 18px 20px;margin-bottom:12px;
+  border:1px solid #7d7655;border-radius:20px;
+  background:radial-gradient(circle at 50% -35%,#5b9ab555,transparent 65%),
+    linear-gradient(125deg,#142c3c,#17252c 55%,#3b3028);
+  box-shadow:0 12px 30px #0007,inset 0 1px #ffffff20;
+}
+.atlas-top:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(#e9d8a4 0.7px,transparent 1px);
+  background-size:31px 27px;
+}
+.atlas-top>*{position:relative;z-index:1}
+.atlas-top h2{margin:8px 0;color:#f4d58a;font-size:22px;text-shadow:0 2px 14px #f4d58a35}
+.atlas-top p{margin:0;color:#b9d1df;font-size:10px}
+.atlas-shell{
+  border:1px solid #557b8b!important;border-radius:23px!important;
+  background:radial-gradient(ellipse at 50% 45%,#123b5b 0%,#091d30 62%,#06111c 100%)!important;
+  box-shadow:0 18px 44px #000b,inset 0 1px #ffffff1a,0 0 25px #4ba9d322;
+}
+.world-globe{height:min(68vh,570px);min-height:360px;background:
+  radial-gradient(ellipse at 50% 48%,#174a68aa,transparent 57%); }
+.world-globe canvas{filter:drop-shadow(0 12px 24px #0009)}
+.atlas-toolbar,.atlas-bottom{border-color:#426174!important}
+.atlas-note{border-color:#456a7d!important;background:linear-gradient(135deg,#102b3e,#172a31)!important;color:#b8cbd3!important}
+.atlas-legend{color:#c6d6d7}
+
 
 </style>
 </head>
@@ -2726,8 +2755,9 @@ function safeMapText(value){
 }
 async function loadWorldCityData(){
   if(worldAtArmsCities.length)return worldAtArmsCities;
-  const response=await fetch("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson");
-  if(!response.ok)throw new Error("دادهٔ شهرها دریافت نشد.");
+  // نسخهٔ ۱۱۰m سبک‌تر است؛ فقط پایتخت‌ها برای نشانگر لازم‌اند.
+  const response=await fetch("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_populated_places_simple.geojson");
+  if(!response.ok)throw new Error("دادهٔ پایتخت‌ها دریافت نشد.");
   const geo=await response.json();
   worldAtArmsCities=(geo.features||[]).map(feature=>{
     const p=feature.properties||{};
@@ -2738,10 +2768,37 @@ async function loadWorldCityData(){
       featureClass:p.FEATURECLA||"",
       rank:Number(p.SCALERANK??p.LABELRANK??99),
       lat:Number(coords[1]),lng:Number(coords[0]),
-      isCapital:/admin.?0 capital|national capital/i.test(String(p.FEATURECLA||""))||Number(p.ADM0CAP)===1
+      isCapital:/admin.?0 capital|national capital/i.test(String(p.FEATURECLA||""))||
+        Number(p.ADM0CAP)===1||Number(p.ADM0CAP)==="1"
     };
-  }).filter(c=>c.name&&Number.isFinite(c.lat)&&Number.isFinite(c.lng)&&(c.rank<=3||c.isCapital));
+  }).filter(c=>c.name&&Number.isFinite(c.lat)&&Number.isFinite(c.lng)&&c.isCapital);
   return worldAtArmsCities;
+}
+function buildReadableCountryLabels(features){
+  const candidates=features.map(feature=>{
+    const center=getFeatureCenter(feature);
+    if(!center)return null;
+    const p=feature.properties||{};
+    return {
+      lat:center.lat,lng:center.lng,
+      text:p.ADMIN||p.NAME||"کشور",
+      rank:Number(p.LABELRANK??p.labelrank??99)
+    };
+  }).filter(Boolean).sort((a,b)=>a.rank-b.rank);
+  const chosen=[];
+  const radians=value=>value*Math.PI/180;
+  const distance=(a,b)=>{
+    const dLat=radians(b.lat-a.lat),dLng=radians(b.lng-a.lng);
+    const x=Math.sin(dLat/2)**2+
+      Math.cos(radians(a.lat))*Math.cos(radians(b.lat))*Math.sin(dLng/2)**2;
+    return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+  };
+  // فاصله‌گذاری برچسب‌ها مخصوصاً تراکم اروپا را کم می‌کند.
+  for(const item of candidates){
+    const minDistance=Math.max(520,Math.min(850, item.rank<=2?520:760));
+    if(chosen.every(other=>distance(item,other)>=minDistance))chosen.push(item);
+  }
+  return chosen;
 }
 async function initWorldGlobe(){
   const host=$("worldGlobe");
@@ -2751,7 +2808,7 @@ async function initWorldGlobe(){
     return;
   }
   worldGlobeLoading=true;
-  host.innerHTML='<div class="globe-fallback">در حال آماده‌سازی کره، نام کشورها و شهرها…</div>';
+  host.innerHTML='<div class="globe-fallback">در حال بارگذاری اطلس…</div>';
   try{
     let features=window.worldAtArmsCountryFeatures;
     if(!features){
@@ -2761,65 +2818,73 @@ async function initWorldGlobe(){
       features=geo.features||[];
       window.worldAtArmsCountryFeatures=features;
     }
-    const cities=await loadWorldCityData();
-    const countryLabels=features.map(feature=>{
-      const center=getFeatureCenter(feature);
-      if(!center)return null;
-      const p=feature.properties||{};
-      return {lat:center.lat,lng:center.lng,text:p.ADMIN||p.NAME||"کشور",kind:"country"};
-    }).filter(Boolean);
-    const cityLabels=cities.map(city=>({
-      lat:city.lat,lng:city.lng,text:city.name,kind:"city",capital:city.isCapital
-    }));
-    const capitals=cities.filter(city=>city.isCapital);
+    const capitals=await loadWorldCityData();
+    const countryLabels=buildReadableCountryLabels(features);
     host.innerHTML="";
-    const globe=new window.Globe(host,{rendererConfig:{antialias:true,alpha:true},waitForGlobeReady:true,animateIn:true})
+    const globe=new window.Globe(host,{
+      rendererConfig:{antialias:false,alpha:true,powerPreference:"low-power"},
+      waitForGlobeReady:false,
+      animateIn:false
+    })
       .globeImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg")
       .bumpImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png")
       .backgroundImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png")
-      .backgroundColor("rgba(0,0,0,0)")
+      .backgroundColor("#06111c")
       .showAtmosphere(true)
-      .atmosphereColor("#65c7ff")
-      .atmosphereAltitude(0.19)
+      .atmosphereColor("#55b9ee")
+      .atmosphereAltitude(0.22)
       .polygonsData(features)
       .polygonGeoJsonGeometry(d=>d.geometry)
-      .polygonCapColor(d=>selectedCountryMatches(d)?"rgba(255,190,75,0.82)":"rgba(35,91,125,0.17)")
-      .polygonSideColor(d=>selectedCountryMatches(d)?"rgba(255,155,55,0.34)":"rgba(8,28,47,0.10)")
-      .polygonStrokeColor(d=>selectedCountryMatches(d)?"#ffe09a":"rgba(120,207,255,0.62)")
-      .polygonAltitude(d=>selectedCountryMatches(d)?0.012:0.003)
+      .polygonCapColor(d=>selectedCountryMatches(d)?"rgba(255,190,75,0.82)":"rgba(35,91,125,0.13)")
+      .polygonSideColor(d=>selectedCountryMatches(d)?"rgba(255,155,55,0.34)":"rgba(8,28,47,0.08)")
+      .polygonStrokeColor(d=>selectedCountryMatches(d)?"#ffe09a":"rgba(139,211,247,0.76)")
+      .polygonAltitude(d=>selectedCountryMatches(d)?0.009:0.002)
       .polygonLabel(d=>{
         const p=d.properties||{};
         return '<div style="padding:7px 10px;border:1px solid #65bce8;border-radius:9px;background:#071a2aee;color:#e8f7ff;font-family:Tahoma,sans-serif">'+safeMapText(p.ADMIN||p.NAME||"کشور")+'</div>';
       })
-      .labelsData([...countryLabels,...cityLabels])
+      .labelsData(countryLabels)
       .labelLat(d=>d.lat)
       .labelLng(d=>d.lng)
       .labelText(d=>d.text)
-      .labelSize(d=>d.kind==="country"?0.62:(d.capital?0.48:0.34))
-      .labelColor(d=>d.kind==="country"?"rgba(240,249,255,0.96)":(d.capital?"#ffe3a0":"rgba(208,231,247,0.88)"))
-      .labelAltitude(d=>d.kind==="country"?0.012:(d.capital?0.018:0.009))
-      .labelDotRadius(d=>d.kind==="country"?0.018:(d.capital?0.024:0.009))
-      .labelResolution(2)
+      .labelSize(0.48)
+      .labelColor("rgba(247,239,213,0.96)")
+      .labelAltitude(0.006)
+      .labelIncludeDot(false)
+      .labelResolution(1)
+      .labelsTransitionDuration(0)
       .htmlElementsData(capitals)
       .htmlLat(d=>d.lat)
       .htmlLng(d=>d.lng)
-      .htmlAltitude(0.035)
+      .htmlAltitude(0.004)
+      .htmlTransitionDuration(0)
       .htmlElement(d=>{
         const el=document.createElement("div");
         el.className="capital-map-sticker";
-        el.innerHTML='<span class="capital-star">★</span><span class="capital-caption">پایتخت</span>';
+        el.innerHTML='<span class="capital-star">★</span><span class="capital-caption">پایتخت • '+safeMapText(d.name)+'</span>';
         el.title="پایتخت: "+d.name;
         return el;
+      })
+      .htmlElementVisibilityModifier((el,isVisible)=>{
+        el.style.opacity=isVisible?"1":"0";
+        el.style.visibility=isVisible?"visible":"hidden";
       })
       .onPolygonClick(d=>{
         const p=d?.properties||{};
         setText("globeSelectedCountry",p.ADMIN||p.NAME||"کشور");
+      })
+      .onPolygonHover(d=>{
+        if(!d)return;
+        const p=d.properties||{};
+        setText("globeSelectedCountry",p.ADMIN||p.NAME||"کشور");
       });
     globe.width(host.clientWidth||600).height(host.clientHeight||470);
-    globe.pointOfView({lat:18,lng:12,altitude:2.35},900);
-    globe.controls().autoRotate=true;
-    globe.controls().autoRotateSpeed=0.25;
-    globe.controls().enableDamping=true;
+    globe.pointOfView({lat:25,lng:12,altitude:2.25},0);
+    const controls=globe.controls();
+    controls.autoRotate=false;
+    controls.enableDamping=false;
+    const renderer=globe.renderer?.();
+    if(renderer?.setPixelRatio)renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
     worldGlobeInstance=globe;
     if(window.ResizeObserver){
       worldGlobeResizeObserver=new ResizeObserver(()=>{
@@ -2831,7 +2896,7 @@ async function initWorldGlobe(){
     setText("globeSelectedCountry","کشور شما: "+ownName);
   }catch(error){
     console.error("WORLD GLOBE ERROR",error);
-    host.innerHTML='<div class="globe-fallback">بارگذاری نقشه یا داده‌های شهرها انجام نشد. کمی بعد دوباره وارد بخش نقشه شو.</div>';
+    host.innerHTML='<div class="globe-fallback">بارگذاری نقشه انجام نشد. کمی بعد دوباره وارد بخش نقشه شو.</div>';
   }finally{
     worldGlobeLoading=false;
   }
