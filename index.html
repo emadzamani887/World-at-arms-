@@ -2658,7 +2658,7 @@ async function initWorldGlobe(){
       window.worldAtArmsCountryFeatures=features;
     }
     host.innerHTML="";
-    const globe=window.Globe()(host,{rendererConfig:{antialias:true,alpha:true},waitForGlobeReady:true,animateIn:true})
+    const globe=new window.Globe(host,{rendererConfig:{antialias:true,alpha:true},waitForGlobeReady:true,animateIn:true})
       .globeImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg")
       .bumpImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png")
       .backgroundImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png")
