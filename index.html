@@ -775,7 +775,7 @@ font-size:10px;line-height:1.55;min-width:0
 .order-pill-status strong{color:#ffe2a0;font-size:9px}
 .bottom-nav{
 position:fixed;z-index:900;bottom:0;left:0;right:0;
-display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
 padding:7px 10px calc(7px + env(safe-area-inset-bottom));
 background:linear-gradient(120deg,#17172ff5,#102c40f7);
 border-top:1px solid #6b6795;box-shadow:0 -8px 24px #0006;backdrop-filter:blur(14px)
@@ -907,6 +907,54 @@ body{padding:10px 10px 100px}
   .unit-card .order-button,.ammo-card .ammo-order,.building-card .btn{font-size:10px;padding:8px 5px}
 }
 
+
+/* ===== تم سینمایی فرماندهی؛ لایه نهایی پس‌زمینه ===== */
+body{
+background:
+radial-gradient(ellipse at 50% -18%,#526ca566 0,transparent 42%),
+radial-gradient(ellipse at 0% 35%,#7b3b7a44 0,transparent 36%),
+radial-gradient(ellipse at 100% 62%,#087e8060 0,transparent 34%),
+linear-gradient(155deg,#070b18 0%,#11152c 38%,#101e31 72%,#07151d 100%);
+background-attachment:fixed;
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+background-image:linear-gradient(#a7c7ff12 1px,transparent 1px),linear-gradient(90deg,#a7c7ff12 1px,transparent 1px);
+background-size:42px 42px;
+mask-image:linear-gradient(to bottom,#000,transparent 85%);
+}
+.hq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.hq-grid .hq-card{position:relative;overflow:hidden;min-height:180px;padding:10px 12px}
+.hq-art{
+height:86px;margin:-1px -2px 9px;border-radius:11px;position:relative;overflow:hidden;
+display:flex;align-items:center;justify-content:center;
+border:1px solid #ffffff24;box-shadow:inset 0 0 28px #05081766;
+}
+.hq-art:before,.hq-art:after{content:"";position:absolute;inset:0}
+.hq-art:before{
+background:repeating-linear-gradient(135deg,#ffffff0b 0 2px,transparent 2px 13px);
+}
+.hq-art:after{
+background:linear-gradient(0deg,#070b1cbb,transparent 70%);
+}
+.hq-art span{position:relative;z-index:2;font-size:43px;filter:drop-shadow(0 7px 9px #0009)}
+.hq-art i{
+position:absolute;width:135px;height:135px;border:1px solid #ffffff30;border-radius:50%;
+box-shadow:0 0 0 13px #ffffff0a,0 0 0 27px #ffffff08;
+}
+.art-infrastructure{background:radial-gradient(circle at 50% 35%,#e0b56c88,transparent 30%),linear-gradient(125deg,#174b58,#273b65 55%,#5d426d)}
+.art-command{background:radial-gradient(circle at 50% 35%,#77c8ff88,transparent 30%),linear-gradient(125deg,#173e62,#343568 58%,#18545b)}
+.art-arsenal{background:radial-gradient(circle at 50% 35%,#f0a35e88,transparent 30%),linear-gradient(125deg,#5b3549,#3b365f 58%,#18515b)}
+.art-warroom{background:radial-gradient(circle at 50% 35%,#76e0b688,transparent 30%),linear-gradient(125deg,#174d50,#263b68 58%,#51365e)}
+.hq-card-inactive{cursor:default}
+.hq-card-inactive:hover{transform:none;filter:none}
+.hq-grid .hq-card h3{position:relative;z-index:2}
+.hq-grid .hq-card p{position:relative;z-index:2;line-height:1.8}
+@media(max-width:520px){
+.hq-grid .hq-card{min-height:165px}
+.hq-art{height:74px}
+}
+
 </style>
 </head>
 
@@ -1019,21 +1067,31 @@ body{padding:10px 10px 100px}
 
 <div class="hq-grid">
 <div class="hq-card" id="openInfrastructure">
+<div class="hq-art art-infrastructure"><span>🏗️</span><i></i></div>
 <div class="hq-icon">🏗️</div>
 <h3>زیرساخت کشور</h3>
 <p>مدیریت منابع، ساختمان‌ها، برق و تولید غذا</p>
 </div>
 
 <div class="hq-card" id="openHQ">
+<div class="hq-art art-command"><span>🛰️</span><i></i></div>
 <div class="hq-icon">⚙️</div>
 <h3>ستاد کل فرماندهی</h3>
 <p>مدیریت نیروهای هوایی، زرهی، دریایی و پشتیبانی</p>
 </div>
 
 <div class="hq-card" id="openArsenal">
+<div class="hq-art art-arsenal"><span>🏭</span><i></i></div>
 <div class="hq-icon">⚒️</div>
 <h3>زرادخانه</h3>
 <p>مدیریت ذخایر و سفارش‌های تولید</p>
+</div>
+
+<div class="hq-card hq-card-inactive" id="openWarRoom">
+<div class="hq-art art-warroom"><span>🗺️</span><i></i></div>
+<div class="hq-icon">♟️</div>
+<h3>اتاق جنگ</h3>
+<p>مرکز برنامه‌ریزی و مدیریت راهبردی کشور</p>
 </div>
 </div>
 
@@ -1249,38 +1307,66 @@ return data;
 
 async function dbGet(path){
 let lastError=null;
-for(let attempt=0;attempt<3;attempt++){
+for(let attempt=0;attempt<4;attempt++){
 const controller=new AbortController();
-const timeout=setTimeout(()=>controller.abort(),12000);
+const timeout=setTimeout(()=>controller.abort(),15000);
 try{
-const r=await fetch(SUPABASE_URL+"/rest/v1/"+path,{
-headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,Accept:"application/json"},
+const separator=path.includes("?")?"&":"?";
+const requestUrl=SUPABASE_URL+"/rest/v1/"+path+separator+"_request="+Date.now()+"_"+attempt;
+const r=await fetch(requestUrl,{
+method:"GET",
+headers:{
+apikey:SUPABASE_KEY,
+Authorization:"Bearer "+SUPABASE_KEY,
+Accept:"application/json",
+"Cache-Control":"no-cache"
+},
 signal:controller.signal,
-cache:"no-store"
+cache:"no-store",
+mode:"cors"
 });
 clearTimeout(timeout);
 return await readResponse(r);
 }catch(e){
 clearTimeout(timeout);
 lastError=e;
-if(attempt<2)await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
+/* خطاهای HTTP واقعی را تکرار نکن؛ فقط قطعی شبکه و timeout موقتی‌اند. */
+if(e instanceof TypeError||e?.name==="AbortError"){
+if(attempt<3)await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
+continue;
+}
+throw e;
 }
 }
-if(lastError?.name==="AbortError")throw new Error("پاسخ سرور بیش از ۱۲ ثانیه طول کشید. دوباره تلاش کن.");
-throw lastError||new Error("ارتباط با سرور برقرار نشد.");
+if(lastError?.name==="AbortError")throw new Error("سرور در ۱۵ ثانیه پاسخ نداد؛ اتصال را بررسی کن و دوباره بزن.");
+throw new Error("ارتباط با پایگاه داده برقرار نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.");
 }
 
 async function postFunction(url,payload){
+const controller=new AbortController();
+const timeout=setTimeout(()=>controller.abort(),20000);
+try{
 const r=await fetch(url,{
 method:"POST",
 headers:{
 "Content-Type":"application/json",
 apikey:SUPABASE_KEY
 },
-body:JSON.stringify(payload)
+body:JSON.stringify(payload),
+signal:controller.signal,
+cache:"no-store",
+mode:"cors"
 });
-
-return readResponse(r);
+return await readResponse(r);
+}catch(e){
+if(e?.name==="AbortError")
+throw new Error("پاسخ سرور بیش از ۲۰ ثانیه طول کشید؛ دوباره تلاش کن.");
+if(e instanceof TypeError)
+throw new Error("اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.");
+throw e;
+}finally{
+clearTimeout(timeout);
+}
 }
 
 async function countryCommand(action,extra={}){
