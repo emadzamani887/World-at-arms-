@@ -329,7 +329,7 @@ const titles={
  dashboard:['داشبورد مرکزی','وضعیت کلی جهان‌ها و سامانه'],
  worlds:['مدیریت جهان‌ها','ساخت، ویرایش، ریست و حذف جهان'],
  countries:['مدیریت کشورها','مالکیت، وضعیت و اقتصاد کشورها'],
- resources:['مدیریت منابع','کنترل اورانیوم، آهن، نفت و غذا در کشورها'],
+ resources:['مدیریت منابع','کنترل اورانیوم، آهن، نفت، غذا و نیروی انسانی کشورها'],
  players:['مدیریت بازیکنان','بازیکنان ثبت‌شده در جهان‌ها'],
  purchases:['درخواست خرید','بررسی و تصمیم‌گیری درخواست‌ها'],
  economy:['اقتصاد و تراکنش‌ها','کنترل موجودی و سوابق مالی'],
@@ -434,11 +434,11 @@ async function renderPage(page){
  }
 
  if(page==='resources'){
-  const resourceRows=countries.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.uranium)}</td><td>${fa(c.iron)}</td><td>${fa(c.oil)}</td><td>${fa(c.food)}</td></tr>`);
+  const resourceRows=countries.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.uranium)}</td><td>${fa(c.iron)}</td><td>${fa(c.oil)}</td><td>${fa(c.food)}</td><td>${fa(c.manpower)}</td></tr>`);
   html=panel('تغییر موجودی منابع',`<div class="grid2">
    <div class="field"><label>جهان</label>${worldSelect('resWorld')}</div>
    <div class="field"><label>کشور</label>${countrySelect('resCountry')}</div>
-   <div class="field"><label>منبع</label><select id="resType"><option value="uranium">اورانیوم</option><option value="iron">آهن</option><option value="oil">نفت</option><option value="food">غذا</option></select></div>
+   <div class="field"><label>منبع</label><select id="resType"><option value="uranium">اورانیوم</option><option value="iron">آهن</option><option value="oil">نفت</option><option value="food">غذا</option><option value="manpower">نیروی انسانی</option></select></div>
    <div class="field"><label>نوع عملیات</label><select id="resOperation"><option value="credit">افزایش موجودی</option><option value="debit">کاهش موجودی</option></select></div>
    <div class="field"><label>مقدار</label><input id="resAmount" type="number" min="1" step="1" placeholder="مقدار صحیح"></div>
    <div class="field"><label>دلیل تغییر</label><input id="resReason" maxlength="250" placeholder="مثلاً اصلاح موجودی یا پاداش"></div>
@@ -446,7 +446,7 @@ async function renderPage(page){
   <div class="notice" id="resCurrentBalance">ابتدا کشور را انتخاب کن تا موجودی فعلی نمایش داده شود.</div>
   <button class="btn primary" id="resSubmit">ثبت تغییر منابع</button>
   <p class="muted">تغییرات از طریق تابع امن دیتابیس انجام می‌شود و در گزارش فعالیت مدیران ثبت خواهد شد.</p>`);
-  html+=panel('موجودی منابع کشورها',tableHTML(['کشور','جهان','اورانیوم','آهن','نفت','غذا'],resourceRows),'<input class="search" id="resourceSearch" placeholder="جستجوی کشور یا جهان...">');
+  html+=panel('موجودی منابع کشورها',tableHTML(['کشور','جهان','اورانیوم','آهن','نفت','غذا','نیروی انسانی'],resourceRows),'<input class="search" id="resourceSearch" placeholder="جستجوی کشور یا جهان...">');
  }
  if(page==='players'){
   const players=countries.filter(c=>c.player_telegram_id);
@@ -680,7 +680,7 @@ async function changeDiamonds(id){
 /* =========================
    RESOURCE MANAGEMENT
 ========================= */
-const resourceLabels={uranium:'اورانیوم',iron:'آهن',oil:'نفت',food:'غذا'};
+const resourceLabels={uranium:'اورانیوم',iron:'آهن',oil:'نفت',food:'غذا',manpower:'نیروی انسانی'};
 function updateResourceBalance(){
  const countryId=$('#resCountry')?.value,type=$('#resType')?.value;
  const c=countries.find(x=>x.id===countryId),box=$('#resCurrentBalance');
@@ -697,7 +697,11 @@ async function submitResourceAdjustment(){
  if(!ask(`${fa(amount)} واحد ${resourceLabels[resource]} ${action} کشور «${country.name}» شود؟`))return;
  const button=$('#resSubmit');button.disabled=true;button.textContent='در حال ثبت...';
  try{
-  const {error}=await db.rpc('admin_adjust_resource',{p_country_id:countryId,p_resource:resource,p_amount:amount,p_reason:reason,p_operation:operation});
+  const rpcName=resource==='manpower'?'admin_adjust_manpower':'admin_adjust_resource';
+  const rpcArgs=resource==='manpower'
+   ?{p_country_id:countryId,p_amount:amount,p_reason:reason,p_operation:operation}
+   :{p_country_id:countryId,p_resource:resource,p_amount:amount,p_reason:reason,p_operation:operation};
+  const {error}=await db.rpc(rpcName,rpcArgs);
   if(error)throw error;
   toast('موجودی منبع با موفقیت تغییر کرد.');await renderPage('resources');
  }finally{if(button.isConnected){button.disabled=false;button.textContent='ثبت تغییر منابع'}}
