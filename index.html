@@ -1130,7 +1130,7 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 
 <div class="panel">
 <div class="section-title"><h3>لیست ساخت</h3><small>ACTIVE CONSTRUCTION</small></div>
-<div id="constructionQueue" class="empty-queue">در حال دریافت سفارش‌های ساخت...</div>
+<div id="constructionQueue"><div id="constructionOrders" class="empty-queue">در حال دریافت پروژه‌های زیرساختی...</div><div id="productionOrders" class="empty-queue" style="margin-top:10px">در حال دریافت سفارش‌های تولید...</div></div>
 </div>
 
 <div class="hq-grid">
@@ -1242,7 +1242,7 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 </div>
 <div id="unitList" class="unit-grid"></div>
 <div class="notice" id="categoryInfo">واحدهای کشور</div>
-<div class="panel hq-production-panel"><div class="section-title"><h3>لیست ساخت نیروها</h3><small>PRODUCTION QUEUE</small></div><div id="hqProductionQueue" class="empty-queue">در حال دریافت سفارش‌ها...</div></div>
+
 </section>
 
 <section id="arsenalPage" class="page">
@@ -2237,7 +2237,7 @@ return [...unique.values()];
 
 /* صف ساخت زیرساخت */
 function renderConstructionQueue(){
-const box=$("constructionQueue");
+const box=$("constructionOrders");
 if(!box)return;
 
 const orders=getConstructionOrders();
