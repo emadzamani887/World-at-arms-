@@ -2842,12 +2842,12 @@ year:"numeric",month:"long",day:"numeric"
 if($("gameDate"))$("gameDate").textContent=formatted;
 }
 
-/* کره سه‌بعدی جهان: کتابخانه و داده‌ها فقط هنگام بازکردن نقشه دریافت می‌شوند. */
+/* کره سه‌بعدی جهان - نسخه سبک برای WebView موبایل */
 let worldGlobeInstance=null;
 let worldGlobeLoadingPromise=null;
 let worldGlobeResizeObserver=null;
 let worldGlobeAssets=null;
-let worldGlobeObjectUrls=[];
+let worldGlobeResizeFrame=0;
 
 const globeAssetUrls={
   library:"https://cdn.jsdelivr.net/npm/globe.gl@2.41.12/dist/globe.gl.min.js",
@@ -2864,41 +2864,19 @@ function setGlobeProgress(value,message){
   if(message)setText("globeLoadingText",message);
 }
 
-async function fetchGlobeAsset(url,index,weights,progress){
-  const response=await fetch(url,{cache:"force-cache",mode:"cors"});
-  if(!response.ok)throw new Error("دریافت یکی از فایل‌های نقشه ناموفق بود ("+response.status+").");
-  const total=Number(response.headers.get("content-length"))||0;
-  if(!response.body){
-    const buffer=await response.arrayBuffer();
-    progress[index]=1;setGlobeProgress(12+progress.reduce((sum,v,i)=>sum+v*weights[i],0)*82,"دریافت فایل‌های نقشه...");
-    return buffer;
-  }
-  const reader=response.body.getReader();
-  const chunks=[];let received=0;
-  while(true){
-    const part=await reader.read();
-    if(part.done)break;
-    chunks.push(part.value);received+=part.value.byteLength;
-    progress[index]=total?Math.min(.98,received/total):Math.min(.9,progress[index]+.035);
-    const amount=progress.reduce((sum,v,i)=>sum+v*weights[i],0);
-    setGlobeProgress(12+amount*82,"دریافت داده‌های جغرافیایی و تصویر زمین...");
-  }
-  progress[index]=1;
-  setGlobeProgress(12+progress.reduce((sum,v,i)=>sum+v*weights[i],0)*82,"آماده‌سازی کره زمین...");
-  const size=chunks.reduce((n,c)=>n+c.byteLength,0);
-  const merged=new Uint8Array(size);let offset=0;
-  for(const chunk of chunks){merged.set(chunk,offset);offset+=chunk.byteLength;}
-  return merged.buffer;
-}
-
-function globeScriptFromBuffer(buffer){
+function loadGlobeScript(src){
   return new Promise((resolve,reject)=>{
-    const url=URL.createObjectURL(new Blob([buffer],{type:"text/javascript"}));
-    worldGlobeObjectUrls.push(url);
+    const existing=[...document.scripts].find(s=>s.src===src);
+    if(existing){
+      if(existing.dataset.loaded==="1")return resolve();
+      existing.addEventListener("load",resolve,{once:true});
+      existing.addEventListener("error",()=>reject(new Error("کتابخانه نقشه دریافت نشد.")),{once:true});
+      return;
+    }
     const script=document.createElement("script");
-    script.src=url;script.async=true;
-    script.onload=()=>resolve();
-    script.onerror=()=>reject(new Error("کتابخانه نمایش کره زمین بارگذاری نشد."));
+    script.src=src;script.async=true;script.crossOrigin="anonymous";
+    script.onload=()=>{script.dataset.loaded="1";resolve();};
+    script.onerror=()=>reject(new Error("کتابخانه نقشه دریافت نشد؛ اتصال اینترنت را بررسی کن."));
     document.head.appendChild(script);
   });
 }
@@ -2913,72 +2891,98 @@ async function initializeWorldGlobe(){
   const shell=$("worldGlobeShell"),container=$("worldGlobe"),loading=$("globeLoading"),errorBox=$("globeError");
   if(!shell||!container)return;
   if(worldGlobeInstance){
-    if(worldGlobeResizeObserver)worldGlobeResizeObserver.disconnect();
-    const resize=()=>{if(worldGlobeInstance)worldGlobeInstance.width(container.clientWidth).height(container.clientHeight);};
-    worldGlobeResizeObserver=new ResizeObserver(resize);worldGlobeResizeObserver.observe(shell);resize();
+    requestAnimationFrame(()=>{
+      if(!worldGlobeInstance)return;
+      const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);
+      worldGlobeInstance.width(w).height(h);
+      const renderer=worldGlobeInstance.renderer?.();
+      if(renderer){renderer.setPixelRatio(1);renderer.setSize(w,h,false);}
+    });
     return;
   }
   if(worldGlobeLoadingPromise)return worldGlobeLoadingPromise;
   if(loading)loading.classList.remove("done");
-  if(errorBox){errorBox.hidden=true;errorBox.innerHTML="";}
-  setGlobeProgress(3,"آماده‌سازی موتور نقشه...");
+  if(errorBox){errorBox.hidden=true;errorBox.textContent="";}
+  setGlobeProgress(2,"آماده‌سازی نقشه سبک...");
 
   worldGlobeLoadingPromise=(async()=>{
     try{
-      /* دریافت هم‌زمان فایل‌ها با پیشرفت واقعی دانلود؛ هیچ حلقه سنگین روی UI اجرا نمی‌شود. */
-      const progress=[0,0,0,0],weights=[.34,.07,.12,.47];
-      const assets=await Promise.all([
-        fetchGlobeAsset(globeAssetUrls.library,0,weights,progress),
-        fetchGlobeAsset(globeAssetUrls.topojson,1,weights,progress),
-        fetchGlobeAsset(globeAssetUrls.countries,2,weights,progress),
-        fetchGlobeAsset(globeAssetUrls.earth,3,weights,progress)
-      ]);
-      setGlobeProgress(96,"ساخت مرز کشورها و راه‌اندازی کره...");
-      await Promise.all([globeScriptFromBuffer(assets[0]),globeScriptFromBuffer(assets[1])]);
-      if(typeof window.Globe!=="function"||!window.topojson)throw new Error("موتور نقشه آماده نشد؛ اتصال اینترنت را بررسی کن.");
+      /* دریافت جداگانه و مستقیم؛ از نگهداری چند کپی حجیم فایل‌ها در RAM جلوگیری می‌شود. */
+      setGlobeProgress(8,"دریافت موتور نقشه...");
+      await loadGlobeScript(globeAssetUrls.library);
+      setGlobeProgress(42,"دریافت ابزار مرزبندی کشورها...");
+      await loadGlobeScript(globeAssetUrls.topojson);
+      if(typeof window.Globe!=="function"||!window.topojson)throw new Error("موتور نقشه آماده نشد.");
 
-      const topology=JSON.parse(new TextDecoder().decode(assets[2]));
+      setGlobeProgress(58,"دریافت مرزهای کشورها...");
+      const response=await fetch(globeAssetUrls.countries,{cache:"force-cache",mode:"cors"});
+      if(!response.ok)throw new Error("دریافت مرز کشورها ناموفق بود ("+response.status+").");
+      const topology=await response.json();
       const countries=topojson.feature(topology,topology.objects.countries).features;
-      const earthUrl=URL.createObjectURL(new Blob([assets[3]],{type:"image/jpeg"}));
-      worldGlobeObjectUrls.push(earthUrl);
+      setGlobeProgress(78,"ساخت کره زمین...");
 
+      /* استفاده مستقیم از تصویر به‌جای دانلود و کپی‌کردن آن در حافظه */
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-      const globe=Globe({animateIn:false,waitForGlobeReady:true})(container)
-        .width(container.clientWidth)
-        .height(container.clientHeight)
+      const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);
+      const globe=Globe({animateIn:false,waitForGlobeReady:false})(container)
+        .width(w).height(h)
         .backgroundColor("rgba(0,0,0,0)")
-        .globeImageUrl(earthUrl)
+        .globeImageUrl(globeAssetUrls.earth)
         .showAtmosphere(true)
         .atmosphereColor("#4aaeff")
-        .atmosphereAltitude(.16)
+        .atmosphereAltitude(.12)
         .polygonsData(countries)
         .polygonCapColor(feature=>globeCountryColor(feature))
-        .polygonSideColor(()=>"rgba(18,45,68,0.72)")
-        .polygonStrokeColor(()=>"rgba(238,247,255,0.9)")
-        .polygonAltitude(.008)
+        .polygonSideColor(()=>"rgba(18,45,68,0.55)")
+        .polygonStrokeColor(()=>"rgba(238,247,255,0.75)")
+        .polygonAltitude(.004)
         .polygonLabel(feature=>`<div style="padding:5px 8px;border-radius:7px;background:#071827eF;color:#fff;font:12px Tahoma">${String(feature.properties?.name||"کشور").replace(/[<>]/g,"")}</div>`)
         .polygonsTransitionDuration(0);
 
       worldGlobeInstance=globe;
+      /* محدودکردن وضوح رندر به 1x؛ مهم‌ترین کاهش مصرف GPU/RAM در گوشی‌ها */
+      const renderer=globe.renderer?.();
+      if(renderer){
+        renderer.setPixelRatio(1);
+        renderer.setSize(w,h,false);
+        if(renderer.info?.autoReset!==undefined)renderer.info.autoReset=true;
+      }
       const controls=globe.controls();
-      controls.enableDamping=true;controls.dampingFactor=.08;
+      controls.enableDamping=true;controls.dampingFactor=.07;
       controls.autoRotate=false;controls.enablePan=false;
       controls.minDistance=150;controls.maxDistance=420;
       globe.pointOfView({lat:22,lng:15,altitude:2.15},0);
+
+      if(worldGlobeResizeObserver)worldGlobeResizeObserver.disconnect();
       worldGlobeResizeObserver=new ResizeObserver(()=>{
-        if(worldGlobeInstance)worldGlobeInstance.width(container.clientWidth).height(container.clientHeight);
+        if(worldGlobeResizeFrame)return;
+        worldGlobeResizeFrame=requestAnimationFrame(()=>{
+          worldGlobeResizeFrame=0;
+          if(!worldGlobeInstance)return;
+          const nw=Math.max(1,container.clientWidth),nh=Math.max(1,container.clientHeight);
+          worldGlobeInstance.width(nw).height(nh);
+          const r=worldGlobeInstance.renderer?.();
+          if(r){r.setPixelRatio(1);r.setSize(nw,nh,false);}
+        });
       });
       worldGlobeResizeObserver.observe(shell);
+      setGlobeProgress(96,"تقریباً آماده است...");
       await new Promise(resolve=>requestAnimationFrame(resolve));
       setGlobeProgress(100,"نقشه جهان آماده است.");
-      setTimeout(()=>loading?.classList.add("done"),350);
-      worldGlobeAssets={countries: countries.length};
+      setTimeout(()=>loading?.classList.add("done"),300);
+      worldGlobeAssets={countries:countries.length};
     }catch(error){
       console.error("WORLD GLOBE ERROR",error);
+      if(worldGlobeInstance){
+        try{worldGlobeInstance._destructor?.();}catch(e){}
+        worldGlobeInstance=null;
+      }
       if(errorBox){
         errorBox.hidden=false;
-        errorBox.innerHTML='بارگذاری نقشه کامل نشد.<br>اتصال اینترنت را بررسی کن و دوباره تلاش کن.<br><button type="button" id="retryWorldGlobe">تلاش دوباره</button>';
-        $("retryWorldGlobe")?.addEventListener("click",()=>{worldGlobeLoadingPromise=null;initializeWorldGlobe();});
+        errorBox.textContent="بارگذاری نقشه کامل نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.";
+        const retry=document.createElement("button");retry.type="button";retry.id="retryWorldGlobe";retry.textContent="تلاش دوباره";
+        retry.addEventListener("click",()=>{worldGlobeLoadingPromise=null;initializeWorldGlobe().catch(()=>{});});
+        errorBox.appendChild(document.createElement("br"));errorBox.appendChild(retry);
       }
       setGlobeProgress(100,"بارگذاری ناموفق بود.");
       if(loading)loading.classList.remove("done");
