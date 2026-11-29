@@ -1296,8 +1296,8 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
   <div class="comm-panel active" id="commPaneResolutions">
     <h3>ثبت قطعنامه جدید</h3>
     <div class="muted" style="font-size:12px;line-height:1.8">قطعنامه با نام و پرچم کشور شما در فهرست عمومی همین جهان منتشر می‌شود و برای بررسی مدیریت ثبت خواهد شد.</div>
-    <input class="comm-field" id="resolutionTitle" maxlength="120" placeholder="عنوان قطعنامه">
-    <textarea class="comm-field" id="resolutionDescription" rows="7" maxlength="4000" placeholder="متن کامل و قاطعانه قطعنامه را اینجا بنویسید..."></textarea>
+    <input class="comm-field" id="resolutionTitle" placeholder="عنوان قطعنامه">
+    <textarea class="comm-field" id="resolutionDescription" rows="7" placeholder="متن کامل و قاطعانه قطعنامه را اینجا بنویسید..."></textarea>
     <strong>تصویر پس‌زمینه قطعنامه را انتخاب کنید:</strong>
     <div class="comm-bg-options">
       <button type="button" class="comm-bg-choice active" data-resolution-bg="assembly" style="background-image:url('https://ultrairaq.ultrasawt.com/sites/ultrairaq.ultrasawt.com/files/2022-10/%D8%B9%D8%B5%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D9%85.jpeg')"><span>مجمع عمومی</span></button>
@@ -1858,7 +1858,7 @@ async function loadCommunications(){
 }
 async function submitResolution(){
  const title=$("resolutionTitle").value.trim(),description=$("resolutionDescription").value.trim();
- if(title.length<3||description.length<10){alert("عنوان و متن کامل قطعنامه را وارد کنید.");return;}
+ if(!title||!description){alert("عنوان و متن قطعنامه را وارد کنید.");return;}
  const button=$("submitResolution");button.disabled=true;button.textContent="در حال ثبت...";
  try{
   const result=await communicationsApi("submit_resolution",{title,description,background_key:state.resolutionBackground});
