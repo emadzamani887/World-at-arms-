@@ -1248,16 +1248,26 @@ return data;
 }
 
 async function dbGet(path){
-const r=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{
-headers:{
-apikey:SUPABASE_KEY,
-Authorization:`Bearer ${SUPABASE_KEY}`,
-Accept:"application/json"
-},
+let lastError=null;
+for(let attempt=0;attempt<3;attempt++){
+const controller=new AbortController();
+const timeout=setTimeout(()=>controller.abort(),12000);
+try{
+const r=await fetch(SUPABASE_URL+"/rest/v1/"+path,{
+headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,Accept:"application/json"},
+signal:controller.signal,
 cache:"no-store"
 });
-
-return readResponse(r);
+clearTimeout(timeout);
+return await readResponse(r);
+}catch(e){
+clearTimeout(timeout);
+lastError=e;
+if(attempt<2)await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
+}
+}
+if(lastError?.name==="AbortError")throw new Error("پاسخ سرور بیش از ۱۲ ثانیه طول کشید. دوباره تلاش کن.");
+throw lastError||new Error("ارتباط با سرور برقرار نشد.");
 }
 
 async function postFunction(url,payload){
@@ -1373,24 +1383,21 @@ async function openManagement(country){
 state.myCountry=country;
 state.snapshot=null;
 state.infraData=null;
-await loadSelectedWorldInfo();
-
 showPage("managementPage");
-
 $("countryName").textContent=country.name||"کشور شما";
 $("countryFlag").textContent=country.flag_emoji||"🏳️";
 $("countryWorld").textContent="در حال دریافت اطلاعات جهان...";
-
 $("constructionQueue").className="empty-queue";
 $("constructionQueue").textContent="در حال دریافت سفارش‌های ساخت...";
-
+/* اطلاعات جهان در پس‌زمینه دریافت می‌شود تا ورود معطل نماند. */
+loadSelectedWorldInfo();
 try{
 await refreshCountryState();
 }catch(e){
-console.error(e);
-$("countryWorld").textContent="دریافت اطلاعات ناموفق بود: "+errorMessage(e);
+console.error("COUNTRY STATE ERROR",e);
+$("countryWorld").textContent="دریافت اطلاعات کشور ناموفق بود: "+errorMessage(e);
 $("constructionQueue").className="empty-queue";
-$("constructionQueue").textContent="دریافت صف ساخت ناموفق بود. دوباره به‌روزرسانی کن.";
+$("constructionQueue").textContent="اطلاعات صف ساخت فعلاً در دسترس نیست؛ دوباره تلاش کن.";
 }
 }
 
@@ -1416,7 +1423,11 @@ renderUnits(state.currentUnitCategory);
 renderArsenal(state.currentAmmoCategory);
 renderQueue();
 
+try{
 await refreshInfrastructureState();
+}catch(infraError){
+console.warn("INFRASTRUCTURE LOAD ERROR",infraError);
+}
 
 }catch(e){
 throw e;
@@ -1490,13 +1501,13 @@ async function loadWorlds(){
 setBox("worldList","در حال دریافت جهان‌ها...");
 
 try{
-state.worlds=await dbGet(
-"worlds?select=id,name,description,status,created_at&status=eq.active&order=created_at.desc"
-);
+const [worldRows,countryRows]=await Promise.all([
+dbGet("worlds?select=id,name,description,status,created_at&status=eq.active&order=created_at.desc"),
+dbGet("countries?select=id,world_id,player_telegram_id")
+]);
 
-const rows=await dbGet("countries?select=id,world_id,player_telegram_id");
-
-renderWorlds(rows);
+state.worlds=worldRows||[];
+renderWorlds(countryRows||[]);
 
 }catch(e){
 console.error(e);
