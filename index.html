@@ -985,7 +985,7 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 .hq-production-panel{margin-top:14px}
-#hqProductionQueue .order-pill,#hqProductionQueue .empty-queue{margin-top:7px}
+#productionOrders .order-pill,#productionOrders .empty-queue{margin-top:7px}
 
 
 /* ارتباطات و دیپلماسی */
@@ -2958,7 +2958,7 @@ $("confirmOrder").textContent="تأیید سفارش";
 
 /* صف تولید یکپارچه: همه سفارش‌ها فقط در صفحه اصلی کشور */
 function renderQueue(){
-const box=$("hqProductionQueue")||$("mainProductionQueue");
+const box=$("productionOrders");
 if(!box)return;
 const raw=state.snapshot?.orders??state.snapshot?.production_orders??state.snapshot?.country?.orders??state.snapshot?.data?.orders??[];
 const orders=Array.isArray(raw)?raw:[];
