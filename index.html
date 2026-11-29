@@ -2740,7 +2740,7 @@ async function loadWorldCityData(){
       lat:Number(coords[1]),lng:Number(coords[0]),
       isCapital:/admin.?0 capital|national capital/i.test(String(p.FEATURECLA||""))||Number(p.ADM0CAP)===1
     };
-  }).filter(c=>c.name&&Number.isFinite(c.lat)&&Number.isFinite(c.lng)&&c.rank<=3);
+  }).filter(c=>c.name&&Number.isFinite(c.lat)&&Number.isFinite(c.lng)&&(c.rank<=3||c.isCapital));
   return worldAtArmsCities;
 }
 async function initWorldGlobe(){
