@@ -1732,15 +1732,6 @@ loadWarTargets();
 }
 function selectWarTab(tab){
 
-document.querySelectorAll("[data-comm-tab]").forEach(b=>b.addEventListener("click",()=>selectCommunicationTab(b.dataset.commTab)));
-document.querySelectorAll("[data-resolution-bg]").forEach(b=>b.addEventListener("click",()=>{
- state.resolutionBackground=b.dataset.resolutionBg;
- document.querySelectorAll("[data-resolution-bg]").forEach(x=>x.classList.toggle("active",x===b));
-}));
-$("submitResolution").addEventListener("click",submitResolution);
-$("createAlliance").addEventListener("click",createAlliance);
-$("backCommunications").addEventListener("click",()=>{showPage("managementPage");renderManagement();});
-
 document.querySelectorAll("[data-war-tab]").forEach(b=>b.classList.toggle("active",b.dataset.warTab===tab));
 document.querySelectorAll(".warroom-pane").forEach(p=>p.classList.toggle("active",p.id===(tab==="war"?"warPane":tab==="declare"?"declarePane":"forcesPane")));
 if(tab==="forces")loadUnitStations();
@@ -3061,6 +3052,16 @@ button.textContent="⚡ فوری";
 }
 }
 
+/* ثبت مستقل رویدادهای ارتباطات در زمان بارگذاری */
+document.querySelectorAll("[data-comm-tab]").forEach(b=>b.addEventListener("click",()=>selectCommunicationTab(b.dataset.commTab)));
+document.querySelectorAll("[data-resolution-bg]").forEach(b=>b.addEventListener("click",()=>{
+ state.resolutionBackground=b.dataset.resolutionBg;
+ document.querySelectorAll("[data-resolution-bg]").forEach(x=>x.classList.toggle("active",x===b));
+}));
+$("submitResolution").addEventListener("click",submitResolution);
+$("createAlliance").addEventListener("click",createAlliance);
+$("backCommunications").addEventListener("click",()=>{showPage("managementPage");renderManagement();});
+
 /* رویدادها */
 $("backWorld").addEventListener("click",()=>{
 state.activeWorld=null;
@@ -3071,34 +3072,40 @@ loadWorlds();
 $("countrySearch").addEventListener("input",renderCountries);
 $("refreshCountries").addEventListener("click",loadCountries);
 
-$("openInfrastructure").addEventListener("click",async()=>{
-showPage("infrastructurePage");
-try{
-await refreshInfrastructureState();
-}catch(e){
-alert("دریافت اطلاعات زیرساخت ناموفق بود:\n"+errorMessage(e));
-}
-});
+/* مسیریابی یکپارچه برای منوی پایین و کارت‌های خانه؛ کلیک روی متن و آیکون هم کار می‌کند. */
+document.addEventListener("click",async event=>{
+ const navButton=event.target.closest("[data-nav]");
+ if(navButton){
+  event.preventDefault();event.stopImmediatePropagation();
+  const target=navButton.dataset.nav;
+  if(target==="managementPage"){showPage(target);renderManagement();renderConstructionQueue();return;}
+  if(target==="worldInfoPage"){showPage(target);renderWorldInfo();return;}
+  if(target==="worldPage"){showPage(target);await loadWorlds();return;}
+  if(target==="mapPage"){showPage(target);initializeWorldGlobe();setGlobeVisible(true);return;}
+  if(target==="shopPage"){showPage(target);setText("shopDiamonds",fa(getDiamondBalance()));return;}
+  if(target==="communicationsPage"){showPage(target);selectCommunicationTab(state.commTab||"resolutions");await loadCommunications();return;}
+  return;
+ }
+ const card=event.target.closest("#openInfrastructure,#openHQ,#openArsenal,#openWarRoom");
+ if(!card)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ if(card.id==="openInfrastructure"){
+  showPage("infrastructurePage");
+  try{await refreshInfrastructureState();}catch(e){alert("دریافت اطلاعات زیرساخت ناموفق بود:\n"+errorMessage(e));}
+ }else if(card.id==="openHQ"){
+  showPage("hqPage");renderUnits(state.currentUnitCategory);renderQueue();
+ }else if(card.id==="openArsenal"){
+  showPage("arsenalPage");renderArsenal(state.currentAmmoCategory);
+ }else if(card.id==="openWarRoom"){
+  showPage("warRoomPage");renderWarRoom();
+ }
+},true);
 
 $("backInfrastructure").addEventListener("click",()=>{
 showPage("managementPage");
 renderConstructionQueue();
 });
 
-$("openHQ").addEventListener("click",()=>{
-showPage("hqPage");
-renderUnits(state.currentUnitCategory);
-renderQueue();
-});
-
-$("openArsenal").addEventListener("click",()=>{
-showPage("arsenalPage");
-renderArsenal(state.currentAmmoCategory);
-});
-$("openWarRoom").addEventListener("click",()=>{
-showPage("warRoomPage");
-renderWarRoom();
-});
 document.querySelectorAll("[data-war-tab]").forEach(b=>b.addEventListener("click",()=>selectWarTab(b.dataset.warTab)));
 $("backWarRoom").addEventListener("click",()=>{
 showPage("managementPage");
@@ -3141,45 +3148,7 @@ document.querySelectorAll("[data-ammo-category]").forEach(t=>{
 t.addEventListener("click",()=>renderArsenal(t.dataset.ammoCategory));
 });
 
-document.querySelectorAll("[data-nav]").forEach(button=>{
-button.addEventListener("click",async()=>{
-const target=button.dataset.nav;
-
-if(target==="managementPage"){
-showPage("managementPage");
-renderManagement();
-renderConstructionQueue();
-return;
-}
-if(target==="worldInfoPage"){
-showPage("worldInfoPage");
-renderWorldInfo();
-return;
-}
-if(target==="worldPage"){
-showPage("worldPage");
-await loadWorlds();
-return;
-}
-if(target==="mapPage"){
- showPage("mapPage");
- initializeWorldGlobe();
- setGlobeVisible(true);
- return;
-}
-if(target==="shopPage"){
-showPage("shopPage");
-setText("shopDiamonds",fa(getDiamondBalance()));
-return;
-}
-if(target==="communicationsPage"){
-showPage("communicationsPage");
-selectCommunicationTab(state.commTab||"resolutions");
-await loadCommunications();
-return;
-}
-});
-});
+/* ناوبری پایین صفحه توسط شنونده‌ی یکپارچه‌ی بالا مدیریت می‌شود. */
 
 $("packageCount").addEventListener("input",updateCalculation);
 
