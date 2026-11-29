@@ -502,39 +502,6 @@ border:1px solid #d1dced;font-size:16px;
 .nav-item.active{background:#ffffff80;border-color:#d6dced;color:#765b89}
 .nav-item.active span{background:linear-gradient(145deg,#cceaff,#f5d9e9);color:#6e668e}
 
-
-/* 3D WORLD ATLAS — lazy-loaded and isolated from game/server logic */
-.globe-panel{background:linear-gradient(150deg,#111f30,#142b40 58%,#101c2c)!important;border:1px solid #927b4d!important;color:#e8edf5!important;overflow:hidden}
-.globe-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f1d38b}
-.globe-toolbar>div:first-child{display:flex;flex-direction:column;gap:4px}
-.globe-toolbar strong{font-size:14px}
-.globe-toolbar small{font-size:10px;color:#b9c9d8}
-.globe-live{font-size:9px;letter-spacing:1px;border:1px solid #927b4d;border-radius:20px;padding:6px 9px;color:#f0d18a;white-space:nowrap}
-.globe-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#61d6a1;margin-left:5px;box-shadow:0 0 8px #61d6a1}
-.globe-progress{margin:14px 0 8px;padding:10px 12px;border-radius:12px;background:#071321;border:1px solid #34495d}
-.globe-progress-head{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#dce7f1}
-.globe-progress-head b{color:#f3d48d;font-variant-numeric:tabular-nums}
-.globe-progress-track{height:7px;background:#293b4e;border-radius:20px;overflow:hidden;margin:8px 0 5px}
-.globe-progress-track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#35b7d9,#4ed6a0,#f1c86e);transition:width .35s ease;box-shadow:0 0 12px #42cbb6}
-.globe-progress small{font-size:9px;color:#91a7bb}
-.world-globe{height:clamp(300px,78vw,520px);width:100%;position:relative;overflow:hidden;border-radius:15px;background:radial-gradient(circle at 50% 45%,#1b4964,#071522 72%);touch-action:pan-y}
-.world-globe canvas{display:block;width:100%;height:100%;outline:none}
-.globe-controls{display:flex;gap:8px;margin-top:10px}
-.globe-controls button,.globe-search-row button{border:1px solid #927b4d;border-radius:10px;padding:9px 11px;background:linear-gradient(140deg,#263d52,#172b3d);color:#f0d18a;font-size:10px;flex:1}
-.globe-legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:12px;color:#aebfd0;font-size:9px;align-items:center}
-.globe-legend span{display:inline-flex;align-items:center;gap:5px}
-.legend-country{width:9px;height:9px;border-radius:2px;background:#b89a5c;display:inline-block}
-.legend-capital{color:#ffdc8a;font-size:14px}
-.globe-error{padding:12px;margin-top:8px;border:1px solid #9a5d56;background:#402a2c;color:#ffd9d1;border-radius:10px;font-size:10px;line-height:1.9}
-.globe-info-panel{background:linear-gradient(145deg,#17283a,#111f30)!important;border-color:#53677b!important;color:#e8edf5!important}
-.globe-country-info{padding:12px;border:1px solid #455b70;border-radius:12px;background:#0d1a29;color:#d8e4ef;font-size:11px;line-height:2;min-height:54px}
-.globe-search-row{display:flex;gap:7px;margin-top:12px}
-.globe-search-row input{min-width:0;flex:1;border:1px solid #53677b;border-radius:10px;background:#0d1a29;color:#fff;padding:10px;font-size:11px}
-.globe-search-results{display:grid;gap:6px;margin-top:8px}
-.globe-search-results button{text-align:right;border:1px solid #3b5268;border-radius:9px;background:#1a3044;color:#e8edf5;padding:9px;font-size:10px}
-.globe-search-results button small{color:#e8c879;margin-right:5px}
-@media(max-width:520px){.world-globe{height:350px}.globe-legend{line-height:1.8}.globe-controls button{font-size:9px;padding:9px 5px}}
-
 .world-season-pill{
 display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:8px;align-items:center;
 padding:15px 13px;border-radius:999px;
@@ -673,6 +640,26 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 .world-map-art{filter:saturate(.8) brightness(.9)}
 .shop-diamonds{background:#26394b!important;border-color:#526071!important;color:#e0d1a8!important}
 .shop-diamonds strong{color:#e0bd68!important}
+
+
+/* نقشه سه‌بعدی جهان — بارگذاری تنبل و بدون مسدودکردن رابط */
+.globe-panel{padding:12px!important}
+.world-globe-shell{position:relative;width:100%;height:clamp(390px,68vh,680px);min-height:390px;overflow:hidden;border-radius:20px;border:1px solid #35516b;background:radial-gradient(ellipse at 50% 45%,#123b61 0%,#071a2d 58%,#030b16 100%);isolation:isolate;contain:layout paint size}
+.world-globe{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.world-globe canvas{display:block;width:100%;height:100%;outline:none}
+.globe-loading{position:absolute;z-index:5;left:12px;right:12px;bottom:15px;margin:auto;max-width:440px;padding:13px 16px 11px;border:1px solid #397db3;border-radius:17px;background:linear-gradient(145deg,#071a2eeF,#0c2942F2);box-shadow:0 10px 35px #0009;backdrop-filter:blur(10px);transition:opacity .28s ease,transform .28s ease}
+.globe-loading.done{opacity:0;transform:translateY(8px);pointer-events:none}
+.globe-loading-title{font-size:12px;font-weight:800;color:#eaf6ff;text-align:center}
+.globe-loading-subtitle{font-size:9px;color:#a8c9e2;text-align:center;margin:4px 0 10px}
+.globe-progress-track{height:11px;width:100%;overflow:hidden;border-radius:999px;background:#102e49;border:1px solid #2b6591;box-shadow:inset 0 2px 5px #0009}
+.globe-progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#0879d8,#12b8ff 55%,#58d8ff);box-shadow:0 0 13px #149dffb0;transition:width .18s ease;will-change:width}
+.globe-progress-meta{display:flex;justify-content:space-between;margin-top:6px;color:#8eb8d8;font-size:9px;font-weight:800;direction:ltr}
+.globe-hint{text-align:center;color:#a7bacb;font-size:9px;line-height:1.9;margin-top:9px}
+.globe-error[hidden]{display:none!important}
+.globe-error{position:absolute;z-index:7;inset:12px;display:grid;place-content:center;text-align:center;gap:12px;padding:20px;border-radius:15px;background:#081827ed;color:#f3d9d9;font-size:12px;line-height:2}
+.globe-error button{justify-self:center;padding:8px 18px;border-radius:999px;background:#126fb2;color:white;font:inherit}
+@media(max-width:520px){.world-globe-shell{height:clamp(390px,62vh,600px);min-height:390px;border-radius:17px}.globe-loading{left:9px;right:9px;bottom:10px;padding:11px 12px}.globe-hint{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.globe-loading,.globe-progress-fill{transition:none}}
 
 </style>
 </head>
@@ -886,10 +873,13 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 <div class="resource-card"><span>🌾 غذا</span><strong id="infraFood">۰</strong><small id="infraFoodIncome">درآمد روزانه: ۰</small></div>
 </div>
 <div class="resource-secondary">
-<div class="secondary-card"><span>⚡ برق کشور</span><strong id="infraElectricity">۰</strong></div>
+<div class="secondary-card"><span>⚡ برق کشور</span><strong id="infraElectricity">۰</strong><small>کسر یک‌باره هنگام ساخت یا ارتقا</small></div>
 <div class="secondary-card"><span>💰 خزانه</span><strong id="infraBalance">۰</strong></div>
+<div class="secondary-card"><span>👥 نیروی انسانی</span><strong id="infraManpower">۰</strong></div>
+<div class="secondary-card"><span>📈 تولید روزانه نیروی انسانی</span><strong id="infraManpowerIncome">۰</strong></div>
 </div>
 <div class="notice" id="infraResourceIncome">درآمد روزانه منابع: —</div>
+<div class="notice" id="infraFoodConsumption">مصرف روزانه غذا: ۰</div>
 </div>
 
 <div class="panel">
@@ -900,6 +890,7 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 <button class="tab" data-infra-category="food">غذا</button>
 <button class="tab" data-infra-category="resources">منابع</button>
 <button class="tab" data-infra-category="economy">اقتصاد</button>
+<button class="tab" data-infra-category="manpower">نیروی انسانی</button>
 </div>
 <div class="notice" id="infraEconomyIncome" style="display:none">درآمد روزانه اقتصاد: ۰</div>
 <div id="buildingList" class="building-grid"></div>
@@ -1041,7 +1032,6 @@ document.querySelectorAll(".page").forEach(p=>{
 p.classList.toggle("active",p.id===id);
 });
 state.currentView=id;
-if(id!=="mapPage")setGlobeVisible(false);
 
 const nav=$("bottomNav");
 if(nav){
@@ -1550,6 +1540,11 @@ economy:[
 {category:"economy",key:"automobile_factory",name:"خودروسازی",price:3700000,power:6,effect:3000000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
 {category:"economy",key:"investment_fund",name:"صندوق سرمایه‌گذاری",price:4100000,power:3,effect:4000000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
 {category:"economy",key:"central_bank",name:"بانک مرکزی",price:6000000,power:7,effect:4500000,time:1500,desc:"افزایش درآمد روزانه خزانه"}
+],
+manpower:[
+{category:"manpower",key:"mobilization_center",name:"بسیج",price:700000,power:2,effect:10000,foodConsumption:10000,time:1500,desc:"تولید روزانه ۱۰٬۰۰۰ نیروی انسانی و مصرف روزانه ۱۰٬۰۰۰ غذا"},
+{category:"manpower",key:"manpower_barracks",name:"پادگان",price:850000,power:3,effect:15000,foodConsumption:15000,time:1500,desc:"تولید روزانه ۱۵٬۰۰۰ نیروی انسانی و مصرف روزانه ۱۵٬۰۰۰ غذا"},
+{category:"manpower",key:"war_university",name:"دانشگاه جنگ",price:1000000,power:4,effect:20000,foodConsumption:20000,time:1500,desc:"تولید روزانه ۲۰٬۰۰۰ نیروی انسانی و مصرف روزانه ۲۰٬۰۰۰ غذا"}
 ]
 };
 
@@ -1586,8 +1581,11 @@ setText("infraUranium",fa(c.uranium));
 setText("infraIron",fa(c.iron));
 setText("infraOil",fa(c.oil));
 setText("infraFood",fa(c.food));
-setText("infraFoodIncome","درآمد روزانه: "+fa(c.daily_food_income));
+setText("infraFoodIncome","تولید روزانه: "+fa(c.daily_food_income));
+setText("infraFoodConsumption","مصرف روزانه غذا: "+fa(c.daily_food_consumption||0));
 setText("infraElectricity",fa(c.electricity));
+setText("infraManpower",fa(c.manpower));
+setText("infraManpowerIncome",fa(c.daily_manpower_income||0));
 const incomeLabels=[`آهن: ${fa(c.daily_iron_income||0)}`,`نفت: ${fa(c.daily_oil_income||0)}`,`اورانیوم: ${fa(c.daily_uranium_income||0)}`];
 const incomeEl=$("infraResourceIncome");
 if(incomeEl)incomeEl.textContent="درآمد روزانه منابع: "+incomeLabels.join(" • ");
@@ -1872,8 +1870,9 @@ const nextPrice=b.price*nextMultiplier;
 const nextPower=(Number(b.power)||0)+(nextLevel===2?3:6);
 let details=`هزینه ساخت: <b>${money(b.price)}</b><br>برق موردنیاز سطح ۱: <b>${fa(b.power||0)}</b><br>زمان ساخت: <b>${formatDuration(b.time)}</b>`;
 if(b.effect){
-const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="uranium_mine"?"تولید روزانه اورانیوم":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":b.category==="economy"?"افزایش درآمد روزانه خزانه":"افزایش ظرفیت برق";
+const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="uranium_mine"?"تولید روزانه اورانیوم":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":b.category==="economy"?"افزایش درآمد روزانه خزانه":b.category==="manpower"?"تولید روزانه نیروی انسانی":"افزایش ظرفیت برق";
 details+=`<br>${label} در سطح ۱: <b>${fa(b.effect)}</b>`;
+if(b.category==="manpower")details+=`<br>مصرف روزانه غذا در سطح ۱: <b>${fa(b.foodConsumption)}</b>`;
 }
 let button="";
 let stateText="ساخته نشده";
@@ -1884,6 +1883,7 @@ stateText=`سطح فعلی: ${fa(level)} • برق مصرفی ثبت‌شده: 
 button=`<button class="btn btn-primary" data-upgrade="${b.key}" ${active?"disabled":""}>${active?"در حال ارتقا":"ارتقا به سطح "+fa(nextLevel)}</button>`;
 details+=`<br>هزینه ارتقای بعدی: <b>${money(nextPrice)}</b><br>برق اضافه موردنیاز: <b>${fa(3)}</b><br>زمان ارتقا: <b>${formatDuration(b.time*nextMultiplier)}</b>`;
 if(b.effect)details+=`<br>اثر در سطح فعلی: <b>${fa(b.effect*multiplier)}</b> • پس از ارتقا: <b>${fa(b.effect*nextMultiplier)}</b>`;
+if(b.category==="manpower")details+=`<br>مصرف غذای فعلی: <b>${fa(b.foodConsumption*multiplier)}</b> • پس از ارتقا: <b>${fa(b.foodConsumption*nextMultiplier)}</b>`;
 }else{
 stateText=b.noUpgrade?"ساختمان تک‌مرحله‌ای؛ ارتقا ندارد":"به حداکثر سطح ۳ رسیده است";
 button=b.noUpgrade?`<button class="btn btn-quiet" disabled>بدون ارتقا</button>`:`<button class="btn btn-quiet" disabled>حداکثر سطح</button>`;
@@ -2370,124 +2370,6 @@ document.querySelectorAll("[data-ammo-category]").forEach(t=>{
 t.addEventListener("click",()=>renderArsenal(t.dataset.ammoCategory));
 });
 
-
-/* 3D atlas: loaded only when the map tab is opened; no background animation when hidden. */
-const globeRuntime={started:false,loading:false,globe:null,paused:false,countries:[],capitalRows:[],selected:null,resizeObserver:null};
-function globeProgress(value,label,detail){
- const bar=$("globeProgressBar"),val=$("globeProgressValue");
- if(bar)bar.style.width=Math.max(0,Math.min(100,value))+"%";
- if(val)val.textContent=fa(value)+"٪";
- setText("globeProgressLabel",label);setText("globeProgressDetail",detail||"");
-}
-function globeStatus(msg){setText("globeStatusText",msg);}
-function loadAtlasScript(url){
- return new Promise((resolve,reject)=>{
-  const script=document.createElement("script");script.src=url;script.async=true;
-  script.onload=()=>resolve();script.onerror=()=>reject(new Error("بارگذاری موتور سه‌بعدی ناموفق بود."));
-  document.head.appendChild(script);
- });
-}
-function persianCountryName(c){
- const faName=c?.translations?.fas?.common||c?.translations?.per?.common;
- return faName||c?.name?.common||"کشور ناشناخته";
-}
-function showGlobeCountry(c,capital){
- if(!c)return;
- globeRuntime.selected=c;
- const box=$("globeCountryInfo");if(!box)return;
- const name=persianCountryName(c),cap=capital||c.capital?.[0]||"ثبت نشده";
- box.innerHTML=`<strong style="color:#f0d18a">${escapeHTML(name)}</strong><br>پایتخت: ${escapeHTML(cap)}<br>منطقه: ${escapeHTML(c.region||"—")} • کد کشور: ${escapeHTML(c.cca3||"—")}`;
-}
-function globeFindCountry(q){
- const term=String(q||"").trim().toLocaleLowerCase("fa");
- if(!term)return [];
- return globeRuntime.countries.filter(c=>{
-  const vals=[persianCountryName(c),c.name?.common,c.name?.official,...(c.capital||[])].filter(Boolean);
-  return vals.some(v=>String(v).toLocaleLowerCase("fa").includes(term));
- }).slice(0,8);
-}
-function focusGlobeCountry(c){
- if(!c||!globeRuntime.globe)return;
- const ll=c.capitalInfo?.latlng||c.latlng;
- if(ll?.length===2)globeRuntime.globe.pointOfView({lat:ll[0],lng:ll[1],altitude:1.35},900);
- showGlobeCountry(c,c.capital?.[0]);
-}
-async function initializeWorldGlobe(){
- if(globeRuntime.started||globeRuntime.loading)return;
- globeRuntime.loading=true;
- const progress=$("globeProgressWrap"),error=$("globeError");
- if(progress)progress.hidden=false;if(error){error.hidden=true;error.textContent="";}
- try{
-  globeProgress(8,"راه‌اندازی موتور سه‌بعدی","بارگذاری کتابخانه گرافیکی به‌صورت تنبل");
-  if(typeof window.Globe!=="function")await loadAtlasScript("https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js");
-  globeProgress(30,"دریافت مرزهای کشورها","دریافت نقشه سبک Natural Earth");
-  const [geoRes,countryRes]=await Promise.all([
-   fetch("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",{cache:"force-cache"}),
-   fetch("https://restcountries.com/v3.1/all?fields=name,translations,capital,capitalInfo,latlng,cca3,region",{cache:"force-cache"})
-  ]);
-  if(!geoRes.ok||!countryRes.ok)throw new Error("دریافت داده‌های جغرافیایی کامل نشد؛ اتصال اینترنت را بررسی کن.");
-  globeProgress(55,"پردازش اطلاعات کشورها","آماده‌سازی نام فارسی، مرزها و پایتخت‌ها");
-  const [geo,countries]=await Promise.all([geoRes.json(),countryRes.json()]);
-  if(!geo?.features?.length||!Array.isArray(countries))throw new Error("ساختار داده‌های نقشه معتبر نیست.");
-  globeRuntime.countries=countries;
-  const byCode=new Map(countries.map(c=>[c.cca3,c]));
-  const features=geo.features.map(f=>{
-   const code=f.properties?.ADM0_A3||f.properties?.ISO_A3||f.properties?.SOV_A3;
-   const c=byCode.get(code);
-   f.__country=c||null;
-   f.__faName=c?persianCountryName(c):(f.properties?.ADMIN||f.properties?.NAME||"");
-   return f;
-  });
-  const countryLabels=countries.filter(c=>Array.isArray(c.latlng)&&c.latlng.length===2).map(c=>({
-   lat:c.latlng[0],lng:c.latlng[1],text:persianCountryName(c),country:c
-  }));
-  const capitals=countries.filter(c=>Array.isArray(c.capitalInfo?.latlng)&&c.capitalInfo.latlng.length===2&&c.capital?.[0]).map(c=>({
-   lat:c.capitalInfo.latlng[0],lng:c.capitalInfo.latlng[1],name:c.capital[0],country:c
-  }));
-  globeProgress(75,"ساخت کره زمین","رسم مرز کشورها و نشان‌های پایتخت");
-  const host=$("worldGlobe");if(!host)throw new Error("محل نمایش کره زمین پیدا نشد.");
-  host.innerHTML="";
-  const g=window.Globe()(host)
-   .backgroundColor("#071522")
-   .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
-   .bumpImageUrl("https://unpkg.com/three-globe/example/img/earth-topology.png")
-   .showAtmosphere(true).atmosphereColor("#55b9e8").atmosphereAltitude(0.16)
-   .polygonsData(features)
-   .polygonCapColor(f=>f.__country?"rgba(191,160,91,0.12)":"rgba(130,155,175,0.08)")
-   .polygonSideColor(()=> "rgba(35,78,105,0.16)")
-   .polygonStrokeColor(()=> "rgba(225,205,151,0.52)")
-   .polygonAltitude(0.006)
-   .polygonLabel(f=>`<div style="font-family:Tahoma;direction:rtl;color:#fff;background:#102337;padding:8px 10px;border:1px solid #c9a85d;border-radius:8px">${escapeHTML(f.__faName||"کشور")}<br><small>${escapeHTML(f.__country?.capital?.[0]||"")}</small></div>`)
-   .labelsData(countryLabels)
-   .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-   .labelSize(0.48).labelColor(()=>"#f5e3b2").labelAltitude(0.018)
-   .labelDotRadius(0.08).labelResolution(2)
-   .pointsData(capitals)
-   .pointLat(d=>d.lat).pointLng(d=>d.lng).pointColor(()=>"#ffd978").pointRadius(0.065).pointAltitude(0.012)
-   .pointLabel(d=>`<div style="font-family:Tahoma;direction:rtl;color:#fff;background:#102337;padding:7px;border:1px solid #d5b66e;border-radius:8px">🏛️ ${escapeHTML(d.name)}<br><small>${escapeHTML(persianCountryName(d.country))}</small></div>`)
-   .onPointClick(d=>showGlobeCountry(d.country,d.name))
-   .onPolygonClick(f=>{if(f.__country)showGlobeCountry(f.__country);});
-  g.controls().autoRotate=true;g.controls().autoRotateSpeed=0.28;g.controls().enableDamping=true;g.controls().dampingFactor=0.08;
-  g.pointOfView({lat:20,lng:15,altitude:2.35},0);
-  globeRuntime.globe=g;globeRuntime.started=true;globeRuntime.paused=false;
-  globeProgress(100,"نقشه آماده است","کشورها، مرزها و نشان‌های پایتخت بارگذاری شدند");
-  globeStatus("نقشه سه‌بعدی آماده است");
-  if(progress){setTimeout(()=>{if(progress)progress.hidden=true;},1100);}
-  if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
-  globeRuntime.resizeObserver=new ResizeObserver(()=>{if(globeRuntime.globe&&$("mapPage")?.classList.contains("active"))globeRuntime.globe.width(host.clientWidth).height(host.clientHeight);});
-  globeRuntime.resizeObserver.observe(host);
- }catch(e){
-  console.warn("WORLD ATLAS",e);
-  globeStatus("بارگذاری نقشه با مشکل روبه‌رو شد");
-  if(error){error.hidden=false;error.textContent=(e?.message||"خطای نامشخص")+". بخش‌های دیگر بازی بدون تغییر در دسترس هستند.";}
-  globeProgress(0,"بارگذاری ناموفق","برای تلاش دوباره، صفحه نقشه را دوباره باز کن.");
- }finally{globeRuntime.loading=false;}
-}
-function setGlobeVisible(visible){
- if(!globeRuntime.globe)return;
- globeRuntime.globe.pauseAnimation(!visible||globeRuntime.paused);
-}
-
 document.querySelectorAll("[data-nav]").forEach(button=>{
 button.addEventListener("click",async()=>{
 const target=button.dataset.nav;
@@ -2509,10 +2391,10 @@ await loadWorlds();
 return;
 }
 if(target==="mapPage"){
-showPage("mapPage");
-initializeWorldGlobe();
-setGlobeVisible(true);
-return;
+ showPage("mapPage");
+ initializeWorldGlobe();
+ setGlobeVisible(true);
+ return;
 }
 if(target==="shopPage"){
 showPage("shopPage");
@@ -2520,24 +2402,6 @@ setText("shopDiamonds",fa(getDiamondBalance()));
 }
 });
 });
-
-
-$("globeReset")?.addEventListener("click",()=>{
- if(globeRuntime.globe){globeRuntime.globe.pointOfView({lat:20,lng:15,altitude:2.35},900);globeRuntime.globe.controls().autoRotate=true;globeRuntime.paused=false;setText("globeRotate","⏸ توقف چرخش");}
-});
-$("globeRotate")?.addEventListener("click",()=>{
- if(!globeRuntime.globe)return;
- globeRuntime.paused=!globeRuntime.paused;globeRuntime.globe.controls().autoRotate=!globeRuntime.paused;
- setText("globeRotate",globeRuntime.paused?"▶ ادامه چرخش":"⏸ توقف چرخش");
-});
-function runGlobeSearch(){
- const input=$("globeSearchInput"),box=$("globeSearchResults");if(!input||!box)return;
- const rows=globeFindCountry(input.value);
- box.innerHTML=rows.length?rows.map((c,i)=>`<button type="button" data-globe-result="${i}">${escapeHTML(persianCountryName(c))}<small>${escapeHTML(c.capital?.[0]||"پایتخت نامشخص")}</small></button>`).join(""):"<small style='color:#aebfd0'>موردی پیدا نشد.</small>";
- box.querySelectorAll("[data-globe-result]").forEach(b=>b.addEventListener("click",()=>focusGlobeCountry(rows[Number(b.dataset.globeResult)])));
-}
-$("globeSearchButton")?.addEventListener("click",runGlobeSearch);
-$("globeSearchInput")?.addEventListener("keydown",e=>{if(e.key==="Enter")runGlobeSearch();});
 
 $("packageCount").addEventListener("input",updateCalculation);
 
@@ -2621,6 +2485,147 @@ const formatted=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
 year:"numeric",month:"long",day:"numeric"
 }).format(now);
 setText("gameDate",formatted);
+}
+
+
+/* 3D atlas: loaded only when the map tab is opened; no background animation when hidden. */
+const globeRuntime={started:false,loading:false,globe:null,paused:false,countries:[],capitalRows:[],selected:null,resizeObserver:null};
+function globeProgress(value,label,detail){
+ const bar=$("globeProgressBar"),val=$("globeProgressValue");
+ if(bar)bar.style.width=Math.max(0,Math.min(100,value))+"%";
+ if(val)val.textContent=fa(value)+"٪";
+ setText("globeProgressLabel",label);setText("globeProgressDetail",detail||"");
+}
+function globeStatus(msg){setText("globeStatusText",msg);}
+async function loadAtlasScript(url){
+ const candidates=[url,"https://cdn.jsdelivr.net/npm/globe.gl@2.45.0/dist/globe.gl.min.js"];
+ let lastError=null;
+ for(const src of [...new Set(candidates)]){
+  try{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src=src;script.async=true;script.crossOrigin="anonymous";
+    script.onload=()=>resolve();
+    script.onerror=()=>{script.remove();reject(new Error("دریافت موتور سه‌بعدی از این میزبان ناموفق بود."));};
+    document.head.appendChild(script);
+   });
+   if(typeof window.Globe==="function")return;
+  }catch(err){lastError=err;}
+ }
+ throw lastError||new Error("موتور سه‌بعدی در دسترس نیست.");
+}
+function persianCountryName(c){
+ const faName=c?.translations?.fas?.common||c?.translations?.per?.common;
+ return faName||c?.name?.common||"کشور ناشناخته";
+}
+function showGlobeCountry(c,capital){
+ if(!c)return;
+ globeRuntime.selected=c;
+ const box=$("globeCountryInfo");if(!box)return;
+ const name=persianCountryName(c),cap=capital||c.capital?.[0]||"ثبت نشده";
+ box.innerHTML=`<strong style="color:#f0d18a">${escapeHTML(name)}</strong><br>پایتخت: ${escapeHTML(cap)}<br>منطقه: ${escapeHTML(c.region||"—")} • کد کشور: ${escapeHTML(c.cca3||"—")}`;
+}
+function globeFindCountry(q){
+ const term=String(q||"").trim().toLocaleLowerCase("fa");
+ if(!term)return [];
+ return globeRuntime.countries.filter(c=>{
+  const vals=[persianCountryName(c),c.name?.common,c.name?.official,...(c.capital||[])].filter(Boolean);
+  return vals.some(v=>String(v).toLocaleLowerCase("fa").includes(term));
+ }).slice(0,8);
+}
+function focusGlobeCountry(c){
+ if(!c||!globeRuntime.globe)return;
+ const ll=c.capitalInfo?.latlng||c.latlng;
+ if(ll?.length===2)globeRuntime.globe.pointOfView({lat:ll[0],lng:ll[1],altitude:1.35},900);
+ showGlobeCountry(c,c.capital?.[0]);
+}
+async function initializeWorldGlobe(){
+ if(globeRuntime.started||globeRuntime.loading)return;
+ globeRuntime.loading=true;
+ const progress=$("globeProgressWrap"),error=$("globeError");
+ if(progress)progress.hidden=false;if(error){error.hidden=true;error.textContent="";}
+ try{
+  globeProgress(8,"راه‌اندازی موتور سه‌بعدی","بارگذاری کتابخانه گرافیکی به‌صورت تنبل");
+  if(typeof window.Globe!=="function")await loadAtlasScript("https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js");
+  globeProgress(30,"دریافت مرزهای کشورها","دریافت نقشه سبک Natural Earth");
+  const fetchFirst=async(urls)=>{
+   let last=null;
+   for(const url of urls){
+    try{const response=await fetch(url,{cache:"force-cache",mode:"cors"});if(response.ok)return response;last=new Error("HTTP "+response.status);}
+    catch(err){last=err;}
+   }
+   throw last||new Error("منبع داده نقشه در دسترس نیست.");
+  };
+  const [geoRes,countryRes]=await Promise.all([
+   fetchFirst([
+    "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson",
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson"
+   ]),
+   fetchFirst([
+    "https://restcountries.com/v3.1/all?fields=name,translations,capital,capitalInfo,latlng,cca3,region",
+    "https://restcountries.com/v3.1/all"
+   ])
+  ]);
+  globeProgress(55,"پردازش اطلاعات کشورها","آماده‌سازی نام فارسی، مرزها و پایتخت‌ها");
+  const [geo,countries]=await Promise.all([geoRes.json(),countryRes.json()]);
+  if(!geo?.features?.length||!Array.isArray(countries))throw new Error("ساختار داده‌های نقشه معتبر نیست.");
+  globeRuntime.countries=countries;
+  const byCode=new Map(countries.map(c=>[c.cca3,c]));
+  const features=geo.features.map(f=>{
+   const code=f.properties?.ADM0_A3||f.properties?.ISO_A3||f.properties?.SOV_A3;
+   const c=byCode.get(code);
+   f.__country=c||null;
+   f.__faName=c?persianCountryName(c):(f.properties?.ADMIN||f.properties?.NAME||"");
+   return f;
+  });
+  const countryLabels=countries.filter(c=>Array.isArray(c.latlng)&&c.latlng.length===2).map(c=>({
+   lat:c.latlng[0],lng:c.latlng[1],text:persianCountryName(c),country:c
+  }));
+  const capitals=countries.filter(c=>Array.isArray(c.capitalInfo?.latlng)&&c.capitalInfo.latlng.length===2&&c.capital?.[0]).map(c=>({
+   lat:c.capitalInfo.latlng[0],lng:c.capitalInfo.latlng[1],name:c.capital[0],country:c
+  }));
+  globeProgress(75,"ساخت کره زمین","رسم مرز کشورها و نشان‌های پایتخت");
+  const host=$("worldGlobe");if(!host)throw new Error("محل نمایش کره زمین پیدا نشد.");
+  host.innerHTML="";
+  const g=window.Globe()(host)
+   .backgroundColor("#071522")
+   .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
+   .bumpImageUrl("https://unpkg.com/three-globe/example/img/earth-topology.png")
+   .showAtmosphere(true).atmosphereColor("#55b9e8").atmosphereAltitude(0.16)
+   .polygonsData(features)
+   .polygonCapColor(f=>f.__country?"rgba(191,160,91,0.12)":"rgba(130,155,175,0.08)")
+   .polygonSideColor(()=> "rgba(35,78,105,0.16)")
+   .polygonStrokeColor(()=> "rgba(225,205,151,0.52)")
+   .polygonAltitude(0.006)
+   .polygonLabel(f=>`<div style="font-family:Tahoma;direction:rtl;color:#fff;background:#102337;padding:8px 10px;border:1px solid #c9a85d;border-radius:8px">${escapeHTML(f.__faName||"کشور")}<br><small>${escapeHTML(f.__country?.capital?.[0]||"")}</small></div>`)
+   .labelsData(countryLabels)
+   .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
+   .labelSize(0.48).labelColor(()=>"#f5e3b2").labelAltitude(0.018)
+   .labelDotRadius(0.08).labelResolution(2)
+   .pointsData(capitals)
+   .pointLat(d=>d.lat).pointLng(d=>d.lng).pointColor(()=>"#ffd978").pointRadius(0.065).pointAltitude(0.012)
+   .pointLabel(d=>`<div style="font-family:Tahoma;direction:rtl;color:#fff;background:#102337;padding:7px;border:1px solid #d5b66e;border-radius:8px">🏛️ ${escapeHTML(d.name)}<br><small>${escapeHTML(persianCountryName(d.country))}</small></div>`)
+   .onPointClick(d=>showGlobeCountry(d.country,d.name))
+   .onPolygonClick(f=>{if(f.__country)showGlobeCountry(f.__country);});
+  g.controls().autoRotate=true;g.controls().autoRotateSpeed=0.28;g.controls().enableDamping=true;g.controls().dampingFactor=0.08;
+  g.pointOfView({lat:20,lng:15,altitude:2.35},0);
+  globeRuntime.globe=g;globeRuntime.started=true;globeRuntime.paused=false;
+  globeProgress(100,"نقشه آماده است","کشورها، مرزها و نشان‌های پایتخت بارگذاری شدند");
+  globeStatus("نقشه سه‌بعدی آماده است");
+  if(progress){setTimeout(()=>{if(progress)progress.hidden=true;},1100);}
+  if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
+  globeRuntime.resizeObserver=new ResizeObserver(()=>{if(globeRuntime.globe&&$("mapPage")?.classList.contains("active"))globeRuntime.globe.width(host.clientWidth).height(host.clientHeight);});
+  globeRuntime.resizeObserver.observe(host);
+ }catch(e){
+  console.warn("WORLD ATLAS",e);
+  globeStatus("بارگذاری نقشه با مشکل روبه‌رو شد");
+  if(error){error.hidden=false;error.textContent=(e?.message||"خطای نامشخص")+". بخش‌های دیگر بازی بدون تغییر در دسترس هستند.";}
+  globeProgress(0,"بارگذاری ناموفق","برای تلاش دوباره، صفحه نقشه را دوباره باز کن.");
+ }finally{globeRuntime.loading=false;}
+}
+function setGlobeVisible(visible){
+ if(!globeRuntime.globe)return;
+ globeRuntime.globe.pauseAnimation(!visible||globeRuntime.paused);
 }
 
 /* راه‌اندازی بازی */
