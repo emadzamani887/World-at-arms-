@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eaf4ff">
+<meta name="theme-color" content="#101d2b">
 <title>WORLD AT ARMS 1936</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -584,6 +584,63 @@ body{padding:9px 9px 100px}
 .construction-pill,.order-pill{gap:4px;padding:6px 7px}
 .construction-actions .btn,.order-pill-actions .btn{padding:4px 5px}
 }
+
+
+/* WORLD AT ARMS — NAVY & GOLD THEME */
+:root{
+  --bg:#101d2b; --panel:#192b3c; --panel2:#203447;
+  --gold:#c9a34a; --gold2:#e0bd68; --text:#e7edf3;
+  --muted:#a5b2bf; --border:#3a4d5e; --green:#63a88b;
+  --red:#cf7777; --blue:#729bb8; --pink:#b58a9c;
+  --soft-blue:#233b50; --soft-pink:#3b2e3b;
+}
+body{
+  background:radial-gradient(ellipse at 5% 0%,#263d50 0%,transparent 42%),
+    radial-gradient(ellipse at 100% 20%,#342d36 0%,transparent 38%),
+    linear-gradient(145deg,#0d1824,#142536 55%,#101d2b);
+  background-attachment:fixed; color:var(--text);
+}
+.topbar,.world-season-pill,.world-player-pill{
+  background:linear-gradient(115deg,#1d3448,#263342 58%,#342f38)!important;
+  border-color:#465363!important; color:#e7edf3!important;
+  box-shadow:0 8px 24px #0005,inset 0 1px #ffffff12!important;
+}
+.logo,.world-player-heading,.world-map-heading,.section-title h2,.section-title h3,
+.banner h2,.management-name{color:#e0bd68!important}
+.world-label{background:#26394b!important;border-color:#526071!important;color:#d8c28c!important}
+.panel,.banner,.world-map-card,.hq-card,.resource-card,.secondary-card,.world-card,
+.country-card,.building-card,.unit-card,.ammo-card,.treasury-main,.notice,.state-box,
+.power-oval,.construction-pill,.order-pill,.shop-placeholder,.management-head{
+  background:linear-gradient(145deg,#1a2c3d,#172635)!important;
+  border-color:#3a4d5e!important; color:#e2e9ef!important;
+  box-shadow:0 7px 22px #0003,inset 0 1px #ffffff0a;
+}
+.management-name,.treasury-balance,.building-name,.unit-name,.ammo-name,.world-info,
+.world-count,.country-name,.hq-card h3,.shop-placeholder h3{color:#f0d58f!important}
+.management-sub,.eyebrow,.treasury-label,.treasury-details,.world-season-pill small,
+.world-player-row span,.map-caption,.unit-info,.ammo-info,.building-info,
+.shop-placeholder p,.banner p{color:#aab8c5!important}
+.world-season-pill strong,.world-player-row strong{color:#e8d39e!important}
+.btn,.order-button,.ammo-order{
+  background:linear-gradient(135deg,#b38b3d,#d3b15f)!important;
+  border:1px solid #e0c477!important; color:#172332!important;
+  box-shadow:0 3px 10px #0003;
+}
+.btn-quiet,.nav-item,.tab{
+  background:#24384a!important;border-color:#405568!important;color:#d9e2ea!important;
+}
+.nav-item span{background:linear-gradient(145deg,#2c455a,#35404b)!important;
+  border-color:#566273!important;color:#e0bd68!important}
+.nav-item.active{background:#344457!important;border-color:#c9a34a!important;color:#f0d58f!important}
+.bottom-nav{background:#111f2de8!important;border-color:#3a4d5e!important;box-shadow:0 -7px 20px #0005!important}
+input,textarea,select,.search,.field,.receipt,.quantity-input{
+  background:#102131!important;border:1px solid #46596b!important;color:#edf2f6!important}
+input::placeholder,textarea::placeholder{color:#8798a8!important}
+.world-map-heading span,.power-oval-item span,.owner-status{color:#aab8c5!important}
+.world-map-art{filter:saturate(.8) brightness(.9)}
+.shop-diamonds{background:#26394b!important;border-color:#526071!important;color:#e0d1a8!important}
+.shop-diamonds strong{color:#e0bd68!important}
+
 </style>
 </head>
 
