@@ -992,6 +992,12 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
 <div id="constructionQueue" class="empty-queue">در حال دریافت سفارش‌های ساخت...</div>
 </div>
 
+<div class="panel">
+<div class="section-title"><h3>صف تولید کشور</h3><small>NATIONAL PRODUCTION QUEUE</small></div>
+<p class="notice">تمام سفارش‌های زرادخانه و تولید نیروها در این قسمت نمایش داده می‌شوند.</p>
+<div id="mainProductionQueue" class="production-queue"><div class="empty-queue">در حال دریافت سفارش‌های تولید...</div></div>
+</div>
+
 <div class="hq-grid">
 <div class="hq-card" id="openInfrastructure">
 <div class="hq-icon">🏗️</div><h3>زیرساخت کشور</h3>
@@ -1094,8 +1100,6 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
 </div>
 <div id="unitList" class="unit-grid"></div>
 <div class="notice" id="categoryInfo">واحدهای کشور</div>
-<div class="queue-title">صف تولید نیروهای نظامی</div>
-<div id="unitOrderQueue" class="production-queue"></div>
 </section>
 
 <section id="arsenalPage" class="page">
@@ -1107,8 +1111,6 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
 <button class="tab" data-ammo-category="navy">اژدر</button>
 </div>
 <div id="arsenalList" class="ammo-grid"></div>
-<div class="queue-title">صف سفارش‌های تولید</div>
-<div id="orderQueue"></div>
 </section>
 
 <div class="modal" id="orderModal">
@@ -2366,17 +2368,17 @@ $("confirmOrder").textContent="تأیید سفارش";
 }
 }
 
-/* صف سفارش‌های تولید: نمایش هم‌زمان در ستاد کل و زرادخانه */
+/* صف تولید یکپارچه: همه سفارش‌ها فقط در صفحه اصلی کشور */
 function renderQueue(){
+const box=$("mainProductionQueue");
+if(!box)return;
 const raw=state.snapshot?.orders??state.snapshot?.production_orders??state.snapshot?.country?.orders??state.snapshot?.data?.orders??[];
 const orders=Array.isArray(raw)?raw:[];
-const targets=[$("orderQueue"),$("unitOrderQueue")].filter(Boolean);
-if(!targets.length)return;
 if(!orders.length){
-targets.forEach(box=>box.innerHTML='<div class="empty-queue">هنوز هیچ سفارشی ثبت نشده است.</div>');
+box.innerHTML='<div class="empty-queue">هنوز هیچ سفارشی در صف تولید نیست.</div>';
 return;
 }
-const html=orders.map(o=>{
+box.innerHTML=orders.map(o=>{
 const status=String(o.status||o.state||"").trim().toLowerCase();
 const end=new Date(o.completes_at||o.completion_at||"").getTime();
 const remaining=Number.isFinite(end)?Math.max(0,Math.ceil((end-Date.now())/1000)):Math.max(0,Number(o.remaining_seconds||o.time_remaining||0));
@@ -2391,13 +2393,14 @@ const canInstant=active&&remaining>0&&Boolean(id);
 const diamondCost=canInstant?Math.max(1,Math.ceil(remaining/900)):0;
 const label=completed?"تولید تکمیل شد":cancelled?"لغو شده":queued?"در صف تولید":"در حال تولید";
 const name=o.item_name||o.building_name||o.name||o.item_key||"سفارش تولید";
+const kind=String(o.item_kind||o.kind||"").toLowerCase();
+const kindLabel=kind==="unit"?"نیروی نظامی":kind==="ammo"?"مهمات":"تولید زرادخانه";
 const quantity=Number(o.quantity??1);
 const output=Number(o.total_output??o.output??quantity);
-return `
-<article class="order-pill">
+return `<article class="order-pill">
 <div class="order-pill-main">
 <strong class="order-pill-name">${escapeHTML(name)}</strong>
-<span class="order-pill-meta">${fa(quantity)} بسته • تولید: ${fa(output)} • ${money(o.money_cost??o.price??0)}</span>
+<span class="order-pill-meta">${kindLabel} • ${fa(quantity)} بسته • تولید: ${fa(output)} • ${money(o.money_cost??o.price??0)}</span>
 </div>
 <div class="order-pill-status"><strong>${label}</strong><span>${completed?"تکمیل‌شده":cancelled?"لغوشده":formatDuration(remaining)}</span></div>
 <div class="order-pill-actions">
@@ -2406,38 +2409,8 @@ ${canCancel?`<button class="btn btn-danger btn-small" data-cancel-order="${escap
 </div>
 </article>`;
 }).join("");
-targets.forEach(box=>{
-const isUnitQueue=box.id==="unitOrderQueue";
-const filtered=orders.filter(o=>{
-const kind=String(o.item_kind||o.kind||"").toLowerCase();
-return isUnitQueue?kind==="unit":kind!=="unit";
-});
-if(!filtered.length){
-box.innerHTML='<div class="empty-queue">هنوز سفارشی در این صف ثبت نشده است.</div>';
-return;
-}
-box.innerHTML=filtered.map(o=>{
-const status=String(o.status||o.state||"").trim().toLowerCase();
-const end=new Date(o.completes_at||o.completion_at||"").getTime();
-const remaining=Number.isFinite(end)?Math.max(0,Math.ceil((end-Date.now())/1000)):Math.max(0,Number(o.remaining_seconds||o.time_remaining||0));
-const completed=["completed","complete","done","finished"].includes(status);
-const cancelled=["cancelled","canceled"].includes(status);
-const queued=["queued","pending","waiting"].includes(status);
-const active=["queued","pending","waiting","producing","in_progress","processing","started","active","building"].includes(status);
-const start=new Date(o.starts_at||o.start_at||"").getTime();
-const id=o.id||o.order_id||"";
-const canCancel=queued&&Number.isFinite(start)&&start>Date.now()&&Boolean(id);
-const canInstant=active&&remaining>0&&Boolean(id);
-const diamondCost=canInstant?Math.max(1,Math.ceil(remaining/900)):0;
-const label=completed?"تولید تکمیل شد":cancelled?"لغو شده":queued?"در صف تولید":"در حال تولید";
-const name=o.item_name||o.building_name||o.name||o.item_key||"سفارش تولید";
-const quantity=Number(o.quantity??1);
-const output=Number(o.total_output??o.output??quantity);
-return `<article class="order-pill"><div class="order-pill-main"><strong class="order-pill-name">${escapeHTML(name)}</strong><span class="order-pill-meta">${fa(quantity)} بسته • تولید: ${fa(output)} • ${money(o.money_cost??o.price??0)}</span></div><div class="order-pill-status"><strong>${label}</strong><span>${completed?"تکمیل‌شده":cancelled?"لغوشده":formatDuration(remaining)}</span></div><div class="order-pill-actions">${canInstant?`<span class="order-pill-cost">◆ ${fa(diamondCost)}</span><button class="btn btn-gold btn-small" data-instant-complete="${escapeHTML(id)}" data-cost="${diamondCost}">⚡ فوری</button>`:""}${canCancel?`<button class="btn btn-danger btn-small" data-cancel-order="${escapeHTML(id)}">لغو</button>`:""}</div></article>`;
-}).join("");
 box.querySelectorAll("[data-cancel-order]").forEach(b=>b.addEventListener("click",()=>cancelOrder(b.dataset.cancelOrder)));
 box.querySelectorAll("[data-instant-complete]").forEach(b=>b.addEventListener("click",()=>instantCompleteOrder(b.dataset.instantComplete,Number(b.dataset.cost),b)));
-});
 }
 
 async function cancelOrder(id){
