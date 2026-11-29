@@ -214,17 +214,12 @@ font-size:20px;overflow:hidden;
 box-shadow:0 4px 14px #101d2c66;
 }
 .management-flag img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
-.management-head{position:relative;overflow:hidden;background-color:#283747;background-size:cover;background-position:center;background-repeat:no-repeat}
-.management-head:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,32,.24),rgba(9,20,32,.12) 55%,rgba(9,20,32,.06));pointer-events:none}
-.management-head .management-top{position:relative;z-index:1}
-.management-head .eyebrow,.management-head .management-name,.management-head .management-sub,.management-head .owner-status{color:#fff;text-shadow:0 2px 5px #000b}
-.management-head .management-name{font-size:22px}
-.management-flag img{display:block;width:100%;height:100%;object-fit:cover}
-.management-head{position:relative;overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat}
-.management-head:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,32,.70),rgba(9,20,32,.48) 55%,rgba(9,20,32,.26));pointer-events:none}
+.management-head{position:relative;overflow:hidden;min-height:112px;background-color:#283747;background-size:cover;background-position:center;background-repeat:no-repeat}
+.management-head:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,32,.12),rgba(9,20,32,.06) 55%,rgba(9,20,32,.02));pointer-events:none}
 .management-head .management-top{position:relative;z-index:1}
 .management-head .eyebrow,.management-head .management-name,.management-head .management-sub,.management-head .owner-status{color:#fff;text-shadow:0 1px 4px #0009}
 .management-head .management-name{font-size:22px}
+.management-flag img.soviet-flag{object-fit:contain;background:#c90000;padding:5px;box-sizing:border-box}
 .eyebrow{font-size:10px;color:#71829e;letter-spacing:1px}
 .management-name{color:#6e5c83;font-size:22px;font-weight:900;margin:2px 0}
 .management-sub{font-size:11px;color:#687d99}
@@ -1737,7 +1732,7 @@ return "";
 /* تصاویر آرشیوی متناسب با فضای تاریخی سال ۱۹۳۹؛ برای سایر کشورها بافت تاریخی حفظ می‌شود. */
 const HISTORICAL_BACKDROP_FILES={
 "آلمان":"Brandenburger Tor-Berlin.jpg",
-"اتحاد جماهیر شوروی":"Kremlin complex in Moscow.jpg",
+"اتحاد جماهیر شوروی":"Kremlin, Moscow.jpg",
 "ایران":"Persepolis Iran-1.jpg",
 "آمریکا":"United States Capitol image.jpg",
 "فرانسه":"Eiffel Tower Paris.jpg",
@@ -1758,7 +1753,9 @@ const HISTORICAL_BACKDROP_FILES={
 "یوگسلاوی":"P037152-661920 - Belgrade fortress stand at the downtown of Belgrade.jpg",
 "اسپانیا":"Barcelona - Parc Güell - Panorama View with Torre Glòries, Sagrada Família & Montjuïc 01.jpg",
 "ترکیه":"Hagia Sophia (228968325).jpeg",
-"بریتانیا":"Palace of Westminster, London - Feb 2007.jpg"
+"بریتانیا":"Palace of Westminster, London - Feb 2007.jpg",
+"نروژ":"Oslo City hall.jpg",
+"یونان":"Athens Parthenon Acropolis.jpg"
 };
 function renderCountryHeritage(country){
 const flag=$("countryFlag");
@@ -1769,18 +1766,46 @@ const fallback=String(country?.flag_emoji||"").trim();
 const safeFallback=(fallback&&fallback!=="🏳️"&&fallback!=="🏳"&&fallback!=="⚪")?fallback:(name.slice(0,1)||"—");
 if(flag){
 flag.innerHTML=flagUrl
-? `<img src="${escapeHTML(flagUrl)}" alt="پرچم تاریخی ${escapeHTML(name)} در سال ۱۹۳۹" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${escapeHTML(safeFallback)}'">`
+? `<img class="${name==="اتحاد جماهیر شوروی"?"soviet-flag":""}" src="${escapeHTML(flagUrl)}" alt="پرچم تاریخی ${escapeHTML(name)} در سال ۱۹۳۹" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${escapeHTML(safeFallback)}'">`
 : escapeHTML(safeFallback);
 flag.setAttribute("aria-label","پرچم تاریخی "+name);
+flag.style.background=name==="اتحاد جماهیر شوروی"?"#c90000":"";
 }
 if(head){
 const file=HISTORICAL_BACKDROP_FILES[name];
+head.dataset.countryBackdrop=name;
 if(file){
-const url="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=1400";
-head.style.backgroundImage="linear-gradient(90deg,rgba(9,20,32,.20),rgba(9,20,32,.10) 55%,rgba(9,20,32,.03)),url('"+url+"')";
+const url="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=1600";
+const fallbackUrl="https://commons.wikimedia.org/wiki/Special:Redirect/file/"+encodeURIComponent(file);
+const overlay="linear-gradient(90deg,rgba(9,20,32,.12),rgba(9,20,32,.06) 55%,rgba(9,20,32,.02)),";
+head.style.backgroundImage="linear-gradient(135deg,#354b5c,#1b2935)";
+const probe=new Image();
+probe.onload=()=>{
+if(head.dataset.countryBackdrop===name){
+head.style.backgroundImage=overlay+"url('"+url+"')";
 head.dataset.historicalImage="true";
+}
+};
+probe.onerror=()=>{
+if(head.dataset.countryBackdrop!==name)return;
+const retry=new Image();
+retry.onload=()=>{
+if(head.dataset.countryBackdrop===name){
+head.style.backgroundImage=overlay+"url('"+fallbackUrl+"')";
+head.dataset.historicalImage="true";
+}
+};
+retry.onerror=()=>{
+if(head.dataset.countryBackdrop===name){
+head.style.backgroundImage="linear-gradient(135deg,#354b5c,#1b2935)";
+delete head.dataset.historicalImage;
+}
+};
+retry.src=fallbackUrl;
+};
+probe.src=url;
 }else{
-head.style.backgroundImage="";
+head.style.backgroundImage="linear-gradient(135deg,#354b5c,#1b2935)";
 delete head.dataset.historicalImage;
 }
 }
