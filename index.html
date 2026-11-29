@@ -915,9 +915,26 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
   box-shadow:0 10px 22px rgba(67,119,145,.2),inset 0 1px 0 #ffffffd9!important;
 }
 #countryPage .country-card .flag{
-  background:linear-gradient(145deg,#ffffff,#fff4c9)!important;
-  border:1px solid #b8d5df!important;
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;height:38px;
   flex:0 0 38px;
+  padding:0;
+  overflow:hidden;
+  border-radius:50%;
+  background:#e9eef0!important;
+  border:1px solid #b8d5df!important;
+  box-shadow:0 3px 8px #31566b2b;
+}
+#countryPage .country-card .flag img{
+  position:absolute;inset:0;
+  display:block;width:100%;height:100%;
+  object-fit:cover;
+}
+#countryPage .country-card .flag .flag-fallback{
+  position:relative;z-index:0;font-size:21px;line-height:1;
 }
 #countryPage .country-card .country-name{color:#285d79!important}
 #countryPage .country-card .country-status{color:#397b67!important;font-weight:800}
@@ -938,7 +955,8 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
 }
 @media(max-width:520px){
   #countryPage .country-card{min-height:80px;padding:11px 13px;gap:7px 9px}
-  #countryPage .country-card .flag{flex-basis:32px;width:32px;height:32px;font-size:19px}
+  #countryPage .country-card .flag{flex-basis:32px;width:32px;height:32px}
+  #countryPage .country-card .flag .flag-fallback{font-size:18px}
   #countryPage .country-card .btn{font-size:9px;padding:7px 10px}
   #countryPage .country-card .country-name{font-size:12px}
   #countryPage .country-card .country-status{font-size:9px}
@@ -1659,6 +1677,40 @@ showPage("countryPage");
 await loadCountries();
 }
 
+/* پرچم‌های تاریخی کشورها برای سناریوی حوالی ۱۹۳۶.
+   چون این نگاشت بر اساس نام کشور است، در تمام جهان‌های فعلی و آینده هم استفاده می‌شود. */
+const HISTORICAL_FLAG_FILES={
+"آلمان":"Flag of Germany (1935–1945).svg",
+"آمریکا":"Flag of the United States (1912-1959).svg",
+"اتحاد جماهیر شوروی":"Flag of the Soviet Union (1923–1936).svg",
+"اتریش":"Flag of Austria.svg",
+"اسپانیا":"Flag of the Second Spanish Republic.svg",
+"ایتالیا":"Flag of Italy (1861-1946).svg",
+"ایران":"Flag of Iran (1907–1964).svg",
+"بریتانیا":"Flag of the United Kingdom.svg",
+"بلژیک":"Flag of Belgium.svg",
+"بلغارستان":"Flag of Bulgaria.svg",
+"ترکیه":"Flag of Turkey.svg",
+"چکسلواکی":"Flag of Czechoslovakia.svg",
+"چین":"Flag of the Republic of China.svg",
+"دانمارک":"Flag of Denmark.svg",
+"رومانی":"Flag of Romania (1921–1947).svg",
+"ژاپن":"Flag of Japan.svg",
+"فرانسه":"Flag of France.svg",
+"فنلاند":"Flag of Finland.svg",
+"کانادا":"Canadian Red Ensign (1921–1957).svg",
+"لهستان":"Flag of Poland.svg",
+"مجارستان":"Flag of Hungary.svg",
+"نروژ":"Flag of Norway.svg",
+"هلند":"Flag of the Netherlands.svg",
+"یوگسلاوی":"Flag of Yugoslavia (1918–1941).svg",
+"یونان":"Flag of Greece (1822–1978).svg"
+};
+function historicalFlagUrl(country){
+const file=HISTORICAL_FLAG_FILES[String(country?.name||"").trim()];
+return file?"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=160":"";
+}
+
 const isTaken=c=>Boolean(c.player_telegram_id);
 const isPremium=c=>c.is_premium===true||c.is_locked===true;
 
@@ -1714,7 +1766,7 @@ action=`<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">درخ�
 return `
 <article class="country-card">
 <div class="country-title">
-<span class="flag">${escapeHTML(c.flag_emoji||"🏳️")}</span>
+<span class="flag">${historicalFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c))}" alt="پرچم تاریخی ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:""}<span class="flag-fallback">${escapeHTML(c.flag_emoji||"🏳️")}</span></span>
 <span class="country-name">${escapeHTML(c.name)}</span>
 </div>
 <div class="country-status ${cls}">${status}</div>
