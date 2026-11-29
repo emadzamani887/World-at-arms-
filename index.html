@@ -987,6 +987,41 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 .hq-production-panel{margin-top:14px}
 #hqProductionQueue .order-pill,#hqProductionQueue .empty-queue{margin-top:7px}
 
+
+/* ارتباطات و دیپلماسی */
+#communicationsPage{background:radial-gradient(ellipse at 12% 0%,#31536a 0%,transparent 42%),linear-gradient(145deg,#071827 0%,#102b3b 48%,#172b32 100%);color:#eaf1ed;padding:14px;border-radius:20px;min-height:75vh}
+.comm-hero{padding:22px 18px;border:1px solid #c8a86b66;border-radius:18px;background:linear-gradient(120deg,#172e3cdd,#243f4ddd),url('https://ultrairaq.ultrasawt.com/sites/ultrairaq.ultrasawt.com/files/2022-10/%D8%B9%D8%B5%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D9%85.jpeg') center/cover;box-shadow:0 12px 32px #0005;margin-bottom:14px}
+.comm-hero h2{color:#e7c77f;margin:0 0 7px;font-size:23px}.comm-hero p{color:#d1dce0;margin:0;font-size:12px;line-height:1.8}
+.comm-back{background:#d7bd83;color:#1b2c35;border:0;border-radius:11px;padding:10px 15px;font-weight:800;margin-bottom:12px}
+.comm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.comm-tabs button{border:1px solid #b7c8c755;background:#ffffff0b;color:#dce7e8;border-radius:12px;padding:12px 5px;font-weight:800}
+.comm-tabs button.active{background:linear-gradient(135deg,#d9bd7b,#a9864d);color:#172733;border-color:#f1d99c}
+.comm-panel{display:none;background:#f4f0e5;color:#28343a;border:1px solid #c6b78f;border-radius:16px;padding:14px;box-shadow:0 9px 24px #0003}
+.comm-panel.active{display:block}
+.comm-panel h3{margin:0 0 10px;color:#344b53}
+.comm-field{width:100%;box-sizing:border-box;border:1px solid #c7c1af;border-radius:10px;background:#fffdf7;color:#27353a;padding:12px;margin:6px 0 11px;font:inherit}
+.comm-field:focus{outline:2px solid #b99b5f}
+.comm-submit{border:0;border-radius:10px;padding:12px 16px;background:linear-gradient(135deg,#315b67,#1e3b49);color:#fff;font-weight:800;width:100%;margin-top:8px}
+.comm-bg-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0 15px}
+.comm-bg-choice{min-height:82px;border:2px solid transparent;border-radius:11px;background-size:cover;background-position:center;position:relative;overflow:hidden;color:white;font-weight:800;text-shadow:0 2px 4px #000;padding:8px;text-align:right}
+.comm-bg-choice:after{content:"";position:absolute;inset:0;background:#06131b55;pointer-events:none}
+.comm-bg-choice span{position:relative;z-index:1}
+.comm-bg-choice.active{border-color:#d4ad57;box-shadow:0 0 0 2px #d4ad5744}
+.resolution-card{position:relative;overflow:hidden;border:1px solid #b9aa89;border-radius:13px;margin:11px 0;padding:14px;background-size:cover;background-position:center;color:#fff;isolation:isolate}
+.resolution-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101b25e8,#14232bd9 65%,#14232bbf);z-index:-1}
+.resolution-card strong{font-size:15px;color:#f1d99b}.resolution-card p{white-space:pre-wrap;line-height:1.9;margin:10px 0;color:#f5f1e7;font-size:13px}
+.resolution-byline{display:flex;align-items:center;gap:8px;color:#e3e5dc;font-size:12px;margin-bottom:8px}
+.resolution-byline .flag{font-size:23px}
+.comm-status{display:inline-block;border-radius:20px;padding:4px 9px;background:#d9e8d8;color:#31543b;font-size:11px;font-weight:800}
+.comm-warning{background:#fff8e9;border:1px solid #e1c98e;border-right:4px solid #c78d36;border-radius:12px;padding:13px;margin:10px 0;color:#453b2b}
+.comm-warning.important{border-right-color:#d66b32}.comm-warning.critical{border-right-color:#b83c3c;background:#fff0ed}
+.comm-warning p{white-space:pre-wrap;line-height:1.8;margin:8px 0}
+.alliance-card{border:1px solid #b8c5bd;border-radius:12px;padding:13px;margin:10px 0;background:#fffdf7}
+.alliance-card strong{color:#294c56}.alliance-card p{font-size:12px;line-height:1.8;color:#5a6668}
+.alliance-card button{border:0;border-radius:9px;padding:9px 13px;background:#315b67;color:white;font-weight:800}
+.comm-empty{padding:18px;text-align:center;color:#67757a;background:#ffffffa8;border:1px dashed #b5b7ad;border-radius:12px;font-size:13px}
+@media(min-width:700px){#communicationsPage{padding:22px}.comm-panel{padding:20px}.comm-bg-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 </style>
 </head>
 
@@ -1245,6 +1280,53 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 
 </section>
 
+
+<section id="communicationsPage" class="page">
+  <button class="comm-back" id="backCommunications">← بازگشت به خانه</button>
+  <div class="comm-hero">
+    <div style="font-size:11px;letter-spacing:2px;color:#e7c77f;font-weight:900">WORLD AT ARMS • FOREIGN AFFAIRS</div>
+    <h2>🏛️ وزارت ارتباطات و دیپلماسی</h2>
+    <p>مرکز رسمی مکاتبات، قطعنامه‌ها و پیمان‌های بین کشورهای این جهان</p>
+  </div>
+  <div class="comm-tabs">
+    <button class="active" data-comm-tab="resolutions">📜 قطعنامه‌ها</button>
+    <button data-comm-tab="alliances">🤝 اتحادیه</button>
+    <button data-comm-tab="messages">📨 پیام مدیریت</button>
+  </div>
+  <div class="comm-panel active" id="commPaneResolutions">
+    <h3>ثبت قطعنامه جدید</h3>
+    <div class="muted" style="font-size:12px;line-height:1.8">قطعنامه با نام و پرچم کشور شما در فهرست عمومی همین جهان منتشر می‌شود و برای بررسی مدیریت ثبت خواهد شد.</div>
+    <input class="comm-field" id="resolutionTitle" maxlength="120" placeholder="عنوان قطعنامه">
+    <textarea class="comm-field" id="resolutionDescription" rows="7" maxlength="4000" placeholder="متن کامل و قاطعانه قطعنامه را اینجا بنویسید..."></textarea>
+    <strong>تصویر پس‌زمینه قطعنامه را انتخاب کنید:</strong>
+    <div class="comm-bg-options">
+      <button type="button" class="comm-bg-choice active" data-resolution-bg="assembly" style="background-image:url('https://ultrairaq.ultrasawt.com/sites/ultrairaq.ultrasawt.com/files/2022-10/%D8%B9%D8%B5%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D9%85.jpeg')"><span>مجمع عمومی</span></button>
+      <button type="button" class="comm-bg-choice" data-resolution-bg="montreux" style="background-image:url('https://www.ekrembugraekinci.com/resimler/cover%2810%29.jpg')"><span>کنفرانس تاریخی</span></button>
+      <button type="button" class="comm-bg-choice" data-resolution-bg="parchment" style="background-image:url('https://content-historia.nationalgeographic.com.es/medio/2025/03/28/conferencia-ginebra-1932_2aaea0ba_250328135002_1200x630.webp')"><span>نشست ژنو</span></button>
+      <button type="button" class="comm-bg-choice" data-resolution-bg="council" style="background-image:url('https://wedge.ismcdn.jp/mwimgs/3/5/600mw/img_3523ab8aa52c650b2162ca84a802ba83833253.jpg')"><span>شورای جهانی</span></button>
+    </div>
+    <button class="comm-submit" id="submitResolution">ثبت و انتشار قطعنامه</button>
+    <div class="divider"></div>
+    <h3>قطعنامه‌های ثبت‌شده در این جهان</h3>
+    <div id="resolutionsList"><div class="comm-empty">در حال دریافت قطعنامه‌ها...</div></div>
+  </div>
+  <div class="comm-panel" id="commPaneAlliances">
+    <h3>اتحادیه‌های بین‌المللی</h3>
+    <p style="font-size:12px;line-height:1.8;color:#667276">هر کشور فقط می‌تواند عضو یک اتحادیه فعال باشد. می‌توانید اتحادیه جدیدی تأسیس کنید یا به اتحادیه موجود بپیوندید.</p>
+    <input class="comm-field" id="allianceName" maxlength="48" placeholder="نام اتحادیه جدید">
+    <textarea class="comm-field" id="allianceDescription" rows="3" maxlength="500" placeholder="اهداف و توضیحات اتحادیه"></textarea>
+    <button class="comm-submit" id="createAlliance">تأسیس اتحادیه</button>
+    <div class="divider"></div>
+    <h3>اتحادیه‌های فعال جهان</h3>
+    <div id="alliancesList"><div class="comm-empty">در حال دریافت اتحادیه‌ها...</div></div>
+  </div>
+  <div class="comm-panel" id="commPaneMessages">
+    <h3>پیام‌ها و اخطارهای مدیریت</h3>
+    <p style="font-size:12px;line-height:1.8;color:#667276">تمام اخطارهایی که مدیریت برای کشور شما ثبت کند، در این قسمت نمایش داده می‌شود.</p>
+    <div id="adminMessagesList"><div class="comm-empty">در حال دریافت پیام‌های مدیریت...</div></div>
+  </div>
+</section>
+
 <section id="arsenalPage" class="page">
 <div class="banner"><h2>زرادخانه کشور</h2><p id="arsenalSubtitle">مرکز ذخایر و سفارش تولید</p></div>
 <button class="back-button" id="backArsenal">← بازگشت به مدیریت کشور</button>
@@ -1292,6 +1374,7 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 <button class="nav-item" type="button" data-nav="worldInfoPage"><span>🌍</span><small>جهان</small></button>
 <button class="nav-item" type="button" data-nav="shopPage"><span>🛒</span><small>فروشگاه</small></button>
 <button class="nav-item active" type="button" data-nav="managementPage"><span>⌂</span><small>خانه</small></button>
+<button class="nav-item" type="button" data-nav="communicationsPage"><span>🏛️</span><small>ارتباطات</small></button>
 </nav>
 
 <script>
@@ -1306,6 +1389,7 @@ const COMMAND_URL=`${SUPABASE_URL}/functions/v1/country-command`;
 const INFRA_URL=`${SUPABASE_URL}/functions/v1/infrastructure-command`;
 const WAR_URL=`${SUPABASE_URL}/functions/v1/war-command`;
 const STATION_URL=`${SUPABASE_URL}/functions/v1/unit-station-command`;
+const COMM_URL=`${SUPABASE_URL}/functions/v1/communications-command`;
 
 const tg=window.Telegram?.WebApp??null;
 if(tg){tg.ready();tg.expand();}
@@ -1351,6 +1435,9 @@ snapshot:null,
 currentView:"loadingPage",
 currentUnitCategory:"air",
 currentAmmoCategory:"air",
+commTab:"resolutions",
+resolutionBackground:"assembly",
+communicationsData:null,
 currentInfraCategory:"military",
 currentItem:null,
 purchaseCountryId:null,
@@ -1406,7 +1493,7 @@ const nav=$("bottomNav");
 if(nav){
 const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage"].includes(id);
 nav.classList.toggle("visible",shouldShow);
-const homePages=["managementPage","infrastructurePage","hqPage","arsenalPage","warRoomPage"];
+const homePages=["managementPage","infrastructurePage","hqPage","arsenalPage","warRoomPage","communicationsPage"];
 nav.querySelectorAll("[data-nav]").forEach(button=>{
 const target=button.dataset.nav;
 const active=target===id||(target==="managementPage"&&homePages.includes(id));
@@ -1645,6 +1732,16 @@ loadWarDeclarations();
 loadWarTargets();
 }
 function selectWarTab(tab){
+
+document.querySelectorAll("[data-comm-tab]").forEach(b=>b.addEventListener("click",()=>selectCommunicationTab(b.dataset.commTab)));
+document.querySelectorAll("[data-resolution-bg]").forEach(b=>b.addEventListener("click",()=>{
+ state.resolutionBackground=b.dataset.resolutionBg;
+ document.querySelectorAll("[data-resolution-bg]").forEach(x=>x.classList.toggle("active",x===b));
+}));
+$("submitResolution").addEventListener("click",submitResolution);
+$("createAlliance").addEventListener("click",createAlliance);
+$("backCommunications").addEventListener("click",()=>{showPage("managementPage");renderManagement();});
+
 document.querySelectorAll("[data-war-tab]").forEach(b=>b.classList.toggle("active",b.dataset.warTab===tab));
 document.querySelectorAll(".warroom-pane").forEach(p=>p.classList.toggle("active",p.id===(tab==="war"?"warPane":tab==="declare"?"declarePane":"forcesPane")));
 if(tab==="forces")loadUnitStations();
@@ -1712,6 +1809,98 @@ alert("استقرار نیرو ثبت شد.");await loadUnitStations();
 }catch(e){alert("ثبت استقرار ناموفق بود:\n"+errorMessage(e));}
 }
 
+
+
+/* ارتباطات: قطعنامه‌ها، اتحادیه‌ها و پیام‌های مدیریت */
+async function communicationsApi(action="state",extra={}){
+ return postFunction(COMM_URL,{initData:getTelegramInitData(),country_id:state.myCountry?.id,action,...extra});
+}
+function selectCommunicationTab(tab){
+ state.commTab=tab;
+ document.querySelectorAll("[data-comm-tab]").forEach(b=>b.classList.toggle("active",b.dataset.commTab===tab));
+ document.querySelectorAll(".comm-panel").forEach(p=>p.classList.toggle("active",p.id===(tab==="resolutions"?"commPaneResolutions":tab==="alliances"?"commPaneAlliances":"commPaneMessages")));
+}
+const resolutionBackgrounds={
+ assembly:"https://ultrairaq.ultrasawt.com/sites/ultrairaq.ultrasawt.com/files/2022-10/%D8%B9%D8%B5%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D9%85.jpeg",
+ montreux:"https://www.ekrembugraekinci.com/resimler/cover%2810%29.jpg",
+ parchment:"https://content-historia.nationalgeographic.com.es/medio/2025/03/28/conferencia-ginebra-1932_2aaea0ba_250328135002_1200x630.webp",
+ council:"https://wedge.ismcdn.jp/mwimgs/3/5/600mw/img_3523ab8aa52c650b2162ca84a802ba83833253.jpg"
+};
+function renderCommunications(){
+ const data=state.communicationsData||{};
+ const resolutionsBox=$("resolutionsList");
+ const resolutions=data.resolutions||[];
+ if(resolutionsBox)resolutionsBox.innerHTML=resolutions.length?resolutions.map(r=>{
+  const bg=resolutionBackgrounds[r.background_key]||resolutionBackgrounds.assembly;
+  const country=r.country||{};
+  const status=r.status==="approved"?"تأییدشده":r.status==="rejected"?"ردشده":r.status==="draft"?"پیش‌نویس":"در انتظار بررسی";
+  return '<article class="resolution-card" style="background-image:url(\''+bg+'\')"><div class="resolution-byline"><span class="flag">'+escapeHTML(country.flag_emoji||"🏳️")+'</span><strong>'+escapeHTML(country.name||"کشور ناشناس")+'</strong><span>•</span><small>'+escapeHTML(new Date(r.created_at).toLocaleString("fa-IR"))+'</small></div><strong>'+escapeHTML(r.title)+'</strong><p>'+escapeHTML(r.description)+'</p><span class="comm-status">'+status+'</span></article>';
+ }).join(""):'<div class="comm-empty">هنوز قطعنامه‌ای در این جهان ثبت نشده است.</div>';
+ const warningsBox=$("adminMessagesList"),warnings=data.warnings||[];
+ if(warningsBox)warningsBox.innerHTML=warnings.length?warnings.map(w=>{
+  const level=w.level==="critical"?"critical":w.level==="important"?"important":"";
+  const label=w.level==="critical"?"اخطار فوری":w.level==="important"?"اخطار مهم":"اخطار مدیریت";
+  return '<article class="comm-warning '+level+'"><strong>'+label+'</strong><p>'+escapeHTML(w.message)+'</p><small>'+escapeHTML(new Date(w.created_at).toLocaleString("fa-IR"))+' • '+(w.status==="resolved"?"رسیدگی‌شده":"فعال")+'</small></article>';
+ }).join(""):'<div class="comm-empty">مدیریت هنوز پیامی برای کشور شما ثبت نکرده است.</div>';
+ const allianceBox=$("alliancesList"),alliances=data.alliances||[];
+ if(allianceBox)allianceBox.innerHTML=alliances.length?alliances.map(a=>{
+  const joined=data.my_alliance_id===a.id;
+  const founder=a.founder||{};
+  return '<article class="alliance-card"><strong>🤝 '+escapeHTML(a.name)+'</strong><p>'+escapeHTML(a.description||"بدون توضیحات")+'</p><small>بنیان‌گذار: '+escapeHTML(founder.flag_emoji||"🏳️")+' '+escapeHTML(founder.name||"—")+' • اعضا: '+fa(a.member_count||0)+'</small><div style="margin-top:10px">'+(joined?'<span class="comm-status">عضو هستید</span>':data.my_alliance_id?'<span class="comm-status">کشور شما عضو اتحادیه دیگری است</span>':'<button data-join-alliance="'+escapeHTML(a.id)+'">پیوستن به اتحادیه</button>')+'</div></article>';
+ }).join(""):'<div class="comm-empty">هنوز اتحادیه‌ای در این جهان تأسیس نشده است.</div>';
+ if(allianceBox)allianceBox.querySelectorAll("[data-join-alliance]").forEach(b=>b.addEventListener("click",()=>joinAlliance(b.dataset.joinAlliance)));
+ const hasMembership=Boolean(data.my_alliance_id);
+ const create=$("createAlliance");
+ if(create){create.disabled=hasMembership;create.textContent=hasMembership?"کشور شما عضو یک اتحادیه است":"تأسیس اتحادیه";}
+}
+async function loadCommunications(){
+ if(!state.myCountry?.id)return;
+ ["resolutionsList","alliancesList","adminMessagesList"].forEach(id=>{if($(id))$(id).innerHTML='<div class="comm-empty">در حال دریافت اطلاعات...</div>';});
+ try{
+  const result=await communicationsApi("state");
+  if(result?.success!==true)throw new Error(result?.error||"دریافت اطلاعات ارتباطات ناموفق بود.");
+  state.communicationsData=result;
+  renderCommunications();
+ }catch(e){
+  const msg='<div class="comm-empty">'+escapeHTML(errorMessage(e))+'</div>';
+  ["resolutionsList","alliancesList","adminMessagesList"].forEach(id=>{if($(id))$(id).innerHTML=msg;});
+ }
+}
+async function submitResolution(){
+ const title=$("resolutionTitle").value.trim(),description=$("resolutionDescription").value.trim();
+ if(title.length<3||description.length<10){alert("عنوان و متن کامل قطعنامه را وارد کنید.");return;}
+ const button=$("submitResolution");button.disabled=true;button.textContent="در حال ثبت...";
+ try{
+  const result=await communicationsApi("submit_resolution",{title,description,background_key:state.resolutionBackground});
+  if(result?.success!==true)throw new Error(result?.error||"ثبت قطعنامه ناموفق بود.");
+  $("resolutionTitle").value="";$("resolutionDescription").value="";
+  alert("قطعنامه کشور شما ثبت شد و در انتظار بررسی مدیریت است.");
+  await loadCommunications();
+ }catch(e){alert("ثبت قطعنامه ناموفق بود:\n"+errorMessage(e));}
+ finally{button.disabled=false;button.textContent="ثبت و انتشار قطعنامه";}
+}
+async function createAlliance(){
+ const name=$("allianceName").value.trim(),description=$("allianceDescription").value.trim();
+ if(name.length<2){alert("نام اتحادیه را وارد کنید.");return;}
+ const button=$("createAlliance");button.disabled=true;
+ try{
+  const result=await communicationsApi("create_alliance",{name,description});
+  if(result?.success!==true)throw new Error(result?.error||"تأسیس اتحادیه ناموفق بود.");
+  $("allianceName").value="";$("allianceDescription").value="";
+  alert("اتحادیه با موفقیت تأسیس شد.");
+  await loadCommunications();
+ }catch(e){alert("تأسیس اتحادیه ناموفق بود:\n"+errorMessage(e));}
+ finally{button.disabled=false;renderCommunications();}
+}
+async function joinAlliance(id){
+ if(!confirm("کشور شما به این اتحادیه بپیوندد؟"))return;
+ try{
+  const result=await communicationsApi("join_alliance",{alliance_id:id});
+  if(result?.success!==true)throw new Error(result?.error||"پیوستن به اتحادیه ناموفق بود.");
+  alert("عضویت کشور شما در اتحادیه ثبت شد.");
+  await loadCommunications();
+ }catch(e){alert("پیوستن ناموفق بود:\n"+errorMessage(e));}
+}
 
 async function loadSelectedWorldInfo(){
 const worldId=state.myCountry?.world_id;
