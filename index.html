@@ -661,6 +661,18 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 @media(max-width:520px){.world-globe-shell{height:clamp(390px,62vh,600px);min-height:390px;border-radius:17px}.globe-loading{left:9px;right:9px;bottom:10px;padding:11px 12px}.globe-hint{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.globe-loading,.globe-progress-fill{transition:none}}
 
+
+.offline-world-map{width:100%;min-height:320px;position:relative;overflow:hidden;border:1px solid #42627b;border-radius:16px;background:#071827;padding:10px}.offline-world-map svg{display:block;width:100%;height:auto;max-height:440px}.offline-map-title{text-align:center;color:#e8d39e;font-weight:800;font-size:12px;padding:8px}.offline-map-note{text-align:center;color:#a9c5d8;font-size:10px;padding:8px;line-height:1.9}#globeError button{margin-top:10px;padding:8px 14px;border-radius:9px;background:#b58d45;color:#13202c;font-weight:800}
+
+/* تم رنگی خانه: آبی، آبی پاستیلی، سبز و صورتی */
+#managementPage{background:linear-gradient(145deg,#eaf5ff 0%,#f4f0ff 36%,#e9faf3 68%,#fff0f7 100%);border-radius:22px;padding:10px}
+#managementPage .banner{background:linear-gradient(120deg,#5b9fe0 0%,#a8d7f4 38%,#8fd7bd 70%,#efb4d0 100%)!important;color:#17344d!important;border:1px solid #ffffffa8;box-shadow:0 10px 28px #79acd633}
+#managementPage .panel,#managementPage .stat-card,#managementPage .secondary-card{background:linear-gradient(145deg,#ffffffed,#f4faffed)!important;border-color:#cfe3f2!important;box-shadow:0 7px 22px #6c9fbd18}
+#managementPage .section-title h3,#managementPage .panel h3{color:#315d7b}
+#managementPage .tab.active{background:linear-gradient(100deg,#79b9ec,#9bd9c1)!important;color:#173c50!important;border-color:#8cc9d7!important}
+#managementPage .notice{background:linear-gradient(100deg,#e6f4ff,#e9f8f0,#fff0f6)!important;border-color:#d4e7ef!important;color:#45677d!important}
+#managementPage .primary-button,#managementPage .action-button{background:linear-gradient(100deg,#6caee4,#8bcfb4)!important;color:#15394b!important}
+
 </style>
 </head>
 
@@ -867,7 +879,6 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 <div class="panel">
 <div class="section-title"><h3>منابع کشور</h3><small>RESOURCES</small></div>
 <div class="resource-grid">
-<div class="resource-card"><span>☢️ اورانیوم</span><strong id="infraUranium">۰</strong><small>موجودی</small></div>
 <div class="resource-card"><span>⛓️ آهن</span><strong id="infraIron">۰</strong><small>موجودی</small></div>
 <div class="resource-card"><span>🛢️ نفت</span><strong id="infraOil">۰</strong><small>موجودی</small></div>
 <div class="resource-card"><span>🌾 غذا</span><strong id="infraFood">۰</strong><small id="infraFoodIncome">درآمد روزانه: ۰</small></div>
@@ -891,7 +902,6 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 <button class="tab" data-infra-category="resources">منابع</button>
 <button class="tab" data-infra-category="economy">اقتصاد</button>
 <button class="tab" data-infra-category="manpower">نیروی انسانی</button>
-<button class="tab" data-infra-category="nuclear">هسته‌ای</button>
 </div>
 <div class="notice" id="infraEconomyIncome" style="display:none">درآمد روزانه اقتصاد: ۰</div>
 <div id="buildingList" class="building-grid"></div>
@@ -918,7 +928,6 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 <button class="tab active" data-ammo-category="air">بمب</button>
 <button class="tab" data-ammo-category="ground">گلوله توپ</button>
 <button class="tab" data-ammo-category="navy">اژدر</button>
-<button class="tab" data-ammo-category="nuclear">هسته‌ای</button>
 </div>
 <div id="arsenalList" class="ammo-grid"></div>
 <div class="queue-title">صف سفارش‌های تولید</div>
@@ -1523,7 +1532,8 @@ military:[
 electricity:[
 {key:"coal_plant",name:"نیروگاه زغال‌سنگ",price:500000,power:0,effect:30,time:900,desc:"افزایش ۳۰ واحد ظرفیت برق"},
 {key:"gas_plant",name:"نیروگاه گازی",price:1000000,power:0,effect:45,time:900,desc:"افزایش ۴۵ واحد ظرفیت برق"},
-{key:"wind_plant",name:"نیروگاه بادی",price:800000,power:0,effect:40,time:900,desc:"افزایش ۴۰ واحد ظرفیت برق"}
+{key:"wind_plant",name:"نیروگاه بادی",price:800000,power:0,effect:40,time:900,desc:"افزایش ۴۰ واحد ظرفیت برق"},
+{key:"nuclear_reactor",name:"نیروگاه اتمی",price:3000000,power:0,effect:100,time:3600,desc:"افزایش ۱۰۰ واحد ظرفیت برق"}
 ],
 food:[
 {key:"agriculture",name:"مزارع کشاورزی",price:1500000,power:3,effect:10000,time:1500,desc:"افزایش ۱۰٬۰۰۰ غذا در روز"},
@@ -1531,12 +1541,7 @@ food:[
 ],
 resources:[
 {key:"oil_platform",name:"سکوی نفت",price:500000,power:6,effect:3000,time:900,desc:"تولید روزانه ۳٬۰۰۰ نفت"},
-{key:"uranium_mine",name:"معدن اورانیوم",price:3000000,power:10,effect:700,time:900,desc:"تولید روزانه ۷۰۰ اورانیوم"},
 {key:"iron_mine",name:"معدن آهن",price:750000,power:4,effect:4000,time:900,desc:"تولید روزانه ۴٬۰۰۰ آهن"}
-],
-nuclear:[
-{key:"nuclear_reactor",name:"نیروگاه هسته‌ای",price:3000000,power:0,effect:100,uranium:3000,time:3600,desc:"افزایش ۱۰۰ واحد برق؛ مصرف روزانه ۳٬۰۰۰ اورانیوم"},
-{key:"enrichment_center",name:"مرکز پژوهش هسته‌ای",price:5000000,power:20,effect:500,uranium:40000,time:3600,desc:"بخش پژوهشی هسته‌ای بازی؛ نیازمند منابع و برق"}
 ],
 economy:[
 {category:"economy",key:"information_technology",name:"فناوری و اطلاعات",price:700000,power:2,effect:500000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
@@ -1583,7 +1588,7 @@ return getConstructionOrders().some(o=>o.building_key===key && ["queued","constr
 
 function refreshInfrastructureResources(){
 const c=state.infraData?.country||getCountryData();
-setText("infraUranium",fa(c.uranium));
+
 setText("infraIron",fa(c.iron));
 setText("infraOil",fa(c.oil));
 setText("infraFood",fa(c.food));
@@ -1592,7 +1597,7 @@ setText("infraFoodConsumption","مصرف روزانه غذا: "+fa(c.daily_food_
 setText("infraElectricity",fa(c.electricity));
 setText("infraManpower",fa(c.manpower));
 setText("infraManpowerIncome",fa(c.daily_manpower_income||0));
-const incomeLabels=[`آهن: ${fa(c.daily_iron_income||0)}`,`نفت: ${fa(c.daily_oil_income||0)}`,`اورانیوم: ${fa(c.daily_uranium_income||0)}`];
+const incomeLabels=[`آهن: ${fa(c.daily_iron_income||0)}`,`نفت: ${fa(c.daily_oil_income||0)}`];
 const incomeEl=$("infraResourceIncome");
 if(incomeEl)incomeEl.textContent="درآمد روزانه منابع: "+incomeLabels.join(" • ");
 const economyIncome=Number(c.economy_daily_income||0);
@@ -1876,7 +1881,7 @@ const nextPrice=b.price*nextMultiplier;
 const nextPower=(Number(b.power)||0)+(nextLevel===2?3:6);
 let details=`هزینه ساخت: <b>${money(b.price)}</b><br>برق موردنیاز سطح ۱: <b>${fa(b.power||0)}</b><br>زمان ساخت: <b>${formatDuration(b.time)}</b>`;
 if(b.effect){
-const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="uranium_mine"?"تولید روزانه اورانیوم":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":b.category==="economy"?"افزایش درآمد روزانه خزانه":b.category==="manpower"?"تولید روزانه نیروی انسانی":b.key==="nuclear_reactor"?"افزایش ظرفیت برق":"افزایش ظرفیت برق";
+const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":b.category==="economy"?"افزایش درآمد روزانه خزانه":b.category==="manpower"?"تولید روزانه نیروی انسانی":b.key==="nuclear_reactor"?"افزایش ظرفیت برق":"افزایش ظرفیت برق";
 details+=`<br>${label} در سطح ۱: <b>${fa(b.effect)}</b>`;
 if(b.category==="manpower")details+=`<br>مصرف روزانه غذا در سطح ۱: <b>${fa(b.foodConsumption)}</b>`;
 }
@@ -2067,8 +2072,7 @@ ground:[
 ],
 navy:[
 {key:"torpedo",name:"اژدر",batch:100,iron:100,oil:50,price:3000,time:300}
-],
-nuclear:[]
+]
 };
 
 function renderArsenal(category){
@@ -2081,16 +2085,7 @@ t.classList.toggle("active",t.dataset.ammoCategory===category);
 const box=$("arsenalList");
 if(!box)return;
 
-if(category==="nuclear"){
-const unlocked=Boolean(
-state.infraData?.country?.nuclear_permission_unlocked||
-state.snapshot?.country?.nuclear_permission_unlocked
-);
-box.innerHTML=unlocked
-?`<div class="locked"><strong>دسترسی پژوهشی هسته‌ای فعال است</strong>این بخش در نسخه فعلی وضعیت مجوز پژوهشی بازی را نمایش می‌دهد.</div>`
-:`<div class="locked"><strong>دسترسی پژوهشی فعال نیست</strong>برای بازشدن این بخش، مرکز پژوهش هسته‌ای را از قسمت زیرساخت بساز.</div>`;
-return;
-}
+
 
 const stock=state.snapshot?.ammunition||[];
 
@@ -2522,8 +2517,10 @@ async function loadAtlasScript(url){
    await new Promise((resolve,reject)=>{
     const script=document.createElement("script");
     script.src=src;script.async=true;script.crossOrigin="anonymous";
-    script.onload=()=>resolve();
-    script.onerror=()=>{script.remove();reject(new Error("دریافت موتور سه‌بعدی از این میزبان ناموفق بود."));};
+    let settled=false;
+    const timer=setTimeout(()=>{if(!settled){settled=true;script.remove();reject(new Error("مهلت دریافت موتور سه‌بعدی تمام شد."));}},9000);
+    script.onload=()=>{if(settled)return;settled=true;clearTimeout(timer);resolve();};
+    script.onerror=()=>{if(settled)return;settled=true;clearTimeout(timer);script.remove();reject(new Error("دریافت موتور سه‌بعدی از این میزبان ناموفق بود."));};
     document.head.appendChild(script);
    });
    if(typeof window.Globe==="function")return;
@@ -2556,9 +2553,15 @@ function focusGlobeCountry(c){
  if(ll?.length===2)globeRuntime.globe.pointOfView({lat:ll[0],lng:ll[1],altitude:1.35},900);
  showGlobeCountry(c,c.capital?.[0]);
 }
+function renderOfflineWorldMap(){
+ const host=$("worldGlobe");if(!host||host.querySelector(".offline-world-map"))return;
+ host.innerHTML=`<div class="offline-world-map" role="img" aria-label="نقشه شماتیک جهان"><div class="offline-map-title">WORLD AT ARMS • نقشه جهان</div><svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="localOcean" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9e2f5"/><stop offset="1" stop-color="#416f9c"/></linearGradient><linearGradient id="localLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8e4c9"/><stop offset="1" stop-color="#e8b9d1"/></linearGradient></defs><rect width="900" height="430" rx="18" fill="url(#localOcean)"/><g fill="url(#localLand)" stroke="#f8fbff" stroke-width="3" stroke-linejoin="round"><path d="M75 100l42-42 76-12 44 24 56-3 50 38-17 37 25 24-24 43-45 3-27 38-49 1-28-30-42-5-23-35-35-11-18-38-31-12z"/><path d="M255 248l42 9 29 34-8 47-27 45-18 37-25-18-10-47-21-35 11-43z"/><path d="M390 92l47-22 60 15 34 22 58-7 54 29 57-3 38 35-20 32-48 2-23 32-43 1-25 24-40-14-26 19-33-16-10-32-37-9-13-34-36-9-19-33z"/><path d="M465 220l46-17 49 17 35 37-16 51-31 34-12 49-39 24-29-28-11-49-25-38 12-42z"/><path d="M680 257l39-20 46 14 21 32-29 28-46-7-29-22z"/><path d="M745 105l42-19 53 18 24 33-29 23-49-10-34-19z"/></g><g fill="#fff2bd" stroke="#315d7b" stroke-width="2"><circle cx="485" cy="143" r="7"/><circle cx="530" cy="164" r="7"/><circle cx="205" cy="150" r="7"/><circle cx="285" cy="300" r="7"/><circle cx="510" cy="300" r="7"/></g><g fill="#173d57" font-size="17" font-family="Tahoma" text-anchor="middle"><text x="190" y="32">آمریکای شمالی</text><text x="290" y="405">آمریکای جنوبی</text><text x="520" y="32">اروپا و آسیا</text><text x="510" y="405">آفریقا</text></g></svg><div class="offline-map-note">نقشه پایه همیشه در دسترس است؛ در صورت اتصال به منابع بیرونی، نمای سه‌بعدی جایگزین آن می‌شود.</div></div>`;
+}
+
 async function initializeWorldGlobe(){
  if(globeRuntime.started||globeRuntime.loading)return;
  globeRuntime.loading=true;
+ renderOfflineWorldMap();
  const progress=$("globeProgressWrap"),error=$("globeError");
  if(progress)progress.hidden=false;if(error){error.hidden=true;error.textContent="";}
  try{
@@ -2636,8 +2639,13 @@ async function initializeWorldGlobe(){
  }catch(e){
   console.warn("WORLD ATLAS",e);
   globeStatus("بارگذاری نقشه با مشکل روبه‌رو شد");
-  if(error){error.hidden=false;error.textContent=(e?.message||"خطای نامشخص")+". بخش‌های دیگر بازی بدون تغییر در دسترس هستند.";}
-  globeProgress(0,"بارگذاری ناموفق","برای تلاش دوباره، صفحه نقشه را دوباره باز کن.");
+  const host=$("worldGlobe");
+  if(host){
+   host.innerHTML=`<div class="offline-world-map" role="img" aria-label="نقشه شماتیک جهان"><div class="offline-map-title">WORLD AT ARMS • نقشه جایگزین</div><svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="offlineOcean" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123d5c"/><stop offset="1" stop-color="#071827"/></linearGradient><linearGradient id="offlineLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8c18a"/><stop offset="1" stop-color="#8d9f9b"/></linearGradient></defs><rect width="900" height="430" rx="18" fill="url(#offlineOcean)"/><g fill="url(#offlineLand)" stroke="#f2dfad" stroke-width="3" stroke-linejoin="round"><path d="M75 100l42-42 76-12 44 24 56-3 50 38-17 37 25 24-24 43-45 3-27 38-49 1-28-30-42-5-23-35-35-11-18-38-31-12z"/><path d="M255 248l42 9 29 34-8 47-27 45-18 37-25-18-10-47-21-35 11-43z"/><path d="M390 92l47-22 60 15 34 22 58-7 54 29 57-3 38 35-20 32-48 2-23 32-43 1-25 24-40-14-26 19-33-16-10-32-37-9-13-34-36-9-19-33z"/><path d="M465 220l46-17 49 17 35 37-16 51-31 34-12 49-39 24-29-28-11-49-25-38 12-42z"/><path d="M680 257l39-20 46 14 21 32-29 28-46-7-29-22z"/><path d="M745 105l42-19 53 18 24 33-29 23-49-10-34-19z"/></g><g fill="#ffdc80" stroke="#1c2b36" stroke-width="2"><circle cx="485" cy="143" r="7"/><circle cx="530" cy="164" r="7"/><circle cx="205" cy="150" r="7"/><circle cx="285" cy="300" r="7"/><circle cx="510" cy="300" r="7"/></g><g fill="#f4e8c8" font-size="17" font-family="Tahoma" text-anchor="middle"><text x="190" y="32">آمریکای شمالی</text><text x="290" y="405">آمریکای جنوبی</text><text x="520" y="32">اروپا و آسیا</text><text x="510" y="405">آفریقا</text></g></svg><div class="offline-map-note">نقشه پایه به‌صورت آفلاین نمایش داده می‌شود؛ برای کره سه‌بعدی اتصال به منابع نقشه لازم است.</div></div>`;
+  }
+  if(error){error.hidden=false;error.innerHTML=`اتصال به منابع نقشه سه‌بعدی برقرار نشد؛ نقشه جایگزین نمایش داده شد.<br><button type="button" id="retryGlobe">تلاش دوباره برای نقشه سه‌بعدی</button>`;}
+  const retry=$("retryGlobe");if(retry)retry.addEventListener("click",()=>{globeRuntime.started=false;initializeWorldGlobe();});
+  globeProgress(0,"نقشه جایگزین فعال است","برای کره سه‌بعدی، اتصال به منابع خارجی لازم است.");
  }finally{globeRuntime.loading=false;}
 }
 function setGlobeVisible(visible){
