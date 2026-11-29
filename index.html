@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d2b">
+<meta name="theme-color" content="#1b2b30">
 <title>WORLD AT ARMS 1936</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -640,6 +640,134 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 .world-map-art{filter:saturate(.8) brightness(.9)}
 .shop-diamonds{background:#26394b!important;border-color:#526071!important;color:#e0d1a8!important}
 .shop-diamonds strong{color:#e0bd68!important}
+
+
+
+/* WORLD AT ARMS 1936 — GRAND STRATEGY / WWII COMMAND ROOM THEME */
+:root{
+  --bg:#101b22; --panel:#1b2b30; --panel2:#26383a;
+  --gold:#e4b85c; --gold2:#f4d58a; --text:#f0eadb;
+  --muted:#b7b5a7; --border:#59645a;
+  --green:#77ad78; --red:#d46b55; --blue:#6c9eae; --pink:#bd7780;
+  --soft-blue:#253d46; --soft-pink:#463338;
+}
+html{background:#101b22}
+body{
+  position:relative; isolation:isolate; color:#f0eadb!important;
+  background:
+    radial-gradient(ellipse at 12% 8%,#31505a 0%,transparent 34%),
+    radial-gradient(ellipse at 88% 18%,#653d32 0%,transparent 31%),
+    radial-gradient(ellipse at 48% 100%,#394735 0%,transparent 42%),
+    linear-gradient(135deg,#101b22 0%,#1c2d31 42%,#242a27 72%,#151d22 100%)!important;
+  background-attachment:fixed!important;
+}
+/* Subtle tactical map grid, contour rings and aged-paper flecks */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  opacity:.46;
+  background-image:
+    radial-gradient(ellipse at 22% 30%,transparent 0 11%,#d1b36b12 11.2% 11.5%,transparent 11.7% 18%,#d1b36b0d 18.2% 18.5%,transparent 18.7%),
+    radial-gradient(ellipse at 78% 68%,transparent 0 13%,#8bb4ad12 13.2% 13.5%,transparent 13.7% 22%,#8bb4ad0c 22.2% 22.5%,transparent 22.7%),
+    repeating-linear-gradient(0deg,transparent 0 39px,#d8c38b0b 40px),
+    repeating-linear-gradient(90deg,transparent 0 39px,#d8c38b0b 40px),
+    linear-gradient(115deg,transparent 0 48%,#b95d4310 48.2% 48.5%,transparent 48.7%);
+  mix-blend-mode:screen;
+}
+.container{position:relative}
+.topbar,.world-season-pill,.world-player-pill{
+  background:linear-gradient(112deg,#24404a 0%,#3b3b32 48%,#5a3930 100%)!important;
+  border:1px solid #9a8151!important; color:#fff1cf!important;
+  box-shadow:0 10px 28px #0008,inset 0 1px #fff3, inset 0 -2px #0004!important;
+  position:relative; overflow:hidden;
+}
+.topbar::after,.management-head::after,.banner::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(115deg,transparent 0 18px,#ffffff08 19px 20px,transparent 21px 38px);
+}
+.logo{color:#f4d58a!important;text-shadow:0 2px 12px #e4b85c55;letter-spacing:1.2px}
+.world-label{background:#172a2c!important;border:1px solid #9b8351!important;color:#f4d58c!important}
+.panel,.world-map-card,.hq-card,.resource-card,.secondary-card,.world-card,
+.country-card,.building-card,.unit-card,.ammo-card,.treasury-main,.notice,.state-box,
+.power-oval,.construction-pill,.order-pill,.shop-placeholder{
+  background:linear-gradient(145deg,#263a3c 0%,#1b2d32 54%,#26302d 100%)!important;
+  border:1px solid #596b5f!important; color:#f0eadb!important;
+  box-shadow:0 9px 24px #0006,inset 0 1px #ffffff12!important;
+}
+.panel{position:relative;overflow:hidden}
+.panel::before{
+  content:""; position:absolute; top:0; right:12px; left:12px; height:2px;
+  background:linear-gradient(90deg,transparent,#d7a94f,#7ca39a,#b75e48,transparent);
+  opacity:.85;
+}
+.section-title h2,.section-title h3,.banner h2,.management-name,
+.world-player-heading,.world-map-heading,.hq-card h3{color:#f1ce7b!important;text-shadow:0 1px 8px #e4b85c22}
+.section-title small,.eyebrow,.management-sub,.map-caption,.treasury-label,
+.treasury-details,.world-season-pill small,.world-player-row span,.unit-info,
+.ammo-info,.building-info,.banner p,.shop-placeholder p{color:#c1c0ae!important}
+.management-head{
+  background:linear-gradient(115deg,#31535a 0%,#4a4937 45%,#743f32 100%)!important;
+  border:1px solid #c09b55!important; box-shadow:0 12px 30px #0007,inset 0 1px #fff3!important;
+  position:relative; overflow:hidden;
+}
+.management-flag,.flag{
+  background:linear-gradient(145deg,#e9d8a8,#a8b8a0)!important;
+  border:2px solid #d5b66e!important; box-shadow:0 4px 12px #0006!important;
+}
+.stat,.mini-stat,.season{
+  background:linear-gradient(135deg,#304b4b,#273b42 55%,#49372f)!important;
+  border:1px solid #687666!important; color:#f2ead8!important;
+  box-shadow:inset 0 1px #ffffff12,0 5px 14px #0003!important;
+}
+.stat-label,.mini-stat span,.season{color:#c7c3ae!important}
+.stat-value,.mini-stat strong,.season strong,.stock-line strong,
+.treasury-balance,.building-name,.unit-name,.ammo-name,.country-name,
+.world-info h4,.world-count{color:#f2ce7a!important}
+.btn,.order-button,.ammo-order{
+  background:linear-gradient(130deg,#d9a64a 0%,#f0cf79 45%,#bd7048 100%)!important;
+  border:1px solid #f4d58a!important; color:#24251f!important;
+  font-weight:900!important; text-shadow:0 1px #fff5;
+  box-shadow:0 4px 12px #0005,inset 0 1px #fff8!important;
+}
+.btn:hover,.order-button:hover,.ammo-order:hover{filter:brightness(1.12) saturate(1.12)!important;transform:translateY(-2px)}
+.btn-quiet,.nav-item,.tab{
+  background:linear-gradient(135deg,#29434a,#35423b)!important;
+  border:1px solid #657565!important;color:#e8e2ce!important;
+}
+.nav-item.active,.tab.active{
+  background:linear-gradient(130deg,#78523b,#a77a3e 55%,#45635b)!important;
+  border-color:#f0c66b!important;color:#fff0c8!important;
+  box-shadow:0 0 15px #e4b85c30,inset 0 1px #fff5!important;
+}
+.nav-item span{background:linear-gradient(145deg,#405a56,#70463a)!important;border-color:#a88b58!important;color:#f4d58a!important}
+.bottom-nav{
+  background:linear-gradient(100deg,#15282dF2,#263b3bF2 55%,#432f2bF2)!important;
+  border:1px solid #8a754d!important;box-shadow:0 -8px 26px #0008!important;
+  backdrop-filter:blur(14px);
+}
+input,textarea,select,.search,.field,.receipt,.quantity-input{
+  background:linear-gradient(135deg,#172a30,#263438)!important;
+  border:1px solid #647366!important;color:#f3eddd!important;
+}
+input::placeholder,textarea::placeholder{color:#a7aa9c!important}
+input:focus,textarea:focus,select:focus,.search:focus,.field:focus{
+  border-color:#e4b85c!important;box-shadow:0 0 0 3px #e4b85c2b!important;
+}
+.notice{border-right:3px solid #d6a64c!important}
+.state-box{border-style:dashed!important;color:#d2cdb9!important}
+.state-box.error{border-color:#d46b55!important;color:#ffad91!important}
+.world-card:hover,.country-card:hover,.building-card:hover,.unit-card:hover,.ammo-card:hover{
+  border-color:#e1b85f!important;box-shadow:0 10px 26px #0008,0 0 0 1px #e1b85f25!important;
+}
+.world-map-art{filter:saturate(1.25) contrast(1.08) sepia(.18) hue-rotate(330deg)!important;box-shadow:0 8px 22px #0005}
+.shop-diamonds{background:linear-gradient(120deg,#354a45,#584333)!important;border:1px solid #b18b4e!important;color:#f3e5bf!important}
+.shop-diamonds strong{color:#f4ce75!important}
+.world-player-pill strong,.world-season-pill strong{color:#f3d48a!important}
+.owner-status{color:#8fcb92!important}
+@media(max-width:600px){
+  body{background-attachment:scroll!important}
+  .topbar{padding:12px}
+  .logo{font-size:16px}
+}
 
 </style>
 </head>
