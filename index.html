@@ -1684,7 +1684,7 @@ await loadCountries();
 const HISTORICAL_FLAG_FILES={
 "آلمان":"Flag of Germany (1935–1945).svg",
 "آمریکا":"Flag of the United States (1912-1959).svg",
-"اتحاد جماهیر شوروی":"Flag of the Soviet Union (1936–1955, gold star).svg",
+"اتحاد جماهیر شوروی":"Flag of the USSR (1936-1955).svg",
 "اتریش":"Flag of Austria.svg",
 "اسپانیا":"Flag of Spain (1938–1945).svg",
 "ایتالیا":"Flag of Italy (1861–1946).svg",
@@ -1715,6 +1715,10 @@ return file?"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComp
 function fallbackFlagUrl(country){
 const file=HISTORICAL_FLAG_FILES[String(country?.name||"").trim()];
 return file?"https://commons.wikimedia.org/wiki/Special:Redirect/file/"+encodeURIComponent(file):"";
+}
+function flagImageStyle(country){
+const name=String(country?.name||"").trim();
+return name==="آلمان"||name==="اتحاد جماهیر شوروی"?"object-position:left center;":"";
 }
 
 const isTaken=c=>Boolean(c.player_telegram_id);
@@ -1772,7 +1776,7 @@ action=`<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">درخ�
 return `
 <article class="country-card">
 <div class="country-title">
-<span class="flag">${historicalFlagUrl(c)||fallbackFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c)||fallbackFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" alt="پرچم ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.remove();}">`:""}</span></span>
+<span class="flag">${historicalFlagUrl(c)||fallbackFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c)||fallbackFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" style="${flagImageStyle(c)}" alt="پرچم ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.remove();}">`:""}</span></span>
 <span class="country-name">${escapeHTML(c.name)}</span>
 </div>
 <div class="country-status ${cls}">${status}</div>
