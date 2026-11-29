@@ -1167,7 +1167,7 @@ if(tg){tg.ready();tg.expand();}
 
 /* بازیابی امن داده امضاشده تلگرام؛ در صورت نبودن SDK از پارامتر tgWebAppData استفاده می‌شود. */
 function getTelegramInitData(){
-const sdkData=typeof getTelegramInitData()==="string"?tg.initData.trim():"";
+const sdkData=typeof tg?.initData==="string"?tg.initData.trim():"";
 if(sdkData)return sdkData;
 try{
 const hash=String(window.location.hash||"").replace(/^#/,"");
@@ -1181,7 +1181,7 @@ return "";
 }
 
 function getTelegramUser(){
-if(getTelegramInitData()Unsafe?.user?.id)return tg.initDataUnsafe.user;
+if(tg?.initDataUnsafe?.user?.id)return tg.initDataUnsafe.user;
 try{
 const rawUser=new URLSearchParams(getTelegramInitData()).get("user");
 const user=rawUser?JSON.parse(rawUser):null;
