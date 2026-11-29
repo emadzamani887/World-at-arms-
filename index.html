@@ -2407,7 +2407,34 @@ ${canCancel?`<button class="btn btn-danger btn-small" data-cancel-order="${escap
 </article>`;
 }).join("");
 targets.forEach(box=>{
-box.innerHTML=html;
+const isUnitQueue=box.id==="unitOrderQueue";
+const filtered=orders.filter(o=>{
+const kind=String(o.item_kind||o.kind||"").toLowerCase();
+return isUnitQueue?kind==="unit":kind!=="unit";
+});
+if(!filtered.length){
+box.innerHTML='<div class="empty-queue">هنوز سفارشی در این صف ثبت نشده است.</div>';
+return;
+}
+box.innerHTML=filtered.map(o=>{
+const status=String(o.status||o.state||"").trim().toLowerCase();
+const end=new Date(o.completes_at||o.completion_at||"").getTime();
+const remaining=Number.isFinite(end)?Math.max(0,Math.ceil((end-Date.now())/1000)):Math.max(0,Number(o.remaining_seconds||o.time_remaining||0));
+const completed=["completed","complete","done","finished"].includes(status);
+const cancelled=["cancelled","canceled"].includes(status);
+const queued=["queued","pending","waiting"].includes(status);
+const active=["queued","pending","waiting","producing","in_progress","processing","started","active","building"].includes(status);
+const start=new Date(o.starts_at||o.start_at||"").getTime();
+const id=o.id||o.order_id||"";
+const canCancel=queued&&Number.isFinite(start)&&start>Date.now()&&Boolean(id);
+const canInstant=active&&remaining>0&&Boolean(id);
+const diamondCost=canInstant?Math.max(1,Math.ceil(remaining/900)):0;
+const label=completed?"تولید تکمیل شد":cancelled?"لغو شده":queued?"در صف تولید":"در حال تولید";
+const name=o.item_name||o.building_name||o.name||o.item_key||"سفارش تولید";
+const quantity=Number(o.quantity??1);
+const output=Number(o.total_output??o.output??quantity);
+return `<article class="order-pill"><div class="order-pill-main"><strong class="order-pill-name">${escapeHTML(name)}</strong><span class="order-pill-meta">${fa(quantity)} بسته • تولید: ${fa(output)} • ${money(o.money_cost??o.price??0)}</span></div><div class="order-pill-status"><strong>${label}</strong><span>${completed?"تکمیل‌شده":cancelled?"لغوشده":formatDuration(remaining)}</span></div><div class="order-pill-actions">${canInstant?`<span class="order-pill-cost">◆ ${fa(diamondCost)}</span><button class="btn btn-gold btn-small" data-instant-complete="${escapeHTML(id)}" data-cost="${diamondCost}">⚡ فوری</button>`:""}${canCancel?`<button class="btn btn-danger btn-small" data-cancel-order="${escapeHTML(id)}">لغو</button>`:""}</div></article>`;
+}).join("");
 box.querySelectorAll("[data-cancel-order]").forEach(b=>b.addEventListener("click",()=>cancelOrder(b.dataset.cancelOrder)));
 box.querySelectorAll("[data-instant-complete]").forEach(b=>b.addEventListener("click",()=>instantCompleteOrder(b.dataset.instantComplete,Number(b.dataset.cost),b)));
 });
