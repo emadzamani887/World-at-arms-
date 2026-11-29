@@ -1037,6 +1037,29 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 .comm-empty{padding:18px;text-align:center;color:#67757a;background:#ffffffa8;border:1px dashed #b5b7ad;border-radius:12px;font-size:13px}
 @media(min-width:700px){#communicationsPage{padding:22px}.comm-panel{padding:20px}.comm-bg-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+
+/* نشانگر پیام‌های خوانده‌نشده و چیدمان تازه ارتباطات */
+.comm-unread-wrap{display:flex;justify-content:center;margin:0 0 14px}
+.comm-unread-sticker{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#fff1c8,#d9b96f);color:#263640;border:1px solid #fff0bd;box-shadow:0 5px 18px #0005;font-size:12px;font-weight:900;animation:commStickerFloat 2.2s ease-in-out infinite}
+.comm-unread-sticker .comm-unread-count{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 6px;border-radius:50%;background:#b93636;color:#fff;font-size:13px;box-shadow:0 0 0 4px #b9363630}
+.comm-unread-sticker.is-empty{background:#ffffff12;color:#dce7e8;border-color:#ffffff20;box-shadow:none;animation:none}
+.comm-unread-sticker.is-empty .comm-unread-count{background:#54717a;box-shadow:none}
+@keyframes commStickerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.comm-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.comm-tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;line-height:1.35;box-shadow:0 3px 10px #0002}
+.comm-tab-count{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#c43e3e;color:white;font-size:10px;font-weight:900}
+.comm-tabs button.active .comm-tab-count{background:#273c46;color:#ffe9ad}
+.comm-panel{padding:16px}
+.comm-panel h3{padding-bottom:8px;border-bottom:1px solid #c9c1ad}
+.comm-panel .comm-field{margin-top:8px}
+.comm-hero{position:relative;overflow:hidden;padding:22px 18px 20px}
+.comm-hero:after{content:"";position:absolute;left:-25px;bottom:-45px;width:130px;height:130px;border:1px solid #e7c77f55;border-radius:50%;box-shadow:0 0 0 15px #e7c77f0b,0 0 0 30px #e7c77f08;pointer-events:none}
+.comm-hero h2{line-height:1.5}
+.resolution-card{box-shadow:0 7px 18px #0002}
+.comm-warning{box-shadow:0 4px 12px #0000000c}
+.alliance-card{box-shadow:0 4px 12px #0000000c}
+@media(max-width:390px){.comm-tabs{gap:5px}.comm-tabs button{font-size:11px;padding:10px 3px}.comm-tab-count{min-width:17px;height:17px;padding:0 4px}}
+
 </style>
 </head>
 
@@ -1303,10 +1326,11 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
     <h2>🏛️ وزارت ارتباطات و دیپلماسی</h2>
     <p>مرکز رسمی مکاتبات، قطعنامه‌ها و پیمان‌های بین کشورهای این جهان</p>
   </div>
+  <div class="comm-unread-wrap"><div class="comm-unread-sticker is-empty" id="commUnreadSticker"><span>🔔 پیام‌های خوانده‌نشده</span><span class="comm-unread-count" id="commUnreadCount">۰</span></div></div>
   <div class="comm-tabs">
-    <button class="active" data-comm-tab="resolutions">📜 قطعنامه‌ها</button>
+    <button class="active" data-comm-tab="resolutions">📜 قطعنامه‌ها <span class="comm-tab-count hidden" id="commUnreadResolutions">۰</span></button>
     <button data-comm-tab="alliances">🤝 اتحادیه</button>
-    <button data-comm-tab="messages">📨 پیام مدیریت</button>
+    <button data-comm-tab="messages">📨 پیام مدیریت <span class="comm-tab-count hidden" id="commUnreadMessages">۰</span></button>
   </div>
   <div class="comm-panel active" id="commPaneResolutions">
     <h3>ثبت قطعنامه جدید</h3>
@@ -1820,6 +1844,31 @@ alert("استقرار نیرو ثبت شد.");await loadUnitStations();
 async function communicationsApi(action="state",extra={}){
  return postFunction(COMM_URL,{initData:getTelegramInitData(),country_id:state.myCountry?.id,action,...extra});
 }
+function commReadStorageKey(kind){
+ const world=state.myCountry?.world_id||"world",country=state.myCountry?.id||"country";
+ return "wa1936-read-"+world+"-"+country+"-"+kind;
+}
+function commReadIds(kind){
+ try{return new Set(JSON.parse(localStorage.getItem(commReadStorageKey(kind))||"[]"));}catch{return new Set();}
+}
+function markCommunicationsRead(kind){
+ const data=state.communicationsData||{};
+ const items=kind==="resolutions"?(data.resolutions||[]):(data.warnings||[]);
+ const ids=items.map(x=>String(x.id)).filter(Boolean);
+ try{localStorage.setItem(commReadStorageKey(kind),JSON.stringify([...new Set([...commReadIds(kind),...ids])].slice(-500)));}catch{}
+ updateCommunicationsUnread();
+}
+function updateCommunicationsUnread(){
+ const data=state.communicationsData||{};
+ const resolutions=data.resolutions||[],warnings=data.warnings||[];
+ const unreadRes=resolutions.filter(x=>!commReadIds("resolutions").has(String(x.id))).length;
+ const unreadMsg=warnings.filter(x=>!commReadIds("messages").has(String(x.id))).length;
+ const total=unreadRes+unreadMsg;
+ const sticker=$("commUnreadSticker"),count=$("commUnreadCount");
+ if(sticker){sticker.classList.toggle("is-empty",total===0);sticker.querySelector("span:first-child").textContent=total?"🔔 پیام جدید برای کشور شما":"✓ همه پیام‌ها خوانده شده‌اند";}
+ if(count)count.textContent=fa(total);
+ [["commUnreadResolutions",unreadRes],["commUnreadMessages",unreadMsg]].forEach(([id,n])=>{const el=$(id);if(el){el.textContent=fa(n);el.classList.toggle("hidden",n===0);}});
+}
 function selectCommunicationTab(tab){
  state.commTab=tab;
  document.querySelectorAll("[data-comm-tab]").forEach(b=>b.classList.toggle("active",b.dataset.commTab===tab));
@@ -1892,6 +1941,8 @@ async function loadCommunications(){
   if(result?.success!==true)throw new Error(result?.error||"دریافت اطلاعات ارتباطات ناموفق بود.");
   state.communicationsData=result;
   renderCommunications();
+  updateCommunicationsUnread();
+  markCommunicationsRead(state.commTab||"resolutions");
  }catch(e){
   const msg='<div class="comm-empty">'+escapeHTML(errorMessage(e))+'</div>';
   ["resolutionsList","alliancesList","adminMessagesList"].forEach(id=>{if($(id))$(id).innerHTML=msg;});
@@ -3110,7 +3161,7 @@ button.textContent="⚡ فوری";
 }
 
 /* ثبت مستقل رویدادهای ارتباطات در زمان بارگذاری */
-document.querySelectorAll("[data-comm-tab]").forEach(b=>b.addEventListener("click",()=>selectCommunicationTab(b.dataset.commTab)));
+document.querySelectorAll("[data-comm-tab]").forEach(b=>b.addEventListener("click",()=>{selectCommunicationTab(b.dataset.commTab);markCommunicationsRead(b.dataset.commTab==="messages"?"messages":b.dataset.commTab);}));
 document.querySelectorAll("[data-resolution-bg]").forEach(b=>b.addEventListener("click",()=>{
  state.resolutionBackground=b.dataset.resolutionBg;
  document.querySelectorAll("[data-resolution-bg]").forEach(x=>x.classList.toggle("active",x===b));
