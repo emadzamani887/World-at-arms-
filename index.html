@@ -1680,14 +1680,15 @@ await loadCountries();
 
 /* پرچم‌های تاریخی کشورها برای سناریوی حوالی ۱۹۳۶.
    چون این نگاشت بر اساس نام کشور است، در تمام جهان‌های فعلی و آینده هم استفاده می‌شود. */
+/* پرچم‌های تاریخی متناسب با سال ۱۹۳۹؛ برای اتریش و چکسلواکی از آخرین پرچم ملی پیش از انضمام/تجزیه استفاده شده است. */
 const HISTORICAL_FLAG_FILES={
 "آلمان":"Flag of Germany (1935–1945).svg",
 "آمریکا":"Flag of the United States (1912-1959).svg",
-"اتحاد جماهیر شوروی":"Flag of the Soviet Union (1923–1936).svg",
+"اتحاد جماهیر شوروی":"Flag of the Soviet Union (1936–1955, gold star).svg",
 "اتریش":"Flag of Austria.svg",
-"اسپانیا":"Flag of the Second Spanish Republic.svg",
-"ایتالیا":"Flag of Italy (1861-1946).svg",
-"ایران":"Flag of Iran (1907–1964).svg",
+"اسپانیا":"Flag of Spain (1938–1945).svg",
+"ایتالیا":"Flag of Italy (1861–1946).svg",
+"ایران":"State flag of Iran (1933–1964).svg",
 "بریتانیا":"Flag of the United Kingdom.svg",
 "بلژیک":"Flag of Belgium.svg",
 "بلغارستان":"Flag of Bulgaria.svg",
@@ -1695,28 +1696,25 @@ const HISTORICAL_FLAG_FILES={
 "چکسلواکی":"Flag of Czechoslovakia.svg",
 "چین":"Flag of the Republic of China.svg",
 "دانمارک":"Flag of Denmark.svg",
-"رومانی":"Flag of Romania (1921–1947).svg",
+"رومانی":"Flag of Romania.svg",
 "ژاپن":"Flag of Japan.svg",
 "فرانسه":"Flag of France.svg",
 "فنلاند":"Flag of Finland.svg",
-"کانادا":"Canadian Red Ensign (1921–1957).svg",
+"کانادا":"Flag of Canada (1921–1957).svg",
 "لهستان":"Flag of Poland.svg",
 "مجارستان":"Flag of Hungary.svg",
 "نروژ":"Flag of Norway.svg",
 "هلند":"Flag of the Netherlands.svg",
 "یوگسلاوی":"Flag of Yugoslavia (1918–1941).svg",
-"یونان":"Flag of Greece (1822–1978).svg"
+"یونان":"Flag of Greece (1822-1978).svg"
 };
-const COUNTRY_FLAG_CODES={"آلمان":"de","آمریکا":"us","اتحاد جماهیر شوروی":"su","اتریش":"at","اسپانیا":"es","ایتالیا":"it","ایران":"ir","بریتانیا":"gb","بلژیک":"be","بلغارستان":"bg","ترکیه":"tr","چکسلواکی":"cz","چین":"cn","دانمارک":"dk","رومانی":"ro","ژاپن":"jp","فرانسه":"fr","فنلاند":"fi","کانادا":"ca","لهستان":"pl","مجارستان":"hu","نروژ":"no","هلند":"nl","یوگسلاوی":"yu","یونان":"gr"};
 function historicalFlagUrl(country){
 const file=HISTORICAL_FLAG_FILES[String(country?.name||"").trim()];
-return file?"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=160":"";
+return file?"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=320":"";
 }
 function fallbackFlagUrl(country){
-const name=String(country?.name||"").trim();
-if(name==="اتحاد جماهیر شوروی")return "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Soviet_Union_(1925).svg?width=160";
-const code=COUNTRY_FLAG_CODES[name];
-return code&&code!=="su"?"https://flagcdn.com/w320/"+code+".png":"";
+const file=HISTORICAL_FLAG_FILES[String(country?.name||"").trim()];
+return file?"https://commons.wikimedia.org/wiki/Special:Redirect/file/"+encodeURIComponent(file):"";
 }
 
 const isTaken=c=>Boolean(c.player_telegram_id);
