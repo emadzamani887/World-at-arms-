@@ -891,6 +891,7 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 <button class="tab" data-infra-category="resources">منابع</button>
 <button class="tab" data-infra-category="economy">اقتصاد</button>
 <button class="tab" data-infra-category="manpower">نیروی انسانی</button>
+<button class="tab" data-infra-category="nuclear">هسته‌ای</button>
 </div>
 <div class="notice" id="infraEconomyIncome" style="display:none">درآمد روزانه اقتصاد: ۰</div>
 <div id="buildingList" class="building-grid"></div>
@@ -917,6 +918,7 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 <button class="tab active" data-ammo-category="air">مهمات هوایی</button>
 <button class="tab" data-ammo-category="ground">مهمات زمینی</button>
 <button class="tab" data-ammo-category="navy">مهمات دریایی</button>
+<button class="tab" data-ammo-category="nuclear">هسته‌ای</button>
 </div>
 <div id="arsenalList" class="ammo-grid"></div>
 <div class="queue-title">صف سفارش‌های تولید</div>
@@ -1532,6 +1534,10 @@ resources:[
 {key:"uranium_mine",name:"معدن اورانیوم",price:3000000,power:10,effect:700,time:900,desc:"تولید روزانه ۷۰۰ اورانیوم"},
 {key:"iron_mine",name:"معدن آهن",price:750000,power:4,effect:4000,time:900,desc:"تولید روزانه ۴٬۰۰۰ آهن"}
 ],
+nuclear:[
+{key:"nuclear_reactor",name:"نیروگاه هسته‌ای",price:3000000,power:0,effect:100,uranium:3000,time:3600,desc:"افزایش ۱۰۰ واحد برق؛ مصرف روزانه ۳٬۰۰۰ اورانیوم"},
+{key:"enrichment_center",name:"مرکز پژوهش هسته‌ای",price:5000000,power:20,effect:500,uranium:40000,time:3600,desc:"بخش پژوهشی هسته‌ای بازی؛ نیازمند منابع و برق"}
+],
 economy:[
 {category:"economy",key:"information_technology",name:"فناوری و اطلاعات",price:700000,power:2,effect:500000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
 {category:"economy",key:"steel_factory",name:"کارخانه فولاد",price:100000,power:3,effect:800000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
@@ -1870,7 +1876,7 @@ const nextPrice=b.price*nextMultiplier;
 const nextPower=(Number(b.power)||0)+(nextLevel===2?3:6);
 let details=`هزینه ساخت: <b>${money(b.price)}</b><br>برق موردنیاز سطح ۱: <b>${fa(b.power||0)}</b><br>زمان ساخت: <b>${formatDuration(b.time)}</b>`;
 if(b.effect){
-const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="uranium_mine"?"تولید روزانه اورانیوم":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":b.category==="economy"?"افزایش درآمد روزانه خزانه":b.category==="manpower"?"تولید روزانه نیروی انسانی":"افزایش ظرفیت برق";
+const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="uranium_mine"?"تولید روزانه اورانیوم":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":b.category==="economy"?"افزایش درآمد روزانه خزانه":b.category==="manpower"?"تولید روزانه نیروی انسانی":b.key==="nuclear_reactor"?"افزایش ظرفیت برق":"افزایش ظرفیت برق";
 details+=`<br>${label} در سطح ۱: <b>${fa(b.effect)}</b>`;
 if(b.category==="manpower")details+=`<br>مصرف روزانه غذا در سطح ۱: <b>${fa(b.foodConsumption)}</b>`;
 }
@@ -2061,7 +2067,8 @@ ground:[
 ],
 navy:[
 {key:"torpedo",name:"تجهیزات دریایی",batch:100,iron:100,oil:50,price:3000,time:300}
-]
+],
+nuclear:[]
 };
 
 function renderArsenal(category){
@@ -2074,6 +2081,16 @@ t.classList.toggle("active",t.dataset.ammoCategory===category);
 const box=$("arsenalList");
 if(!box)return;
 
+if(category==="nuclear"){
+const unlocked=Boolean(
+state.infraData?.country?.nuclear_permission_unlocked||
+state.snapshot?.country?.nuclear_permission_unlocked
+);
+box.innerHTML=unlocked
+?`<div class="locked"><strong>دسترسی پژوهشی هسته‌ای فعال است</strong>این بخش در نسخه فعلی وضعیت مجوز پژوهشی بازی را نمایش می‌دهد.</div>`
+:`<div class="locked"><strong>دسترسی پژوهشی فعال نیست</strong>برای بازشدن این بخش، مرکز پژوهش هسته‌ای را از قسمت زیرساخت بساز.</div>`;
+return;
+}
 
 const stock=state.snapshot?.ammunition||[];
 
