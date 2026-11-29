@@ -1312,8 +1312,8 @@ for(let attempt=0;attempt<4;attempt++){
 const controller=new AbortController();
 const timeout=setTimeout(()=>controller.abort(),15000);
 try{
-const separator=path.includes("?")?"&":"?";
-const requestUrl=SUPABASE_URL+"/rest/v1/"+path+separator+"_request="+Date.now()+"_"+attempt;
+/* از پارامتر ساختگی برای cache-busting استفاده نمی‌کنیم؛ PostgREST آن را ممکن است فیلتر تلقی کند. */
+const requestUrl=SUPABASE_URL+"/rest/v1/"+path;
 const r=await fetch(requestUrl,{
 method:"GET",
 headers:{
