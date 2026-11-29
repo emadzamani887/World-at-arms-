@@ -1064,6 +1064,7 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
 <button class="tab" data-infra-category="electricity">برق</button>
 <button class="tab" data-infra-category="food">غذا</button>
 <button class="tab" data-infra-category="resources">منابع</button>
+<button class="tab" data-infra-category="nuclear">هسته‌ای</button>
 <button class="tab" data-infra-category="economy">اقتصاد</button>
 <button class="tab" data-infra-category="manpower">نیروی انسانی</button>
 </div>
@@ -1696,8 +1697,12 @@ military:[
 electricity:[
 {key:"coal_plant",name:"نیروگاه زغال‌سنگ",price:500000,power:0,effect:30,time:900,desc:"افزایش ۳۰ واحد ظرفیت برق"},
 {key:"gas_plant",name:"نیروگاه گازی",price:1000000,power:0,effect:45,time:900,desc:"افزایش ۴۵ واحد ظرفیت برق"},
-{key:"wind_plant",name:"نیروگاه بادی",price:800000,power:0,effect:40,time:900,desc:"افزایش ۴۰ واحد ظرفیت برق"},
-{key:"nuclear_reactor",name:"نیروگاه اتمی",price:3000000,power:0,effect:100,time:3600,desc:"افزایش ۱۰۰ واحد ظرفیت برق"}
+{key:"wind_plant",name:"نیروگاه بادی",price:800000,power:0,effect:40,time:900,desc:"افزایش ۴۰ واحد ظرفیت برق"}
+],
+nuclear:[
+{key:"nuclear_reactor",name:"نیروگاه اتمی",price:3000000,power:0,effect:100,time:3600,desc:"افزایش ۱۰۰ واحد ظرفیت برق"},
+{key:"nuclear_research_center",name:"مرکز پژوهش هسته‌ای",price:5000000,power:20,effect:0,time:3600,noUpgrade:true,desc:"مرکز تخصصی پژوهش و توسعه فناوری هسته‌ای"},
+{key:"nuclear_site",name:"سایت هسته‌ای",price:3000000,power:10,effect:250,time:3600,desc:"زیرساخت ویژه فعالیت‌های هسته‌ای در بازی"}
 ],
 food:[
 {key:"agriculture",name:"مزارع کشاورزی",price:1500000,power:3,effect:10000,time:1500,desc:"افزایش ۱۰٬۰۰۰ غذا در روز"},
@@ -1705,7 +1710,8 @@ food:[
 ],
 resources:[
 {key:"oil_platform",name:"سکوی نفت",price:500000,power:6,effect:3000,time:900,desc:"تولید روزانه ۳٬۰۰۰ نفت"},
-{key:"iron_mine",name:"معدن آهن",price:750000,power:4,effect:4000,time:900,desc:"تولید روزانه ۴٬۰۰۰ آهن"}
+{key:"iron_mine",name:"معدن آهن",price:750000,power:4,effect:4000,time:900,desc:"تولید روزانه ۴٬۰۰۰ آهن"},
+{key:"uranium_mine",name:"معدن اورانیوم",price:3000000,power:10,effect:700,time:900,desc:"تولید روزانه ۷۰۰ اورانیوم"}
 ],
 economy:[
 {category:"economy",key:"information_technology",name:"فناوری و اطلاعات",price:700000,power:2,effect:500000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
@@ -1747,7 +1753,7 @@ return Math.max(1,Math.min(3,Number(getBuildingRow(key)?.level||1)));
 }
 
 function hasActiveBuildingOrder(key){
-return getConstructionOrders().some(o=>o.building_key===key && ["queued","constructing"].includes(String(o.status||"").toLowerCase()));
+return getConstructionOrders().some(o=>o.building_key===key && ["queued","pending","waiting","constructing","building","in_progress","processing","started","active"].includes(String(o.status||o.state||"").trim().toLowerCase()));
 }
 
 function refreshInfrastructureResources(){
@@ -1840,7 +1846,7 @@ const orders=getConstructionOrders();
 const terminal=["completed","complete","done","finished","cancelled","canceled","failed","rejected"];
 
 const active=orders.filter(order=>{
-const status=String(order.status||order.state||"").toLowerCase();
+const status=String(order.status||order.state||"").trim().toLowerCase();
 if(terminal.includes(status))return false;
 
 const endValue=order.completes_at??order.completion_at??order.finish_at??order.ends_at;
@@ -1871,7 +1877,7 @@ const remaining=Number.isFinite(endTime)
 ?Math.max(0,Math.ceil((endTime-Date.now())/1000))
 :Math.max(0,Number(rawRemaining||0));
 
-const normalizedStatus=String(order.status||order.state||"").toLowerCase();
+const normalizedStatus=String(order.status||order.state||"").trim().toLowerCase();
 
 const status=["queued","pending","waiting"].includes(normalizedStatus)
 ?"در صف ساخت"
