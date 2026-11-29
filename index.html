@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1b2b30">
+<meta name="theme-color" content="#101d2b">
 <title>WORLD AT ARMS 1936</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -642,132 +642,208 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 .shop-diamonds strong{color:#e0bd68!important}
 
 
+/* نقشه سه‌بعدی جهان — بارگذاری تنبل و بدون مسدودکردن رابط */
+.globe-panel{padding:12px!important}
+.world-globe-shell{position:relative;width:100%;height:clamp(390px,68vh,680px);min-height:390px;overflow:hidden;border-radius:20px;border:1px solid #35516b;background:radial-gradient(ellipse at 50% 45%,#123b61 0%,#071a2d 58%,#030b16 100%);isolation:isolate;contain:layout paint size}
+.world-globe{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.world-globe canvas{display:block;width:100%;height:100%;outline:none}
+.globe-loading{position:absolute;z-index:5;left:12px;right:12px;bottom:15px;margin:auto;max-width:440px;padding:13px 16px 11px;border:1px solid #397db3;border-radius:17px;background:linear-gradient(145deg,#071a2eeF,#0c2942F2);box-shadow:0 10px 35px #0009;backdrop-filter:blur(10px);transition:opacity .28s ease,transform .28s ease}
+.globe-loading.done{opacity:0;transform:translateY(8px);pointer-events:none}
+.globe-loading-title{font-size:12px;font-weight:800;color:#eaf6ff;text-align:center}
+.globe-loading-subtitle{font-size:9px;color:#a8c9e2;text-align:center;margin:4px 0 10px}
+.globe-progress-track{height:11px;width:100%;overflow:hidden;border-radius:999px;background:#102e49;border:1px solid #2b6591;box-shadow:inset 0 2px 5px #0009}
+.globe-progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#0879d8,#12b8ff 55%,#58d8ff);box-shadow:0 0 13px #149dffb0;transition:width .18s ease;will-change:width}
+.globe-progress-meta{display:flex;justify-content:space-between;margin-top:6px;color:#8eb8d8;font-size:9px;font-weight:800;direction:ltr}
+.globe-hint{text-align:center;color:#a7bacb;font-size:9px;line-height:1.9;margin-top:9px}
+.globe-error[hidden]{display:none!important}
+.globe-error{position:absolute;z-index:7;inset:12px;display:grid;place-content:center;text-align:center;gap:12px;padding:20px;border-radius:15px;background:#081827ed;color:#f3d9d9;font-size:12px;line-height:2}
+.globe-error button{justify-self:center;padding:8px 18px;border-radius:999px;background:#126fb2;color:white;font:inherit}
+@media(max-width:520px){.world-globe-shell{height:clamp(390px,62vh,600px);min-height:390px;border-radius:17px}.globe-loading{left:9px;right:9px;bottom:10px;padding:11px 12px}.globe-hint{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.globe-loading,.globe-progress-fill{transition:none}}
 
-/* WORLD AT ARMS 1936 — GRAND STRATEGY / WWII COMMAND ROOM THEME */
+
+.offline-world-map{width:100%;min-height:320px;position:relative;overflow:hidden;border:1px solid #42627b;border-radius:16px;background:#071827;padding:10px}.offline-world-map svg{display:block;width:100%;height:auto;max-height:440px}.offline-map-title{text-align:center;color:#e8d39e;font-weight:800;font-size:12px;padding:8px}.offline-map-note{text-align:center;color:#a9c5d8;font-size:10px;padding:8px;line-height:1.9}#globeError button{margin-top:10px;padding:8px 14px;border-radius:9px;background:#b58d45;color:#13202c;font-weight:800}
+
+/* تم رنگی خانه: آبی، آبی پاستیلی، سبز و صورتی */
+#managementPage{background:linear-gradient(145deg,#eaf5ff 0%,#f4f0ff 36%,#e9faf3 68%,#fff0f7 100%);border-radius:22px;padding:10px}
+#managementPage .banner{background:linear-gradient(120deg,#5b9fe0 0%,#a8d7f4 38%,#8fd7bd 70%,#efb4d0 100%)!important;color:#17344d!important;border:1px solid #ffffffa8;box-shadow:0 10px 28px #79acd633}
+#managementPage .panel,#managementPage .stat-card,#managementPage .secondary-card{background:linear-gradient(145deg,#ffffffed,#f4faffed)!important;border-color:#cfe3f2!important;box-shadow:0 7px 22px #6c9fbd18}
+#managementPage .section-title h3,#managementPage .panel h3{color:#315d7b}
+#managementPage .tab.active{background:linear-gradient(100deg,#79b9ec,#9bd9c1)!important;color:#173c50!important;border-color:#8cc9d7!important}
+#managementPage .notice{background:linear-gradient(100deg,#e6f4ff,#e9f8f0,#fff0f6)!important;border-color:#d4e7ef!important;color:#45677d!important}
+#managementPage .primary-button,#managementPage .action-button{background:linear-gradient(100deg,#6caee4,#8bcfb4)!important;color:#15394b!important}
+
+
+
+/* تم یکپارچه سبز-آبی برای کارت‌های خانه و پنل‌های اصلی */
+#managementPage .panel,
+#managementPage .management-head,
+#managementPage .treasury-main,
+#managementPage .power-oval,
+#managementPage .hq-card,
+#managementPage .construction-pill,
+#managementPage .order-pill,
+#managementPage .empty-queue,
+#warRoomPage .panel,
+#warRoomPage .banner,
+#warRoomPage .resource-card,
+#warRoomPage .secondary-card,
+#warRoomPage .hq-card,
+#infrastructurePage .panel,
+#infrastructurePage .resource-card,
+#infrastructurePage .secondary-card,
+#infrastructurePage .building-card,
+#infrastructurePage .notice,
+#arsenalPage .panel,
+#arsenalPage .ammo-card,
+#hqPage .panel,
+#hqPage .unit-card {
+  background:linear-gradient(135deg,#d9f3ee 0%,#dceeff 100%) !important;
+  border:1px solid #9bcfc5 !important;
+  color:#244b53 !important;
+  box-shadow:0 7px 20px rgba(49,119,124,.12), inset 0 1px rgba(255,255,255,.8) !important;
+}
+#managementPage .management-head {
+  background:linear-gradient(115deg,#bfe9df 0%,#c9e6f8 100%) !important;
+}
+#managementPage .stat,
+#managementPage .mini-stat,
+#managementPage .season,
+#managementPage .treasury-details,
+#managementPage .daily-income,
+#managementPage .diamond-balance {
+  background:linear-gradient(135deg,#e4f7f1,#e5f1fc) !important;
+  border-color:#b4d9d3 !important;
+  color:#315d63 !important;
+}
+#managementPage .hq-card:hover,
+#warRoomPage .hq-card:hover,
+#infrastructurePage .building-card:hover {
+  border-color:#65b8a7 !important;
+  box-shadow:0 9px 23px rgba(43,133,126,.2) !important;
+}
+#managementPage .section-title h2,
+#managementPage .section-title h3,
+#managementPage .management-name,
+#managementPage .stat-value,
+#managementPage .mini-stat strong,
+#managementPage .treasury-balance,
+#managementPage .hq-card h3,
+#warRoomPage .section-title h2,
+#warRoomPage .section-title h3,
+#warRoomPage .hq-card h3,
+#warRoomPage .resource-card strong,
+#infrastructurePage .section-title h2,
+#infrastructurePage .section-title h3,
+#infrastructurePage .resource-card strong,
+#infrastructurePage .secondary-card strong {
+  color:#245d60 !important;
+}
+#managementPage .management-sub,
+#managementPage .eyebrow,
+#managementPage .stat-label,
+#managementPage .mini-stat span,
+#managementPage .hq-card p,
+#warRoomPage .hq-card p,
+#warRoomPage .resource-card span,
+#infrastructurePage .resource-card span,
+#infrastructurePage .secondary-card span {
+  color:#527b80 !important;
+}
+#managementPage .btn,
+#warRoomPage .btn,
+#infrastructurePage .btn,
+#arsenalPage .btn,
+#hqPage .btn {
+  background:linear-gradient(120deg,#a8dfd0,#b8dcf4) !important;
+  border-color:#8fc9bd !important;
+  color:#24565a !important;
+}
+
+
+/* اطلس کاغذی تاریخی ۱۹۳۹ */
+.historical-map-panel{padding:12px!important;background:linear-gradient(145deg,#172536,#263342)!important;border:1px solid #59616a!important}
+.historical-map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;color:#f1e4c4}
+.historical-map-toolbar strong{display:block;font-size:14px}.historical-map-toolbar small{display:block;color:#bdc5c7;font-size:10px;margin-top:4px}
+.historical-map-zoom{display:flex;gap:6px;align-items:center}.historical-map-zoom button{min-width:38px;height:34px;padding:0 10px;border-radius:9px;border:1px solid #8a7959;background:#3a4651;color:#f2dfb6;font-weight:900}
+.historical-map-scroll{width:100%;max-height:76vh;overflow:auto;border:2px solid #8b7854;border-radius:10px;background:#d8c9a7;overscroll-behavior:contain}
+.historical-map-stage{position:relative;width:100%;min-width:720px;line-height:0;transform-origin:top left}
+.historical-map-image{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.historical-map-pins{position:absolute;inset:0;pointer-events:none}
+.map-pin{position:absolute;transform:translate(-50%,-92%);width:26px;height:34px;border:0;background:transparent;padding:0;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 2px 2px #241b12a8);z-index:3}
+.map-pin:before{content:"";position:absolute;left:4px;top:1px;width:18px;height:18px;border:2px solid #fff8e9;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pin-color)}
+.map-pin:after{content:"";position:absolute;left:11px;top:8px;width:6px;height:6px;border-radius:50%;background:#fff}
+.map-pin.player{--pin-color:#087de0;z-index:5}.map-pin.enemy{--pin-color:#d52c31}
+.map-pin span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#172536eF;color:#fff4d8;border:1px solid #d5bd85;border-radius:5px;padding:3px 6px;font:700 10px Tahoma;line-height:1.3}
+.historical-map-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:12px 3px 2px;color:#e4dac7;font-size:11px}.historical-map-legend small{color:#bac2c8;font-size:9px}
+.pin-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:5px}.pin-blue{background:#087de0}.pin-red{background:#d52c31}
+.war-declaration-help{color:#aebdca;font-size:11px;line-height:2;margin:0 0 12px}.war-declaration-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}.war-declaration-form .field{margin:0;min-width:0}.war-declaration-form .btn{white-space:nowrap}
+.war-active-list-wrap{margin-top:17px}.war-active-list-wrap .section-title{margin-bottom:8px}.war-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #45586b;background:#1a2a3a;border-radius:10px;margin-top:7px;color:#e8e4d8;font-size:11px}.war-entry strong{color:#ffb1a7}.war-entry small{color:#a9b5c1}
+@media(max-width:520px){.historical-map-scroll{max-height:68vh}.historical-map-stage{min-width:690px}.war-declaration-form{grid-template-columns:1fr}.war-declaration-form .btn{width:100%}.map-pin span{font-size:9px}}
+
+
+
+/* WORLD AT ARMS — UNIFIED OLIVE & GOLD THEME (all previous dark surfaces overridden) */
 :root{
-  --bg:#101b22; --panel:#1b2b30; --panel2:#26383a;
-  --gold:#e4b85c; --gold2:#f4d58a; --text:#f0eadb;
-  --muted:#b7b5a7; --border:#59645a;
-  --green:#77ad78; --red:#d46b55; --blue:#6c9eae; --pink:#bd7780;
-  --soft-blue:#253d46; --soft-pink:#463338;
+ --bg:#e9edcf;--panel:#f5f2d9;--panel2:#e8edc9;--gold:#b58a25;--gold2:#e2bf55;
+ --text:#263b25;--muted:#66734b;--border:#b8c48a;--green:#638b43;--red:#b94337;
 }
-html{background:#101b22}
-body{
-  position:relative; isolation:isolate; color:#f0eadb!important;
-  background:
-    radial-gradient(ellipse at 12% 8%,#31505a 0%,transparent 34%),
-    radial-gradient(ellipse at 88% 18%,#653d32 0%,transparent 31%),
-    radial-gradient(ellipse at 48% 100%,#394735 0%,transparent 42%),
-    linear-gradient(135deg,#101b22 0%,#1c2d31 42%,#242a27 72%,#151d22 100%)!important;
-  background-attachment:fixed!important;
+body{background:radial-gradient(ellipse at 12% 0%,#f8f2c9 0%,transparent 42%),linear-gradient(145deg,#e4ebce 0%,#f4edc9 52%,#dce8c5 100%)!important;background-attachment:fixed!important;color:#263b25!important}
+.topbar,.world-season-pill,.world-player-pill{background:linear-gradient(110deg,#466b35,#789347 58%,#b5a14a)!important;border-color:#c4b56d!important;color:#fff9dc!important}
+.logo,.world-player-heading,.world-map-heading,.section-title h2,.section-title h3,.banner h2,.management-name{color:#f4df91!important}
+.world-label{background:#e8d98c!important;border-color:#b9a44f!important;color:#3b4b28!important}
+.panel,.banner,.world-map-card,.hq-card,.resource-card,.secondary-card,.world-card,.country-card,.building-card,.unit-card,.ammo-card,.treasury-main,.notice,.state-box,.power-oval,.construction-pill,.order-pill,.shop-placeholder,.management-head,.management-top,.management-flag,.empty-queue,.management-head .owner-status{
+ background:linear-gradient(145deg,#f8f5df 0%,#e7efcf 100%)!important;border:1px solid #bdc98f!important;color:#31452b!important;box-shadow:0 6px 18px rgba(67,91,42,.12),inset 0 1px rgba(255,255,255,.75)!important
 }
-/* Subtle tactical map grid, contour rings and aged-paper flecks */
-body::before{
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  opacity:.46;
-  background-image:
-    radial-gradient(ellipse at 22% 30%,transparent 0 11%,#d1b36b12 11.2% 11.5%,transparent 11.7% 18%,#d1b36b0d 18.2% 18.5%,transparent 18.7%),
-    radial-gradient(ellipse at 78% 68%,transparent 0 13%,#8bb4ad12 13.2% 13.5%,transparent 13.7% 22%,#8bb4ad0c 22.2% 22.5%,transparent 22.7%),
-    repeating-linear-gradient(0deg,transparent 0 39px,#d8c38b0b 40px),
-    repeating-linear-gradient(90deg,transparent 0 39px,#d8c38b0b 40px),
-    linear-gradient(115deg,transparent 0 48%,#b95d4310 48.2% 48.5%,transparent 48.7%);
-  mix-blend-mode:screen;
-}
-.container{position:relative}
-.topbar,.world-season-pill,.world-player-pill{
-  background:linear-gradient(112deg,#24404a 0%,#3b3b32 48%,#5a3930 100%)!important;
-  border:1px solid #9a8151!important; color:#fff1cf!important;
-  box-shadow:0 10px 28px #0008,inset 0 1px #fff3, inset 0 -2px #0004!important;
-  position:relative; overflow:hidden;
-}
-.topbar::after,.management-head::after,.banner::after{
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:repeating-linear-gradient(115deg,transparent 0 18px,#ffffff08 19px 20px,transparent 21px 38px);
-}
-.logo{color:#f4d58a!important;text-shadow:0 2px 12px #e4b85c55;letter-spacing:1.2px}
-.world-label{background:#172a2c!important;border:1px solid #9b8351!important;color:#f4d58c!important}
-.panel,.world-map-card,.hq-card,.resource-card,.secondary-card,.world-card,
-.country-card,.building-card,.unit-card,.ammo-card,.treasury-main,.notice,.state-box,
-.power-oval,.construction-pill,.order-pill,.shop-placeholder{
-  background:linear-gradient(145deg,#263a3c 0%,#1b2d32 54%,#26302d 100%)!important;
-  border:1px solid #596b5f!important; color:#f0eadb!important;
-  box-shadow:0 9px 24px #0006,inset 0 1px #ffffff12!important;
-}
-.panel{position:relative;overflow:hidden}
-.panel::before{
-  content:""; position:absolute; top:0; right:12px; left:12px; height:2px;
-  background:linear-gradient(90deg,transparent,#d7a94f,#7ca39a,#b75e48,transparent);
-  opacity:.85;
-}
-.section-title h2,.section-title h3,.banner h2,.management-name,
-.world-player-heading,.world-map-heading,.hq-card h3{color:#f1ce7b!important;text-shadow:0 1px 8px #e4b85c22}
-.section-title small,.eyebrow,.management-sub,.map-caption,.treasury-label,
-.treasury-details,.world-season-pill small,.world-player-row span,.unit-info,
-.ammo-info,.building-info,.banner p,.shop-placeholder p{color:#c1c0ae!important}
-.management-head{
-  background:linear-gradient(115deg,#31535a 0%,#4a4937 45%,#743f32 100%)!important;
-  border:1px solid #c09b55!important; box-shadow:0 12px 30px #0007,inset 0 1px #fff3!important;
-  position:relative; overflow:hidden;
-}
-.management-flag,.flag{
-  background:linear-gradient(145deg,#e9d8a8,#a8b8a0)!important;
-  border:2px solid #d5b66e!important; box-shadow:0 4px 12px #0006!important;
-}
-.stat,.mini-stat,.season{
-  background:linear-gradient(135deg,#304b4b,#273b42 55%,#49372f)!important;
-  border:1px solid #687666!important; color:#f2ead8!important;
-  box-shadow:inset 0 1px #ffffff12,0 5px 14px #0003!important;
-}
-.stat-label,.mini-stat span,.season{color:#c7c3ae!important}
-.stat-value,.mini-stat strong,.season strong,.stock-line strong,
-.treasury-balance,.building-name,.unit-name,.ammo-name,.country-name,
-.world-info h4,.world-count{color:#f2ce7a!important}
-.btn,.order-button,.ammo-order{
-  background:linear-gradient(130deg,#d9a64a 0%,#f0cf79 45%,#bd7048 100%)!important;
-  border:1px solid #f4d58a!important; color:#24251f!important;
-  font-weight:900!important; text-shadow:0 1px #fff5;
-  box-shadow:0 4px 12px #0005,inset 0 1px #fff8!important;
-}
-.btn:hover,.order-button:hover,.ammo-order:hover{filter:brightness(1.12) saturate(1.12)!important;transform:translateY(-2px)}
-.btn-quiet,.nav-item,.tab{
-  background:linear-gradient(135deg,#29434a,#35423b)!important;
-  border:1px solid #657565!important;color:#e8e2ce!important;
-}
-.nav-item.active,.tab.active{
-  background:linear-gradient(130deg,#78523b,#a77a3e 55%,#45635b)!important;
-  border-color:#f0c66b!important;color:#fff0c8!important;
-  box-shadow:0 0 15px #e4b85c30,inset 0 1px #fff5!important;
-}
-.nav-item span{background:linear-gradient(145deg,#405a56,#70463a)!important;border-color:#a88b58!important;color:#f4d58a!important}
-.bottom-nav{
-  background:linear-gradient(100deg,#15282dF2,#263b3bF2 55%,#432f2bF2)!important;
-  border:1px solid #8a754d!important;box-shadow:0 -8px 26px #0008!important;
-  backdrop-filter:blur(14px);
-}
-input,textarea,select,.search,.field,.receipt,.quantity-input{
-  background:linear-gradient(135deg,#172a30,#263438)!important;
-  border:1px solid #647366!important;color:#f3eddd!important;
-}
-input::placeholder,textarea::placeholder{color:#a7aa9c!important}
-input:focus,textarea:focus,select:focus,.search:focus,.field:focus{
-  border-color:#e4b85c!important;box-shadow:0 0 0 3px #e4b85c2b!important;
-}
-.notice{border-right:3px solid #d6a64c!important}
-.state-box{border-style:dashed!important;color:#d2cdb9!important}
-.state-box.error{border-color:#d46b55!important;color:#ffad91!important}
-.world-card:hover,.country-card:hover,.building-card:hover,.unit-card:hover,.ammo-card:hover{
-  border-color:#e1b85f!important;box-shadow:0 10px 26px #0008,0 0 0 1px #e1b85f25!important;
-}
-.world-map-art{filter:saturate(1.25) contrast(1.08) sepia(.18) hue-rotate(330deg)!important;box-shadow:0 8px 22px #0005}
-.shop-diamonds{background:linear-gradient(120deg,#354a45,#584333)!important;border:1px solid #b18b4e!important;color:#f3e5bf!important}
-.shop-diamonds strong{color:#f4ce75!important}
-.world-player-pill strong,.world-season-pill strong{color:#f3d48a!important}
-.owner-status{color:#8fcb92!important}
-@media(max-width:600px){
-  body{background-attachment:scroll!important}
-  .topbar{padding:12px}
-  .logo{font-size:16px}
-}
+.banner{background:linear-gradient(110deg,#597b3c 0%,#89a653 55%,#c4ae4f 100%)!important;color:#fff8df!important;border-color:#d6c477!important}
+.banner h2,.banner p{color:#fff8df!important}
+.panel h2,.panel h3,.section-title h2,.section-title h3,.hq-card h3,.resource-card strong,.building-name,.unit-name,.ammo-name,.country-name,.world-info,.world-count,.management-name,.treasury-balance,.shop-placeholder h3{color:#405e2d!important}
+.panel p,.hq-card p,.resource-card span,.management-sub,.eyebrow,.treasury-label,.treasury-details,.world-season-pill small,.world-player-row span,.map-caption,.shop-placeholder p,.war-declaration-help{color:#68764e!important}
+.btn,.order-button,.ammo-order,.primary-button,.action-button{background:linear-gradient(120deg,#6e9345,#c4a83e)!important;border:1px solid #9a9c45!important;color:#fffbe4!important;box-shadow:0 3px 10px rgba(67,83,36,.18)!important}
+.btn-quiet,.nav-item,.tab{background:#e6edcf!important;border:1px solid #b5c58b!important;color:#405b31!important}
+.nav-item span{background:linear-gradient(145deg,#638b43,#b7a448)!important;border-color:#c7bb71!important;color:#fff5cb!important}
+.nav-item.active{background:#d7e5b7!important;border-color:#b99a35!important;color:#344d29!important}
+.bottom-nav{background:rgba(236,240,211,.97)!important;border-color:#b7c58c!important;box-shadow:0 -6px 18px rgba(54,75,35,.14)!important}
+input,textarea,select,.search,.field,.receipt,.quantity-input{background:#fffde9!important;border:1px solid #b8c48a!important;color:#31452b!important}
+input::placeholder,textarea::placeholder{color:#89936e!important}
+#managementPage{background:linear-gradient(145deg,#e6edce,#f6efc9 58%,#dce9c7)!important}
+#managementPage .banner{background:linear-gradient(110deg,#597b3c,#8fa84e 58%,#c5ad4a)!important}
+#managementPage .panel,#managementPage .stat-card,#managementPage .secondary-card{background:linear-gradient(145deg,#faf7e3,#e7efcf)!important;border-color:#bdc98f!important}
+#managementPage .section-title h3,#managementPage .panel h3{color:#405e2d!important}
+#managementPage .notice{background:linear-gradient(100deg,#eef2d5,#f7edc4)!important;border-color:#c7ce99!important;color:#52633a!important}
+#warRoomPage{min-height:calc(100vh - 20px);padding:clamp(12px,2.4vw,28px);margin:0 auto;max-width:1100px;background:linear-gradient(145deg,#e8edcf,#f5edc7 58%,#dce9c9);border:1px solid #b8c58b;border-radius:20px;box-shadow:0 12px 35px rgba(57,78,35,.13)}
+body.war-room-open{background:linear-gradient(145deg,#dce8c7,#f6efc9)!important}
+body.war-room-open>.container>.topbar{display:none!important}
+body.war-room-open #bottomNav{display:none!important}
+body.war-room-open .container{max-width:1160px;padding-top:12px}
+#warRoomPage .banner{background:linear-gradient(110deg,#476d35,#78964a 55%,#c1a644)!important;border:1px solid #d3c16d!important;min-height:105px;display:flex;flex-direction:column;justify-content:center}
+#warRoomPage .panel,#warRoomPage .resource-card,#warRoomPage .hq-card{background:linear-gradient(145deg,#fbf8e6,#e7efcf)!important;border:1px solid #bdc98f!important;color:#34492b!important}
+#warRoomPage .section-title h2,#warRoomPage .section-title h3,#warRoomPage .hq-card h3,#warRoomPage .resource-card strong{color:#405e2d!important}
+#warRoomPage .resource-card span,#warRoomPage .hq-card p{color:#6b784f!important}
+#warRoomPage .war-declaration-panel{border:2px solid #bba44b!important;background:linear-gradient(145deg,#fbf8e5,#edf0d1)!important}
+#warRoomPage .war-declaration-help{color:#5d7042!important}
+#warRoomPage .war-entry{background:#e5edcf!important;border:1px solid #b9c68c!important;color:#354b2c!important}
+#warRoomPage .war-entry strong{color:#9d382d!important}#warRoomPage .war-entry small{color:#6b784f!important}
+#warRoomPage .back-button{background:linear-gradient(120deg,#6e9345,#c4a83e)!important;color:#fffbe4!important;border:1px solid #9a9c45!important}
+#warRoomPage .hq-card:hover{border-color:#9caa4a!important;box-shadow:0 9px 23px rgba(87,112,44,.2)!important}
+/* Replace remaining dark/black utility panels with the same olive-and-gold palette. */
+.world-globe-shell{background:radial-gradient(ellipse at 50% 45%,#dce9bd 0%,#a8bd79 58%,#6e8d4c 100%)!important;border-color:#aab97a!important}
+.globe-loading{background:linear-gradient(145deg,#f8f3d9,#e2edc8)!important;border-color:#b7c58a!important;box-shadow:0 10px 28px rgba(58,78,35,.18)!important}
+.globe-loading-title{color:#405c2e!important}.globe-loading-subtitle,.globe-progress-meta,.globe-hint{color:#66794a!important}
+.globe-progress-track{background:#dce7bf!important;border-color:#aebe83!important}.globe-progress-fill{background:linear-gradient(90deg,#6e9345,#c4a83e)!important;box-shadow:none!important}
+.globe-error{background:rgba(244,239,210,.97)!important;color:#69443b!important;border:1px solid #c5b77b!important}
+.offline-world-map{background:linear-gradient(145deg,#e7edcc,#f5edca)!important;border-color:#b9c68c!important}
+.offline-map-title{color:#405e2d!important}.offline-map-note{color:#68764e!important}
+/* Historical map: preserve its original parchment palette; labels are supplemental and do not alter borders. */
+.historical-map-panel{background:linear-gradient(145deg,#f4edcf,#e8dfbd)!important;border:1px solid #b4a77b!important}
+.historical-map-toolbar{color:#435332!important}.historical-map-toolbar small{color:#68744d!important}
+.historical-map-zoom button{background:linear-gradient(120deg,#6e9345,#c4a83e)!important;color:#fffbe4!important;border-color:#a99b50!important}
+.historical-map-legend{color:#465936!important}.historical-map-legend small{color:#6b7653!important}
+.historical-map-labels{position:absolute;inset:0;pointer-events:none;z-index:2}
+.map-country-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;padding:2px 4px;border:1px solid rgba(112,91,48,.65);border-radius:3px;background:rgba(250,244,215,.78);color:#4b442e;font:800 clamp(7px,.72vw,10px)/1.15 Arial,sans-serif;letter-spacing:.25px;text-shadow:0 1px rgba(255,255,255,.7);box-shadow:0 1px 3px rgba(60,48,25,.15)}
+.map-pin{z-index:4}.map-pin.player{--pin-color:#087de0}.map-pin.enemy{--pin-color:#d52c31}
+#mapPage .historical-map-scroll{max-height:80vh;background:#e8dfbd}
+@media(max-width:600px){#warRoomPage{padding:9px;border-radius:13px}.map-country-label{font-size:7px;padding:1px 2px}}
 
 </style>
 </head>
@@ -809,43 +885,21 @@ input:focus,textarea:focus,select:focus,.search:focus,.field:focus{
 </section>
 
 <section id="mapPage" class="page">
-<div class="banner"><h2>🗺️ نقشه جهان</h2><p id="mapSubtitle">نمای کلی جهان بازی</p></div>
-<div class="panel">
-<div class="world-map-card">
-<div class="world-map-heading">
-<strong id="mapWorldName">WORLD AT ARMS 1936</strong>
-<span id="mapCountryName">نقشه راهبردی</span>
-</div>
-<svg class="world-map-art" viewBox="0 0 900 430" role="img" aria-label="نقشه شماتیک جهان">
-<defs>
-<linearGradient id="oceanGradient" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#d7efff"/><stop offset="1" stop-color="#b9d9ee"/>
-</linearGradient>
-<linearGradient id="landGradient" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#f0cbdc"/><stop offset="1" stop-color="#c5d9e9"/>
-</linearGradient>
-</defs>
-<rect x="0" y="0" width="900" height="430" rx="18" fill="url(#oceanGradient)"/>
-<g fill="url(#landGradient)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round">
-<path d="M80 105l30-35 55-16 38 14 33-7 32 19 43-2 24 24-12 25 19 18-12 28-35 4-20 27-36 4-20 27-29-8-20-30-31-7-13-25-28-9-11-29-28-9z"/>
-<path d="M235 245l31 7 22 25-7 33-18 29-10 45-22 26-18-22-5-42-17-31 8-34z"/>
-<path d="M385 100l30-20 48 7 29 20 40-6 28 18 42-7 38 20-8 22-33 5-15 26-33 2-20 20-36-8-19 18-26-10-11-27-31-5-10-26-25-8-13-24z"/>
-<path d="M455 220l34-15 39 9 27 25-10 40-23 27-9 43-30 18-23-23-7-42-22-30 9-33z"/>
-<path d="M650 250l30-13 37 10 15 27-23 22-38-4-21-17z"/>
-<path d="M740 112l35-17 45 14 18 26-22 18-42-6-27-15z"/>
-<path d="M340 65l18-11 20 7-5 18-22 5z"/>
-<path d="M560 75l15-8 18 7-4 13-19 3z"/>
-</g>
-<g fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="1">
-<path d="M0 140H900M0 215H900M0 290H900M0 365H900"/>
-<path d="M150 0V430M300 0V430M450 0V430M600 0V430M750 0V430"/>
-</g>
-<g fill="#c58da9" stroke="#ffffff" stroke-width="2">
-<circle cx="475" cy="151" r="7"/><circle cx="520" cy="190" r="6"/><circle cx="280" cy="150" r="6"/>
-</g>
-</svg>
-<div class="map-caption">نقشه نمایشی جهان بازی؛ نمایش مرز کشورها و تعامل با سرزمین‌ها در مرحله توسعه نقشه اضافه می‌شود.</div>
-</div>
+<div class="banner"><h2>🗺️ نقشه تاریخی جهان</h2><p>WORLD AT ARMS • نقشه سیاسی سال ۱۹۳۹</p></div>
+<div class="panel historical-map-panel">
+  <div class="historical-map-toolbar">
+    <div><strong>اطلس کاغذی جهان • ۱۹۳۹</strong><small>مرزبندی و ظاهر نقشه اصلی حفظ شده است</small></div>
+    <div class="historical-map-zoom"><button type="button" id="mapZoomOut" aria-label="کوچک‌نمایی">−</button><button type="button" id="mapZoomReset">۱۰۰٪</button><button type="button" id="mapZoomIn" aria-label="بزرگ‌نمایی">+</button></div>
+  </div>
+  <div class="historical-map-scroll" id="historicalMapScroll">
+    <div class="historical-map-stage" id="historicalMapStage">
+      <img class="historical-map-image" src="map.jpg" alt="نقشه کاغذی تاریخی جهان در سال ۱۹۳۹">
+      <div class="historical-map-labels" id="historicalMapLabels" aria-hidden="true"></div>
+      <div class="historical-map-pins" id="historicalMapPins"></div>
+    </div>
+  </div>
+  <div class="historical-map-legend"><span><i class="pin-dot pin-blue"></i> کشور شما</span><span><i class="pin-dot pin-red"></i> کشور طرف جنگ</span><small>برای دیدن نام کشور، روی پونز بزنید؛ برای بزرگ‌نمایی از دکمه‌ها استفاده کنید.</small></div>
+  <div class="notice" id="mapStatusNote">در حال دریافت اطلاعات کشورها و وضعیت جنگ‌ها...</div>
 </div>
 </section>
 
@@ -960,8 +1014,18 @@ input:focus,textarea:focus,select:focus,.search:focus,.field:focus{
 <div class="resource-card"><span>⚔️ قدرت نظامی بازی</span><strong id="warRoomPower">—</strong></div>
 </div>
 <div class="notice" style="margin-top:12px">
-اتاق جنگ، نمایی یکپارچه از وضعیت کشور است. بخش‌های عملیاتی و گزارش‌های بیشتر در به‌روزرسانی‌های بعدی به آن اضافه می‌شوند.
+اتاق جنگ، مرکز مدیریت روابط خصمانه و بررسی وضعیت سیاسی جهان است.
 </div>
+</div>
+<div class="panel war-declaration-panel">
+<div class="section-title"><h3>⚔️ اعلان جنگ</h3><small>DECLARE WAR</small></div>
+<p class="war-declaration-help">کشور موردنظر را از فهرست کشورهای همین جهان انتخاب کن. پس از ثبت، پونز قرمز آن کشور روی نقشه نمایش داده می‌شود.</p>
+<div class="war-declaration-form">
+<select id="warTargetCountry" class="field"><option value="">در حال دریافت فهرست کشورها...</option></select>
+<button type="button" class="btn btn-danger" id="declareWarButton">اعلان جنگ</button>
+</div>
+<div id="warDeclarationStatus" class="notice" aria-live="polite">در حال بارگذاری فهرست کشورها...</div>
+<div class="war-active-list-wrap"><div class="section-title"><h3>جنگ‌های ثبت‌شده</h3><small>ACTIVE CONFLICTS</small></div><div id="activeWarList" class="empty-queue">هنوز جنگی ثبت نشده است.</div></div>
 </div>
 <div class="panel">
 <div class="section-title"><h3>دسترسی سریع</h3><small>COMMAND LINKS</small></div>
@@ -981,16 +1045,18 @@ input:focus,textarea:focus,select:focus,.search:focus,.field:focus{
 <div class="panel">
 <div class="section-title"><h3>منابع کشور</h3><small>RESOURCES</small></div>
 <div class="resource-grid">
-<div class="resource-card"><span>☢️ اورانیوم</span><strong id="infraUranium">۰</strong><small>موجودی</small></div>
 <div class="resource-card"><span>⛓️ آهن</span><strong id="infraIron">۰</strong><small>موجودی</small></div>
 <div class="resource-card"><span>🛢️ نفت</span><strong id="infraOil">۰</strong><small>موجودی</small></div>
 <div class="resource-card"><span>🌾 غذا</span><strong id="infraFood">۰</strong><small id="infraFoodIncome">درآمد روزانه: ۰</small></div>
 </div>
 <div class="resource-secondary">
-<div class="secondary-card"><span>⚡ برق کشور</span><strong id="infraElectricity">۰</strong></div>
+<div class="secondary-card"><span>⚡ برق کشور</span><strong id="infraElectricity">۰</strong><small>کسر یک‌باره هنگام ساخت یا ارتقا</small></div>
 <div class="secondary-card"><span>💰 خزانه</span><strong id="infraBalance">۰</strong></div>
+<div class="secondary-card"><span>👥 نیروی انسانی</span><strong id="infraManpower">۰</strong></div>
+<div class="secondary-card"><span>📈 تولید روزانه نیروی انسانی</span><strong id="infraManpowerIncome">۰</strong></div>
 </div>
 <div class="notice" id="infraResourceIncome">درآمد روزانه منابع: —</div>
+<div class="notice" id="infraFoodConsumption">مصرف روزانه غذا: ۰</div>
 </div>
 
 <div class="panel">
@@ -1001,6 +1067,7 @@ input:focus,textarea:focus,select:focus,.search:focus,.field:focus{
 <button class="tab" data-infra-category="food">غذا</button>
 <button class="tab" data-infra-category="resources">منابع</button>
 <button class="tab" data-infra-category="economy">اقتصاد</button>
+<button class="tab" data-infra-category="manpower">نیروی انسانی</button>
 </div>
 <div class="notice" id="infraEconomyIncome" style="display:none">درآمد روزانه اقتصاد: ۰</div>
 <div id="buildingList" class="building-grid"></div>
@@ -1024,9 +1091,9 @@ input:focus,textarea:focus,select:focus,.search:focus,.field:focus{
 <div class="banner"><h2>زرادخانه کشور</h2><p id="arsenalSubtitle">مرکز ذخایر و سفارش تولید</p></div>
 <button class="back-button" id="backArsenal">← بازگشت به مدیریت کشور</button>
 <div class="tabs">
-<button class="tab active" data-ammo-category="air">مهمات هوایی</button>
-<button class="tab" data-ammo-category="ground">مهمات زمینی</button>
-<button class="tab" data-ammo-category="navy">مهمات دریایی</button>
+<button class="tab active" data-ammo-category="air">بمب</button>
+<button class="tab" data-ammo-category="ground">گلوله توپ</button>
+<button class="tab" data-ammo-category="navy">اژدر</button>
 </div>
 <div id="arsenalList" class="ammo-grid"></div>
 <div class="queue-title">صف سفارش‌های تولید</div>
@@ -1081,6 +1148,7 @@ const CLAIM_URL=`${SUPABASE_URL}/functions/v1/dynamic-action`;
 const PURCHASE_URL=`${SUPABASE_URL}/functions/v1/dynamic-task`;
 const COMMAND_URL=`${SUPABASE_URL}/functions/v1/country-command`;
 const INFRA_URL=`${SUPABASE_URL}/functions/v1/infrastructure-command`;
+const WAR_URL=`${SUPABASE_URL}/functions/v1/war-command`;
 
 const tg=window.Telegram?.WebApp??null;
 if(tg){tg.ready();tg.expand();}
@@ -1103,7 +1171,11 @@ purchasing:false,
 commanding:false,
 refreshing:false,
 infraData:null,
-infraBusy:false
+infraBusy:false,
+warCountries:[],
+warDeclarations:[],
+warDataLoading:false,
+mapZoom:100
 };
 
 const $=id=>document.getElementById(id);
@@ -1138,6 +1210,7 @@ if(el)el.textContent=value;
 }
 
 function showPage(id){
+document.body.classList.toggle("war-room-open",id==="warRoomPage");
 document.querySelectorAll(".page").forEach(p=>{
 p.classList.toggle("active",p.id===id);
 });
@@ -1145,7 +1218,7 @@ state.currentView=id;
 
 const nav=$("bottomNav");
 if(nav){
-const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage"].includes(id);
+const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage","warRoomPage"].includes(id);
 nav.classList.toggle("visible",shouldShow);
 const homePages=["managementPage","infrastructurePage","hqPage","arsenalPage","warRoomPage"];
 nav.querySelectorAll("[data-nav]").forEach(button=>{
@@ -1173,6 +1246,15 @@ Authorization:`Bearer ${SUPABASE_KEY}`,
 Accept:"application/json"
 },
 cache:"no-store"
+});
+return readResponse(r);
+}
+
+async function dbInsert(path,payload){
+const r=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{
+method:"POST",
+headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,"Content-Type":"application/json",Prefer:"return=representation"},
+body:JSON.stringify(payload)
 });
 return readResponse(r);
 }
@@ -1378,6 +1460,68 @@ setText("warRoomWorld",d.world_name||state.activeWorld?.name||"—");
 setText("warRoomCountry",d.name||state.myCountry?.name||"—");
 setText("warRoomBalance",money(d.balance||0));
 setText("warRoomPower",fa(d.army_power||0));
+loadWarData();
+}
+
+async function loadWarData(){
+if(!state.myCountry?.world_id||state.warDataLoading)return;
+state.warDataLoading=true;
+try{
+const worldId=encodeURIComponent(String(state.myCountry.world_id));
+const [countries,wars]=await Promise.all([
+ dbGet(`countries?select=id,world_id,name,player_telegram_id,player_telegram_username,flag_emoji&world_id=eq.${worldId}&order=name.asc`),
+ dbGet(`war_declarations?select=id,world_id,attacker_country_id,target_country_id,status,created_at&world_id=eq.${worldId}&status=eq.active&order=created_at.desc`)
+]);
+state.warCountries=Array.isArray(countries)?countries:[];
+state.warDeclarations=Array.isArray(wars)?wars:[];
+renderWarTargets();
+renderActiveWars();
+renderHistoricalPins();
+setText("mapStatusNote",`کشورها: ${fa(state.warCountries.length)} • جنگ‌های فعال: ${fa(state.warDeclarations.length)}`);
+}catch(e){
+console.warn("WAR DATA",e);
+setText("warDeclarationStatus","دریافت اطلاعات جنگ‌ها ناموفق بود: "+errorMessage(e));
+setText("mapStatusNote","اطلاعات پونزها دریافت نشد؛ اتصال را بررسی کن.");
+}finally{state.warDataLoading=false;}
+}
+
+function renderWarTargets(){
+const select=$("warTargetCountry");if(!select)return;
+const ownId=String(state.myCountry?.id||"");
+const targets=state.warCountries.filter(c=>String(c.id)!==ownId);
+select.innerHTML='<option value="">کشور هدف را انتخاب کن...</option>'+targets.map(c=>`<option value="${escapeHTML(c.id)}">${escapeHTML(c.flag_emoji||"🏳️")} ${escapeHTML(c.name)}</option>`).join("");
+setText("warDeclarationStatus",targets.length?`فهرست ${fa(targets.length)} کشور این جهان آماده است.`:"کشور دیگری در این جهان ثبت نشده است.");
+}
+
+function renderActiveWars(){
+const box=$("activeWarList");if(!box)return;
+if(!state.warDeclarations.length){box.className="empty-queue";box.textContent="هنوز جنگی ثبت نشده است.";return;}
+box.className="";
+box.innerHTML=state.warDeclarations.map(w=>{
+const from=state.warCountries.find(c=>String(c.id)===String(w.attacker_country_id));
+const to=state.warCountries.find(c=>String(c.id)===String(w.target_country_id));
+return `<div class="war-entry"><span>${escapeHTML(from?.name||"کشور شما")} ← <strong>${escapeHTML(to?.name||"کشور هدف")}</strong></span><small>اعلان جنگ ثبت شده</small></div>`;
+}).join("");
+}
+
+async function declareWar(){
+const select=$("warTargetCountry");const targetId=select?.value;
+if(!targetId){setText("warDeclarationStatus","ابتدا یک کشور را انتخاب کن.");return;}
+if(!state.myCountry?.id||!state.player?.id){setText("warDeclarationStatus","اطلاعات کشور بازیکن کامل نیست.");return;}
+const target=state.warCountries.find(c=>String(c.id)===String(targetId));
+if(!target)return;
+if(state.warDeclarations.some(w=>String(w.attacker_country_id)===String(state.myCountry.id)&&String(w.target_country_id)===String(targetId))){setText("warDeclarationStatus","قبلاً به این کشور اعلان جنگ داده‌ای.");return;}
+if(!confirm(`اعلان جنگ به ${target.name} ثبت شود؟`))return;
+const button=$("declareWarButton");if(button){button.disabled=true;button.textContent="در حال ثبت...";}
+try{
+const result=await postFunction(WAR_URL,{initData:tg?.initData||"",country_id:state.myCountry.id,target_country_id:targetId});
+if(result?.success!==true)throw new Error(result?.error||"سرور اعلان جنگ را تأیید نکرد.");
+setText("warDeclarationStatus",`اعلان جنگ به ${target.name} ثبت شد؛ پونز قرمز روی نقشه قرار گرفت.`);
+await loadWarData();
+}catch(e){
+console.error("DECLARE WAR",e);
+setText("warDeclarationStatus","ثبت اعلان جنگ ناموفق بود: "+errorMessage(e));
+}finally{if(button){button.disabled=false;button.textContent="اعلان جنگ";}}
 }
 
 
@@ -1631,7 +1775,8 @@ military:[
 electricity:[
 {key:"coal_plant",name:"نیروگاه زغال‌سنگ",price:500000,power:0,effect:30,time:900,desc:"افزایش ۳۰ واحد ظرفیت برق"},
 {key:"gas_plant",name:"نیروگاه گازی",price:1000000,power:0,effect:45,time:900,desc:"افزایش ۴۵ واحد ظرفیت برق"},
-{key:"wind_plant",name:"نیروگاه بادی",price:800000,power:0,effect:40,time:900,desc:"افزایش ۴۰ واحد ظرفیت برق"}
+{key:"wind_plant",name:"نیروگاه بادی",price:800000,power:0,effect:40,time:900,desc:"افزایش ۴۰ واحد ظرفیت برق"},
+{key:"nuclear_reactor",name:"نیروگاه اتمی",price:3000000,power:0,effect:100,time:3600,desc:"افزایش ۱۰۰ واحد ظرفیت برق"}
 ],
 food:[
 {key:"agriculture",name:"مزارع کشاورزی",price:1500000,power:3,effect:10000,time:1500,desc:"افزایش ۱۰٬۰۰۰ غذا در روز"},
@@ -1639,7 +1784,6 @@ food:[
 ],
 resources:[
 {key:"oil_platform",name:"سکوی نفت",price:500000,power:6,effect:3000,time:900,desc:"تولید روزانه ۳٬۰۰۰ نفت"},
-{key:"uranium_mine",name:"معدن اورانیوم",price:3000000,power:10,effect:700,time:900,desc:"تولید روزانه ۷۰۰ اورانیوم"},
 {key:"iron_mine",name:"معدن آهن",price:750000,power:4,effect:4000,time:900,desc:"تولید روزانه ۴٬۰۰۰ آهن"}
 ],
 economy:[
@@ -1650,6 +1794,11 @@ economy:[
 {category:"economy",key:"automobile_factory",name:"خودروسازی",price:3700000,power:6,effect:3000000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
 {category:"economy",key:"investment_fund",name:"صندوق سرمایه‌گذاری",price:4100000,power:3,effect:4000000,time:1500,desc:"افزایش درآمد روزانه خزانه"},
 {category:"economy",key:"central_bank",name:"بانک مرکزی",price:6000000,power:7,effect:4500000,time:1500,desc:"افزایش درآمد روزانه خزانه"}
+],
+manpower:[
+{category:"manpower",key:"mobilization_center",name:"بسیج",price:700000,power:2,effect:10000,foodConsumption:10000,time:1500,desc:"تولید روزانه ۱۰٬۰۰۰ نیروی انسانی و مصرف روزانه ۱۰٬۰۰۰ غذا"},
+{category:"manpower",key:"manpower_barracks",name:"پادگان",price:850000,power:3,effect:15000,foodConsumption:15000,time:1500,desc:"تولید روزانه ۱۵٬۰۰۰ نیروی انسانی و مصرف روزانه ۱۵٬۰۰۰ غذا"},
+{category:"manpower",key:"war_university",name:"دانشگاه جنگ",price:1000000,power:4,effect:20000,foodConsumption:20000,time:1500,desc:"تولید روزانه ۲۰٬۰۰۰ نیروی انسانی و مصرف روزانه ۲۰٬۰۰۰ غذا"}
 ]
 };
 
@@ -1682,13 +1831,16 @@ return getConstructionOrders().some(o=>o.building_key===key && ["queued","constr
 
 function refreshInfrastructureResources(){
 const c=state.infraData?.country||getCountryData();
-setText("infraUranium",fa(c.uranium));
+
 setText("infraIron",fa(c.iron));
 setText("infraOil",fa(c.oil));
 setText("infraFood",fa(c.food));
-setText("infraFoodIncome","درآمد روزانه: "+fa(c.daily_food_income));
+setText("infraFoodIncome","تولید روزانه: "+fa(c.daily_food_income));
+setText("infraFoodConsumption","مصرف روزانه غذا: "+fa(c.daily_food_consumption||0));
 setText("infraElectricity",fa(c.electricity));
-const incomeLabels=[`آهن: ${fa(c.daily_iron_income||0)}`,`نفت: ${fa(c.daily_oil_income||0)}`,`اورانیوم: ${fa(c.daily_uranium_income||0)}`];
+setText("infraManpower",fa(c.manpower));
+setText("infraManpowerIncome",fa(c.daily_manpower_income||0));
+const incomeLabels=[`آهن: ${fa(c.daily_iron_income||0)}`,`نفت: ${fa(c.daily_oil_income||0)}`];
 const incomeEl=$("infraResourceIncome");
 if(incomeEl)incomeEl.textContent="درآمد روزانه منابع: "+incomeLabels.join(" • ");
 const economyIncome=Number(c.economy_daily_income||0);
@@ -1972,8 +2124,9 @@ const nextPrice=b.price*nextMultiplier;
 const nextPower=(Number(b.power)||0)+(nextLevel===2?3:6);
 let details=`هزینه ساخت: <b>${money(b.price)}</b><br>برق موردنیاز سطح ۱: <b>${fa(b.power||0)}</b><br>زمان ساخت: <b>${formatDuration(b.time)}</b>`;
 if(b.effect){
-const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="uranium_mine"?"تولید روزانه اورانیوم":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":b.category==="economy"?"افزایش درآمد روزانه خزانه":"افزایش ظرفیت برق";
+const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":b.category==="economy"?"افزایش درآمد روزانه خزانه":b.category==="manpower"?"تولید روزانه نیروی انسانی":b.key==="nuclear_reactor"?"افزایش ظرفیت برق":"افزایش ظرفیت برق";
 details+=`<br>${label} در سطح ۱: <b>${fa(b.effect)}</b>`;
+if(b.category==="manpower")details+=`<br>مصرف روزانه غذا در سطح ۱: <b>${fa(b.foodConsumption)}</b>`;
 }
 let button="";
 let stateText="ساخته نشده";
@@ -1984,6 +2137,7 @@ stateText=`سطح فعلی: ${fa(level)} • برق مصرفی ثبت‌شده: 
 button=`<button class="btn btn-primary" data-upgrade="${b.key}" ${active?"disabled":""}>${active?"در حال ارتقا":"ارتقا به سطح "+fa(nextLevel)}</button>`;
 details+=`<br>هزینه ارتقای بعدی: <b>${money(nextPrice)}</b><br>برق اضافه موردنیاز: <b>${fa(3)}</b><br>زمان ارتقا: <b>${formatDuration(b.time*nextMultiplier)}</b>`;
 if(b.effect)details+=`<br>اثر در سطح فعلی: <b>${fa(b.effect*multiplier)}</b> • پس از ارتقا: <b>${fa(b.effect*nextMultiplier)}</b>`;
+if(b.category==="manpower")details+=`<br>مصرف غذای فعلی: <b>${fa(b.foodConsumption*multiplier)}</b> • پس از ارتقا: <b>${fa(b.foodConsumption*nextMultiplier)}</b>`;
 }else{
 stateText=b.noUpgrade?"ساختمان تک‌مرحله‌ای؛ ارتقا ندارد":"به حداکثر سطح ۳ رسیده است";
 button=b.noUpgrade?`<button class="btn btn-quiet" disabled>بدون ارتقا</button>`:`<button class="btn btn-quiet" disabled>حداکثر سطح</button>`;
@@ -2153,14 +2307,14 @@ setText("categoryInfo",`بخش ${unitCategoryNames[category]} فعال است.`)
 const ammunition={
 air:[
 {key:"air_shell",name:"گلوله توپ جنگنده",batch:10000,iron:200,oil:100,price:5000,time:300},
-{key:"air_bomb",name:"مهمات هوایی",batch:100,iron:500,oil:200,price:6000,time:300}
+{key:"air_bomb",name:"بمب",batch:100,iron:500,oil:200,price:6000,time:300}
 ],
 ground:[
-{key:"ground_shell",name:"مهمات زمینی",batch:1000,iron:400,oil:150,price:5500,time:300},
-{key:"small_arms",name:"تجهیزات سبک",batch:10000,iron:200,oil:100,price:2000,time:300}
+{key:"ground_shell",name:"گلوله توپ",batch:1000,iron:400,oil:150,price:5500,time:300},
+{key:"small_arms",name:"فشنگ",batch:10000,iron:200,oil:100,price:2000,time:300}
 ],
 navy:[
-{key:"torpedo",name:"تجهیزات دریایی",batch:100,iron:100,oil:50,price:3000,time:300}
+{key:"torpedo",name:"اژدر",batch:100,iron:100,oil:50,price:3000,time:300}
 ]
 };
 
@@ -2173,6 +2327,7 @@ t.classList.toggle("active",t.dataset.ammoCategory===category);
 
 const box=$("arsenalList");
 if(!box)return;
+
 
 
 const stock=state.snapshot?.ammunition||[];
@@ -2491,8 +2646,10 @@ await loadWorlds();
 return;
 }
 if(target==="mapPage"){
-showPage("mapPage");
-return;
+ showPage("mapPage");
+ renderHistoricalMapLabels();
+ initializeWorldGlobe();
+ return;
 }
 if(target==="shopPage"){
 showPage("shopPage");
@@ -2584,6 +2741,71 @@ year:"numeric",month:"long",day:"numeric"
 }).format(now);
 setText("gameDate",formatted);
 }
+
+
+/* نقشه کاغذی سال ۱۹۳۹ با پونزهای زنده کشورها */
+const MAP_COUNTRY_COORDS={
+"آلمان":[51,10],"Germany":[51,10],"آمریکا":[39,-98],"United States":[39,-98],"United States of America":[39,-98],"USA":[39,-98],"ایالات متحده آمریکا":[39,-98],"اتحاد جماهیر شوروی":[60,90],"شوروی":[60,90],"روسیه":[60,90],"Soviet Union":[60,90],"USSR":[60,90],
+"اتریش":[47.5,14.5],"Austria":[47.5,14.5],"اسپانیا":[40,-4],"Spain":[40,-4],"ایتالیا":[42.5,12.5],"Italy":[42.5,12.5],"ایران":[32,53],"Iran":[32,53],"بریتانیا":[54,-2],"United Kingdom":[54,-2],"UK":[54,-2],"انگلستان":[54,-2],"بلژیک":[50.8,4.5],"بلغارستان":[42.7,25],"ترکیه":[39,35],"چکسلواکی":[49.8,15.5],"چین":[35,103],"China":[35,103],"دانمارک":[56,10],"Denmark":[56,10],"رومانی":[45.9,25],"ژاپن":[36,138],"Japan":[36,138],"فرانسه":[46,2],"France":[46,2],"فنلاند":[64,26],"Finland":[64,26],"کانادا":[56,-106],"لهستان":[52,20],"Poland":[52,20],"مجارستان":[47,19],"نروژ":[62,10],"هلند":[52,5],"یوگسلاوی":[44,20],"یونان":[39,22],
+"مصر":[26,30],"عراق":[33,44],"افغانستان":[34,66],"پرتغال":[39.5,-8],"سوئد":[62,15],"سوئیس":[47,8],"مکزیک":[23,-102],"برزیل":[-10,-52],"آرژانتین":[-38,-64],"استرالیا":[-25,134],"هند":[22,79],"مغولستان":[46,103]
+};
+function mapMercatorY(lat){
+ const rad=Math.max(-85,Math.min(85,lat))*Math.PI/180;
+ return Math.log(Math.tan(Math.PI/4+rad/2));
+}
+function mapPositionForCountry(country){
+ const coords=MAP_COUNTRY_COORDS[String(country?.name||"").trim()];
+ if(!coords)return null;
+ const [lat,lon]=coords,top=mapMercatorY(85),bottom=mapMercatorY(-60);
+ return {left:((lon+180)/360)*100,top:((top-mapMercatorY(lat))/(top-bottom))*100};
+}
+const HISTORICAL_MAP_LABELS=[
+ {n:"CANADA",lat:57,lon:-105},{n:"UNITED STATES",lat:38,lon:-99},{n:"MEXICO",lat:23,lon:-102},
+ {n:"BRAZIL",lat:-10,lon:-53},{n:"ARGENTINA",lat:-38,lon:-64},{n:"UNITED KINGDOM",lat:55,lon:-3},
+ {n:"FRANCE",lat:46,lon:2},{n:"GERMANY",lat:51,lon:10},{n:"SPAIN",lat:40,lon:-4},
+ {n:"ITALY",lat:42,lon:12},{n:"USSR",lat:58,lon:65},{n:"IRAN",lat:32,lon:53},
+ {n:"TURKEY",lat:39,lon:35},{n:"EGYPT",lat:26,lon:30},{n:"SOUTH AFRICA",lat:-29,lon:24},
+ {n:"INDIA",lat:22,lon:79},{n:"CHINA",lat:35,lon:103},{n:"JAPAN",lat:37,lon:138},
+ {n:"AUSTRALIA",lat:-25,lon:134},{n:"NORWAY",lat:63,lon:10},{n:"POLAND",lat:52,lon:20}
+];
+function renderHistoricalMapLabels(){
+ const host=$("historicalMapLabels");if(!host)return;
+ host.innerHTML=HISTORICAL_MAP_LABELS.map(item=>{
+  return `<span class="map-country-label" style="left:${(((item.lon+180)/360)*100).toFixed(2)}%;top:${((mapMercatorY(85)-mapMercatorY(item.lat))/(mapMercatorY(85)-mapMercatorY(-60))*100).toFixed(2)}%">${item.n}</span>`;
+ }).join("");
+}
+function renderHistoricalPins(){
+ renderHistoricalMapLabels();
+ const host=$("historicalMapPins");if(!host)return;
+ const pins=[];
+ const own=state.warCountries.find(c=>String(c.id)===String(state.myCountry?.id))||state.myCountry;
+ const wars=state.warDeclarations||[];
+ const enemyIds=[...new Set(wars.map(w=>String(w.target_country_id)))];
+ const addPin=(country,kind)=>{
+  const pos=mapPositionForCountry(country);if(!pos)return;
+  pins.push(`<button type="button" class="map-pin ${kind}" style="left:${pos.left.toFixed(2)}%;top:${pos.top.toFixed(2)}%" title="${escapeHTML(country.name)}" aria-label="${escapeHTML(country.name)}"></button>`);
+ };
+ if(own)addPin(own,"player");
+ enemyIds.forEach(id=>{const c=state.warCountries.find(x=>String(x.id)===id);if(c&&String(c.id)!==String(own?.id))addPin(c,"enemy");});
+ host.innerHTML=pins.join("");
+ host.querySelectorAll(".map-pin").forEach(pin=>pin.addEventListener("click",()=>setText("mapStatusNote",pin.title)));
+}
+function setMapZoom(value){
+ state.mapZoom=Math.max(70,Math.min(220,Number(value)||100));
+ const stage=$("historicalMapStage");if(stage)stage.style.width=state.mapZoom+"%";
+ setText("mapZoomReset",state.mapZoom+"٪");
+}
+function initializeWorldGlobe(){
+ setMapZoom(state.mapZoom||100);
+ renderHistoricalMapLabels();
+ if(state.myCountry?.world_id)loadWarData();
+ else renderHistoricalPins();
+}
+function setGlobeVisible(visible){}
+$("mapZoomIn")?.addEventListener("click",()=>setMapZoom(state.mapZoom+20));
+$("mapZoomOut")?.addEventListener("click",()=>setMapZoom(state.mapZoom-20));
+$("mapZoomReset")?.addEventListener("click",()=>setMapZoom(100));
+$("declareWarButton")?.addEventListener("click",declareWar);
 
 /* راه‌اندازی بازی */
 async function init(){
