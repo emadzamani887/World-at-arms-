@@ -760,6 +760,82 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
   color:#24565a !important;
 }
 
+
+/* بازطراحی سراسری تم: سبز و زرد، حذف سطوح تیره */
+:root{
+ --bg:#f1f8ed; --panel:#ffffff; --panel2:#f4f8e9;
+ --gold:#c8ad45; --gold2:#8b9d36; --text:#344735;
+ --muted:#75836b; --border:#dce7c9; --green:#77b98b;
+ --red:#ce8580; --blue:#79bce8; --pink:#e8c2a0;
+ --soft-blue:#e5f2f8; --soft-pink:#fff2df;
+}
+body{
+ background:
+  radial-gradient(ellipse at 5% 0%,#e0f3dc 0%,transparent 42%),
+  radial-gradient(ellipse at 100% 20%,#fff0c8 0%,transparent 38%),
+  linear-gradient(145deg,#f5faef,#fff9e9 55%,#edf7ef)!important;
+ color:#344735!important;
+}
+.topbar{
+ position:relative;display:flex;justify-content:space-between;align-items:center;
+ min-height:66px;background:linear-gradient(110deg,#dff0dc,#fff0c6 58%,#e5f4e9)!important;
+ border:1px solid #d5e5c7!important;box-shadow:0 7px 22px #879c6824!important;
+}
+.game-year-center{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ min-width:94px;padding:7px 22px;border-radius:999px;
+ background:linear-gradient(135deg,#83c5ed,#b5e0f5)!important;
+ border:1px solid #6aaddb;box-shadow:0 4px 13px #579bc533,inset 0 1px #ffffffb8;
+ color:#174968!important;text-align:center;font-size:19px;font-weight:900;
+ line-height:1.35;direction:ltr;z-index:2;
+}
+.logo{color:#557b4e!important}
+.world-label{background:#ffffffb8!important;border:1px solid #d9e8cb!important;color:#657b4c!important}
+.panel,.banner,.world-map-card,.hq-card,.resource-card,.secondary-card,.world-card,
+.country-card,.building-card,.unit-card,.ammo-card,.treasury-main,.notice,.state-box,
+.power-oval,.construction-pill,.order-pill,.shop-placeholder,.management-head,
+.world-season-pill,.world-player-pill{
+ background:linear-gradient(145deg,#ffffff,#f0f7e9)!important;
+ border-color:#d7e5c9!important;color:#3e523e!important;
+ box-shadow:0 7px 20px #849b6a20,inset 0 1px #ffffff!important;
+}
+.section-title h2,.section-title h3,.banner h2,.world-player-heading,
+.world-map-heading,.management-name{color:#587b45!important}
+.management-sub,.eyebrow,.treasury-label,.treasury-details,.world-season-pill small,
+.world-player-row span,.map-caption,.unit-info,.ammo-info,.building-info,
+.shop-placeholder p,.banner p,.muted{color:#77866c!important}
+.world-season-pill strong,.world-player-row strong,.treasury-balance,
+.building-name,.unit-name,.ammo-name,.world-info,.world-count,.country-name,
+.hq-card h3,.shop-placeholder h3{color:#465f3d!important}
+.btn,.order-button,.ammo-order{
+ background:linear-gradient(135deg,#b9d98e,#f0d77b)!important;
+ border:1px solid #c9d88b!important;color:#40532d!important;
+ box-shadow:0 3px 10px #8a9b5b24!important;
+}
+.btn-quiet,.nav-item,.tab{
+ background:linear-gradient(120deg,#e7f2df,#fff1ce)!important;
+ border-color:#d5e2c5!important;color:#536b43!important;
+}
+.nav-item span{background:linear-gradient(145deg,#d8ebcf,#f5e8bd)!important;border-color:#d4dfbd!important;color:#627d45!important}
+.nav-item.active{background:linear-gradient(110deg,#c8e5b7,#f3dfa0)!important;border-color:#a9c77f!important;color:#405c36!important}
+.bottom-nav{
+ background:linear-gradient(110deg,#e2f0d9f2,#fff0c9f2)!important;
+ border-color:#d4e3c4!important;box-shadow:0 -7px 20px #80976324!important;
+}
+input,textarea,select,.search,.field,.receipt,.quantity-input{
+ background:#ffffff!important;border:1px solid #d6e4c9!important;color:#40523c!important;
+}
+input::placeholder,textarea::placeholder{color:#9aa68d!important}
+.world-label,.world-map-heading span,.power-oval-item span,.owner-status{color:#667c4e!important}
+.shop-diamonds{background:#fff1cf!important;border-color:#e7d9a8!important;color:#687b46!important}
+.shop-diamonds strong{color:#9a8434!important}
+@media(max-width:520px){
+ .topbar{padding:12px 10px;gap:6px}
+ .logo{font-size:14px}
+ .world-label{font-size:8px;padding:6px 7px}
+ .game-year-center{min-width:72px;padding:6px 14px;font-size:16px}
+}
+
 </style>
 </head>
 
@@ -768,7 +844,8 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 
 <header class="topbar">
 <div class="logo">WORLD AT ARMS</div>
-<div class="world-label">WORLD OF NATIONS • <span id="gameYearHeader">۱۹۳۹</span></div>
+<div class="game-year-center" aria-label="سال جاری بازی"><span id="gameYearHeader">1939</span></div>
+<div class="world-label">WORLD OF NATIONS</div>
 </header>
 
 <section id="loadingPage" class="page active">
@@ -1331,7 +1408,7 @@ setText("managementElectricity",fa(electricity));
 setText("seasonLabel",d.season||"بهار");
 const currentYear=Number(d.year??d.game_year??1939);
 setText("gameYear",fa(currentYear));
-setText("gameYearHeader",fa(currentYear));
+setText("gameYearHeader",String(currentYear));
 
 /* این سه شناسه در نسخه قبلی در HTML نبودند؛ حالا امن به‌روزرسانی می‌شوند. */
 setText("topSeason",d.season||"بهار");
