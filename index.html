@@ -1230,14 +1230,15 @@ return "";
 }
 
 function getTelegramUser(){
-if(tg?.initDataUnsafe?.user?.id)return tg.initDataUnsafe.user;
 try{
-const rawUser=new URLSearchParams(getTelegramInitData()).get("user");
+const signedInitData=getTelegramInitData();
+const rawUser=new URLSearchParams(signedInitData).get("user");
 const user=rawUser?JSON.parse(rawUser):null;
-return user?.id?user:null;
+if(user?.id)return user;
 }catch(e){
-return null;
+console.warn("SIGNED TELEGRAM USER",e);
 }
+return null;
 }
 
 const state={
@@ -1348,8 +1349,10 @@ async function countryCommand(action,extra={}){
 if(!getTelegramInitData())throw new Error("اطلاعات ورود تلگرام در دسترس نیست.");
 if(!state.myCountry?.id)throw new Error("کشور انتخاب‌شده مشخص نیست.");
 
+const signedInitData=getTelegramInitData();
+if(!signedInitData)throw new Error("اطلاعات ورود امضاشده تلگرام در دسترس نیست.");
 const result=await postFunction(COMMAND_URL,{
-initData:tg.initData,
+initData:signedInitData,
 action,
 country_id:state.myCountry.id,
 ...extra
@@ -1363,8 +1366,10 @@ async function infrastructureCommand(action,buildingKey=null,extra={}){
 if(!getTelegramInitData())throw new Error("اطلاعات ورود تلگرام در دسترس نیست.");
 if(!state.myCountry?.id)throw new Error("کشور انتخاب‌شده مشخص نیست.");
 
+const signedInitData=getTelegramInitData();
+if(!signedInitData)throw new Error("اطلاعات ورود امضاشده تلگرام در دسترس نیست.");
 const result=await postFunction(INFRA_URL,{
-initData:tg.initData,
+initData:signedInitData,
 action,
 country_id:state.myCountry.id,
 building_key:buildingKey,
