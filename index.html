@@ -821,6 +821,37 @@ input:focus,textarea:focus,select:focus,.search:focus,.field:focus{
   }
 }
 
+
+/* HISTORICAL WORLD MAP — 1 SEPTEMBER 1939 */
+.historical-map-panel{
+  margin-top:16px;
+  padding:12px;
+  border:1px solid #8e784d!important;
+  border-radius:14px;
+  background:linear-gradient(145deg,#172b31,#202d2b)!important;
+  box-shadow:inset 0 1px #ffffff12,0 8px 22px #0005;
+}
+.historical-map-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:8px;margin-bottom:10px;
+  color:#f1ce7b;font-weight:900;font-size:13px;
+}
+.historical-map-heading small{
+  color:#c1c0ae;font-size:10px;font-weight:500;
+}
+.historical-map-frame{
+  display:block;width:100%;height:650px;
+  border:1px solid #71806a;border-radius:10px;
+  background:#dce4e7;
+}
+.historical-map-credit{
+  margin-top:9px;color:#b9c3bd;font-size:10px;line-height:1.9;
+}
+@media(max-width:600px){
+  .historical-map-panel{padding:8px}
+  .historical-map-frame{height:570px}
+}
+
 </style>
 </head>
 
@@ -896,7 +927,27 @@ input:focus,textarea:focus,select:focus,.search:focus,.field:focus{
 <circle cx="475" cy="151" r="7"/><circle cx="520" cy="190" r="6"/><circle cx="280" cy="150" r="6"/>
 </g>
 </svg>
-<div class="map-caption">نقشه نمایشی جهان بازی؛ نمایش مرز کشورها و تعامل با سرزمین‌ها در مرحله توسعه نقشه اضافه می‌شود.</div>
+<div class="map-caption">نمای کلی نقشه جهان بازی</div>
+</div>
+<div class="historical-map-panel">
+  <div class="historical-map-heading">
+    <strong>نقشه تاریخی جهان — ۱ سپتامبر ۱۹۳۹</strong>
+    <small>مرزهای تاریخی • نام کشورها • بزرگ‌نمایی و جابه‌جایی</small>
+  </div>
+  <iframe
+    class="historical-map-frame"
+    src="https://ucmerced-giscenter.github.io/cliopatria/?year=1939&amp;coverage=year&amp;basemap=plain"
+    title="نقشه تعاملی مرزهای سیاسی جهان در سال ۱۹۳۹"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+  <div class="historical-map-credit">
+    داده‌های مرزهای تاریخی: Aligned Cliopatria v1.2، مرکز GIS دانشگاه UC Merced؛
+    مجوز داده‌ها CC BY 4.0.
+    <a href="https://github.com/ucmerced-giscenter/cliopatria" target="_blank" rel="noopener noreferrer">منبع و توضیحات داده‌ها</a>.
+    مرزهای تاریخی در برخی مناطق تقریبی هستند.
+  </div>
 </div>
 </div>
 </section>
