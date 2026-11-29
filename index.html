@@ -915,9 +915,9 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 <div class="banner"><h2>زرادخانه کشور</h2><p id="arsenalSubtitle">مرکز ذخایر و سفارش تولید</p></div>
 <button class="back-button" id="backArsenal">← بازگشت به مدیریت کشور</button>
 <div class="tabs">
-<button class="tab active" data-ammo-category="air">مهمات هوایی</button>
-<button class="tab" data-ammo-category="ground">مهمات زمینی</button>
-<button class="tab" data-ammo-category="navy">مهمات دریایی</button>
+<button class="tab active" data-ammo-category="air">بمب</button>
+<button class="tab" data-ammo-category="ground">گلوله توپ</button>
+<button class="tab" data-ammo-category="navy">اژدر</button>
 <button class="tab" data-ammo-category="nuclear">هسته‌ای</button>
 </div>
 <div id="arsenalList" class="ammo-grid"></div>
@@ -2059,14 +2059,14 @@ setText("categoryInfo",`بخش ${unitCategoryNames[category]} فعال است.`)
 const ammunition={
 air:[
 {key:"air_shell",name:"گلوله توپ جنگنده",batch:10000,iron:200,oil:100,price:5000,time:300},
-{key:"air_bomb",name:"مهمات هوایی",batch:100,iron:500,oil:200,price:6000,time:300}
+{key:"air_bomb",name:"بمب",batch:100,iron:500,oil:200,price:6000,time:300}
 ],
 ground:[
-{key:"ground_shell",name:"مهمات زمینی",batch:1000,iron:400,oil:150,price:5500,time:300},
-{key:"small_arms",name:"تجهیزات سبک",batch:10000,iron:200,oil:100,price:2000,time:300}
+{key:"ground_shell",name:"گلوله توپ",batch:1000,iron:400,oil:150,price:5500,time:300},
+{key:"small_arms",name:"فشنگ",batch:10000,iron:200,oil:100,price:2000,time:300}
 ],
 navy:[
-{key:"torpedo",name:"تجهیزات دریایی",batch:100,iron:100,oil:50,price:3000,time:300}
+{key:"torpedo",name:"اژدر",batch:100,iron:100,oil:50,price:3000,time:300}
 ],
 nuclear:[]
 };
