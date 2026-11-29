@@ -932,7 +932,8 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
   position:absolute;inset:0;
   display:block;width:100%;height:100%;
   object-fit:cover;
-}
+
+  z-index:2;}
 #countryPage .country-card .flag .flag-fallback{
   position:relative;z-index:0;font-size:21px;line-height:1;
 }
@@ -1771,7 +1772,7 @@ action=`<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">درخ�
 return `
 <article class="country-card">
 <div class="country-title">
-<span class="flag">${historicalFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" alt="پرچم تاریخی ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='inline';}">`:""}<span class="flag-fallback" style="display:none">⚑</span></span>
+<span class="flag">${historicalFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" alt="پرچم تاریخی ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.remove();}">`:""}</span></span>
 <span class="country-name">${escapeHTML(c.name)}</span>
 </div>
 <div class="country-status ${cls}">${status}</div>
