@@ -1644,6 +1644,70 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 @keyframes bh-ring-turn{to{transform:rotate(360deg)}}
 @keyframes bh-highlight-turn{from{transform:translateX(-7%) rotate(-32deg);opacity:.45}to{transform:translateX(12%) rotate(18deg);opacity:.9}}
 
+
+/* Clean 45-degree accretion disk: one continuous ring split only by the event horizon. */
+#worldPage .bh-disk,#countryPage .bh-disk{
+ width:88%;height:43%;left:6%;top:28%;
+ border-radius:50%;
+ transform:rotateX(69deg) rotateZ(-45deg) translateZ(-8px);
+ transform-style:preserve-3d;
+ clip-path:none!important;
+}
+#worldPage .bh-disk-back,#countryPage .bh-disk-back{
+ z-index:2;filter:blur(5px);
+ background:conic-gradient(from 25deg,rgba(255,176,57,.2),rgba(255,225,147,.95),rgba(100,34,4,.65),rgba(255,161,39,.95),rgba(255,221,135,.85),rgba(72,24,3,.6),rgba(255,176,57,.2));
+ animation:bh-disk-glow 7s ease-in-out infinite alternate;
+}
+#worldPage .bh-disk-main,#countryPage .bh-disk-main,
+#worldPage .bh-disk-front,#countryPage .bh-disk-front{
+ background:
+  repeating-linear-gradient(12deg,transparent 0 9px,rgba(15,6,1,.76) 10px 13px,transparent 15px 22px),
+  conic-gradient(from 15deg,#ffdf94 0deg,#ff9b27 36deg,#552006 54deg,#ffc15c 83deg,#fff0bd 112deg,#71300a 137deg,#ffb33f 174deg,#5a2105 203deg,#ffdf94 250deg,#ff9b27 290deg,#71300a 320deg,#ffdf94 360deg);
+ -webkit-mask:radial-gradient(ellipse,transparent 0 26%,#000 33% 59%,transparent 72%);
+ mask:radial-gradient(ellipse,transparent 0 26%,#000 33% 59%,transparent 72%);
+ filter:drop-shadow(0 0 8px rgba(255,168,53,.9)) drop-shadow(0 0 19px rgba(255,119,24,.55));
+}
+#worldPage .bh-disk-main,#countryPage .bh-disk-main{
+ z-index:3;clip-path:polygon(0 0,100% 0,100% 50%,0 50%);
+ animation:bh-disk-texture 14s linear infinite;
+}
+#worldPage .bh-disk-front,#countryPage .bh-disk-front{
+ z-index:7;clip-path:polygon(0 50%,100% 50%,100% 100%,0 100%);
+ animation:bh-disk-texture 14s linear infinite reverse;
+}
+#worldPage .bh-sphere,#countryPage .bh-sphere{
+ z-index:6;width:34%;top:33%;
+ border:0;
+ background:radial-gradient(circle at 34% 30%,#17100b 0%,#090706 34%,#020202 67%,#000 82%);
+ box-shadow:inset -18px -12px 25px #000,inset 5px 3px 12px rgba(255,183,94,.12),0 0 10px rgba(255,159,68,.55),0 0 26px rgba(255,113,30,.32);
+ animation:bh-horizon-spin 22s linear infinite;
+}
+#worldPage .bh-sphere:before,#countryPage .bh-sphere:before{
+ inset:-2px;border:0;
+ background:conic-gradient(from 0deg,transparent 0 28%,rgba(255,135,42,.35) 39%,rgba(255,222,155,.9) 48%,rgba(255,132,34,.45) 57%,transparent 70% 100%);
+ -webkit-mask:radial-gradient(circle,transparent 64%,#000 68% 73%,transparent 79%);
+ mask:radial-gradient(circle,transparent 64%,#000 68% 73%,transparent 79%);
+ animation:bh-ring-turn 9s linear infinite;
+}
+#worldPage .bh-sphere:after,#countryPage .bh-sphere:after{
+ left:12%;top:18%;width:68%;height:25%;
+ background:radial-gradient(ellipse,rgba(255,204,132,.18),rgba(255,137,47,.07) 42%,transparent 75%);
+ filter:blur(6px);
+ animation:bh-highlight-turn 8s ease-in-out infinite alternate;
+}
+#worldPage .bh-reflection,#countryPage .bh-reflection{
+ z-index:8;width:50%;height:5%;top:49%;
+ transform:rotate(-45deg) translateZ(38px);
+ background:linear-gradient(90deg,transparent,rgba(255,238,187,.95),rgba(255,145,35,.9),transparent);
+}
+@keyframes bh-horizon-spin{from{transform:translateZ(30px) rotateY(0deg)}to{transform:translateZ(30px) rotateY(360deg)}}
+@keyframes bh-disk-texture{from{background-position:0 0,0 0}to{background-position:120px 80px,0 0}}
+@keyframes bh-disk-glow{from{opacity:.42}to{opacity:.9}}
+@media(prefers-reduced-motion:reduce){
+ #worldPage .bh-disk-main,#countryPage .bh-disk-main,#worldPage .bh-disk-front,#countryPage .bh-disk-front,
+ #worldPage .bh-sphere,#countryPage .bh-sphere,#worldPage .bh-sphere:before,#countryPage .bh-sphere:before{animation:none}
+}
+
 </style>
 </head>
 
