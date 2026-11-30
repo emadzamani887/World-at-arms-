@@ -786,6 +786,28 @@ async function createWarning(){
  toast(deliveryText);
  await renderPage('warnings');
 }
+async function createAdminMessage(){
+ const message=$('#warnText').value.trim();if(!message)return toast('متن پیام را وارد کن.');
+ const {data:warning,error}=await db.from('admin_warnings').insert({
+  world_id:$('#warnWorld').value||null,country_id:$('#warnCountry').value||null,
+  level:$('#warnLevel').value,message,status:'active',admin_id:adminId
+ }).select('id').single();
+ if(error)throw error;
+ let deliveryText='پیام مدیریت ثبت شد، اما ارسال تلگرامی انجام نشد.';
+ try{
+  const {data:{session}}=await db.auth.getSession();
+  if(!session?.access_token)throw new Error('نشست مدیر منقضی شده است؛ دوباره وارد پنل شو.');
+  const response=await fetch(`${SUPABASE_URL}/functions/v1/waa-bot`,{
+   method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`},
+   body:JSON.stringify({action:'send_admin_warning',warning_id:warning.id})
+  });
+  const result=await response.json();
+  if(!response.ok||result?.success!==true)throw new Error(result?.error||'ارسال پیام به تلگرام ناموفق بود.');
+  deliveryText=`پیام مدیریت برای ${fa(result.sent)} فرمانده ارسال شد.`;
+  if(result.failed)deliveryText+=` (${fa(result.failed)} ارسال ناموفق)`;
+ }catch(sendError){deliveryText+=' '+(sendError?.message||'خطای نامشخص')}
+ toast(deliveryText);await renderPage('adminMessages');
+}
 async function resolveWarning(id){
  if(!ask('این اخطار مختومه شود؟'))return;
  const {error}=await db.from('admin_warnings').update({status:'resolved'}).eq('id',id);
@@ -875,7 +897,7 @@ function bindPageEvents(page){
   w.onchange=()=>{c.innerHTML=countrySelect('unused',w.value).replace('<select id="unused">','').replace('</select>','')};
  }
  if(page==='adminMessages'){
-  on('#createWarning',createWarning);
+  on('#createWarning',createAdminMessage);
   const w=$('#warnWorld'),c=$('#warnCountry');
   w.onchange=()=>{c.innerHTML=countrySelect('unused',w.value).replace('<select id="unused">','').replace('</select>','')};
  }
