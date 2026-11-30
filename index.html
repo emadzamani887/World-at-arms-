@@ -1420,6 +1420,30 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 }
 #worldPage .earth-core-glow{z-index:2;pointer-events:none}
 
+
+/* Consistent true-globe treatment on both world and country selection pages */
+#worldPage .world-oval-card{
+ border-radius:999px!important;min-height:112px!important;padding:16px 22px!important;
+ display:flex!important;align-items:center!important;gap:14px!important;
+}
+#worldPage .world-oval-card .world-info{flex:1;min-width:0}
+#worldPage .world-oval-card .world-enter{flex:0 0 auto;border-radius:999px!important}
+#worldPage .earth-wire,#countryPage .earth-wire{
+ background:radial-gradient(circle at 34% 27%,rgba(177,130,230,.23),rgba(92,54,139,.13) 54%,rgba(15,7,27,.56) 100%)!important;
+ border:1px solid rgba(226,205,255,.82)!important;
+ box-shadow:0 0 18px rgba(190,145,255,.38),0 0 52px rgba(140,86,204,.24),inset -22px -12px 30px rgba(7,2,17,.62),inset 10px 7px 22px rgba(255,255,255,.1)!important;
+ overflow:hidden!important;animation:none!important;
+}
+#worldPage #earthGlobeCanvas,#countryPage #countryEarthGlobeCanvas{
+ position:absolute;inset:0;width:100%;height:100%;display:block;
+ filter:drop-shadow(0 0 5px rgba(196,157,255,.22));
+}
+#countryPage .selection-cosmos{min-height:350px;padding:20px 6px 18px}
+#countryPage .earth-stage{width:250px;height:205px;flex:0 0 205px}
+#countryPage .earth-wire{width:158px;height:158px}
+#countryPage .orbit-ring{width:230px;height:76px}
+#countryPage .cosmos-caption strong{font-size:18px}
+
 </style>
 </head>
 
@@ -1538,33 +1562,15 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 </section>
 
 <section id="countryPage" class="page">
-<div class="selection-cosmos" aria-label="کره سه‌بعدی زمین و موشک در حال گردش در مدار">
-  <div class="cosmos-glow"></div>
-  <div class="earth-orbit earth-orbit-back"></div>
-  <div class="earth-stage">
-    <div class="earth">
-      <div class="earth-map" aria-hidden="true">
-        <svg viewBox="0 0 360 180" preserveAspectRatio="none">
-          <defs><linearGradient id="landA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5e7a0"/><stop offset="1" stop-color="#4c9c72"/></linearGradient></defs>
-          <g fill="url(#landA)" stroke="#d3f0b5" stroke-opacity=".42" stroke-width="1.2">
-            <path d="M22 39l13-12 22-4 12 8 19 1 10 12-8 9-17 1-7 12-13 3-7 17-11 5-7-13-12-5-8-17z M74 91l15 5 10 14-4 18-11 16-9 22-9-9 1-20-8-17 5-17z M137 31l17-9 18 4 9 10 18-3 15 9 3 12-12 9-16-2-9 10-13-2-9-12-15 1-8-12z M167 77l17-8 18 5 12 17-5 20-10 14-7 24-12 12-8-16-5-23-11-16z M215 39l18-9 25 3 18 10 20-2 16 11-5 12-18 4-9 12-17-2-9 11-13-8-13 3-8-12-18-4-7-15z M285 113l13-7 17 6 9 15-12 13-19-3-12-11z"/>
-          </g>
-          <g fill="none" stroke="#d8f3c8" stroke-opacity=".24"><path d="M0 90h360M180 0v180M90 0v180M270 0v180"/></g>
-        </svg>
-        <svg viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true">
-          <g fill="#75bd86" stroke="#d3f0b5" stroke-opacity=".42" stroke-width="1.2">
-            <path d="M22 39l13-12 22-4 12 8 19 1 10 12-8 9-17 1-7 12-13 3-7 17-11 5-7-13-12-5-8-17z M74 91l15 5 10 14-4 18-11 16-9 22-9-9 1-20-8-17 5-17z M137 31l17-9 18 4 9 10 18-3 15 9 3 12-12 9-16-2-9 10-13-2-9-12-15 1-8-12z M167 77l17-8 18 5 12 17-5 20-10 14-7 24-12 12-8-16-5-23-11-16z M215 39l18-9 25 3 18 10 20-2 16 11-5 12-18 4-9 12-17-2-9 11-13-8-13 3-8-12-18-4-7-15z M285 113l13-7 17 6 9 15-12 13-19-3-12-11z"/>
-          </g>
-          <g fill="none" stroke="#d8f3c8" stroke-opacity=".24"><path d="M0 90h360M180 0v180M90 0v180M270 0v180"/></g>
-        </svg>
-      </div>
-      <div class="earth-clouds"></div>
-      <div class="earth-atmosphere"></div>
-      <div class="earth-shine"></div>
+<div class="selection-cosmos country-cosmos" aria-label="کره سیمی سه‌بعدی بنفش با مدار نورانی">
+  <div class="cosmos-nebula" aria-hidden="true"></div>
+  <div class="earth-stage" id="countryEarthStage">
+    <div class="orbit-ring"></div>
+    <div class="earth-wire" id="countryEarthWire">
+      <canvas id="countryEarthGlobeCanvas" width="420" height="420" aria-hidden="true"></canvas>
+      <span class="earth-core-glow"></span>
     </div>
-  </div>
-  <div class="earth-orbit earth-orbit-front" aria-hidden="true">
-    <div class="orbit-rocket"><span class="rocket-flame"></span><span class="rocket-body"><i class="rocket-window"></i></span><span class="rocket-fin rocket-fin-left"></span><span class="rocket-fin rocket-fin-right"></span><span class="rocket-nose"></span></div>
+    <span class="orbit-light" id="countryOrbitLight"></span>
   </div>
   <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
 </div>
@@ -2476,7 +2482,7 @@ const free=list.length-selected;
 const season=list.find(c=>c.season)?.season||w.season||"نامشخص";
 return `
 <article class="world-oval-card">
-<div class="world-symbol">🌍</div>
+
 <div class="world-info">
 <h4>${escapeHTML(w.name)}</h4>
 <p>${escapeHTML(w.description||"سناریوی استراتژیک")}</p>
@@ -3954,14 +3960,12 @@ function setGlobeVisible(visible){
 
 /* Render a real 3D sphere by projecting rotating latitude/longitude lines */
 function animateWireGlobe(){
- const canvas=document.getElementById("earthGlobeCanvas");
- if(!canvas)return;
- const ctx=canvas.getContext("2d");
- if(!ctx)return;
- const size=canvas.width,c=size/2,r=size*.475;
+ const canvases=[document.getElementById("earthGlobeCanvas"),document.getElementById("countryEarthGlobeCanvas")].filter(Boolean);
+ if(!canvases.length)return;
  const started=performance.now();
- function frame(now){
-  if(!document.getElementById("earthGlobeCanvas"))return;
+ function render(canvas,now){
+  const ctx=canvas.getContext("2d");if(!ctx)return;
+  const size=canvas.width,c=size/2,r=size*.475;
   const angle=(now-started)*0.00032;
   ctx.clearRect(0,0,size,size);
   // Spherical body shading, not a flat rotating disc.
@@ -3980,31 +3984,23 @@ function animateWireGlobe(){
    const zr=z*Math.cos(angle)-x*Math.sin(angle);
    return {x:c+xr*r,y:c-y*r*.985,z:zr};
   };
-  // Latitude circles, split at the visible horizon.
-  for(let lat=-Math.PI/2+.18;lat<=Math.PI/2-.17;lat+=Math.PI/8){
-   let active=false;
-   for(let j=0;j<=240;j++){
-    const p=project(lat,j/240*Math.PI*2);
-    if(p.z>0.015){
-     if(!active){ctx.beginPath();ctx.moveTo(p.x,p.y);active=true;}
-     else ctx.lineTo(p.x,p.y);
-    }else if(active){ctx.strokeStyle="rgba(220,193,255,.22)";ctx.lineWidth=1.15;ctx.stroke();active=false;}
+  // Draw every grid segment. Far-side lines stay visible but softer,
+  // so the complete sphere has a continuous latitude/longitude mesh.
+  function drawGrid(points,frontColor,backColor,width){
+   for(let i=1;i<points.length;i++){
+    const p0=points[i-1],p1=points[i],front=(p0.z+p1.z)/2>0;
+    ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);
+    ctx.strokeStyle=front?frontColor:backColor;ctx.lineWidth=width;ctx.stroke();
    }
-   if(active){ctx.strokeStyle="rgba(220,193,255,.22)";ctx.lineWidth=1.15;ctx.stroke();}
   }
-  // Meridians: each one bends and narrows as it rotates across the sphere.
-  for(let k=0;k<12;k++){
-   const lon=k*Math.PI/12;
-   let active=false;
-   for(let j=0;j<=180;j++){
-    const lat=-Math.PI/2+j/180*Math.PI;
-    const p=project(lat,lon);
-    if(p.z>0.008){
-     if(!active){ctx.beginPath();ctx.moveTo(p.x,p.y);active=true;}
-     else ctx.lineTo(p.x,p.y);
-    }else if(active){ctx.strokeStyle="rgba(229,207,255,.72)";ctx.lineWidth=1.35;ctx.stroke();active=false;}
-   }
-   if(active){ctx.strokeStyle="rgba(229,207,255,.72)";ctx.lineWidth=1.35;ctx.stroke();}
+  for(let lat=-Math.PI/2+.16;lat<=Math.PI/2-.15;lat+=Math.PI/12){
+   const pts=[];for(let j=0;j<=240;j++)pts.push(project(lat,j/240*Math.PI*2));
+   drawGrid(pts,"rgba(220,193,255,.32)","rgba(220,193,255,.12)",1.15);
+  }
+  for(let k=0;k<24;k++){
+   const lon=k*Math.PI/24,pts=[];
+   for(let j=0;j<=180;j++)pts.push(project(-Math.PI/2+j/180*Math.PI,lon));
+   drawGrid(pts,"rgba(229,207,255,.82)","rgba(229,207,255,.27)",1.35);
   }
   // Soft illuminated limb and darker edge create spherical volume.
   const limb=ctx.createRadialGradient(c-r*.2,c-r*.2,r*.66,c,c,r);
@@ -4015,7 +4011,10 @@ function animateWireGlobe(){
   ctx.restore();
   ctx.beginPath();ctx.arc(c,c,r-.7,0,Math.PI*2);
   ctx.strokeStyle="rgba(230,211,255,.88)";ctx.lineWidth=1.8;ctx.stroke();
-  requestAnimationFrame(frame);
+ }
+ function frame(now){
+  canvases.forEach(canvas=>{if(canvas.isConnected)render(canvas,now);});
+  if(canvases.some(canvas=>canvas.isConnected))requestAnimationFrame(frame);
  }
  requestAnimationFrame(frame);
 }
@@ -4023,9 +4022,11 @@ animateWireGlobe();
 
 /* Smooth orbital light: hidden on the far side of the globe */
 function animateSelectionOrbit(){
- const stage=document.getElementById("earthStage");
- const light=document.getElementById("orbitLight");
- if(!stage||!light)return;
+ const pairs=[
+  {stage:document.getElementById("earthStage"),light:document.getElementById("orbitLight")},
+  {stage:document.getElementById("countryEarthStage"),light:document.getElementById("countryOrbitLight")}
+ ].filter(p=>p.stage&&p.light);
+ if(!pairs.length)return;
  const started=performance.now();
  const frame=(now)=>{
   const t=((now-started)%7200)/7200*Math.PI*2;
@@ -4033,10 +4034,13 @@ function animateSelectionOrbit(){
   const ex=rx*Math.cos(t),ey=ry*Math.sin(t);
   const x=ex*Math.cos(tilt)-ey*Math.sin(tilt);
   const y=ex*Math.sin(tilt)+ey*Math.cos(tilt);
-  light.style.left="calc(50% + "+x.toFixed(2)+"px)";
-  light.style.top="calc(50% + "+y.toFixed(2)+"px)";
-  light.style.zIndex=Math.sin(t)>0?"4":"1";
-  light.style.opacity="1";
+  const isFront=Math.sin(t)>0.035;
+  pairs.forEach(({light})=>{
+   light.style.left="calc(50% + "+x.toFixed(2)+"px)";
+   light.style.top="calc(50% + "+y.toFixed(2)+"px)";
+   light.style.zIndex=isFront?"4":"1";
+   light.style.opacity=isFront?"1":"0";
+  });
   requestAnimationFrame(frame);
  };
  requestAnimationFrame(frame);
