@@ -4526,7 +4526,7 @@ function animateBlackHole(){
  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else resume();});
  resume();
 }
-animateBlackHole();
+try{animateBlackHole();}catch(e){console.warn("BLACK HOLE RENDERER DISABLED",e);}
 
 /* راه‌اندازی بازی */
 async function continueAfterRules(){
