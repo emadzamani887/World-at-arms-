@@ -3035,6 +3035,8 @@ if(!c||isTaken(c)||!isPremium(c))return;
 state.purchaseCountryId=id;
 setText("purchaseCountryName",`کشور انتخابی: ${c.name} | مبلغ: ${fa(c.price||0)} تومان`);
 $("receiptText").value="";
+if($("receiptImage"))$("receiptImage").value="";
+if($("receiptImagePreview"))$("receiptImagePreview").classList.add("hidden");
 $("purchaseModal").classList.add("show");
 }
 
