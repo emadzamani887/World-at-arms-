@@ -1566,6 +1566,44 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 @media(prefers-reduced-motion:reduce){#worldPage .blackhole-scene,#countryPage .blackhole-scene,#worldPage .bh-disk,#countryPage .bh-disk,#worldPage .bh-sparks i,#countryPage .bh-sparks i{animation:none}}
 
 
+
+/* Final cohesive black-and-gold fire theme for both selection pages */
+#worldPage,#countryPage{
+ background:
+  radial-gradient(ellipse at 50% 8%,rgba(255,132,34,.18),transparent 38%),
+  radial-gradient(ellipse at 0% 58%,rgba(116,39,12,.2),transparent 48%),
+  linear-gradient(155deg,#090707 0%,#1b0d08 48%,#0b0808 100%)!important;
+ border-color:rgba(255,166,73,.25)!important;
+}
+#worldPage>.panel,#countryPage>.panel{
+ background:linear-gradient(145deg,rgba(35,19,12,.97),rgba(17,12,11,.98))!important;
+ border:1px solid rgba(255,166,73,.28)!important;
+ box-shadow:0 10px 30px rgba(0,0,0,.34),inset 0 1px rgba(255,210,150,.045)!important;
+ color:#f5e6d3!important;
+}
+#worldPage .section-title h2,#countryPage .section-title h2{color:#ffe0b0!important}
+#worldPage .section-title small,#countryPage .section-title small{color:#c99a6b!important}
+#worldPage .world-oval-card,#countryPage .country-card{
+ background:linear-gradient(115deg,rgba(75,39,20,.96),rgba(29,18,14,.98))!important;
+ border:1px solid rgba(255,170,82,.38)!important;
+ box-shadow:0 7px 22px rgba(0,0,0,.3),inset 0 1px rgba(255,215,160,.08)!important;
+}
+#worldPage .world-oval-card .world-info h4,#countryPage .country-card .country-name{color:#ffe5c4!important}
+#worldPage .world-oval-card .world-info p,#worldPage .world-oval-stat,#countryPage .country-card .country-status,#countryPage .country-card .country-owner{color:#d5b18d!important}
+#worldPage .world-oval-stat{background:rgba(255,177,91,.09);border-color:rgba(255,190,115,.14)}
+#worldPage .world-enter,#countryPage .country-card .btn{
+ background:linear-gradient(120deg,#a84f1e,#d18a32)!important;color:#fff8ed!important;
+ border:1px solid rgba(255,210,143,.7)!important;
+ box-shadow:0 0 14px rgba(255,139,45,.18)!important;
+}
+/* Taper the accretion disk into sharp, lens-like tips instead of a blunt oval. */
+#worldPage .bh-disk-main,#countryPage .bh-disk-main{
+ clip-path:polygon(0 50%,8% 39%,22% 29%,39% 23%,50% 21%,61% 23%,78% 29%,92% 39%,100% 50%,92% 61%,78% 71%,61% 77%,50% 79%,39% 77%,22% 71%,8% 61%);
+}
+#worldPage .bh-disk-back,#countryPage .bh-disk-back{
+ clip-path:polygon(0 50%,9% 38%,25% 27%,50% 20%,75% 27%,91% 38%,100% 50%,91% 62%,75% 73%,50% 80%,25% 73%,9% 62%);
+}
+
 </style>
 </head>
 
