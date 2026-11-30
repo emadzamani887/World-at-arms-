@@ -391,7 +391,7 @@ async function renderPage(page){
    ['جهان‌ها',worlds.length,'🌐'],['کشورها',countries.length,'🏳'],
    ['بازیکنان',countries.filter(c=>c.player_telegram_id).length,'👤'],
    ['خریدهای در انتظار',pr.filter(x=>x.status==='pending').length,'💳'],
-   ['اخطارهای فعال',wa.filter(x=>x.status==='active').length,'⚑'],
+   ['اخطارهای فعال',wa.filter(x=>x.status==='active'&&['level_1','level_2','level_3'].includes(x.level)).length,'⚑'],
    ['پیام‌های صف',msg.filter(x=>x.status==='queued').length,'✉'],
    ['تراکنش‌ها',tx.length,'◉'],['قطعنامه‌ها',res.length,'▤']
   ];
