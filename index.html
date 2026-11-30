@@ -3048,8 +3048,19 @@ state.purchaseCountryId=null;
 
 async function compressPurchaseImage(file){
 if(!file||!file.type.startsWith("image/"))throw new Error("فایل انتخاب‌شده تصویر معتبر نیست.");
-if(typeof createImageBitmap!=="function")throw new Error("مرورگر امکان فشرده‌سازی تصویر را ندارد؛ لطفاً مرورگر را به‌روز کن.");
-const bitmap=await createImageBitmap(file);
+const supported=["image/jpeg","image/png","image/webp"];
+// عکس‌های کوچک را بدون تبدیل می‌فرستیم تا تبدیل بی‌دلیل باعث خطا یا بزرگ‌شدن فایل نشود.
+if(supported.includes(file.type)&&file.size<=1500*1024)return file;
+if(typeof createImageBitmap!=="function"){
+if(supported.includes(file.type)&&file.size<=7*1024*1024)return file;
+throw new Error("این فرمت تصویر در مرورگر قابل تبدیل نیست؛ لطفاً عکس JPG، PNG یا WebP انتخاب کن.");
+}
+let bitmap;
+try{bitmap=await createImageBitmap(file);}
+catch(decodeError){
+if(supported.includes(file.type)&&file.size<=7*1024*1024)return file;
+throw new Error("باز کردن تصویر ناموفق بود؛ لطفاً عکس را با فرمت JPG، PNG یا WebP انتخاب کن.");
+}
 try{
 const maxSide=1600;
 const scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
@@ -3142,9 +3153,10 @@ clearTimeout(requestTimeout);
 }
 
 if(r?.success!==true&&r?.ok!==true)throw new Error(r?.error||"ثبت درخواست ناموفق بود.");
-if(r?.notification_sent===false)throw new Error("درخواست ثبت شد، اما ارسال پیام به ربات مدیریت ناموفق بود.");
 
-alert("درخواست همراه با اطلاعات رسید برای مدیریت ارسال شد.");
+alert(r?.notification_sent===false
+?"درخواست شما در سامانه ثبت شد، اما ارسال پیام به مدیریت ناموفق بود. درخواست از پنل مدیریت قابل بررسی است."
+:"درخواست همراه با اطلاعات رسید برای مدیریت ارسال شد.");
 $("purchaseModal").classList.remove("show");
 $("receiptText").value="";
 $("receiptImage").value="";
