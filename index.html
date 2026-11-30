@@ -4288,7 +4288,7 @@ function initializeBlackHole3D(){
    float photon=exp(-pow((rr-.585)/.012,2.0));
    float halo=exp(-pow((rr-.62)/.055,2.0));
    col+=vec3(1.0,.56,.16)*photon*1.15+vec3(1.0,.19,.025)*halo*.25;
-   float upperArc=exp(-pow((uv.y-(.49-.16*abs(uv.x)))/.018,2.0))*smoothstep(.65,.12,abs(uv.x));
+   float upperArc=exp(-pow((uv.y-(.49-.16*abs(uv.x)))/.018,2.0))*(1.0-smoothstep(.12,.65,abs(uv.x)));
    float lowerArc=exp(-pow((uv.y-(-.49+.16*abs(uv.x)))/.02,2.0))*smoothstep(.65,.12,abs(uv.x));
    col+=vec3(1.0,.52,.12)*(upperArc+lowerArc)*.32;
    float ember=pow(noise(floor(uv*vec2(45.,38.)+tm*2.0))-.72,5.0);
