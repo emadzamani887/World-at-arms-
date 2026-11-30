@@ -610,9 +610,19 @@ async function resetCountry(id){
  const c=countries.find(x=>x.id===id);if(!c)return;
  const resetBalance=ask('موجودی این کشور هم صفر شود؟ OK = بله / Cancel = خیر');
  if(!ask(`مالکیت کشور ${c.name} پاک شود و دوباره قابل انتخاب شود؟`))return;
- const {data,error}=await db.rpc('admin_reset_country',{p_country_id:id,p_reset_balance:resetBalance});
- if(error)throw error;if(data!==true)throw Error('ریست انجام نشد.');
- toast('کشور آزاد شد.');await renderPage('countries');
+ const {data:{session}}=await db.auth.getSession();
+ if(!session?.access_token)throw new Error('نشست مدیر منقضی شده است؛ دوباره وارد پنل شو.');
+ const response=await fetch(`${SUPABASE_URL}/functions/v1/waa-bot`,{
+  method:'POST',
+  headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`},
+  body:JSON.stringify({action:'reset_country',country_id:id,reset_balance:resetBalance})
+ });
+ const result=await response.json();
+ if(!response.ok||result?.success!==true)throw new Error(result?.error||'بازنشانی کشور انجام نشد.');
+ let message='کشور بازنشانی و برای انتخاب مجدد آزاد شد.';
+ if(result.sent===1)message+=' پیام اطلاع‌رسانی برای فرمانده قبلی ارسال شد.';
+ else if(result.warning)message+=' '+result.warning;
+ toast(message);await renderPage('countries');
 }
 async function deleteCountry(id){
  const c=countries.find(x=>x.id===id);if(!c)return;
