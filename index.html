@@ -4488,7 +4488,7 @@ function animateBlackHole(){
  " float horizon=length(screen);",
  " float photonEdge=exp(-pow((horizon-.225)/.018,2.0));",
  " if(horizon<.205){color=vec3(.00001,.000005,.000002);alpha=1.0;}",
- " else if(horizon<.238){color=mix(color,vec3(1.0,.52,.12),photonEdge*.92);alpha=max(alpha,.95);}"
+ " else if(horizon<.238){color=mix(color,vec3(1.0,.52,.12),photonEdge*.92);alpha=max(alpha,.95);}",
  " gl_FragColor=vec4(color,clamp(alpha,0.0,1.0));",
  "}"
  ].join("\n");
