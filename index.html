@@ -1458,6 +1458,16 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 #worldPage .blackhole-cosmos .cosmos-caption,#countryPage .blackhole-cosmos .cosmos-caption{z-index:2;margin-top:-3px}
 @media(max-width:520px){#worldPage .blackhole-cosmos,#countryPage .blackhole-cosmos{min-height:300px}#worldPage .blackhole-stage,#countryPage .blackhole-stage{height:225px}}
 
+
+/* Black hole only: remove any leftover globe/orbit decorations */
+#worldPage .blackhole-cosmos .orbit-ring,
+#worldPage .blackhole-cosmos .orbit-light,
+#countryPage .blackhole-cosmos .orbit-ring,
+#countryPage .blackhole-cosmos .orbit-light{display:none!important}
+#worldPage .blackhole-stage canvas,#countryPage .blackhole-stage canvas{
+ transform:translateZ(0);will-change:contents;
+}
+
 </style>
 </head>
 
@@ -1496,7 +1506,7 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 </section>
 
 <section id="worldPage" class="page">
-<div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله سه‌بعدی چرخان با دیسک درخشان">
+<div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله چرخان با دیسک برافزایشی نورانی">
   <div class="cosmos-nebula" aria-hidden="true"></div>
   <div class="blackhole-stage">
     <canvas id="blackHoleCanvas" width="360" height="260" aria-hidden="true"></canvas>
@@ -4016,35 +4026,7 @@ function animateBlackHole(){
 }
 animateBlackHole();
 
-/* Smooth orbital light: hidden on the far side of the globe */
-function animateSelectionOrbit(){
- const pairs=[
-  {stage:document.getElementById("earthStage"),light:document.getElementById("orbitLight")},
-  {stage:document.getElementById("countryEarthStage"),light:document.getElementById("countryOrbitLight")}
- ].filter(p=>p.stage&&p.light);
- if(!pairs.length)return;
- const started=performance.now();
- const frame=now=>{
-  const t=((now-started)%7200)/7200*Math.PI*2;
-  const rx=126,ry=41,tilt=-12*Math.PI/180;
-  const ex=rx*Math.cos(t),ey=ry*Math.sin(t);
-  const x=ex*Math.cos(tilt)-ey*Math.sin(tilt);
-  const y=ex*Math.sin(tilt)+ey*Math.cos(tilt);
-  // Hide only while the light is behind the globe AND inside its silhouette.
-  const behind=Math.sin(t)<0;
-  const insideGlobe=(x*x)/(79*79)+(y*y)/(79*79)<1.12;
-  const hidden=behind&&insideGlobe;
-  pairs.forEach(({light})=>{
-   light.style.left="calc(50% + "+x.toFixed(2)+"px)";
-   light.style.top="calc(50% + "+y.toFixed(2)+"px)";
-   light.style.zIndex=hidden?"1":"4";
-   light.style.opacity=hidden?"0":"1";
-  });
-  requestAnimationFrame(frame);
- };
- requestAnimationFrame(frame);
-}
-
+/* Black-hole visual has no orbiting satellite or external light. */
 
 /* راه‌اندازی بازی */
 async function continueAfterRules(){
