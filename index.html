@@ -1086,6 +1086,27 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 <div class="panel"><div class="state-box">در حال اتصال به مرکز فرماندهی...</div></div>
 </section>
 
+<section id="rulesPage" class="page">
+<div class="panel" style="max-width:760px;margin:22px auto;padding:22px;border:1px solid #d6bd82;border-radius:18px;background:linear-gradient(145deg,#fffdf5,#f3ead4);color:#29394a">
+<div style="text-align:center;font-size:30px">📜</div>
+<h2 style="text-align:center;color:#243b52;margin:8px 0 4px">قوانین و شرایط ورود به WORLD AT ARMS</h2>
+<p style="text-align:center;color:#6b7480;font-size:12px">لطفاً پیش از ورود، قوانین را با دقت مطالعه کنید.</p>
+<div style="line-height:2;font-size:14px">
+<p><b>۱. قانون تک‌حساب در هر جهان:</b> هر بازیکن فقط مجاز به استفاده از یک حساب تلگرام در هر ورلد است. ساخت یا استفاده از اکانت دوم برای فعالیت هم‌زمان یا دور زدن محدودیت‌ها در همان ورلد ممنوع است.</p>
+<p><b>۲. ثبت نشانی IP:</b> برای کمک به شناسایی استفاده از چند حساب در یک ورلد، نشانی IP عمومی اتصال شما هنگام ورود و استفاده از بازی ثبت می‌شود. آخرین IP و زمان آخرین ورود در پنل مدیریت قابل مشاهده است.</p>
+<p><b>۳. مدت نگهداری:</b> اطلاعات IP تا زمانی که مدیران بازی به‌صورت دستی آن را حذف کنند نگهداری می‌شود و حذف خودکار زمان‌بندی‌شده ندارد.</p>
+<p><b>۴. استفاده از اطلاعات:</b> IP فقط برای بررسی تخلف احتمالی چندحسابی استفاده می‌شود و به‌تنهایی دلیل قطعی تخلف نیست؛ زیرا چند نفر ممکن است از اینترنت مشترک استفاده کنند یا IP یک نفر تغییر کند.</p>
+<p><b>۵. حریم خصوصی:</b> بازی اثرانگشت دستگاه یا محتوای شخصی دستگاه شما را جمع‌آوری نمی‌کند. IP ممکن است اطلاعات تقریبی اتصال را نشان دهد و الزاماً هویت یا محل دقیق شما را مشخص نمی‌کند.</p>
+</div>
+<label style="display:flex;align-items:flex-start;gap:10px;padding:13px;border-radius:12px;background:#e8e1d1;color:#29394a;cursor:pointer;margin-top:14px">
+<input id="acceptRulesCheckbox" type="checkbox" style="width:20px;height:20px;flex:0 0 20px;margin-top:4px">
+<span>قوانین را خواندم و با ثبت و نگهداری نشانی IP طبق توضیحات بالا موافقم.</span>
+</label>
+<button id="acceptRulesButton" type="button" disabled style="width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:#285d4b;color:white;font-weight:800;opacity:.5;cursor:not-allowed">تأیید قوانین و ورود به بازی</button>
+<p id="rulesError" style="color:#a52e38;font-size:12px;margin:10px 0 0"></p>
+</div>
+</section>
+
 <section id="worldPage" class="page">
 <div class="panel">
 <div class="section-title"><h2>🌍 انتخاب جهان</h2><small>WORLD SELECTION</small></div>
@@ -3540,32 +3561,60 @@ function setGlobeVisible(visible){
 }
 
 /* راه‌اندازی بازی */
+async function continueAfterRules(){
+const mine=await findMyCountry();
+if(mine){
+await openManagement(mine);
+return;
+}
+showPage("worldPage");
+await loadWorlds();
+}
 async function init(){
 showPage("loadingPage");
-
 try{
 const telegramInitData=getTelegramInitData();
 const telegramUser=getTelegramUser();
 if(!telegramInitData||!telegramUser){
 throw new Error("اطلاعات ورود تلگرام دریافت نشد. بازی را از دکمه «ورود به بازی» داخل ربات باز کن و دوباره تلاش کن.");
 }
-
 state.player=telegramUser;
-const mine=await findMyCountry();
-
-if(mine){
-await openManagement(mine);
+const consent=await postFunction(CLAIM_URL,{initData:telegramInitData,action:"check_consent"});
+if(consent?.success!==true)throw new Error(consent?.error||"بررسی تأیید قوانین ناموفق بود.");
+if(consent.accepted!==true){
+showPage("rulesPage");
 return;
 }
-
-showPage("worldPage");
-await loadWorlds();
-
+await continueAfterRules();
 }catch(e){
 console.error("INIT ERROR",e);
 showPage("worldPage");
 setBox("worldList","ورود به بازی ناموفق بود: "+errorMessage(e),true);
 }
+}
+const rulesCheckbox=$("acceptRulesCheckbox");
+const rulesButton=$("acceptRulesButton");
+if(rulesCheckbox&&rulesButton){
+rulesCheckbox.addEventListener("change",()=>{
+rulesButton.disabled=!rulesCheckbox.checked;
+rulesButton.style.opacity=rulesCheckbox.checked?"1":".5";
+rulesButton.style.cursor=rulesCheckbox.checked?"pointer":"not-allowed";
+});
+rulesButton.addEventListener("click",async()=>{
+if(!rulesCheckbox.checked)return;
+rulesButton.disabled=true;
+rulesButton.textContent="در حال ثبت تأیید...";
+$("rulesError").textContent="";
+try{
+const result=await postFunction(CLAIM_URL,{initData:getTelegramInitData(),action:"accept_rules",accepted:true});
+if(result?.success!==true)throw new Error(result?.error||"ثبت تأیید قوانین ناموفق بود.");
+await continueAfterRules();
+}catch(e){
+$("rulesError").textContent=errorMessage(e);
+rulesButton.disabled=false;
+rulesButton.textContent="تأیید قوانین و ورود به بازی";
+}
+});
 }
 
 function updateQueueCountdowns(){
