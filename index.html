@@ -3372,11 +3372,16 @@ return;
 box.className="countries";
 box.innerHTML=list.map(c=>{
 const taken=isTaken(c);
+const mine=Boolean(state.player?.id)&&String(c.player_telegram_id)===String(state.player.id);
 const premium=isPremium(c);
 let status="● آزاد",cls="";
 let action=`<button class="btn btn-primary" data-claim="${escapeHTML(c.id)}">⚑ انتخاب کشور</button>`;
 
-if(taken){
+if(mine){
+status="● کشور شما";
+cls="premium";
+action=`<button class="btn btn-primary" data-enter-country="${escapeHTML(c.id)}">🎮 ورود به کشور من</button>`;
+}else if(taken){
 status="● تصاحب‌شده";
 cls="taken";
 action=`<button class="btn btn-quiet" disabled>در اختیار بازیکن</button>`;
@@ -3401,6 +3406,16 @@ ${action}
 
 box.querySelectorAll("[data-claim]").forEach(b=>{
 b.addEventListener("click",()=>claimCountry(b.dataset.claim));
+});
+box.querySelectorAll("[data-enter-country]").forEach(b=>{
+b.addEventListener("click",async()=>{
+const country=state.countries.find(c=>String(c.id)===String(b.dataset.enterCountry));
+if(!country||String(country.player_telegram_id)!==String(state.player?.id)){
+alert("این کشور متعلق به حساب شما نیست.");
+return;
+}
+await openManagement(country);
+});
 });
 box.querySelectorAll("[data-purchase]").forEach(b=>{
 b.addEventListener("click",()=>openPurchase(b.dataset.purchase));
@@ -5011,23 +5026,10 @@ try{animateBlackHole();}catch(e){console.warn("BLACK HOLE RENDERER DISABLED",e);
 
 /* راه‌اندازی بازی */
 async function continueAfterRules(){
-/* صفحه انتخاب جهان را فوراً نمایش بده؛ بررسی کشور قبلی نباید کاربر را پشت صفحه اتصال نگه دارد. */
+/* هر بار ورود، انتخاب جهان نمایش داده می‌شود؛ ورود به کشور فقط با انتخاب خود بازیکن انجام می‌شود. */
 showPage("worldPage");
 setBox("worldList","در حال دریافت جهان‌ها...");
-const worldsPromise=loadWorlds();
-
-/* هم‌زمان بررسی کن آیا فرمانده از قبل کشوری دارد یا خیر. */
-try{
-const mine=await findMyCountry();
-if(mine){
-await openManagement(mine);
-return;
-}
-}catch(e){
-/* اگر بررسی سابقه کشور موقتاً ناموفق بود، انتخاب جهان همچنان در دسترس می‌ماند. */
-console.warn("FIND MY COUNTRY",e);
-}
-await worldsPromise;
+await loadWorlds();
 }
 async function init(){
 showPage("loadingPage");
