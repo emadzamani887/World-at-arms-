@@ -479,9 +479,8 @@ async function renderPage(page){
   <button class="btn primary" id="openWarningForm">＋ ثبت اخطار</button>
   <div id="warningForm" class="hidden" style="margin-top:16px">
    <div class="grid2"><div class="field"><label>جهان مقصد (اختیاری)</label>${worldSelect('warnWorld')}</div><div class="field"><label>کشور مقصد (اختیاری)</label>${countrySelect('warnCountry')}</div>
-   <div class="field"><label>سطح اخطار</label><select id="warnLevel"><option value="level_1">اخطار سطح ۱ — فحاشی و توهین</option><option value="level_2">اخطار سطح ۲ — زیر پا گذاشتن قوانین</option><option value="level_3">اخطار سطح ۳ — تلاش برای سوءاستفاده از باگ‌های بازی</option></select></div>
-   <div class="field"><label>موضوع اخطار</label><input id="warnSubject" maxlength="120" placeholder="مثلاً توهین در گفت‌وگوی عمومی"></div></div>
-   <div class="field"><label>شرح و توضیحات اخطار</label><textarea id="warnText" rows="4" maxlength="1500" placeholder="شرح کوتاه و دقیق تخلف را بنویس..."></textarea></div>
+   <div class="field"><label>سطح اخطار</label><select id="warnLevel"><option value="level_1">⚠️ سطح ۱ — فحاشی و توهین</option><option value="level_2">🚨 سطح ۲ — زیر پا گذاشتن قوانین</option><option value="level_3">🛡️ سطح ۳ — سوءاستفاده از باگ‌های بازی</option></select></div></div>
+   <div id="warningPreview" class="notice" style="line-height:2">⚠️ اخطار سطح ۱<br>📌 موضوع: فحاشی و توهین<br>📨 با ثبت اخطار، پیام رسمی آماده همین سطح به‌صورت خودکار برای فرمانده ارسال می‌شود.</div>
    <div class="notice">انتخاب کشور: ارسال فقط برای همان فرمانده. انتخاب جهان: ارسال برای فرماندهان تمام کشورهای آن جهان. بدون انتخاب مقصد: ارسال برای همه فرماندهان.</div>
    <button class="btn primary" id="createWarning">⚑ ثبت و ارسال اخطار رسمی</button>
    <button class="btn" id="cancelWarningForm">انصراف</button>
@@ -763,12 +762,23 @@ async function createMessage(){
  if(error)throw error;toast('پیام در صف ثبت شد.');await renderPage('messages');
 }
 async function createWarning(){
- const subject=$('#warnSubject').value.trim(),details=$('#warnText').value.trim();
- if(!subject||!details)return toast('موضوع و شرح اخطار را کامل وارد کن.');
+ const level=$('#warnLevel').value;
+ const warningSubjects={
+  level_1:'فحاشی و توهین',
+  level_2:'زیر پا گذاشتن قوانین بازی',
+  level_3:'تلاش برای سوءاستفاده از باگ‌های بازی'
+ };
+ const warningDetails={
+  level_1:'این اخطار به دلیل استفاده از الفاظ نامناسب، فحاشی یا توهین به دیگر فرماندهان صادر شده است. رعایت احترام متقابل و حفظ فضای سالم گفت‌وگو برای همه بازیکنان الزامی است.',
+  level_2:'این اخطار به دلیل رعایت نکردن قوانین و مقررات رسمی WORLD AT ARMS صادر شده است. همه فرماندهان موظف‌اند قوانین بازی و تصمیمات رسمی مدیریت را رعایت کنند.',
+  level_3:'این اخطار به دلیل تلاش برای سوءاستفاده از باگ‌ها یا ایجاد اختلال در عملکرد بازی صادر شده است. حفظ سلامت رقابت و عملکرد درست سامانه برای همه بازیکنان ضروری است.'
+ };
+ const subject=warningSubjects[level],details=warningDetails[level];
+ if(!subject||!details)return toast('سطح اخطار معتبر نیست.');
  const message=`موضوع: ${subject}\n\nشرح: ${details}`;
  const {data:warning,error}=await db.from('admin_warnings').insert({
   world_id:$('#warnWorld').value||null,country_id:$('#warnCountry').value||null,
-  level:$('#warnLevel').value,message,status:'active',admin_id:adminId
+  level,message,status:'active',admin_id:adminId
  }).select('id').single();
  if(error)throw error;
  let deliveryText='اخطار در بازی ثبت شد، اما ارسال تلگرامی انجام نشد.';
@@ -782,7 +792,7 @@ async function createWarning(){
   });
   const result=await response.json();
   if(!response.ok||result?.success!==true)throw new Error(result?.error||'ارسال پیام به تلگرام ناموفق بود.');
-  deliveryText=`اخطار ثبت شد و پیام رسمی برای ${fa(result.sent)} فرمانده ارسال شد.`;
+  deliveryText=`اخطار ثبت شد و پیام آماده برای ${fa(result.sent)} فرمانده ارسال شد.`;
   if(result.failed)deliveryText+=` (${fa(result.failed)} ارسال ناموفق)`;
  }catch(sendError){
   deliveryText+=' '+(sendError?.message||'خطای نامشخص');
@@ -898,6 +908,17 @@ function bindPageEvents(page){
   on('#openWarningForm',()=>$('#warningForm').classList.remove('hidden'));
   on('#cancelWarningForm',()=>$('#warningForm').classList.add('hidden'));
   on('#createWarning',createWarning);
+  const warningPreview=()=>{
+   const level=$('#warnLevel').value;
+   const preview={
+    level_1:'⚠️ اخطار سطح ۱<br>📌 موضوع: فحاشی و توهین<br>📨 پیام رسمی آماده این سطح پس از ثبت، خودکار ارسال می‌شود.',
+    level_2:'🚨 اخطار سطح ۲<br>📌 موضوع: زیر پا گذاشتن قوانین بازی<br>📨 پیام رسمی آماده این سطح پس از ثبت، خودکار ارسال می‌شود.',
+    level_3:'🛡️ اخطار سطح ۳<br>📌 موضوع: تلاش برای سوءاستفاده از باگ‌های بازی<br>📨 پیام رسمی آماده این سطح پس از ثبت، خودکار ارسال می‌شود.'
+   };
+   $('#warningPreview').innerHTML=preview[level];
+  };
+  $('#warnLevel').onchange=warningPreview;
+  warningPreview();
   document.querySelectorAll('[data-resolve-warning]').forEach(b=>b.onclick=()=>resolveWarning(b.dataset.resolveWarning).catch(fail));
   const w=$('#warnWorld'),c=$('#warnCountry');
   w.onchange=()=>{c.innerHTML=countrySelect('unused',w.value).replace('<select id="unused">','').replace('</select>','')};
