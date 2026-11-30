@@ -4525,13 +4525,23 @@ animateBlackHole();
 
 /* راه‌اندازی بازی */
 async function continueAfterRules(){
+/* صفحه انتخاب جهان را فوراً نمایش بده؛ بررسی کشور قبلی نباید کاربر را پشت صفحه اتصال نگه دارد. */
+showPage("worldPage");
+setBox("worldList","در حال دریافت جهان‌ها...");
+const worldsPromise=loadWorlds();
+
+/* هم‌زمان بررسی کن آیا فرمانده از قبل کشوری دارد یا خیر. */
+try{
 const mine=await findMyCountry();
 if(mine){
 await openManagement(mine);
 return;
 }
-showPage("worldPage");
-await loadWorlds();
+}catch(e){
+/* اگر بررسی سابقه کشور موقتاً ناموفق بود، انتخاب جهان همچنان در دسترس می‌ماند. */
+console.warn("FIND MY COUNTRY",e);
+}
+await worldsPromise;
 }
 async function init(){
 showPage("loadingPage");
