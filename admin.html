@@ -611,6 +611,19 @@ async function toggleLock(id){
  const {error}=await db.from('countries').update({is_locked:!c.is_locked}).eq('id',id);
  if(error)throw error;toast('وضعیت قفل تغییر کرد.');await renderPage('countries');
 }
+async function sendCountryResourceGrant(countryId,resourceLabel,amount,reason){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session?.access_token)throw new Error('نشست مدیر منقضی شده است؛ دوباره وارد پنل شو.');
+ const response=await fetch(`${SUPABASE_URL}/functions/v1/waa-bot`,{
+  method:'POST',
+  headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`},
+  body:JSON.stringify({action:'send_resource_grant',country_id:countryId,resource:resourceLabel,amount,reason})
+ });
+ const result=await response.json();
+ if(!response.ok||result?.success!==true)throw new Error(result?.error||'ارسال پیام تلگرامی انجام نشد.');
+ return result;
+}
+
 async function changeBalance(id){
  const c=countries.find(x=>x.id===id);if(!c)return;
  modal('تغییر موجودی '+c.name,`<div class="field"><label>نوع عملیات</label><select id="mBalanceOp"><option value="credit">افزایش</option><option value="debit">کاهش</option></select></div><div class="field"><label>مبلغ</label><input id="mBalanceAmount" type="number" min="1"></div><div class="field"><label>دلیل</label><input id="mBalanceReason"></div>`);
@@ -618,8 +631,15 @@ async function changeBalance(id){
   try{
    const amount=Number($('#mBalanceAmount').value),reason=$('#mBalanceReason').value.trim();
    if(!Number.isSafeInteger(amount)||amount<=0||!reason)throw Error('مبلغ و دلیل معتبر وارد کن.');
-   const {error}=await db.rpc('admin_adjust_balance',{p_country_id:id,p_amount:amount,p_reason:reason,p_operation:$('#mBalanceOp').value});
-   if(error)throw error;closeModal();toast('موجودی تغییر کرد.');await renderPage('countries');
+   const operation=$('#mBalanceOp').value;
+   const {error}=await db.rpc('admin_adjust_balance',{p_country_id:id,p_amount:amount,p_reason:reason,p_operation:operation});
+   if(error)throw error;
+   let message='موجودی تغییر کرد.';
+   if(operation==='credit'){
+    try{await sendCountryResourceGrant(id,'پول',amount,reason);message+=' پیام برای فرمانده کشور ارسال شد.';}
+    catch(sendError){message+=' اما پیام تلگرامی ارسال نشد: '+(sendError?.message||'خطای نامشخص');}
+   }
+   closeModal();toast(message);await renderPage('countries');
   }catch(e){fail(e)}
  };
 }
@@ -679,9 +699,14 @@ async function changeDiamonds(id){
    });
 
    if(error)throw error;
+   let message='موجودی الماس با موفقیت تغییر کرد.';
+   if(operation==='credit'){
+    try{await sendCountryResourceGrant(id,'الماس 💎',amount,reason);message+=' پیام برای فرمانده کشور ارسال شد.';}
+    catch(sendError){message+=' اما پیام تلگرامی ارسال نشد: '+(sendError?.message||'خطای نامشخص');}
+   }
 
    closeModal();
-   toast('موجودی الماس با موفقیت تغییر کرد.');
+   toast(message);
    await renderPage('countries');
 
   }catch(e){
@@ -720,7 +745,12 @@ async function submitResourceAdjustment(){
    :{p_country_id:countryId,p_resource:resource,p_amount:amount,p_reason:reason,p_operation:operation};
   const {error}=await db.rpc(rpcName,rpcArgs);
   if(error)throw error;
-  toast('موجودی منبع با موفقیت تغییر کرد.');await renderPage('resources');
+  let message='موجودی منبع با موفقیت تغییر کرد.';
+  if(operation==='credit'){
+   try{await sendCountryResourceGrant(countryId,resourceLabels[resource],amount,reason);message+=' پیام برای فرمانده کشور ارسال شد.';}
+   catch(sendError){message+=' اما پیام تلگرامی ارسال نشد: '+(sendError?.message||'خطای نامشخص');}
+  }
+  toast(message);await renderPage('resources');
  }finally{if(button.isConnected){button.disabled=false;button.textContent='ثبت تغییر منابع'}}
 }
 
@@ -746,7 +776,13 @@ async function submitEconomy(){
  if(!country_id||!Number.isSafeInteger(amount)||amount<=0||!reason)return toast('اطلاعات تراکنش کامل نیست.');
  if(!ask('تغییر موجودی ثبت شود؟'))return;
  const {error}=await db.rpc('admin_adjust_balance',{p_country_id:country_id,p_amount:amount,p_reason:reason,p_operation:operation});
- if(error)throw error;toast('تراکنش ثبت شد.');await renderPage('economy');
+ if(error)throw error;
+ let message='تراکنش ثبت شد.';
+ if(operation==='credit'){
+  try{await sendCountryResourceGrant(country_id,'پول',amount,reason);message+=' پیام برای فرمانده کشور ارسال شد.';}
+  catch(sendError){message+=' اما پیام تلگرامی ارسال نشد: '+(sendError?.message||'خطای نامشخص');}
+ }
+ toast(message);await renderPage('economy');
 }
 
 /* =========================
