@@ -232,6 +232,7 @@ th{color:#526b88;background:#edf4fc}td,th{border-bottom-color:#e8eef6}tbody tr:h
    <button data-page="countries"><span>🏳</span>کشورها</button>
    <button data-page="resources"><span>⚙</span>مدیریت منابع</button>
    <button data-page="players"><span>👤</span>بازیکنان</button>
+   <button data-page="userInfo"><span>🪪</span>اطلاعات کاربران</button>
    <button data-page="purchases"><span>💳</span>درخواست خرید</button>
    <button data-page="economy"><span>◉</span>اقتصاد و تراکنش‌ها</button>
    <button data-page="messages"><span>✉</span>مرکز پیام‌ها</button>
@@ -332,6 +333,7 @@ const titles={
  countries:['مدیریت کشورها','مالکیت، وضعیت و اقتصاد کشورها'],
  resources:['مدیریت منابع','کنترل اورانیوم، آهن، نفت، غذا و نیروی انسانی کشورها'],
  players:['مدیریت بازیکنان','بازیکنان ثبت‌شده در جهان‌ها'],
+ userInfo:['اطلاعات کاربران','شناسه‌های تلگرام و محل فعالیت بازیکنان'], 
  purchases:['درخواست خرید','بررسی و تصمیم‌گیری درخواست‌ها'],
  economy:['اقتصاد و تراکنش‌ها','کنترل موجودی و سوابق مالی'],
  messages:['مرکز پیام‌ها','ثبت پیام در صف ارسال بازی'],
@@ -456,6 +458,14 @@ async function renderPage(page){
   html+=panel('بازیکنان ثبت‌شده',tableHTML(['شناسه تلگرام','نام کاربری','کشور','جهان','موجودی','انتخاب‌شده در'],
    players.map(c=>`<tr><td>${esc(c.player_telegram_id)}</td><td>${esc(c.player_telegram_username||'—')}</td><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.balance)}</td><td>${date(c.selected_at)}</td></tr>`)));
    }
+ if(page==='userInfo'){
+  const users=countries.filter(c=>c.player_telegram_id);
+  html=panel('فهرست اطلاعات کاربران',
+   '<div class="notice">برای حفظ حریم خصوصی، بازی در حال حاضر IP یا مشخصات دستگاه بازیکنان را ذخیره نمی‌کند؛ بنابراین این موارد در پنل قابل نمایش نیستند. اطلاعات زیر فقط از داده‌های ثبت‌شده هنگام ورود به بازی نمایش داده می‌شود.</div>'+
+   tableHTML(['IP / دستگاه','کشور','ورلد','آیدی عددی تلگرام','آیدی متنی تلگرام'],
+    users.map(c=>`<tr><td><span class="pill">ذخیره نمی‌شود</span></td><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td dir="ltr">${esc(c.player_telegram_id)}</td><td dir="ltr">${esc(c.player_telegram_username?('@'+String(c.player_telegram_username).replace(/^@/,'')):'—')}</td></tr>`)),
+   '<input class="search" id="userInfoSearch" placeholder="جستجوی کاربر، کشور یا ورلد...">');
+ } 
  if(page==='purchases'){
   const rows=await table('purchase_requests');
   html=panel('درخواست‌های خرید',tableHTML(['بازیکن','جهان','کشور','مبلغ','وضعیت','رسید','تاریخ','عملیات'],
@@ -933,6 +943,15 @@ function bindPageEvents(page){
   };
  }
  if(page==='players')on('#transferBtn',transferPlayer);
+ if(page==='userInfo'){
+  const search=$('#userInfoSearch');
+  if(search)search.oninput=()=>{
+   const q=search.value.toLowerCase();
+   document.querySelectorAll('#pageContent tbody tr').forEach(row=>{
+    row.style.display=row.textContent.toLowerCase().includes(q)?'':'none';
+   });
+  };
+ }
  if(page==='purchases')document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>reviewPurchase(b.dataset.review,b.dataset.decision).catch(fail));
  if(page==='economy'){
   const w=$('#ecoWorld'),c=$('#ecoCountry');
