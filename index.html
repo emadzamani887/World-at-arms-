@@ -1911,12 +1911,17 @@ body:has(#loadingPage.active) .world-label{
 #worldPage .earth-planet,#countryPage .earth-planet{
  position:absolute;left:50%;top:50%;width:190px;height:190px;
  transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;z-index:2;
- background-color:#102c50;
+ background-color:#211b68;
  background-image:
-  linear-gradient(105deg,rgba(2,10,27,.68),transparent 40%,rgba(1,8,24,.4) 100%),
-  url("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
- background-size:cover,auto 100%;
- background-position:center,0 center;
+  radial-gradient(ellipse at 28% 30%,#57e5c4 0 7%,transparent 8%),
+  radial-gradient(ellipse at 37% 39%,#32b9a7 0 11%,transparent 12%),
+  radial-gradient(ellipse at 69% 26%,#ffcf70 0 6%,transparent 7%),
+  radial-gradient(ellipse at 72% 34%,#f2a85e 0 10%,transparent 11%),
+  radial-gradient(ellipse at 53% 67%,#c18aff 0 13%,transparent 14%),
+  radial-gradient(ellipse at 22% 76%,#55c8ff 0 9%,transparent 10%),
+  radial-gradient(circle at 34% 28%,#7ef6ed 0,#397bd7 28%,#3a328e 58%,#171442 82%);
+ background-size:100% 100%;
+ background-position:center;
  box-shadow:
   inset -25px -8px 34px rgba(0,4,18,.72),
   inset 10px 5px 24px rgba(183,222,255,.25),
@@ -1960,7 +1965,6 @@ body:has(#loadingPage.active) .world-label{
 #worldPage .satellite-orbit,#countryPage .satellite-orbit{
  position:absolute;left:50%;top:50%;width:320px;height:120px;z-index:3;
  transform:translate(-50%,-50%) rotate(-18deg);border-radius:50%;
- animation:satellite-revolve 24s linear infinite;
 }
 /* Fantasy orbital scene: luminous planet surface and one moving star-like body. */
 #worldPage .earth-planet:after,#countryPage .earth-planet:after{
@@ -1974,9 +1978,11 @@ body:has(#loadingPage.active) .world-label{
  mix-blend-mode:screen;opacity:.72;
 }
 #worldPage .orbiting-light,#countryPage .orbiting-light{
- position:absolute;left:calc(50% - 6px);top:-6px;width:12px;height:12px;border-radius:50%;
- display:block;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#d8fbff 35%,#55cfff 68%,#328cff 100%);
- box-shadow:0 0 7px 3px rgba(120,215,255,.95),0 0 19px 7px rgba(69,160,255,.62),0 0 34px 12px rgba(100,111,255,.28);
+ position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;
+ display:block;offset-path:ellipse(50% 50% at 50% 50%);offset-distance:0%;offset-rotate:0deg;
+ animation:orbit-point-travel 18s linear infinite;
+ background:radial-gradient(circle at 35% 30%,#fff 0 18%,#fff5b8 35%,#ffbf57 68%,#ff7b37 100%);
+ box-shadow:0 0 7px 3px rgba(255,224,132,.98),0 0 19px 7px rgba(255,160,75,.7),0 0 34px 12px rgba(255,112,65,.32);
 }
 #worldPage .orbiting-light:after,#countryPage .orbiting-light:after{
  content:"";position:absolute;inset:-7px;border:1px solid rgba(167,232,255,.45);border-radius:50%;
@@ -2025,6 +2031,7 @@ body:has(#loadingPage.active) .world-label{
 @keyframes earth-turn{from{background-position:center,0 center}to{background-position:center,100% center}}
 @keyframes earth-float{0%,100%{margin-top:0}50%{margin-top:-5px}}
 @keyframes earth-cloud-drift{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+@keyframes orbit-point-travel{from{offset-distance:0%}to{offset-distance:100%}}
 @keyframes satellite-revolve{from{transform:translate(-50%,-50%) rotate(-18deg) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-18deg) rotate(360deg)}}
 @keyframes satellite-vanish-behind{
  0%,46%{opacity:1;visibility:visible}
