@@ -459,12 +459,17 @@ async function renderPage(page){
    players.map(c=>`<tr><td>${esc(c.player_telegram_id)}</td><td>${esc(c.player_telegram_username||'—')}</td><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.balance)}</td><td>${date(c.selected_at)}</td></tr>`)));
    }
  if(page==='userInfo'){
-  const users=countries.filter(c=>c.player_telegram_id);
+  const {data:accessRows,error:accessError}=await db.from('user_privacy_records').select('*').order('last_seen_at',{ascending:false});
+  if(accessError)throw accessError;
+  const records=accessRows||[];
   html=panel('فهرست اطلاعات کاربران',
-   '<div class="notice">برای حفظ حریم خصوصی، بازی در حال حاضر IP یا مشخصات دستگاه بازیکنان را ذخیره نمی‌کند؛ بنابراین این موارد در پنل قابل نمایش نیستند. اطلاعات زیر فقط از داده‌های ثبت‌شده هنگام ورود به بازی نمایش داده می‌شود.</div>'+
-   tableHTML(['IP / دستگاه','کشور','ورلد','آیدی عددی تلگرام','آیدی متنی تلگرام'],
-    users.map(c=>`<tr><td><span class="pill">ذخیره نمی‌شود</span></td><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td dir="ltr">${esc(c.player_telegram_id)}</td><td dir="ltr">${esc(c.player_telegram_username?('@'+String(c.player_telegram_username).replace(/^@/,'')):'—')}</td></tr>`)),
-   '<input class="search" id="userInfoSearch" placeholder="جستجوی کاربر، کشور یا ورلد...">');
+   '<div class="notice">IP عمومی ثبت‌شده در آخرین ورود نمایش داده می‌شود. اطلاعات IP تا حذف دستی نگهداری می‌شود. کشور و ورلد از مالکیت فعلی دیتابیس خوانده می‌شوند؛ این اطلاعات با هر بار باز کردن یا تازه‌سازی این بخش به‌روز می‌شوند. IP به‌تنهایی اثبات‌کننده چندحسابی نیست.</div>'+
+   tableHTML(['IP آخرین اتصال','کشور فعلی','ورلد فعلی','آیدی عددی تلگرام','آیدی متنی تلگرام','آخرین ورود'],
+    records.map(r=>{
+     const c=countries.find(x=>String(x.player_telegram_id)===String(r.telegram_id));
+     return `<tr><td dir="ltr">${esc(r.ip_address||'ثبت نشده')}</td><td>${esc(c?.name||'بدون کشور')}</td><td>${esc(c?worldName(c.world_id):'—')}</td><td dir="ltr">${esc(r.telegram_id)}</td><td dir="ltr">${esc(r.telegram_username?('@'+String(r.telegram_username).replace(/^@/,'')):'—')}</td><td>${date(r.last_seen_at)}</td></tr>`;
+    })),
+   '<input class="search" id="userInfoSearch" placeholder="جستجوی IP، کاربر، کشور یا ورلد...">');
  } 
  if(page==='purchases'){
   const rows=await table('purchase_requests');
