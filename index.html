@@ -1785,6 +1785,94 @@ body:has(#loadingPage.active) .world-label{
 @media(max-width:520px){.loading-cosmos{min-height:390px;border-radius:24px}.loading-planet{width:102px;height:102px}}
 @media(prefers-reduced-motion:reduce){.loading-planet,.loading-progress i{animation:none!important}}
 
+
+/* Rebuilt black hole hero: layered CSS scene, no WebGL or external assets required. */
+#worldPage .blackhole-cosmos,#countryPage .blackhole-cosmos{
+  min-height:340px;margin:0 0 15px;padding:12px 8px 18px;
+  overflow:hidden;isolation:isolate;position:relative;
+  border:1px solid rgba(202,157,255,.25);border-radius:24px;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,132,34,.16),transparent 34%),
+    radial-gradient(ellipse at 50% 50%,rgba(115,66,177,.2),transparent 65%),
+    linear-gradient(155deg,#090b1c 0%,#170d29 52%,#090b18 100%)!important;
+  box-shadow:inset 0 0 70px rgba(114,74,175,.12),0 12px 30px rgba(10,5,24,.24);
+}
+#worldPage .blackhole-cosmos:before,#countryPage .blackhole-cosmos:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(1px 1px at 12% 22%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 82% 18%,#f8d9ad 98%,transparent),radial-gradient(1px 1px at 73% 76%,#fff 98%,transparent),radial-gradient(1px 1px at 24% 78%,#c9b4ff 98%,transparent),radial-gradient(1px 1px at 91% 48%,#fff 98%,transparent),radial-gradient(1px 1px at 8% 57%,#fff 98%,transparent);
+}
+#worldPage .blackhole-stage,#countryPage .blackhole-stage{
+  position:relative;width:min(100%,390px);height:270px;z-index:1;
+  perspective:900px;display:grid;place-items:center;overflow:visible;
+}
+#worldPage .blackhole-scene,#countryPage .blackhole-scene{
+  position:relative;width:100%;height:100%;display:block;transform-style:preserve-3d;
+  animation:bh-scene-float 7s ease-in-out infinite;
+}
+#worldPage .bh-aura,#countryPage .bh-aura{
+  position:absolute;left:50%;top:50%;width:78%;height:72%;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(ellipse,rgba(255,111,25,.22),rgba(174,65,20,.1) 38%,rgba(106,62,177,.08) 60%,transparent 73%);
+  filter:blur(15px);animation:bh-aura-pulse 4s ease-in-out infinite;
+}
+#worldPage .bh-disk,#countryPage .bh-disk{
+  position:absolute;left:50%;top:50%;width:88%;height:43%;border-radius:50%;
+  transform:translate(-50%,-50%) rotateX(68deg);transform-style:preserve-3d;
+}
+#worldPage .bh-disk-back,#countryPage .bh-disk-back{
+  height:48%;width:91%;top:47%;
+  background:conic-gradient(from 10deg,transparent 0 7%,#ffb84c 11%,#ff6a1e 17%,#5b1d16 24%,transparent 30% 39%,#ffd98a 45%,#ff7925 52%,transparent 60% 70%,#ffb54b 78%,#7d2918 85%,transparent 93%);
+  filter:blur(5px) drop-shadow(0 0 12px rgba(255,119,35,.85));
+  animation:bh-disk-spin 18s linear infinite;
+}
+#worldPage .bh-lens,#countryPage .bh-lens{
+  position:absolute;left:50%;top:49%;width:58%;height:34%;transform:translate(-50%,-50%);
+  border-radius:50%;border:5px solid transparent;
+  border-top-color:#ffe2a0;border-bottom-color:#ff8a32;
+  filter:blur(2px) drop-shadow(0 0 9px #ff8a32);
+  box-shadow:0 -8px 19px rgba(255,180,83,.42),0 8px 20px rgba(255,93,26,.35);
+  animation:bh-lens-glow 3.2s ease-in-out infinite alternate;
+}
+#worldPage .bh-horizon,#countryPage .bh-horizon{
+  position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%);
+  border-radius:50%;z-index:3;background:radial-gradient(circle at 38% 32%,#090812 0%,#020208 54%,#000 76%);
+  box-shadow:0 0 0 5px rgba(255,164,68,.22),0 0 12px 7px rgba(255,116,31,.7),0 0 30px 13px rgba(255,83,24,.36),0 0 65px 22px rgba(118,62,171,.22);
+}
+#worldPage .bh-disk-front,#countryPage .bh-disk-front{
+  z-index:4;top:54%;height:32%;width:88%;
+  background:conic-gradient(from 190deg,transparent 0 8%,rgba(255,203,111,.95) 13%,rgba(255,112,35,.88) 20%,rgba(117,35,18,.2) 28%,transparent 34% 45%,rgba(255,225,151,.96) 51%,rgba(255,121,37,.9) 58%,transparent 66% 77%,rgba(255,181,74,.9) 83%,transparent 91%);
+  filter:blur(2px) drop-shadow(0 0 10px rgba(255,132,42,.9));
+  animation:bh-disk-spin 18s linear infinite reverse;
+  -webkit-mask:radial-gradient(ellipse,transparent 0 28%,#000 34% 72%,transparent 78%);
+  mask:radial-gradient(ellipse,transparent 0 28%,#000 34% 72%,transparent 78%);
+}
+#worldPage .bh-corona,#countryPage .bh-corona{
+  position:absolute;left:50%;top:50%;width:39%;height:39%;transform:translate(-50%,-50%);
+  border-radius:50%;z-index:5;border:1px solid rgba(255,216,151,.82);
+  box-shadow:0 0 8px #ffc16b,0 0 20px rgba(255,116,37,.75),inset 0 0 12px rgba(255,127,45,.4);
+  pointer-events:none;
+}
+#worldPage .bh-stars,#countryPage .bh-stars{
+  position:absolute;inset:0;opacity:.65;pointer-events:none;
+  background:radial-gradient(2px 2px at 18% 25%,#fff 95%,transparent),radial-gradient(1px 1px at 79% 31%,#ffe4b4 95%,transparent),radial-gradient(1.5px 1.5px at 86% 72%,#fff 95%,transparent),radial-gradient(1px 1px at 22% 76%,#d6c4ff 95%,transparent);
+  animation:bh-stars-twinkle 4s ease-in-out infinite alternate;
+}
+#worldPage .blackhole-cosmos .cosmos-caption,#countryPage .blackhole-cosmos .cosmos-caption{
+  position:relative;z-index:6;margin-top:-3px;display:flex;flex-direction:column;gap:4px;text-align:center;
+}
+#worldPage .blackhole-cosmos .cosmos-caption span,#countryPage .blackhole-cosmos .cosmos-caption span{
+  color:#d5b9ff;font-size:10px;letter-spacing:3px;text-shadow:0 0 12px rgba(178,124,255,.8);
+}
+#worldPage .blackhole-cosmos .cosmos-caption strong,#countryPage .blackhole-cosmos .cosmos-caption strong{
+  color:#fff0d6;font-size:18px;text-shadow:0 0 15px rgba(255,161,75,.38);
+}
+@keyframes bh-disk-spin{to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(360deg)}}
+@keyframes bh-lens-glow{from{opacity:.72;filter:blur(2px) drop-shadow(0 0 6px #ff8a32)}to{opacity:1;filter:blur(1px) drop-shadow(0 0 16px #ffc16b)}}
+@keyframes bh-aura-pulse{from{opacity:.65;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes bh-scene-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
+@keyframes bh-stars-twinkle{from{opacity:.35}to{opacity:.8}}
+@media(max-width:520px){#worldPage .blackhole-cosmos,#countryPage .blackhole-cosmos{min-height:315px}#worldPage .blackhole-stage,#countryPage .blackhole-stage{height:245px}}
+@media(prefers-reduced-motion:reduce){#worldPage .blackhole-scene,#countryPage .blackhole-scene,#worldPage .bh-disk,#countryPage .bh-disk,#worldPage .bh-lens,#countryPage .bh-lens{animation:none!important}}
+
 </style>
 </head>
 
@@ -1832,10 +1920,18 @@ body:has(#loadingPage.active) .world-label{
 </section>
 
 <section id="worldPage" class="page">
-<div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله چرخان با دیسک برافزایشی نورانی">
+<div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله متحرک با حلقه برافزایشی طلایی">
   <div class="cosmos-nebula" aria-hidden="true"></div>
   <div class="blackhole-stage">
-    <canvas id="blackHoleCanvas" class="blackhole-webgl" aria-label="سیاه‌چاله سه‌بعدی متحرک"></canvas>
+    <div class="blackhole-scene" aria-hidden="true">
+      <div class="bh-aura"></div>
+      <div class="bh-disk bh-disk-back"></div>
+      <div class="bh-lens"></div>
+      <div class="bh-horizon"></div>
+      <div class="bh-disk bh-disk-front"></div>
+      <div class="bh-corona"></div>
+      <div class="bh-stars"></div>
+    </div>
   </div>
   <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
 </div>
@@ -1908,10 +2004,18 @@ body:has(#loadingPage.active) .world-label{
 </section>
 
 <section id="countryPage" class="page">
-<div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله سه‌بعدی چرخان با دیسک درخشان">
+<div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله متحرک با حلقه برافزایشی طلایی">
   <div class="cosmos-nebula" aria-hidden="true"></div>
   <div class="blackhole-stage">
-    <canvas id="countryBlackHoleCanvas" class="blackhole-webgl" aria-label="سیاه‌چاله سه‌بعدی متحرک"></canvas>
+    <div class="blackhole-scene" aria-hidden="true">
+      <div class="bh-aura"></div>
+      <div class="bh-disk bh-disk-back"></div>
+      <div class="bh-lens"></div>
+      <div class="bh-horizon"></div>
+      <div class="bh-disk bh-disk-front"></div>
+      <div class="bh-corona"></div>
+      <div class="bh-stars"></div>
+    </div>
   </div>
   <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
 </div>
