@@ -1710,29 +1710,20 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 
 
 
-/* Exact supplied reference artwork. Keep the composition intact and add restrained 3D camera motion. */
+
+/* Transparent procedural 3D black hole renderer */
 #worldPage .blackhole-stage,#countryPage .blackhole-stage{
- width:min(100%,380px);height:auto;aspect-ratio:520 / 537;position:relative;
- perspective:1100px;transform-style:preserve-3d;overflow:visible;
+ width:min(100%,390px);height:260px;position:relative;overflow:visible;
+ perspective:1000px;isolation:isolate;
 }
-#worldPage .blackhole-stage .blackhole-reference,#countryPage .blackhole-stage .blackhole-reference{
- display:block;width:100%;height:100%;object-fit:contain;position:relative;
- border-radius:3px;transform-origin:50% 50%;
- filter:drop-shadow(0 0 18px rgba(255,154,38,.22));
- animation:blackholeReferenceFloat 9s ease-in-out infinite;
- backface-visibility:hidden;
-}
-@keyframes blackholeReferenceFloat{
- 0%,100%{transform:perspective(1100px) rotateY(-3deg) rotateX(1deg) rotateZ(-.25deg) scale(.985)}
- 50%{transform:perspective(1100px) rotateY(3deg) rotateX(-1deg) rotateZ(.25deg) scale(1.015)}
+#worldPage .blackhole-stage .blackhole-webgl,#countryPage .blackhole-stage .blackhole-webgl{
+ display:block;width:100%;height:100%;position:absolute;inset:0;
+ background:transparent!important;touch-action:pan-y;
+ filter:drop-shadow(0 0 18px rgba(255,154,35,.18));
 }
 @media(max-width:520px){
- #worldPage .blackhole-stage,#countryPage .blackhole-stage{height:auto;max-width:min(100%,350px)}
+ #worldPage .blackhole-stage,#countryPage .blackhole-stage{height:225px;max-width:100%}
 }
-@media(prefers-reduced-motion:reduce){
- #worldPage .blackhole-stage .blackhole-reference,#countryPage .blackhole-stage .blackhole-reference{animation:none}
-}
-
 </style>
 </head>
 
@@ -1774,7 +1765,7 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 <div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله چرخان با دیسک برافزایشی نورانی">
   <div class="cosmos-nebula" aria-hidden="true"></div>
   <div class="blackhole-stage">
-    <img class="blackhole-reference" src="./assets/blackhole-reference.webp" alt="سیاه‌چاله با دیسک برافزایشی طلایی" aria-hidden="true">
+    <canvas class="blackhole-webgl" aria-label="سیاه‌چاله سه‌بعدی متحرک"></canvas>
   </div>
   <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
 </div>
@@ -1850,7 +1841,7 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 <div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله سه‌بعدی چرخان با دیسک درخشان">
   <div class="cosmos-nebula" aria-hidden="true"></div>
   <div class="blackhole-stage">
-    <img class="blackhole-reference" src="./assets/blackhole-reference.webp" alt="سیاه‌چاله با دیسک برافزایشی طلایی" aria-hidden="true">
+    <canvas class="blackhole-webgl" aria-label="سیاه‌چاله سه‌بعدی متحرک"></canvas>
   </div>
   <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
 </div>
@@ -4239,112 +4230,75 @@ function setGlobeVisible(visible){
 
 
 
-/* Lightweight, self-contained black-hole renderer.
-   Draws immediately (no CDN/assets), then animates only while the page is visible. */
+/* Procedural 3D black hole: transparent WebGL, rotating inclined accretion disc,
+   event horizon, gravitational photon ring and gold plasma particles. */
 function animateBlackHole(){
  const canvases=[$("blackHoleCanvas"),$("countryBlackHoleCanvas")].filter(Boolean);
  if(!canvases.length)return;
- const TAU=Math.PI*2;
- const draw=(canvas,time)=>{
-  const ctx=canvas.getContext("2d");if(!ctx)return;
-  const w=canvas.width,h=canvas.height,cx=w*.5,cy=h*.51;
-  const t=time*.00018, tilt=-.105+Math.sin(t*.32)*.012;
-  ctx.clearRect(0,0,w,h);
-  ctx.save();
-  // Deep space and a broad, soft gravitational glow.
-  const space=ctx.createRadialGradient(cx,cy,12,cx,cy,Math.max(w,h)*.53);
-  space.addColorStop(0,"rgba(0,0,0,0)");
-  space.addColorStop(.42,"rgba(104,62,157,.12)");
-  space.addColorStop(.78,"rgba(117,70,173,.09)");
-  space.addColorStop(1,"rgba(8,3,18,0)");
-  ctx.fillStyle=space;ctx.fillRect(0,0,w,h);
-  ctx.translate(cx,cy);ctx.rotate(tilt);
-  // A real-looking volumetric accretion disc: back side first, then front side.
-  const spin=t*1.25;
-  ctx.save();ctx.scale(1,.34);
-  const back=ctx.createLinearGradient(-135,-12,135,12);
-  back.addColorStop(0,"rgba(125,75,210,.05)");
-  back.addColorStop(.28,"rgba(255,172,111,.65)");
-  back.addColorStop(.52,"rgba(255,232,190,.98)");
-  back.addColorStop(.78,"rgba(255,148,91,.62)");
-  back.addColorStop(1,"rgba(130,73,203,.04)");
-  ctx.beginPath();ctx.ellipse(0,0,128,42,0,Math.PI,TAU);
-  ctx.strokeStyle=back;ctx.lineWidth=19;ctx.shadowColor="#e9a5ff";ctx.shadowBlur=23;ctx.stroke();
-  ctx.restore();
-  // Thin, layered plasma lanes rotate at slightly different speeds.
-  for(let i=0;i<4;i++){
-   ctx.save();ctx.rotate(spin*(i%2?-.20:.15)+i*.12);
-   ctx.beginPath();ctx.ellipse(0,0,120-i*8,36-i*2.2,0,Math.PI,TAU);
-   const lane=ctx.createLinearGradient(-125,0,125,0);
-   lane.addColorStop(0,"rgba(126,79,205,0)");
-   lane.addColorStop(.25,"rgba(255,150,94,.58)");
-   lane.addColorStop(.52,"rgba(255,231,190,.95)");
-   lane.addColorStop(.78,"rgba(255,166,107,.62)");
-   lane.addColorStop(1,"rgba(145,82,210,0)");
-   ctx.strokeStyle=lane;ctx.lineWidth=i===0?5:2.2;ctx.shadowColor="#ffb57d";ctx.shadowBlur=12-i*2;ctx.stroke();
-   ctx.restore();
-  }
-  // Strong gravitational lensing: the far side of the disc is bent into a bright arc above the shadow.
-  ctx.save();ctx.scale(1,.72);
-  ctx.beginPath();ctx.moveTo(-77,-8);
-  ctx.bezierCurveTo(-68,-67,-28,-83,9,-79);
-  ctx.bezierCurveTo(49,-75,75,-48,81,-14);
-  ctx.strokeStyle="rgba(255,220,174,.96)";ctx.lineWidth=5;ctx.shadowColor="#ffc17e";ctx.shadowBlur=25;ctx.stroke();
-  ctx.beginPath();ctx.moveTo(-62,-20);
-  ctx.bezierCurveTo(-38,-60,28,-67,66,-23);
-  ctx.strokeStyle="rgba(202,145,255,.82)";ctx.lineWidth=2;ctx.shadowColor="#b77aff";ctx.shadowBlur=17;ctx.stroke();
-  ctx.restore();
-  // The event horizon casts a deep, spherical shadow with a lit photon rim.
-  const shadow=ctx.createRadialGradient(-13,-15,4,0,0,65);
-  shadow.addColorStop(0,"#000");shadow.addColorStop(.72,"#010007");
-  shadow.addColorStop(.88,"#080411");shadow.addColorStop(1,"rgba(20,8,33,0)");
-  ctx.fillStyle=shadow;ctx.beginPath();ctx.arc(0,0,65,0,TAU);ctx.fill();
-  ctx.beginPath();ctx.arc(0,0,47,0,TAU);
-  ctx.fillStyle="#010105";ctx.shadowColor="#000";ctx.shadowBlur=18;ctx.fill();
-  // Bright, asymmetric light streak: tapered at its end, like strongly bent light.
-  ctx.save();ctx.rotate(-.08+Math.sin(t)*.018);
-  const streak=ctx.createLinearGradient(-105,-3,116,2);
-  streak.addColorStop(0,"rgba(255,171,105,0)");
-  streak.addColorStop(.24,"rgba(255,178,116,.55)");
-  streak.addColorStop(.52,"rgba(255,244,218,1)");
-  streak.addColorStop(.83,"rgba(255,177,111,.72)");
-  streak.addColorStop(1,"rgba(183,112,255,0)");
-  ctx.beginPath();ctx.moveTo(-104,-5);
-  ctx.quadraticCurveTo(-8,-17,112,-1);
-  ctx.quadraticCurveTo(24,7,-104,5);ctx.closePath();
-  ctx.fillStyle=streak;ctx.shadowColor="#ffd5a1";ctx.shadowBlur=19;ctx.fill();
-  ctx.restore();
-  // Subtle foreground disc edge, partially hiding the lower part of the shadow.
-  ctx.save();ctx.scale(1,.34);
-  ctx.beginPath();ctx.ellipse(0,0,124,39,0,0,Math.PI);
-  const front=ctx.createLinearGradient(-125,0,125,0);
-  front.addColorStop(0,"rgba(149,85,224,.08)");
-  front.addColorStop(.25,"rgba(255,147,87,.82)");
-  front.addColorStop(.5,"rgba(255,225,182,1)");
-  front.addColorStop(.78,"rgba(255,160,103,.82)");
-  front.addColorStop(1,"rgba(151,88,225,.08)");
-  ctx.strokeStyle=front;ctx.lineWidth=8;ctx.shadowColor="#ffb06e";ctx.shadowBlur=17;ctx.stroke();
-  ctx.restore();
-  // Side illumination and faint atmospheric bloom.
-  const bloom=ctx.createRadialGradient(0,0,54,0,0,112);
-  bloom.addColorStop(0,"rgba(255,174,113,.12)");
-  bloom.addColorStop(.5,"rgba(174,112,237,.10)");
-  bloom.addColorStop(1,"rgba(130,75,190,0)");
-  ctx.fillStyle=bloom;ctx.beginPath();ctx.arc(0,0,112,0,TAU);ctx.fill();
-  ctx.restore();
- };
- // Paint a complete frame synchronously so the visual never waits for animation.
- canvases.forEach(c=>draw(c,performance.now()));
+ const vertexSource="attribute vec2 position;\nvarying vec2 vUv;\nvoid main(){vUv=position*.5+.5;gl_Position=vec4(position,0.0,1.0);}";
+ const fragmentSource=[
+ "precision highp float;",
+ "varying vec2 vUv; uniform float uTime; uniform float uAspect;",
+ "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+ "float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}",
+ "mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}",
+ "mat3 rotZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}",
+ "void main(){",
+ "vec2 p=(vUv-.5)*vec2(uAspect,1.0)*2.35; vec3 ro=vec3(0.,0.,4.15); vec3 rd=normalize(vec3(p,-2.85));",
+ "float b=dot(ro,rd),c=dot(ro,ro)-.69*.69,disc=b*b-c; float tSphere=disc>0.?-b-sqrt(disc):-1.;",
+ "vec3 col=vec3(0.); float alpha=0.; float rr=length(p);",
+ "float ring=exp(-pow((rr-.735)/.026,2.0)); float ringNoise=.72+.28*noise(p*23.+uTime*.22);",
+ "col+=vec3(1.0,.39,.075)*ring*ringNoise*1.05; alpha=max(alpha,ring*.88);",
+ "float spin=uTime*.48; mat3 invOrient=rotX(-1.12)*rotZ(.43); vec3 localO=invOrient*ro; vec3 localD=invOrient*rd;",
+ "float td=-localO.z/localD.z;",
+ "if(td>0.){vec3 hit=localO+localD*td; float radius=length(hit.xy); float ang=atan(hit.y,hit.x);",
+ "float edge=smoothstep(.70,.80,radius)*(1.0-smoothstep(1.52,1.72,radius));",
+ "float phase=ang*15.0-radius*23.0-spin*(1.9/(radius+.2)); float turbulence=noise(vec2(ang*8.0+spin*1.8,radius*19.0));",
+ "float bands=pow(.5+.5*sin(phase+turbulence*3.1),7.0); float lanes=smoothstep(.22,.78,noise(vec2(ang*24.0+spin*1.1,radius*31.0)));",
+ "float heat=.45+.45*noise(vec2(ang*10.0-spin*1.2,radius*14.0)); vec3 plasma=mix(vec3(1.0,.19,.018),vec3(1.0,.88,.36),heat);",
+ "plasma+=vec3(1.0,.48,.10)*bands*.85; plasma*=mix(.18,1.35,lanes);",
+ "float facing=clamp(.65+.45*dot(normalize(hit),normalize(vec3(-.4,.6,1.))),.25,1.);",
+ "float visible=(tSphere<0.||td<tSphere)?1.:0.; float disk=edge*visible*facing; col+=plasma*disk*1.55; alpha=max(alpha,disk*.98);",
+ "float lensArc=exp(-pow((radius-.79)/.085,2.0))*smoothstep(-.1,.9,abs(hit.y)); col+=vec3(1.0,.52,.13)*lensArc*.42; alpha=max(alpha,lensArc*.28);}",
+ "if(tSphere>0.){vec3 hp=ro+rd*tSphere; vec3 normal=normalize(hp); float fres=pow(1.0-max(dot(normal,-rd),0.0),3.0);",
+ "col=vec3(.001,.0007,.0004)+vec3(.10,.027,.004)*fres*.28; alpha=1.;}",
+ "vec2 cell=floor(vUv*vec2(34.,25.)); float rnd=hash(cell); vec2 pt=(cell+vec2(hash(cell+4.1),hash(cell+8.7)))/vec2(34.,25.);",
+ "float twinkle=.45+.55*sin(uTime*1.8+rnd*18.0); float particle=step(.965,rnd)*exp(-length((vUv-pt)*vec2(uAspect,1.))*950.0)*twinkle;",
+ "col+=vec3(1.0,.48,.10)*particle*1.8; alpha=max(alpha,particle*.9);",
+ "float glow=exp(-pow((rr-.9)/.48,2.0))*.075; col+=vec3(1.0,.24,.025)*glow; alpha=max(alpha,glow*.32);",
+ "gl_FragColor=vec4(col,clamp(alpha,0.0,1.0));}"
+ ].join("\n");
+ const runtimes=[];
+ for(const canvas of canvases){
+  const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false});
+  if(!gl)continue;
+  const compile=(type,source)=>{const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){console.error("Black hole shader:",gl.getShaderInfoLog(sh));return null;}return sh;};
+  const vs=compile(gl.VERTEX_SHADER,vertexSource),fs=compile(gl.FRAGMENT_SHADER,fragmentSource);if(!vs||!fs)continue;
+  const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)){console.error("Black hole link:",gl.getProgramInfoLog(program));continue;}
+  gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const pos=gl.getAttribLocation(program,"position");gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+  runtimes.push({canvas,gl,time:gl.getUniformLocation(program,"uTime"),aspect:gl.getUniformLocation(program,"uAspect")});
+ }
+ if(!runtimes.length)return;
  let raf=0,last=0;
- function frame(now){
+ function render(now){
   if(document.hidden){raf=0;return;}
-  if(now-last>32){
-   canvases.forEach(c=>{if(c.isConnected&&c.getClientRects().length)draw(c,now);});
+  if(now-last>30){
+   runtimes.forEach(({canvas,gl,time,aspect})=>{
+    if(!canvas.isConnected||!canvas.getClientRects().length)return;
+    const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.6);
+    const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(time,now*.001);gl.uniform1f(aspect,w/h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+   });
    last=now;
   }
-  raf=requestAnimationFrame(frame);
+  raf=requestAnimationFrame(render);
  }
- function resume(){if(!raf&&!document.hidden)raf=requestAnimationFrame(frame);}
+ function resume(){if(!raf&&!document.hidden)raf=requestAnimationFrame(render);}
  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else resume();});
  resume();
 }
