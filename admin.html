@@ -487,9 +487,9 @@ async function renderPage(page){
  }
  if(page==='adminMessages'){
   const rows=await table('admin_warnings');
-  html=panel('🎖 ارسال پیام رسمی ستاد فرماندهی',`<div class="grid2"><div class="field"><label>جهان مقصد (اختیاری)</label>${worldSelect('warnWorld')}</div><div class="field"><label>کشور مقصد (اختیاری)</label>${countrySelect('warnCountry')}</div><div class="field"><label>سطح پیام</label><select id="warnLevel"><option value="normal">عادی</option><option value="important">مهم</option><option value="critical">بحرانی</option></select></div></div><div class="field"><label>متن پیام رسمی</label><textarea id="warnText" rows="4" placeholder="متن پیام ستاد فرماندهی..."></textarea></div><div class="notice">با انتخاب کشور، پیام فقط برای همان فرمانده ارسال می‌شود. با انتخاب جهان، برای همه فرماندهان آن جهان و بدون انتخاب مقصد، برای همه فرماندهان ارسال خواهد شد. ارسال تلگرامی فقط از همین بخش انجام می‌شود.</div><button class="btn primary" id="createWarning">🎖 ثبت و ارسال پیام مدیریت</button>`);
-  html+=panel('سوابق پیام‌های مدیریت',tableHTML(['سطح','جهان','کشور','متن پیام','وضعیت','تاریخ'],
-   rows.map(x=>`<tr><td>${pill(x.level)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(countryName(x.country_id))}</td><td>${esc(x.message)}</td><td>${pill(x.status)}</td><td>${date(x.created_at)}</td></tr>`)));
+  html=panel('🎖 ارسال پیام رسمی ستاد فرماندهی',`<div class="grid2"><div class="field"><label>جهان مقصد (اختیاری)</label>${worldSelect('warnWorld')}</div><div class="field"><label>کشور مقصد (اختیاری)</label>${countrySelect('warnCountry')}</div></div><div class="field"><label>متن پیام</label><textarea id="warnText" rows="5" placeholder="متن پیام خود را بنویس..."></textarea></div><div class="notice">با انتخاب کشور، پیام فقط برای همان فرمانده ارسال می‌شود. با انتخاب جهان، برای همه فرماندهان آن جهان و بدون انتخاب مقصد، برای همه فرماندهان ارسال خواهد شد.</div><button class="btn primary" id="createWarning">🎖 ارسال پیام مدیریت</button>`);
+  html+=panel('سوابق پیام‌های مدیریت',tableHTML(['جهان','کشور','متن پیام','وضعیت','تاریخ'],
+   rows.map(x=>`<tr><td>${esc(worldName(x.world_id))}</td><td>${esc(countryName(x.country_id))}</td><td>${esc(x.message)}</td><td>${pill(x.status)}</td><td>${date(x.created_at)}</td></tr>`)));
  }
  if(page==='resolutions'){
   const rows=await table('resolutions');
@@ -790,7 +790,7 @@ async function createAdminMessage(){
  const message=$('#warnText').value.trim();if(!message)return toast('متن پیام را وارد کن.');
  const {data:warning,error}=await db.from('admin_warnings').insert({
   world_id:$('#warnWorld').value||null,country_id:$('#warnCountry').value||null,
-  level:$('#warnLevel').value,message,status:'active',admin_id:adminId
+  level:'admin_message',message,status:'active',admin_id:adminId
  }).select('id').single();
  if(error)throw error;
  let deliveryText='پیام مدیریت ثبت شد، اما ارسال تلگرامی انجام نشد.';
