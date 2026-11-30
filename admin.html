@@ -204,6 +204,30 @@ th{color:#526b88;background:#edf4fc}td,th{border-bottom-color:#e8eef6}tbody tr:h
 .toast{background:#fff;color:#3c536f;border-color:#d9e7f5;box-shadow:0 10px 35px #9bb8d533}
 .modal-bg{background:#637a9580}.modal{background:#fff;border-color:#dce7f5;box-shadow:0 25px 70px #7892ad44}
 *{scrollbar-color:#c5d8eb transparent}
+
+/* کارت‌های مدیریت کشورها */
+.country-admin-section{margin-top:22px}
+.country-admin-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.country-admin-section-title h3{margin:0;font-size:14px;font-weight:900}
+.country-admin-section-title span{font-size:11px;color:var(--muted)}
+.country-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.country-admin-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(23,42,73,.82),rgba(12,24,44,.94));box-shadow:0 10px 28px #0002;display:flex;flex-direction:column;gap:14px}
+.country-admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.country-admin-head h3{font-size:16px;margin:0 0 5px;font-weight:900}
+.country-admin-world{font-size:11px;color:var(--muted)}
+.country-admin-status{white-space:nowrap;font-size:10px;font-weight:800;padding:6px 9px;border-radius:20px}
+.country-admin-status.is-active{background:#1b795133;color:#45c994;border:1px solid #45c99455}
+.country-admin-status.is-free{background:#8291a522;color:var(--muted);border:1px solid var(--line)}
+.country-admin-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.country-admin-details>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.country-admin-details span{font-size:10px;color:var(--muted)}
+.country-admin-details strong{font-size:12px;overflow-wrap:anywhere}
+.country-admin-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.country-admin-actions .btn{flex:1 1 auto}
+.country-admin-empty{grid-column:1/-1;text-align:center;padding:22px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+@media(max-width:760px){.country-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.country-admin-card{padding:12px;border-radius:17px}.country-admin-head h3{font-size:14px}.country-admin-details{gap:10px 7px}.country-admin-actions .btn{font-size:10px;padding:7px 8px}}
+@media(max-width:430px){.country-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.country-admin-card{padding:9px;border-radius:15px}.country-admin-details strong{font-size:11px}.country-admin-actions{gap:5px}.country-admin-actions .btn{font-size:9px;padding:6px 5px}}
+
 </style>
 </head>
 <body>
@@ -414,27 +438,35 @@ async function renderPage(page){
    </div></td></tr>`)));
  }
  if(page==='countries'){
+  const activeCountries=countries.filter(c=>c.player_telegram_id);
+  const freeCountries=countries.filter(c=>!c.player_telegram_id);
+  const countryCard=c=>`<article class="country-admin-card" data-country-card>
+   <div class="country-admin-head">
+    <div><h3>${esc(c.name)}</h3><div class="country-admin-world">🌐 ${esc(worldName(c.world_id))}</div></div>
+    <span class="country-admin-status ${c.player_telegram_id?'is-active':'is-free'}">${c.player_telegram_id?'● فعال':'○ آزاد'}</span>
+   </div>
+   <div class="country-admin-details">
+    <div><span>فرمانروا</span><strong>${esc(c.ruler||'—')}</strong></div>
+    <div><span>بازیکن</span><strong>${esc(c.player_telegram_username||c.player_telegram_id||'آزاد')}</strong></div>
+    <div><span>موجودی</span><strong>${fa(c.balance)}</strong></div>
+    <div><span>الماس</span><strong class="diamond-value">💎 ${fa(c.diamonds)}</strong></div>
+    <div><span>نوع کشور</span><strong>${c.is_premium?'ویژه':'عادی'}</strong></div>
+    <div><span>وضعیت قفل</span><strong>${c.is_locked?'🔒 قفل':'🔓 باز'}</strong></div>
+   </div>
+   <div class="country-admin-actions">
+    <button class="btn small" data-edit-country="${c.id}">ویرایش</button>
+    <button class="btn small" data-balance="${c.id}">موجودی</button>
+    <button class="btn small gold" data-diamonds="${c.id}">💎 مدیریت الماس</button>
+    <button class="btn small gold" data-reset-country="${c.id}">آزادسازی</button>
+    <button class="btn small" data-lock-country="${c.id}">${c.is_locked?'بازکردن قفل':'قفل‌کردن'}</button>
+    <button class="btn small danger" data-delete-country="${c.id}">حذف</button>
+   </div>
+  </article>`;
+  const countryGrid=list=>`<div class="country-admin-grid">${list.length?list.map(countryCard).join(''):'<div class="country-admin-empty">کشوری در این بخش وجود ندارد.</div>'}</div>`;
   html=panel('افزودن کشور',`<div class="grid2"><div class="field"><label>جهان</label>${worldSelect('newCountryWorld')}</div><div class="field"><label>نام کشور</label><input id="newCountryName" placeholder="نام کشور"></div><div class="field"><label>فرمانروا</label><input id="newCountryRuler" placeholder="نام فرمانروا"></div><div class="field"><label>موجودی اولیه</label><input id="newCountryBalance" type="number" value="0" min="0"></div><div class="field"><label>قیمت کشور ویژه</label><input id="newCountryPrice" type="number" value="500000" min="0"></div><div class="field"><label>نوع کشور</label><select id="newCountryPremium"><option value="false">عادی</option><option value="true">ویژه</option></select></div></div><button class="btn primary" id="createCountry">+ افزودن کشور</button>`);
-  html+=panel('فهرست کشورها',tableHTML(
-   ['کشور','جهان','فرمانروا','بازیکن','موجودی','الماس','ویژه','قفل','عملیات'],
-   countries.map(c=>`<tr>
-   <td>${esc(c.name)}</td>
-   <td>${esc(worldName(c.world_id))}</td>
-   <td>${esc(c.ruler)}</td>
-   <td>${esc(c.player_telegram_username||c.player_telegram_id||'آزاد')}</td>
-   <td>${fa(c.balance)}</td>
-   <td><span class="diamond-value">💎 ${fa(c.diamonds)}</span></td>
-   <td>${c.is_premium?'بله':'خیر'}</td>
-   <td>${c.is_locked?'قفل':'باز'}</td>
-   <td><div class="actions">
-   <button class="btn small" data-edit-country="${c.id}">ویرایش</button>
-   <button class="btn small" data-balance="${c.id}">موجودی</button>
-   <button class="btn small gold" data-diamonds="${c.id}">💎 مدیریت الماس</button>
-   <button class="btn small gold" data-reset-country="${c.id}">آزادسازی</button>
-   <button class="btn small" data-lock-country="${c.id}">${c.is_locked?'بازکردن قفل':'قفل‌کردن'}</button>
-   <button class="btn small danger" data-delete-country="${c.id}">حذف</button>
-   </div></td></tr>`)),
-   `<input class="search" id="countrySearch" placeholder="جستجوی کشور...">`);
+  html+=panel('فهرست کشورها',`<input class="search" id="countrySearch" placeholder="جستجوی کشور، جهان، فرمانروا یا بازیکن..." style="width:100%;margin-bottom:14px">`+
+   `<section class="country-admin-section"><div class="country-admin-section-title"><h3>کشورهای فعال</h3><span>${fa(activeCountries.length)} کشور</span></div>${countryGrid(activeCountries)}</section>`+
+   `<section class="country-admin-section"><div class="country-admin-section-title"><h3>سایر کشورها</h3><span>${fa(freeCountries.length)} کشور</span></div>${countryGrid(freeCountries)}</section>`);
  }
 
  if(page==='resources'){
@@ -936,8 +968,12 @@ function bindPageEvents(page){
   document.querySelectorAll('[data-delete-country]').forEach(b=>b.onclick=()=>deleteCountry(b.dataset.deleteCountry).catch(fail));
   document.querySelectorAll('[data-lock-country]').forEach(b=>b.onclick=()=>toggleLock(b.dataset.lockCountry).catch(fail));
   const search=$('#countrySearch');if(search)search.oninput=()=>{
-   const q=search.value.toLowerCase();
-   document.querySelectorAll('#pageContent tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none');
+   const q=search.value.trim().toLowerCase();
+   document.querySelectorAll('[data-country-card]').forEach(card=>card.style.display=card.textContent.toLowerCase().includes(q)?'':'none');
+   document.querySelectorAll('.country-admin-section').forEach(section=>{
+    const visible=[...section.querySelectorAll('[data-country-card]')].some(card=>card.style.display!=='none');
+    section.style.display=visible?'':'none';
+   });
   };
  }
  if(page==='resources'){
