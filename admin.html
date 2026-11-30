@@ -475,8 +475,15 @@ async function renderPage(page){
  }
  if(page==='warnings'){
   const rows=await table('admin_warnings');
-  html=panel('فهرست اخطارها',tableHTML(['سطح','جهان','کشور','متن','وضعیت','تاریخ','عملیات'],
-   rows.map(x=>`<tr><td>${pill(x.level)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(countryName(x.country_id))}</td><td>${esc(x.message)}</td><td>${pill(x.status)}</td><td>${date(x.created_at)}</td><td>${x.status==='active'?`<button class="btn small good" data-resolve-warning="${x.id}">مختومه</button>`:'—'}</td></tr>`)));
+  html=panel('⚑ صدور اخطار انضباطی',`<div class="notice">اخطار رسمی برای حفظ نظم و اجرای قوانین WORLD AT ARMS صادر می‌شود. سطح و موضوع را دقیق انتخاب کن؛ متن اخطار به فرمانده مقصد در تلگرام ارسال خواهد شد.</div>
+  <div class="grid2"><div class="field"><label>جهان مقصد (اختیاری)</label>${worldSelect('warnWorld')}</div><div class="field"><label>کشور مقصد (اختیاری)</label>${countrySelect('warnCountry')}</div>
+  <div class="field"><label>سطح اخطار</label><select id="warnLevel"><option value="level_1">اخطار سطح ۱ — فحاشی و توهین</option><option value="level_2">اخطار سطح ۲ — زیر پا گذاشتن قوانین</option><option value="level_3">اخطار سطح ۳ — تلاش برای سوءاستفاده از باگ‌های بازی</option></select></div>
+  <div class="field"><label>موضوع اخطار</label><input id="warnSubject" maxlength="120" placeholder="مثلاً توهین در گفت‌وگوی عمومی"></div></div>
+  <div class="field"><label>شرح و توضیحات اخطار</label><textarea id="warnText" rows="4" maxlength="1500" placeholder="شرح کوتاه و دقیق تخلف را بنویس..."></textarea></div>
+  <div class="notice">انتخاب کشور: ارسال فقط برای همان فرمانده. انتخاب جهان: ارسال برای فرماندهان تمام کشورهای آن جهان. بدون انتخاب مقصد: ارسال برای همه فرماندهان.</div>
+  <button class="btn primary" id="createWarning">⚑ ثبت و ارسال اخطار رسمی</button>`);
+  html+=panel('سوابق اخطارها',tableHTML(['سطح','جهان','کشور','موضوع و شرح','وضعیت','تاریخ','عملیات'],
+   rows.map(x=>`<tr><td>${esc(({level_1:'اخطار سطح ۱',level_2:'اخطار سطح ۲',level_3:'اخطار سطح ۳'})[x.level]||x.level)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(countryName(x.country_id))}</td><td>${esc(x.message)}</td><td>${pill(x.status)}</td><td>${date(x.created_at)}</td><td>${x.status==='active'?`<button class="btn small good" data-resolve-warning="${x.id}">مختومه</button>`:'—'}</td></tr>`)));
  }
  if(page==='adminMessages'){
   const rows=await table('admin_warnings');
@@ -752,7 +759,9 @@ async function createMessage(){
  if(error)throw error;toast('پیام در صف ثبت شد.');await renderPage('messages');
 }
 async function createWarning(){
- const message=$('#warnText').value.trim();if(!message)return toast('متن اخطار را وارد کن.');
+ const subject=$('#warnSubject').value.trim(),details=$('#warnText').value.trim();
+ if(!subject||!details)return toast('موضوع و شرح اخطار را کامل وارد کن.');
+ const message=`موضوع: ${subject}\n\nشرح: ${details}`;
  const {data:warning,error}=await db.from('admin_warnings').insert({
   world_id:$('#warnWorld').value||null,country_id:$('#warnCountry').value||null,
   level:$('#warnLevel').value,message,status:'active',admin_id:adminId
@@ -860,7 +869,10 @@ function bindPageEvents(page){
  }
  if(page==='messages')on('#sendMessage',createMessage);
  if(page==='warnings'){
+  on('#createWarning',createWarning);
   document.querySelectorAll('[data-resolve-warning]').forEach(b=>b.onclick=()=>resolveWarning(b.dataset.resolveWarning).catch(fail));
+  const w=$('#warnWorld'),c=$('#warnCountry');
+  w.onchange=()=>{c.innerHTML=countrySelect('unused',w.value).replace('<select id="unused">','').replace('</select>','')};
  }
  if(page==='adminMessages'){
   on('#createWarning',createWarning);
