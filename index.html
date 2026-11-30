@@ -129,6 +129,8 @@ font-weight:900;
 .btn-small{padding:6px 9px;font-size:10px}
 
 .world-list,.countries{display:grid;gap:11px}
+.countries{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.country-card{min-width:0;align-content:start}
 .world-card,.country-card{
 background:linear-gradient(135deg,#f0f7ff,#fff0f6);
 border:1px solid #d5dced;
@@ -2106,9 +2108,12 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 <div class="modal-box">
 <div class="modal-title">💳 درخواست کشور ویژه</div>
 <div class="modal-info" id="purchaseCountryName"></div>
-<div class="notice">اطلاعات محرمانه بانکی، رمز کارت، CVV2 یا رمز پویا را وارد نکن.</div>
-<label class="form-label" for="receiptText">توضیح درخواست</label>
-<textarea class="receipt" id="receiptText" maxlength="1500" placeholder="توضیحات خود را بنویس..."></textarea>
+<div class="notice">پس از پرداخت، تصویر رسید را از گالری انتخاب کن. ارسال توضیح اختیاری است؛ اطلاعات محرمانه کارت، رمز یا CVV2 را در توضیحات ننویس.</div>
+<label class="form-label" for="receiptImage">📷 تصویر رسید (اختیاری)</label>
+<input class="field" id="receiptImage" type="file" accept="image/*">
+<div id="receiptImagePreview" class="notice hidden"></div>
+<label class="form-label" for="receiptText">توضیحات (اختیاری)</label>
+<textarea class="receipt" id="receiptText" maxlength="1500" placeholder="اگر توضیحی داری اینجا بنویس..."></textarea>
 <div class="modal-actions">
 <button class="close-button" id="closePurchase">انصراف</button>
 <button class="confirm-button" id="sendPurchase">ارسال درخواست</button>
@@ -2936,7 +2941,7 @@ const search=$("countrySearch");
 if(!box||!search)return;
 
 const q=search.value.trim().toLocaleLowerCase("fa");
-const list=state.countries.filter(c=>String(c.name||"").toLocaleLowerCase("fa").includes(q));
+const list=state.countries.filter(c=>String(c.name||"").toLocaleLowerCase("fa").includes(q)).sort((a,b)=>{const premiumOrder=Number(isPremium(b))-Number(isPremium(a));return premiumOrder||String(a.name||"").localeCompare(String(b.name||""),"fa");});
 
 if(!list.length){
 setBox("countryList","کشوری با این مشخصات پیدا نشد.");
@@ -3049,8 +3054,21 @@ return;
 }
 
 const receipt=$("receiptText").value.trim();
-if(receipt.length<5||receipt.length>1500){
-alert("توضیح درخواست باید بین ۵ تا ۱۵۰۰ نویسه باشد.");
+const imageFile=$("receiptImage")?.files?.[0]||null;
+if(receipt.length>1500){
+alert("توضیحات حداکثر می‌تواند ۱۵۰۰ نویسه باشد.");
+return;
+}
+if(!imageFile&&!receipt){
+alert("لطفاً تصویر رسید یا توضیح درخواست را وارد کن.");
+return;
+}
+if(imageFile&&!imageFile.type.startsWith("image/")){
+alert("فقط فایل تصویری قابل ارسال است.");
+return;
+}
+if(imageFile&&imageFile.size>8*1024*1024){
+alert("حجم تصویر باید کمتر از ۸ مگابایت باشد.");
 return;
 }
 
@@ -3059,18 +3077,34 @@ $("sendPurchase").disabled=true;
 $("sendPurchase").textContent="در حال ارسال...";
 
 try{
+let imageBase64="";
+if(imageFile){
+imageBase64=await new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(String(reader.result||"").split(",")[1]||"");
+reader.onerror=()=>reject(new Error("خواندن تصویر ناموفق بود."));
+reader.readAsDataURL(imageFile);
+});
+}
 const r=await postFunction(PURCHASE_URL,{
 action:"purchase",
 initData:getTelegramInitData(),
 world_id:state.activeWorld.id,
 country_id:state.purchaseCountryId,
-receipt_text:receipt
+receipt_text:receipt,
+receipt_image_base64:imageBase64,
+receipt_image_mime:imageFile?.type||"",
+receipt_image_name:imageFile?.name||""
 });
 
 if(r?.success!==true&&r?.ok!==true)throw new Error(r?.error||"ثبت درخواست ناموفق بود.");
+if(r?.notification_sent===false)throw new Error("درخواست ثبت شد، اما ارسال پیام به ربات مدیریت ناموفق بود.");
 
-alert("درخواست با موفقیت ثبت شد.");
+alert("درخواست همراه با اطلاعات رسید برای مدیریت ارسال شد.");
 $("purchaseModal").classList.remove("show");
+$("receiptText").value="";
+$("receiptImage").value="";
+$("receiptImagePreview").classList.add("hidden");
 state.purchaseCountryId=null;
 await loadCountries();
 }catch(e){
@@ -4007,6 +4041,14 @@ state.currentItem=null;
 });
 
 $("closePurchase").addEventListener("click",closePurchase);
+$("receiptImage")?.addEventListener("change",()=>{
+const file=$("receiptImage").files?.[0];
+const preview=$("receiptImagePreview");
+if(!preview)return;
+if(!file){preview.classList.add("hidden");preview.textContent="";return;}
+preview.textContent="تصویر انتخاب‌شده: "+file.name+" ("+Math.max(1,Math.round(file.size/1024))+" کیلوبایت)";
+preview.classList.remove("hidden");
+});
 $("sendPurchase").addEventListener("click",sendPurchase);
 
 $("purchaseModal").addEventListener("click",e=>{
