@@ -1189,7 +1189,108 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 @media(prefers-reduced-motion:reduce){
  .earth,.earth:before,.earth-grid,.earth-orbit-front{animation:none!important}
 }
-\n</style>
+\n
+/* Unified deep-space palette for both world and country selection screens */
+body:has(#worldPage.active),body:has(#countryPage.active){
+  background:#10091d!important;
+  background-image:radial-gradient(ellipse at 50% 0%,#38204f 0%,#1b0d2b 44%,#10091d 100%)!important;
+  background-attachment:fixed!important;color:#eee4ff!important;
+}
+body:has(#worldPage.active) .container,body:has(#countryPage.active) .container{background:transparent!important}
+body:has(#worldPage.active) .topbar,body:has(#countryPage.active) .topbar{
+  background:linear-gradient(115deg,#241333,#35204a 52%,#21112f)!important;
+  border:1px solid rgba(174,130,220,.34)!important;border-radius:20px!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07)!important;
+}
+body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#eadcff!important}
+body:has(#worldPage.active) .world-label,body:has(#countryPage.active) .world-label{
+  color:#d5c0ef!important;background:rgba(255,255,255,.07)!important;border-color:rgba(190,157,225,.2)!important;
+}
+body:has(#worldPage.active) .game-year-center,body:has(#countryPage.active) .game-year-center{
+  color:#f0e5ff!important;background:linear-gradient(120deg,#7650a4,#4d2c70)!important;border-color:#a477d6!important;
+}
+#worldPage,#countryPage{
+  background:linear-gradient(160deg,#160b22 0%,#21112f 52%,#12091d 100%)!important;
+  border:1px solid rgba(174,130,220,.32)!important;border-radius:28px!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.06)!important;
+  overflow:hidden;padding:14px 10px 28px!important;
+}
+#worldPage>.panel,#countryPage>.panel{
+  background:linear-gradient(145deg,rgba(42,25,61,.96),rgba(27,15,43,.98))!important;
+  border:1px solid rgba(176,135,220,.32)!important;border-radius:24px!important;
+  color:#eee4ff!important;box-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06)!important;
+}
+#worldPage .world-oval-card,#countryPage .country-card{
+  background:linear-gradient(115deg,rgba(74,43,105,.96),rgba(39,25,58,.98))!important;
+  border:1px solid rgba(174,130,220,.42)!important;border-radius:22px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.07)!important;
+}
+#worldPage .world-oval-card .world-info h4,#countryPage .country-card .country-name{color:#f0e5ff!important}
+#worldPage .world-oval-card .world-info p,#worldPage .world-oval-stat,#countryPage .country-card .country-status,#countryPage .country-card .country-owner{color:#c3b0d9!important}
+#worldPage .world-oval-stat{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.1)!important}
+#worldPage .world-enter,#countryPage .country-card .btn{
+  background:linear-gradient(120deg,#8650c5,#62349a)!important;color:#fff!important;border:1px solid #a477d6!important;border-radius:13px!important;
+}
+#worldPage .state-box,#countryPage .state-box,#worldPage .notice,#countryPage .notice{
+  background:rgba(255,255,255,.055)!important;border:1px solid rgba(190,157,225,.25)!important;color:#d4c2e8!important;border-radius:15px!important;
+}
+#worldPage .search,#countryPage .search,#worldPage input,#countryPage input,#worldPage select,#countryPage select{
+  background:rgba(255,255,255,.07)!important;border:1px solid rgba(190,157,225,.28)!important;color:#f4eaff!important;border-radius:13px!important;
+}
+#worldPage .search::placeholder,#countryPage .search::placeholder{color:#aa96c0!important}
+#worldPage .btn-quiet,#countryPage .btn-quiet{background:rgba(255,255,255,.08)!important;border:1px solid rgba(190,157,225,.28)!important;color:#e4d4f5!important}
+#worldPage .toolbar,#countryPage .toolbar{background:transparent!important;border-color:rgba(190,157,225,.2)!important}
+.selection-cosmos{
+  position:relative;isolation:isolate;overflow:hidden;min-height:500px;
+  margin:0 4px 14px;padding:35px 12px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid rgba(190,150,235,.28);border-radius:30px;
+  background:radial-gradient(ellipse at 50% 38%,rgba(111,65,161,.3),transparent 58%),linear-gradient(155deg,#160b22,#1c0d2b 65%,#13091e);
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.22);
+}
+.cosmos-glow{position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(163,102,230,.32),rgba(81,43,127,.1) 54%,transparent 72%);filter:blur(9px);z-index:-1}
+.earth-stage{position:relative;width:224px;height:224px;display:grid;place-items:center;perspective:900px;z-index:1}
+.earth{
+  position:relative;width:190px;height:190px;border-radius:50%;overflow:hidden;isolation:isolate;
+  background:radial-gradient(circle at 32% 26%,#8fe7ff 0%,#328fc8 30%,#14517f 68%,#071b3a 100%);
+  border:1px solid rgba(194,229,255,.9);
+  box-shadow:0 0 18px rgba(135,191,255,.6),0 0 58px rgba(129,76,188,.42),inset -28px -13px 38px rgba(1,9,28,.9),inset 12px 8px 20px rgba(255,255,255,.32);
+  transform-style:preserve-3d;animation:earth-float 8s ease-in-out infinite;
+}
+.earth-map{position:absolute;inset:0 auto 0 0;width:200%;height:100%;display:flex;animation:earth-spin 44s linear infinite;transform-style:preserve-3d}
+.earth-map svg{width:50%;height:100%;flex:0 0 50%;filter:drop-shadow(0 1px 2px rgba(8,30,30,.3))}
+.earth-clouds{position:absolute;inset:-4%;border-radius:50%;background:repeating-linear-gradient(165deg,transparent 0 23px,rgba(255,255,255,.11) 24px 27px,transparent 29px 48px);mix-blend-mode:screen;opacity:.5;animation:cloud-drift 32s linear infinite}
+.earth-atmosphere{position:absolute;inset:-1px;border-radius:50%;border:5px solid rgba(135,210,255,.16);box-shadow:inset 0 0 18px rgba(91,192,255,.24),0 0 16px rgba(91,192,255,.4);pointer-events:none}
+.earth-shine{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 28% 22%,rgba(255,255,255,.42),transparent 28%),linear-gradient(105deg,transparent 32%,rgba(1,9,28,.08) 55%,rgba(0,5,20,.78) 100%);box-shadow:inset -20px -4px 26px rgba(0,5,22,.58);pointer-events:none}
+.earth-orbit{position:absolute;left:50%;top:190px;width:300px;height:112px;border:1px solid rgba(211,174,255,.58);border-radius:50%;transform:translateX(-50%) rotate(-18deg);box-shadow:0 0 12px rgba(164,112,226,.28);pointer-events:none}
+.earth-orbit-back{z-index:0;opacity:.55;transform:translateX(-50%) rotate(18deg) scale(.96)}
+.earth-orbit-front{z-index:3;animation:rocket-orbit 36s linear infinite;transform-style:preserve-3d}
+.orbit-rocket{position:absolute;left:50%;top:-19px;width:35px;height:56px;display:block;transform:translateX(-50%) rotate(38deg);filter:drop-shadow(0 5px 5px rgba(0,0,0,.55));transform-style:preserve-3d}
+.rocket-body{position:absolute;left:9px;top:10px;width:17px;height:34px;border-radius:55% 55% 38% 38%;background:linear-gradient(90deg,#8b9eb6 0%,#f2f5ff 34%,#9fb5cf 68%,#40536e 100%);border:1px solid #d5e5f7;box-shadow:inset 0 0 4px #fff}
+.rocket-nose{position:absolute;left:10px;top:1px;width:15px;height:18px;border-radius:80% 80% 20% 20%;background:linear-gradient(90deg,#b82f46,#ff806b 45%,#92253e);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.rocket-window{position:absolute;left:4px;top:11px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#65d8ff 38%,#174b86 80%);border:1px solid #d6f6ff;box-shadow:0 0 7px #64cfff}
+.rocket-fin{position:absolute;top:28px;width:11px;height:16px;background:linear-gradient(90deg,#d43d50,#8c203a);border:1px solid #ff9a8b}
+.rocket-fin-left{left:1px;clip-path:polygon(100% 0,100% 100%,0 85%,25% 35%)}
+.rocket-fin-right{right:1px;clip-path:polygon(0 0,100% 35%,75% 85%,0 100%)}
+.rocket-flame{position:absolute;left:13px;top:41px;width:10px;height:17px;background:linear-gradient(180deg,#fff8bd,#ffb33f 45%,#ff4c29 85%,transparent);clip-path:polygon(0 0,100% 0,75% 65%,50% 100%,25% 65%);filter:drop-shadow(0 0 5px #ff8b38)}
+.cosmos-caption{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:25px;text-align:center}
+.cosmos-caption span{font-size:11px;letter-spacing:5px;color:#c5a7e8;font-weight:900}
+.cosmos-caption strong{font-size:21px;color:#f4eaff;font-weight:900}
+@keyframes earth-spin{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes earth-float{0%,100%{transform:translateY(0) rotateX(5deg)}50%{transform:translateY(-5px) rotateX(-3deg)}}
+@keyframes cloud-drift{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes rocket-orbit{from{transform:translateX(-50%) rotate(-18deg)}to{transform:translateX(-50%) rotate(342deg)}}
+@media(max-width:520px){
+ .selection-cosmos{min-height:450px;padding:28px 8px 24px;border-radius:25px}
+ .earth-stage{width:210px;height:210px}
+ .earth{width:178px;height:178px}
+ .earth-orbit{top:178px;width:270px;height:100px}
+ .cosmos-caption strong{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ .earth-map,.earth-clouds,.earth,.earth-orbit-front{animation:none!important}
+}
+
+</style>
 </head>
 
 <body>
@@ -1227,15 +1328,33 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 </section>
 
 <section id="worldPage" class="page">
-<div class="selection-cosmos" aria-label="کره زمین در حال چرخش و موشک در مدار">
+<div class="selection-cosmos" aria-label="کره سه‌بعدی زمین و موشک در حال گردش در مدار">
   <div class="cosmos-glow"></div>
   <div class="earth-orbit earth-orbit-back"></div>
-  <div class="earth">
-    <div class="earth-grid"></div>
-    <div class="earth-shine"></div>
+  <div class="earth-stage">
+    <div class="earth">
+      <div class="earth-map" aria-hidden="true">
+        <svg viewBox="0 0 360 180" preserveAspectRatio="none">
+          <defs><linearGradient id="landA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5e7a0"/><stop offset="1" stop-color="#4c9c72"/></linearGradient></defs>
+          <g fill="url(#landA)" stroke="#d3f0b5" stroke-opacity=".42" stroke-width="1.2">
+            <path d="M22 39l13-12 22-4 12 8 19 1 10 12-8 9-17 1-7 12-13 3-7 17-11 5-7-13-12-5-8-17z M74 91l15 5 10 14-4 18-11 16-9 22-9-9 1-20-8-17 5-17z M137 31l17-9 18 4 9 10 18-3 15 9 3 12-12 9-16-2-9 10-13-2-9-12-15 1-8-12z M167 77l17-8 18 5 12 17-5 20-10 14-7 24-12 12-8-16-5-23-11-16z M215 39l18-9 25 3 18 10 20-2 16 11-5 12-18 4-9 12-17-2-9 11-13-8-13 3-8-12-18-4-7-15z M285 113l13-7 17 6 9 15-12 13-19-3-12-11z"/>
+          </g>
+          <g fill="none" stroke="#d8f3c8" stroke-opacity=".24"><path d="M0 90h360M180 0v180M90 0v180M270 0v180"/></g>
+        </svg>
+        <svg viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="#75bd86" stroke="#d3f0b5" stroke-opacity=".42" stroke-width="1.2">
+            <path d="M22 39l13-12 22-4 12 8 19 1 10 12-8 9-17 1-7 12-13 3-7 17-11 5-7-13-12-5-8-17z M74 91l15 5 10 14-4 18-11 16-9 22-9-9 1-20-8-17 5-17z M137 31l17-9 18 4 9 10 18-3 15 9 3 12-12 9-16-2-9 10-13-2-9-12-15 1-8-12z M167 77l17-8 18 5 12 17-5 20-10 14-7 24-12 12-8-16-5-23-11-16z M215 39l18-9 25 3 18 10 20-2 16 11-5 12-18 4-9 12-17-2-9 11-13-8-13 3-8-12-18-4-7-15z M285 113l13-7 17 6 9 15-12 13-19-3-12-11z"/>
+          </g>
+          <g fill="none" stroke="#d8f3c8" stroke-opacity=".24"><path d="M0 90h360M180 0v180M90 0v180M270 0v180"/></g>
+        </svg>
+      </div>
+      <div class="earth-clouds"></div>
+      <div class="earth-atmosphere"></div>
+      <div class="earth-shine"></div>
+    </div>
   </div>
-  <div class="earth-orbit earth-orbit-front">
-    <span class="orbit-rocket" aria-hidden="true">🚀</span>
+  <div class="earth-orbit earth-orbit-front" aria-hidden="true">
+    <div class="orbit-rocket"><span class="rocket-flame"></span><span class="rocket-body"><i class="rocket-window"></i></span><span class="rocket-fin rocket-fin-left"></span><span class="rocket-fin rocket-fin-right"></span><span class="rocket-nose"></span></div>
   </div>
   <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
 </div>
@@ -1308,15 +1427,33 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 </section>
 
 <section id="countryPage" class="page">
-<div class="selection-cosmos" aria-label="کره زمین در حال چرخش و موشک در مدار">
+<div class="selection-cosmos" aria-label="کره سه‌بعدی زمین و موشک در حال گردش در مدار">
   <div class="cosmos-glow"></div>
   <div class="earth-orbit earth-orbit-back"></div>
-  <div class="earth">
-    <div class="earth-grid"></div>
-    <div class="earth-shine"></div>
+  <div class="earth-stage">
+    <div class="earth">
+      <div class="earth-map" aria-hidden="true">
+        <svg viewBox="0 0 360 180" preserveAspectRatio="none">
+          <defs><linearGradient id="landA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5e7a0"/><stop offset="1" stop-color="#4c9c72"/></linearGradient></defs>
+          <g fill="url(#landA)" stroke="#d3f0b5" stroke-opacity=".42" stroke-width="1.2">
+            <path d="M22 39l13-12 22-4 12 8 19 1 10 12-8 9-17 1-7 12-13 3-7 17-11 5-7-13-12-5-8-17z M74 91l15 5 10 14-4 18-11 16-9 22-9-9 1-20-8-17 5-17z M137 31l17-9 18 4 9 10 18-3 15 9 3 12-12 9-16-2-9 10-13-2-9-12-15 1-8-12z M167 77l17-8 18 5 12 17-5 20-10 14-7 24-12 12-8-16-5-23-11-16z M215 39l18-9 25 3 18 10 20-2 16 11-5 12-18 4-9 12-17-2-9 11-13-8-13 3-8-12-18-4-7-15z M285 113l13-7 17 6 9 15-12 13-19-3-12-11z"/>
+          </g>
+          <g fill="none" stroke="#d8f3c8" stroke-opacity=".24"><path d="M0 90h360M180 0v180M90 0v180M270 0v180"/></g>
+        </svg>
+        <svg viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="#75bd86" stroke="#d3f0b5" stroke-opacity=".42" stroke-width="1.2">
+            <path d="M22 39l13-12 22-4 12 8 19 1 10 12-8 9-17 1-7 12-13 3-7 17-11 5-7-13-12-5-8-17z M74 91l15 5 10 14-4 18-11 16-9 22-9-9 1-20-8-17 5-17z M137 31l17-9 18 4 9 10 18-3 15 9 3 12-12 9-16-2-9 10-13-2-9-12-15 1-8-12z M167 77l17-8 18 5 12 17-5 20-10 14-7 24-12 12-8-16-5-23-11-16z M215 39l18-9 25 3 18 10 20-2 16 11-5 12-18 4-9 12-17-2-9 11-13-8-13 3-8-12-18-4-7-15z M285 113l13-7 17 6 9 15-12 13-19-3-12-11z"/>
+          </g>
+          <g fill="none" stroke="#d8f3c8" stroke-opacity=".24"><path d="M0 90h360M180 0v180M90 0v180M270 0v180"/></g>
+        </svg>
+      </div>
+      <div class="earth-clouds"></div>
+      <div class="earth-atmosphere"></div>
+      <div class="earth-shine"></div>
+    </div>
   </div>
-  <div class="earth-orbit earth-orbit-front">
-    <span class="orbit-rocket" aria-hidden="true">🚀</span>
+  <div class="earth-orbit earth-orbit-front" aria-hidden="true">
+    <div class="orbit-rocket"><span class="rocket-flame"></span><span class="rocket-body"><i class="rocket-window"></i></span><span class="rocket-fin rocket-fin-left"></span><span class="rocket-fin rocket-fin-right"></span><span class="rocket-nose"></span></div>
   </div>
   <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
 </div>
