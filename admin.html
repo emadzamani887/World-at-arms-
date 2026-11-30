@@ -466,7 +466,7 @@ async function renderPage(page){
    '<div class="notice">IP عمومی ثبت‌شده در آخرین ورود نمایش داده می‌شود. اطلاعات IP تا حذف دستی نگهداری می‌شود. کشور و ورلد از مالکیت فعلی دیتابیس خوانده می‌شوند؛ این اطلاعات با هر بار باز کردن یا تازه‌سازی این بخش به‌روز می‌شوند. IP به‌تنهایی اثبات‌کننده چندحسابی نیست.</div>'+
    tableHTML(['IP آخرین اتصال','کشور فعلی','ورلد فعلی','آیدی عددی تلگرام','آیدی متنی تلگرام','آخرین ورود'],
     records.map(r=>{
-     const c=countries.find(x=>String(x.player_telegram_id)===String(r.telegram_id));
+     const c=countries.filter(x=>String(x.player_telegram_id)===String(r.telegram_id)).sort((a,b)=>new Date(b.selected_at||0)-new Date(a.selected_at||0))[0];
      return `<tr><td dir="ltr">${esc(r.ip_address||'ثبت نشده')}</td><td>${esc(c?.name||'بدون کشور')}</td><td>${esc(c?worldName(c.world_id):'—')}</td><td dir="ltr">${esc(r.telegram_id)}</td><td dir="ltr">${esc(r.telegram_username?('@'+String(r.telegram_username).replace(/^@/,'')):'—')}</td><td>${date(r.last_seen_at)}</td></tr>`;
     })),
    '<input class="search" id="userInfoSearch" placeholder="جستجوی IP، کاربر، کشور یا ورلد...">');
