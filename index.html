@@ -1482,12 +1482,12 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 </section>
 
 <section id="worldPage" class="page">
-<div class="selection-cosmos" aria-label="کره سیمی سه‌بعدی بنفش با نقطه نورانی در حال گردش در مدار">
+<div class="selection-cosmos" aria-label="کره سه‌بعدی بنفش با قاره‌های زمین و نقطه نورانی در مدار">
   <div class="cosmos-nebula" aria-hidden="true"></div>
   <div class="earth-stage" id="earthStage" aria-hidden="true">
     <div class="orbit-ring"></div>
     <div class="earth-wire" id="earthWire">
-      <canvas id="earthGlobeCanvas" width="420" height="420" aria-hidden="true"></canvas>
+      <canvas id="earthGlobeCanvas" width="280" height="280" aria-hidden="true"></canvas>
       <span class="earth-core-glow"></span>
     </div>
     <span class="orbit-light" id="orbitLight"></span>
@@ -1562,7 +1562,7 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 </section>
 
 <section id="countryPage" class="page">
-<div class="selection-cosmos country-cosmos" aria-label="کره سیمی سه‌بعدی بنفش با مدار نورانی">
+<div class="selection-cosmos country-cosmos" aria-label="کره سه‌بعدی بنفش با قاره‌های زمین و مدار نورانی">
   <div class="cosmos-nebula" aria-hidden="true"></div>
   <div class="earth-stage" id="countryEarthStage">
     <div class="orbit-ring"></div>
@@ -3962,61 +3962,74 @@ function setGlobeVisible(visible){
 function animateWireGlobe(){
  const canvases=[document.getElementById("earthGlobeCanvas"),document.getElementById("countryEarthGlobeCanvas")].filter(Boolean);
  if(!canvases.length)return;
- const started=performance.now();
- function render(canvas,now){
+ const land=[
+  [[-168,70],[-145,68],[-130,55],[-124,48],[-117,32],[-105,24],[-97,18],[-82,9],[-78,25],[-80,40],[-66,48],[-58,55],[-80,62],[-100,72],[-125,73],[-150,72]],
+  [[-81,12],[-70,8],[-62,-5],[-54,-16],[-50,-29],[-57,-43],[-68,-55],[-76,-38],[-80,-15]],
+  [[-18,36],[-5,37],[10,35],[25,32],[34,20],[43,11],[50,-12],[38,-27],[27,-35],[16,-34],[8,-18],[-2,-5],[-15,8],[-17,22]],
+  [[-10,36],[-10,52],[-5,58],[8,58],[18,70],[35,70],[48,60],[42,48],[30,42],[22,36],[10,36]],
+  [[35,70],[55,72],[80,68],[100,72],[125,60],[145,55],[160,60],[178,52],[160,42],[145,38],[130,30],[120,18],[105,5],[95,8],[82,22],[68,25],[58,35],[45,38],[35,50]],
+  [[112,-11],[130,-12],[145,-20],[153,-28],[145,-39],[130,-43],[115,-34]],
+  [[47,-13],[50,-17],[49,-25],[45,-23]],
+  [[-52,82],[-30,80],[-20,70],[-38,60],[-52,65],[-60,75]],
+  [[-8,58],[-3,59],[0,55],[-4,50],[-7,53]],
+  [[128,32],[140,35],[145,43],[142, // 39]]
+ ];
+ // Remove accidental malformed trailing points by keeping only valid numeric pairs.
+ const clean=land.map(poly=>poly.filter(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p.length===2)).filter(p=>p.length>=3);
+ const start=performance.now();
+ function paint(canvas,now){
   const ctx=canvas.getContext("2d");if(!ctx)return;
-  const size=canvas.width,c=size/2,r=size*.475;
-  const angle=(now-started)*0.00032;
-  ctx.clearRect(0,0,size,size);
-  // Spherical body shading, not a flat rotating disc.
-  const shade=ctx.createRadialGradient(c-r*.38,c-r*.43,r*.04,c,c,r*1.12);
-  shade.addColorStop(0,"rgba(204,171,246,.23)");
-  shade.addColorStop(.48,"rgba(126,84,177,.10)");
-  shade.addColorStop(.82,"rgba(38,19,59,.22)");
-  shade.addColorStop(1,"rgba(5,2,14,.62)");
-  ctx.beginPath();ctx.arc(c,c,r,0,Math.PI*2);ctx.fillStyle=shade;ctx.fill();
-  ctx.save();
-  ctx.beginPath();ctx.arc(c,c,r-.5,0,Math.PI*2);ctx.clip();
-  const project=(lat,lon)=>{
-   const cl=Math.cos(lat),sl=Math.sin(lat);
-   const x=cl*Math.sin(lon),y=sl,z=cl*Math.cos(lon);
-   const xr=x*Math.cos(angle)+z*Math.sin(angle);
-   const zr=z*Math.cos(angle)-x*Math.sin(angle);
-   return {x:c+xr*r,y:c-y*r*.985,z:zr};
+  const n=canvas.width,c=n/2,r=n*.475,angle=(now-start)*.00022;
+  ctx.clearRect(0,0,n,n);
+  const sphere=ctx.createRadialGradient(c-r*.38,c-r*.43,r*.03,c,c,r*1.1);
+  sphere.addColorStop(0,"rgba(190,151,232,.28)");
+  sphere.addColorStop(.55,"rgba(105,66,151,.22)");
+  sphere.addColorStop(.88,"rgba(39,20,61,.56)");
+  sphere.addColorStop(1,"rgba(7,3,16,.94)");
+  ctx.beginPath();ctx.arc(c,c,r,0,Math.PI*2);ctx.fillStyle=sphere;ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(c,c,r-.5,0,Math.PI*2);ctx.clip();
+  const project=(lon,lat)=>{
+   const L=lon*Math.PI/180,B=lat*Math.PI/180,cb=Math.cos(B);
+   const x=cb*Math.sin(L),y=Math.sin(B),z=cb*Math.cos(L);
+   return {x:c+(x*Math.cos(angle)+z*Math.sin(angle))*r,y:c-y*r*.985,z:z*Math.cos(angle)-x*Math.sin(angle)};
   };
-  // Draw every grid segment. Far-side lines stay visible but softer,
-  // so the complete sphere has a continuous latitude/longitude mesh.
-  function drawGrid(points,frontColor,backColor,width){
-   for(let i=1;i<points.length;i++){
-    const p0=points[i-1],p1=points[i],front=(p0.z+p1.z)/2>0;
-    ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);
-    ctx.strokeStyle=front?frontColor:backColor;ctx.lineWidth=width;ctx.stroke();
+  clean.forEach(poly=>{
+   const pts=poly.map(p=>project(p[0],p[1]));
+   // Fill only when the complete silhouette is on the visible hemisphere.
+   if(pts.every(p=>p.z>0.04)){
+    ctx.beginPath();pts.forEach((p,k)=>k?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+    ctx.fillStyle="rgba(190,151,226,.78)";ctx.fill();
+    ctx.strokeStyle="rgba(235,216,255,.82)";ctx.lineWidth=1.35;ctx.stroke();
+   }else{
+    // Draw only the visible coastline sections; never draw land on the back side.
+    for(let k=0;k<pts.length;k++){
+     const a=pts[k],b=pts[(k+1)%pts.length];
+     if(a.z>0.025&&b.z>0.025){
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle="rgba(220,190,250,.88)";ctx.lineWidth=1.5;ctx.stroke();
+     }
+    }
    }
-  }
-  for(let lat=-Math.PI/2+.16;lat<=Math.PI/2-.15;lat+=Math.PI/12){
-   const pts=[];for(let j=0;j<=240;j++)pts.push(project(lat,j/240*Math.PI*2));
-   drawGrid(pts,"rgba(220,193,255,.32)","rgba(220,193,255,.12)",1.15);
-  }
-  for(let k=0;k<24;k++){
-   const lon=k*Math.PI/24,pts=[];
-   for(let j=0;j<=180;j++)pts.push(project(-Math.PI/2+j/180*Math.PI,lon));
-   drawGrid(pts,"rgba(229,207,255,.82)","rgba(229,207,255,.27)",1.35);
-  }
-  // Soft illuminated limb and darker edge create spherical volume.
-  const limb=ctx.createRadialGradient(c-r*.2,c-r*.2,r*.66,c,c,r);
-  limb.addColorStop(0,"rgba(255,255,255,0)");
-  limb.addColorStop(.78,"rgba(207,173,255,.025)");
-  limb.addColorStop(1,"rgba(7,2,17,.48)");
-  ctx.fillStyle=limb;ctx.beginPath();ctx.arc(c,c,r,0,Math.PI*2);ctx.fill();
+  });
+  // Subtle atmospheric rim adds spherical depth without the old grid.
+  const rim=ctx.createRadialGradient(c-r*.28,c-r*.3,r*.58,c,c,r);
+  rim.addColorStop(0,"rgba(255,255,255,0)");
+  rim.addColorStop(.78,"rgba(202,167,245,.015)");
+  rim.addColorStop(1,"rgba(5,1,13,.58)");
+  ctx.fillStyle=rim;ctx.beginPath();ctx.arc(c,c,r,0,Math.PI*2);ctx.fill();
   ctx.restore();
   ctx.beginPath();ctx.arc(c,c,r-.7,0,Math.PI*2);
-  ctx.strokeStyle="rgba(230,211,255,.88)";ctx.lineWidth=1.8;ctx.stroke();
+  ctx.strokeStyle="rgba(230,211,255,.9)";ctx.lineWidth=1.7;ctx.stroke();
  }
+ let running=false;
  function frame(now){
-  canvases.forEach(canvas=>{if(canvas.isConnected)render(canvas,now);});
-  if(canvases.some(canvas=>canvas.isConnected))requestAnimationFrame(frame);
+  const visible=canvases.filter(canvas=>canvas.isConnected&&canvas.getClientRects().length&&getComputedStyle(canvas).visibility!=="hidden");
+  visible.forEach(canvas=>paint(canvas,now));
+  if(visible.length){requestAnimationFrame(frame);}else{running=false;}
  }
- requestAnimationFrame(frame);
+ function startLoop(){if(!running){running=true;requestAnimationFrame(frame);}}
+ startLoop();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)startLoop();});
 }
 animateWireGlobe();
 
