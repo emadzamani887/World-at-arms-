@@ -1406,6 +1406,20 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 }
 #worldPage input::placeholder,#countryPage input::placeholder{color:#aa96c0!important}
 
+
+/* True spherical wireframe: projected 3D latitude/longitude grid */
+#worldPage .earth-wire{
+  background:radial-gradient(circle at 34% 27%,rgba(177,130,230,.23),rgba(92,54,139,.13) 54%,rgba(15,7,27,.56) 100%)!important;
+  border:1px solid rgba(226,205,255,.82)!important;
+  box-shadow:0 0 18px rgba(190,145,255,.38),0 0 52px rgba(140,86,204,.24),inset -22px -12px 30px rgba(7,2,17,.62),inset 10px 7px 22px rgba(255,255,255,.1)!important;
+  overflow:hidden!important;animation:none!important;
+}
+#worldPage #earthGlobeCanvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  filter:drop-shadow(0 0 5px rgba(196,157,255,.22));
+}
+#worldPage .earth-core-glow{z-index:2;pointer-events:none}
+
 </style>
 </head>
 
@@ -1449,14 +1463,7 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
   <div class="earth-stage" id="earthStage" aria-hidden="true">
     <div class="orbit-ring"></div>
     <div class="earth-wire" id="earthWire">
-      <span class="earth-meridian meridian-a"></span>
-      <span class="earth-meridian meridian-b"></span>
-      <span class="earth-meridian meridian-c"></span>
-      <span class="earth-meridian meridian-d"></span>
-      <span class="earth-latitude latitude-a"></span>
-      <span class="earth-latitude latitude-b"></span>
-      <span class="earth-latitude latitude-c"></span>
-      <span class="earth-equator"></span>
+      <canvas id="earthGlobeCanvas" width="420" height="420" aria-hidden="true"></canvas>
       <span class="earth-core-glow"></span>
     </div>
     <span class="orbit-light" id="orbitLight"></span>
@@ -3944,6 +3951,75 @@ function setGlobeVisible(visible){
  globeRuntime.globe.pauseAnimation(!visible||globeRuntime.paused);
 }
 
+
+/* Render a real 3D sphere by projecting rotating latitude/longitude lines */
+function animateWireGlobe(){
+ const canvas=document.getElementById("earthGlobeCanvas");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ if(!ctx)return;
+ const size=canvas.width,c=size/2,r=size*.475;
+ const started=performance.now();
+ function frame(now){
+  if(!document.getElementById("earthGlobeCanvas"))return;
+  const angle=(now-started)*0.00032;
+  ctx.clearRect(0,0,size,size);
+  // Spherical body shading, not a flat rotating disc.
+  const shade=ctx.createRadialGradient(c-r*.38,c-r*.43,r*.04,c,c,r*1.12);
+  shade.addColorStop(0,"rgba(204,171,246,.23)");
+  shade.addColorStop(.48,"rgba(126,84,177,.10)");
+  shade.addColorStop(.82,"rgba(38,19,59,.22)");
+  shade.addColorStop(1,"rgba(5,2,14,.62)");
+  ctx.beginPath();ctx.arc(c,c,r,0,Math.PI*2);ctx.fillStyle=shade;ctx.fill();
+  ctx.save();
+  ctx.beginPath();ctx.arc(c,c,r-.5,0,Math.PI*2);ctx.clip();
+  const project=(lat,lon)=>{
+   const cl=Math.cos(lat),sl=Math.sin(lat);
+   const x=cl*Math.sin(lon),y=sl,z=cl*Math.cos(lon);
+   const xr=x*Math.cos(angle)+z*Math.sin(angle);
+   const zr=z*Math.cos(angle)-x*Math.sin(angle);
+   return {x:c+xr*r,y:c-y*r*.985,z:zr};
+  };
+  // Latitude circles, split at the visible horizon.
+  for(let lat=-Math.PI/2+.18;lat<=Math.PI/2-.17;lat+=Math.PI/8){
+   let active=false;
+   for(let j=0;j<=240;j++){
+    const p=project(lat,j/240*Math.PI*2);
+    if(p.z>0.015){
+     if(!active){ctx.beginPath();ctx.moveTo(p.x,p.y);active=true;}
+     else ctx.lineTo(p.x,p.y);
+    }else if(active){ctx.strokeStyle="rgba(220,193,255,.22)";ctx.lineWidth=1.15;ctx.stroke();active=false;}
+   }
+   if(active){ctx.strokeStyle="rgba(220,193,255,.22)";ctx.lineWidth=1.15;ctx.stroke();}
+  }
+  // Meridians: each one bends and narrows as it rotates across the sphere.
+  for(let k=0;k<12;k++){
+   const lon=k*Math.PI/12;
+   let active=false;
+   for(let j=0;j<=180;j++){
+    const lat=-Math.PI/2+j/180*Math.PI;
+    const p=project(lat,lon);
+    if(p.z>0.008){
+     if(!active){ctx.beginPath();ctx.moveTo(p.x,p.y);active=true;}
+     else ctx.lineTo(p.x,p.y);
+    }else if(active){ctx.strokeStyle="rgba(229,207,255,.72)";ctx.lineWidth=1.35;ctx.stroke();active=false;}
+   }
+   if(active){ctx.strokeStyle="rgba(229,207,255,.72)";ctx.lineWidth=1.35;ctx.stroke();}
+  }
+  // Soft illuminated limb and darker edge create spherical volume.
+  const limb=ctx.createRadialGradient(c-r*.2,c-r*.2,r*.66,c,c,r);
+  limb.addColorStop(0,"rgba(255,255,255,0)");
+  limb.addColorStop(.78,"rgba(207,173,255,.025)");
+  limb.addColorStop(1,"rgba(7,2,17,.48)");
+  ctx.fillStyle=limb;ctx.beginPath();ctx.arc(c,c,r,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  ctx.beginPath();ctx.arc(c,c,r-.7,0,Math.PI*2);
+  ctx.strokeStyle="rgba(230,211,255,.88)";ctx.lineWidth=1.8;ctx.stroke();
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}
+animateWireGlobe();
 
 /* Smooth orbital light: hidden on the far side of the globe */
 function animateSelectionOrbit(){
