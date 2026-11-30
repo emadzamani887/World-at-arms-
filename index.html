@@ -552,6 +552,27 @@ background:linear-gradient(145deg,#e2f2ff,#f8eaf3);overflow:hidden;
 .world-map-heading span{color:#7c8ba2;font-size:9px}
 .world-map-art{display:block;width:100%;height:auto;margin:8px auto;max-height:340px}
 .map-caption{font-size:9px;line-height:1.9;color:#7b89a0;text-align:center}
+.shop-panel{padding:14px}
+.shop-balance{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 16px;padding:12px;border-radius:13px;background:linear-gradient(120deg,#edf5ff,#f4efff);border:1px solid #d5dced;color:#687b99;font-size:12px}
+.shop-balance strong{color:#765b89;font-size:17px}
+.shop-category-grid,.shop-package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.shop-category-card{min-width:0;min-height:180px;padding:16px 10px;border-radius:18px;border:1px solid #d4dced;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#425b79;box-shadow:0 7px 18px #7995b522}
+.shop-money-category{background:linear-gradient(145deg,#fff1d7,#f8dcae 55%,#f3c985)}
+.shop-diamond-category{background:linear-gradient(145deg,#e5f7ff,#c7e9ff 55%,#a8d7f5);border-color:#a9d8f4}
+.shop-category-icon{font-size:38px;filter:drop-shadow(0 3px 4px #627b9940)}
+.shop-category-card strong{font-size:19px;font-weight:900}
+.shop-category-card small{font-size:10px;line-height:1.8;text-align:center;color:#657b96}
+.shop-category-arrow{font-size:10px;font-weight:800;margin-top:4px}
+.shop-package-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 13px;color:#6b7896}
+.shop-package-heading strong{font-size:15px}
+.shop-package-card{min-width:0;padding:14px 9px;border-radius:15px;text-align:center;border:1px solid #a9d8f4;background:linear-gradient(150deg,#f0faff,#d9f0ff 58%,#c2e5fb);box-shadow:0 5px 14px #6aa9d522;color:#416a8d}
+.shop-package-card.money{border-color:#e4c995;background:linear-gradient(150deg,#fff9e9,#ffedc8 58%,#f8dfaa);color:#80653c}
+.shop-package-card strong{display:block;font-size:16px;font-weight:900;margin-bottom:8px}
+.shop-package-card span{display:block;font-size:11px;color:inherit;margin:5px 0}
+.shop-package-card em{display:block;font-style:normal;font-size:13px;font-weight:900;margin-top:9px;padding:7px 4px;border-radius:9px;background:#ffffffa8}
+.shop-package-card:active,.shop-category-card:active{transform:scale(.98)}
+.shop-purchase-note{margin-top:12px;font-size:10px;color:#71829a;line-height:1.9;text-align:center}
+@media(max-width:380px){.shop-category-card{min-height:155px;padding:12px 7px}.shop-package-grid{gap:8px}.shop-package-card{padding:12px 6px}}
 .shop-placeholder{text-align:center;padding:32px 18px}
 .shop-gem{font-size:42px;color:#9c91d4;text-shadow:0 0 15px #b5c6ee80}
 .shop-placeholder h3{font-size:14px;color:#765b89;margin:12px 0 6px}
@@ -2187,12 +2208,23 @@ body:has(#loadingPage.active) .world-label{
 </section>
 
 <section id="shopPage" class="page">
-<div class="banner"><h2>🛒 فروشگاه</h2><p>مرکز امکانات و خدمات بازی</p></div>
-<div class="panel shop-placeholder">
-<div class="shop-gem">◆</div>
-<h3>فروشگاه در حال آماده‌سازی است</h3>
-<p>بخش فروشگاه ایجاد شده و امکانات خرید در مرحله بعد به آن اضافه می‌شود.</p>
-<div class="shop-diamonds">موجودی الماس: <strong id="shopDiamonds">۰</strong></div>
+<div class="banner"><h2>🛒 فروشگاه</h2><p>خرید اعتبار و امکانات ویژه کشور</p></div>
+<div class="panel shop-panel">
+  <div class="shop-balance">💎 موجودی الماس: <strong id="shopDiamonds">۰</strong></div>
+  <div id="shopContent">
+    <div class="shop-category-grid">
+      <button class="shop-category-card shop-money-category" type="button" data-shop-kind="money">
+        <span class="shop-category-icon">💵</span><strong>پول</strong><small>بسته‌های دلار برای خزانه کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span>
+      </button>
+      <button class="shop-category-card shop-diamond-category" type="button" data-shop-kind="diamonds">
+        <span class="shop-category-icon">💎</span><strong>الماس</strong><small>خرید الماس برای حساب کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span>
+      </button>
+    </div>
+    <div id="shopPackagePanel" class="hidden">
+      <div class="shop-package-heading"><button id="shopBackCategories" type="button" class="btn btn-quiet">→ بازگشت</button><strong id="shopPackageTitle">بسته‌ها</strong></div>
+      <div id="shopPackageGrid" class="shop-package-grid"></div>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -2487,6 +2519,22 @@ body:has(#loadingPage.active) .world-label{
 </div>
 </div>
 
+<div class="modal" id="shopPurchaseModal">
+<div class="modal-box">
+  <div class="modal-title" id="shopPurchaseTitle">💳 درخواست خرید فروشگاه</div>
+  <div class="modal-info" id="shopPurchaseInfo"></div>
+  <div class="notice" style="border:1px solid #b9dff5;background:linear-gradient(120deg,#eaf7ff,#f5f0ff);padding:13px;border-radius:12px;line-height:1.9;text-align:center;font-weight:700;color:#54718e">💳 برای دریافت اطلاعات پرداخت به آیدی <span dir="ltr" style="color:#397db0">@iDTiZBAL</span> پیام بده و پس از پرداخت، توضیحات یا تصویر رسید را ثبت کن.</div>
+  <label class="form-label" for="shopReceiptImage">📷 تصویر رسید (اختیاری)</label>
+  <input class="field" id="shopReceiptImage" type="file" accept="image/*">
+  <div id="shopReceiptImagePreview" class="notice hidden"></div>
+  <label class="form-label" for="shopReceiptText">توضیحات یا شماره پیگیری پرداخت</label>
+  <textarea class="receipt" id="shopReceiptText" maxlength="1500" placeholder="شماره پیگیری یا توضیح پرداخت را وارد کن..."></textarea>
+  <div class="modal-actions">
+    <button class="close-button" id="closeShopPurchase">انصراف</button>
+    <button class="confirm-button" id="sendShopPurchase">ثبت درخواست</button>
+  </div>
+</div>
+</div>
 <footer>WORLD AT ARMS © 2026 • STRATEGIC COMMAND NETWORK</footer>
 </div>
 
@@ -2562,6 +2610,8 @@ communicationsData:null,
 currentInfraCategory:"military",
 currentItem:null,
 purchaseCountryId:null,
+shopKind:null,
+shopPackage:null,
 claiming:false,
 purchasing:false,
 commanding:false,
@@ -3543,6 +3593,129 @@ $("sendPurchase").disabled=false;
 $("sendPurchase").textContent="ارسال درخواست";
 }
 }
+
+/* فروشگاه: فهرست بسته‌ها و ثبت درخواست خرید */
+const SHOP_PACKAGES={
+ diamonds:[
+  {code:"diamonds_20",name:"۲۰ الماس",amount:20,price:25000},
+  {code:"diamonds_40",name:"۴۰ الماس",amount:40,price:40000},
+  {code:"diamonds_65",name:"۶۵ الماس",amount:65,price:55000},
+  {code:"diamonds_100",name:"۱۰۰ الماس",amount:100,price:75000}
+ ],
+ money:[
+  {code:"money_5m",name:"۵ میلیون دلار",amount:5000000,price:25000},
+  {code:"money_10m",name:"۱۰ میلیون دلار",amount:10000000,price:45000},
+  {code:"money_20m",name:"۲۰ میلیون دلار",amount:20000000,price:75000},
+  {code:"money_30m",name:"۳۰ میلیون دلار",amount:30000000,price:100000}
+ ]
+};
+function renderShopHome(){
+ setText("shopDiamonds",fa(getDiamondBalance()));
+ state.shopKind=null;state.shopPackage=null;
+ const root=$("shopContent");if(!root)return;
+ root.innerHTML=`
+  <div class="shop-category-grid">
+   <button class="shop-category-card shop-money-category" type="button" data-shop-kind="money"><span class="shop-category-icon">💵</span><strong>پول</strong><small>بسته‌های دلار برای خزانه کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span></button>
+   <button class="shop-category-card shop-diamond-category" type="button" data-shop-kind="diamonds"><span class="shop-category-icon">💎</span><strong>الماس</strong><small>خرید الماس برای حساب کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span></button>
+  </div>
+  <div id="shopPackagePanel" class="hidden"><div class="shop-package-heading"><button id="shopBackCategories" type="button" class="btn btn-quiet">→ بازگشت</button><strong id="shopPackageTitle">بسته‌ها</strong></div><div id="shopPackageGrid" class="shop-package-grid"></div></div>
+  <p class="shop-purchase-note">اعتبار فقط پس از بررسی و تأیید درخواست توسط مدیریت به کشور افزوده می‌شود.</p>`;
+ root.querySelectorAll("[data-shop-kind]").forEach(b=>b.addEventListener("click",()=>showShopPackages(b.dataset.shopKind)));
+}
+function showShopPackages(kind){
+ if(!SHOP_PACKAGES[kind])return;
+ state.shopKind=kind;
+ const panel=$("shopPackagePanel"),grid=$("shopPackageGrid");
+ if(!panel||!grid)return;
+ panel.classList.remove("hidden");
+ setText("shopPackageTitle",kind==="diamonds"?"💎 بسته‌های الماس":"💵 بسته‌های پول");
+ grid.innerHTML=SHOP_PACKAGES[kind].map(p=>`
+  <button type="button" class="shop-package-card ${kind==="money"?"money":""}" data-shop-package="${p.code}">
+   <strong>${p.name}</strong><span>${kind==="diamonds"?"افزایش موجودی الماس":"افزایش خزانه کشور"}</span><em>${fa(p.price)} تومان</em>
+  </button>`).join("");
+ grid.querySelectorAll("[data-shop-package]").forEach(b=>b.addEventListener("click",()=>{
+  const pkg=SHOP_PACKAGES[kind].find(x=>x.code===b.dataset.shopPackage);
+  if(pkg)openShopPurchase(kind,pkg);
+ }));
+ const back=$("shopBackCategories");if(back)back.onclick=()=>{panel.classList.add("hidden");state.shopKind=null;};
+}
+function openShopPurchase(kind,pkg){
+ if(!state.myCountry?.id||!state.myCountry?.world_id){
+  alert("برای خرید ابتدا یک کشور انتخاب کن.");
+  return;
+ }
+ state.shopKind=kind;state.shopPackage=pkg;
+ setText("shopPurchaseTitle",kind==="diamonds"?"💎 درخواست خرید الماس":"💵 درخواست خرید پول");
+ setText("shopPurchaseInfo",`${pkg.name} | مبلغ: ${fa(pkg.price)} تومان`);
+ $("shopReceiptText").value="";
+ $("shopReceiptImage").value="";
+ $("shopReceiptImagePreview").classList.add("hidden");
+ $("shopPurchaseModal").classList.add("show");
+}
+function closeShopPurchase(){
+ if(state.purchasing)return;
+ $("shopPurchaseModal").classList.remove("show");
+ state.shopPackage=null;
+}
+async function sendShopPurchase(){
+ if(state.purchasing)return;
+ const pkg=state.shopPackage,kind=state.shopKind;
+ if(!pkg||!SHOP_PACKAGES[kind]?.some(x=>x.code===pkg.code))return alert("بسته خرید معتبر نیست.");
+ if(!state.myCountry?.world_id)return alert("کشور انتخاب‌شده پیدا نشد.");
+ const receipt=$("shopReceiptText").value.trim();
+ const imageFile=$("shopReceiptImage").files?.[0]||null;
+ if(receipt.length>1500)return alert("توضیحات حداکثر می‌تواند ۱۵۰۰ نویسه باشد.");
+ if(!imageFile&&!receipt)return alert("لطفاً توضیحات پرداخت یا تصویر رسید را وارد کن.");
+ if(imageFile&&!imageFile.type.startsWith("image/"))return alert("فقط فایل تصویری قابل ارسال است.");
+ if(imageFile&&imageFile.size>8*1024*1024)return alert("حجم تصویر باید کمتر از ۸ مگابایت باشد.");
+ state.purchasing=true;
+ $("sendShopPurchase").disabled=true;$("sendShopPurchase").textContent="در حال ارسال...";
+ try{
+  let imageBase64="",uploadImage=null;
+  if(imageFile){
+   uploadImage=await compressPurchaseImage(imageFile);
+   imageBase64=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result||"").split(",")[1]||"");
+    reader.onerror=()=>reject(new Error("خواندن تصویر رسید ناموفق بود."));
+    reader.readAsDataURL(uploadImage);
+   });
+  }
+  const controller=new AbortController();
+  const requestTimeout=setTimeout(()=>controller.abort(),60000);
+  let result;
+  try{
+   const response=await fetch(PURCHASE_URL,{
+    method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY},
+    body:JSON.stringify({
+     action:"shop_purchase",initData:getTelegramInitData(),
+     world_id:state.myCountry.world_id,purchase_type:kind,package_code:pkg.code,
+     receipt_text:receipt,receipt_image_base64:imageBase64,
+     receipt_image_mime:uploadImage?.type||"",receipt_image_name:uploadImage?.name||""
+    }),signal:controller.signal
+   });
+   result=await readResponse(response);
+  }catch(e){
+   if(e?.name==="AbortError")throw new Error("ارسال بیش از یک دقیقه طول کشید؛ اینترنت را بررسی کن و دوباره تلاش کن.");
+   throw e;
+  }finally{clearTimeout(requestTimeout);}
+  if(result?.success!==true)throw new Error(result?.error||"ثبت درخواست ناموفق بود.");
+  alert(result?.player_notified===false
+   ?"درخواست در سامانه ثبت شد؛ اما پیام تأیید ربات ارسال نشد."
+   :"درخواست خرید با موفقیت ثبت شد. پیام تأیید از طریق ربات برایت ارسال شد.");
+  $("shopPurchaseModal").classList.remove("show");
+  $("shopReceiptText").value="";$("shopReceiptImage").value="";
+  $("shopReceiptImagePreview").classList.add("hidden");
+  state.shopPackage=null;
+ }catch(e){
+  console.error("SHOP PURCHASE",e);
+  alert("ثبت درخواست انجام نشد:\n"+errorMessage(e));
+ }finally{
+  state.purchasing=false;
+  $("sendShopPurchase").disabled=false;$("sendShopPurchase").textContent="ثبت درخواست";
+ }
+}
+
         /* ساختمان‌ها */
 const buildingCatalog={
 military:[
@@ -4366,7 +4539,7 @@ document.addEventListener("click",async event=>{
   if(target==="worldInfoPage"){showPage(target);renderWorldInfo();return;}
   if(target==="worldPage"){showPage(target);await loadWorlds();return;}
   if(target==="mapPage"){showPage(target);initializeWorldGlobe();setGlobeVisible(true);return;}
-  if(target==="shopPage"){showPage(target);setText("shopDiamonds",fa(getDiamondBalance()));return;}
+  if(target==="shopPage"){showPage(target);renderShopHome();return;}
   if(target==="communicationsPage"){showPage(target);selectCommunicationTab(state.commTab||"resolutions");await loadCommunications();return;}
   return;
  }
@@ -4477,6 +4650,16 @@ preview.textContent="تصویر انتخاب‌شده: "+file.name+" ("+Math.max
 preview.classList.remove("hidden");
 });
 $("sendPurchase").addEventListener("click",sendPurchase);
+$("closeShopPurchase").addEventListener("click",closeShopPurchase);
+$("sendShopPurchase").addEventListener("click",sendShopPurchase);
+$("shopReceiptImage")?.addEventListener("change",()=>{
+ const file=$("shopReceiptImage").files?.[0],preview=$("shopReceiptImagePreview");
+ if(!preview)return;
+ if(!file){preview.classList.add("hidden");preview.textContent="";return;}
+ preview.textContent="تصویر انتخاب‌شده: "+file.name+" ("+Math.max(1,Math.round(file.size/1024))+" کیلوبایت)";
+ preview.classList.remove("hidden");
+});
+$("shopPurchaseModal").addEventListener("click",e=>{if(e.target===$("shopPurchaseModal"))closeShopPurchase();});
 
 $("purchaseModal").addEventListener("click",e=>{
 if(e.target===$("purchaseModal"))closePurchase();
