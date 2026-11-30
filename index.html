@@ -1912,14 +1912,7 @@ body:has(#loadingPage.active) .world-label{
  position:absolute;left:50%;top:50%;width:190px;height:190px;
  transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;z-index:2;
  background-color:#211b68;
- background-image:
-  radial-gradient(ellipse at 28% 30%,#57e5c4 0 7%,transparent 8%),
-  radial-gradient(ellipse at 37% 39%,#32b9a7 0 11%,transparent 12%),
-  radial-gradient(ellipse at 69% 26%,#ffcf70 0 6%,transparent 7%),
-  radial-gradient(ellipse at 72% 34%,#f2a85e 0 10%,transparent 11%),
-  radial-gradient(ellipse at 53% 67%,#c18aff 0 13%,transparent 14%),
-  radial-gradient(ellipse at 22% 76%,#55c8ff 0 9%,transparent 10%),
-  radial-gradient(circle at 34% 28%,#7ef6ed 0,#397bd7 28%,#3a328e 58%,#171442 82%);
+ background-image:radial-gradient(circle at 34% 27%,#3c9ac1 0,#17618f 38%,#123b70 72%,#091d42 100%);
  background-size:100% 100%;
  background-position:center;
  box-shadow:
@@ -1930,6 +1923,12 @@ body:has(#loadingPage.active) .world-label{
   0 0 55px rgba(48,126,220,.34);
  animation:earth-turn 32s linear infinite,earth-float 6s ease-in-out infinite;
 }
+#worldPage .earth-continents,#countryPage .earth-continents{
+ position:absolute;left:0;top:0;width:200%;height:100%;z-index:1;pointer-events:none;
+ opacity:.98;filter:drop-shadow(0 1px 2px rgba(8,28,30,.28));
+ animation:earth-continent-drift 38s linear infinite;
+}
+@keyframes earth-continent-drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 #worldPage .earth-planet:before,#countryPage .earth-planet:before{
  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
  background:linear-gradient(105deg,rgba(255,255,255,.24),transparent 25% 55%,rgba(0,4,18,.48));
@@ -2103,6 +2102,21 @@ body:has(#loadingPage.active) .world-label{
   <div class="earth-satellite-scene" aria-hidden="true">
     <div class="earth-orbit orbit-back"></div>
     <div class="earth-planet">
+      <svg class="earth-continents" viewBox="0 0 720 180" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="landMass" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#b9d99a"/><stop offset=".48" stop-color="#78b77c"/><stop offset="1" stop-color="#397e68"/></linearGradient></defs>
+        <g fill="url(#landMass)" stroke="#d0e7ad" stroke-opacity=".48" stroke-width="1.1" stroke-linejoin="round">
+          <g id="continentsA">
+            <path d="M25 35l15-12 22 2 12-9 24 6 14 15-6 13-16 5-7 14-18 4-9 17-15-5-4-16-14-8-8-15z M91 84l12 5 7 15-5 19-11 20-8 22-10-9-3-21-9-16 7-20z"/>
+            <path d="M166 23l12-9 22 4 9 10-7 12-17 1-12-7z"/>
+            <path d="M326 39l15-12 19 3 12-10 26 3 13 12 25-2 17 10 29-5 24 11 22-3 19 13-8 13-22 2-13 12-18-3-9 12-20-4-12 10-18-8-7-13-19-3-8-14-21 2-11-13-19 1-13-9-18 2z"/>
+            <path d="M365 91l17-9 21 5 12 16-5 21-12 20-10 22-14-7-5-19-12-15 3-17z"/>
+            <path d="M510 112l14-8 20 4 15 13-5 17-18 8-17-10z"/>
+            <path d="M584 44l17-10 22 5 16 15-9 13-22-2-17-9z"/>
+            <path d="M657 119l17-6 18 9 4 16-18 8-17-9z"/>
+          </g>
+          <use href="#continentsA" x="360"/>
+        </g>
+      </svg>
       <div class="earth-clouds"></div>
       <div class="earth-atmosphere"></div>
     </div>
