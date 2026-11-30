@@ -3972,7 +3972,7 @@ function animateWireGlobe(){
   [[47,-13],[50,-17],[49,-25],[45,-23]],
   [[-52,82],[-30,80],[-20,70],[-38,60],[-52,65],[-60,75]],
   [[-8,58],[-3,59],[0,55],[-4,50],[-7,53]],
-  [[128,32],[140,35],[145,43],[142, // 39]]
+  [[128,32],[140,35],[145,43],[142,39],[135,34]]
  ];
  // Remove accidental malformed trailing points by keeping only valid numeric pairs.
  const clean=land.map(poly=>poly.filter(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p.length===2)).filter(p=>p.length>=3);
