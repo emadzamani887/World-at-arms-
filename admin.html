@@ -505,8 +505,8 @@ async function renderPage(page){
  } 
  if(page==='purchases'){
   const rows=await table('purchase_requests');
-  html=panel('درخواست‌های خرید',tableHTML(['بازیکن','جهان','کشور','مبلغ','وضعیت','رسید','تاریخ','عملیات'],
-   rows.map(x=>`<tr><td>${esc(x.player_telegram_username||x.player_telegram_id)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(countryName(x.country_id))}</td><td>${fa(x.price)}</td><td>${pill(x.status)}</td><td title="${esc(x.receipt_text)}">${esc((x.receipt_text||'').slice(0,45))}</td><td>${date(x.created_at)}</td><td>${x.status==='pending'?`<div class="actions"><button class="btn small good" data-review="${x.id}" data-decision="approved">تأیید</button><button class="btn small danger" data-review="${x.id}" data-decision="rejected">رد</button></div>`:'—'}</td></tr>`)));
+  html=panel('درخواست‌های خرید',tableHTML(['بازیکن','جهان','نوع درخواست / بسته','مبلغ پرداختی','وضعیت','رسید','تاریخ','عملیات'],
+   rows.map(x=>`<tr><td>${esc(x.player_telegram_username||x.player_telegram_id)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(x.purchase_type==='country'?countryName(x.country_id):(x.package_name||'خرید فروشگاه'))}</td><td>${fa(x.price)} تومان</td><td>${pill(x.status)}</td><td title="${esc(x.receipt_text)}">${esc((x.receipt_text||'').slice(0,45))}</td><td>${date(x.created_at)}</td><td>${x.status==='pending'?`<div class="actions"><button class="btn small good" data-review="${x.id}" data-kind="${x.purchase_type==='country'?'country':'shop'}" data-decision="approved">تأیید</button><button class="btn small danger" data-review="${x.id}" data-kind="${x.purchase_type==='country'?'country':'shop'}" data-decision="rejected">رد</button></div>`:'—'}</td></tr>`)));
  }
  if(page==='economy'){
   const rows=await table('wallet_transactions');
@@ -822,11 +822,14 @@ async function transferPlayer(){
  if(error)throw error;if(data!==true)throw Error('انتقال انجام نشد.');
  toast('انتقال انجام شد.');await renderPage('players');
 }
-async function reviewPurchase(id,decision){
+async function reviewPurchase(id,decision,kind='country'){
  if(!ask(decision==='approved'?'این درخواست تأیید شود؟':'این درخواست رد شود؟'))return;
- const {data,error}=await db.rpc('admin_review_purchase',{p_request_id:id,p_decision:decision});
- if(error)throw error;if(data!==true)throw Error('بررسی درخواست انجام نشد.');
- toast('درخواست بررسی شد.');await renderPage('purchases');
+ const rpcName=kind==='shop'?'admin_review_shop_purchase':'admin_review_purchase';
+ const {data,error}=await db.rpc(rpcName,{p_request_id:id,p_decision:decision});
+ if(error)throw error;
+ if(data!==true)throw Error('بررسی درخواست انجام نشد.');
+ toast(kind==='shop'&&decision==='approved'?'خرید تأیید و اعتبار به کشور افزوده شد.':'درخواست بررسی شد.');
+ await renderPage('purchases');
 }
 async function submitEconomy(){
  const country_id=$('#ecoCountry').value,amount=Number($('#ecoAmount').value),reason=$('#ecoReason').value.trim(),operation=$('#ecoOperation').value;
@@ -1003,7 +1006,7 @@ function bindPageEvents(page){
    });
   };
  }
- if(page==='purchases')document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>reviewPurchase(b.dataset.review,b.dataset.decision).catch(fail));
+ if(page==='purchases')document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>reviewPurchase(b.dataset.review,b.dataset.decision,b.dataset.kind).catch(fail));
  if(page==='economy'){
   const w=$('#ecoWorld'),c=$('#ecoCountry');
   w.onchange=()=>{c.innerHTML=countrySelect('unused',w.value).replace('<select id="unused">','').replace('</select>','')};
