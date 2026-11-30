@@ -1604,6 +1604,46 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
  clip-path:polygon(0 50%,9% 38%,25% 27%,50% 20%,75% 27%,91% 38%,100% 50%,91% 62%,75% 73%,50% 80%,25% 73%,9% 62%);
 }
 
+
+/* Reference-inspired lensing: disk passes behind and then across the front of the horizon. */
+#worldPage .bh-disk,#countryPage .bh-disk{transform:rotateX(67deg) rotateZ(-9deg) translateZ(-10px)}
+#worldPage .bh-disk-main,#countryPage .bh-disk-main{
+ background:
+  repeating-linear-gradient(174deg,transparent 0 12px,rgba(17,7,2,.76) 13px 16px,transparent 18px 26px),
+  repeating-conic-gradient(from 4deg,rgba(255,244,193,.98) 0deg,rgba(255,151,35,.96) 11deg,rgba(25,9,2,.72) 17deg,rgba(255,191,77,.95) 27deg,rgba(255,224,142,.98) 42deg);
+ filter:drop-shadow(0 0 10px rgba(255,166,45,.95)) drop-shadow(0 0 26px rgba(255,125,20,.62));
+}
+#worldPage .bh-disk-front,#countryPage .bh-disk-front{
+ z-index:7;clip-path:polygon(0 55%,9% 48%,22% 43%,38% 40%,50% 39%,62% 40%,78% 43%,91% 48%,100% 55%,91% 64%,78% 70%,62% 75%,50% 77%,38% 75%,22% 70%,9% 64%);
+ background:
+  repeating-linear-gradient(174deg,transparent 0 10px,rgba(12,5,1,.82) 11px 14px,transparent 16px 23px),
+  linear-gradient(180deg,rgba(255,245,197,.98),rgba(255,171,55,.98) 40%,rgba(105,39,7,.95) 75%,rgba(255,193,81,.98));
+ -webkit-mask:radial-gradient(ellipse,transparent 0 25%,#000 34% 61%,transparent 73%);
+ mask:radial-gradient(ellipse,transparent 0 25%,#000 34% 61%,transparent 73%);
+ filter:drop-shadow(0 0 8px rgba(255,189,92,.98)) drop-shadow(0 0 18px rgba(255,116,22,.72));
+ animation:bh-spin 11s linear infinite;
+}
+#worldPage .bh-sphere,#countryPage .bh-sphere{
+ animation:bh-horizon-turn 24s linear infinite;
+ background:
+  radial-gradient(ellipse at 34% 27%,rgba(255,209,135,.13),transparent 22%),
+  radial-gradient(ellipse at 65% 73%,rgba(255,105,24,.08),transparent 33%),
+  radial-gradient(circle at 38% 34%,#100b07 0%,#050404 38%,#000 72%);
+}
+#worldPage .bh-sphere:before,#countryPage .bh-sphere:before{
+ animation:bh-ring-turn 17s linear infinite;
+}
+#worldPage .bh-sphere:after,#countryPage .bh-sphere:after{
+ animation:bh-highlight-turn 9s ease-in-out infinite alternate;
+}
+@keyframes bh-horizon-turn{
+ 0%{transform:translateZ(30px) rotateY(-12deg) rotateZ(-2deg)}
+ 50%{transform:translateZ(30px) rotateY(12deg) rotateZ(2deg)}
+ 100%{transform:translateZ(30px) rotateY(-12deg) rotateZ(-2deg)}
+}
+@keyframes bh-ring-turn{to{transform:rotate(360deg)}}
+@keyframes bh-highlight-turn{from{transform:translateX(-7%) rotate(-32deg);opacity:.45}to{transform:translateX(12%) rotate(18deg);opacity:.9}}
+
 </style>
 </head>
 
@@ -1650,6 +1690,7 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
       <div class="bh-disk bh-disk-main"></div>
       <div class="bh-rays"></div>
       <div class="bh-sphere"></div>
+      <div class="bh-disk bh-disk-front"></div>
       <div class="bh-reflection"></div>
       <div class="bh-sparks">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -1737,6 +1778,7 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
       <div class="bh-disk bh-disk-main"></div>
       <div class="bh-rays"></div>
       <div class="bh-sphere"></div>
+      <div class="bh-disk bh-disk-front"></div>
       <div class="bh-reflection"></div>
       <div class="bh-sparks">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
