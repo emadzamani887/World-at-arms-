@@ -1873,6 +1873,141 @@ body:has(#loadingPage.active) .world-label{
 @media(max-width:520px){#worldPage .blackhole-cosmos,#countryPage .blackhole-cosmos{min-height:315px}#worldPage .blackhole-stage,#countryPage .blackhole-stage{height:245px}}
 @media(prefers-reduced-motion:reduce){#worldPage .blackhole-scene,#countryPage .blackhole-scene,#worldPage .bh-disk,#countryPage .bh-disk,#worldPage .bh-lens,#countryPage .bh-lens{animation:none!important}}
 
+
+/* Cinematic Earth + orbital satellite hero (replaces the black-hole artwork). */
+#worldPage .earth-satellite-cosmos,#countryPage .earth-satellite-cosmos{
+ position:relative;isolation:isolate;overflow:hidden;min-height:355px;
+ margin:0 0 15px;padding:8px 8px 18px;border-radius:24px;
+ border:1px solid rgba(123,174,230,.32);
+ background:
+  radial-gradient(ellipse at 50% 49%,rgba(38,116,190,.25),transparent 42%),
+  radial-gradient(ellipse at 50% 70%,rgba(105,65,167,.18),transparent 68%),
+  linear-gradient(155deg,#071426 0%,#101b38 52%,#090f23 100%)!important;
+ box-shadow:inset 0 0 60px rgba(67,137,205,.12),0 12px 30px rgba(8,12,30,.24);
+}
+#worldPage .space-stars,#countryPage .space-stars{
+ position:absolute;inset:0;pointer-events:none;opacity:.8;
+ background-image:
+  radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 83% 23%,#d7eaff 98%,transparent),
+  radial-gradient(1px 1px at 72% 78%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 22% 72%,#b9d8ff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 92% 52%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 7% 55%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 49% 12%,#c9ddff 98%,transparent);
+ animation:earth-stars 5s ease-in-out infinite alternate;
+}
+#worldPage .earth-satellite-scene,#countryPage .earth-satellite-scene{
+ position:relative;width:min(100%,390px);height:285px;margin:auto;
+ display:grid;place-items:center;perspective:900px;isolation:isolate;
+}
+#worldPage .earth-planet,#countryPage .earth-planet{
+ position:absolute;left:50%;top:50%;width:190px;height:190px;
+ transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;z-index:2;
+ background-color:#102c50;
+ background-image:
+  linear-gradient(105deg,rgba(2,10,27,.68),transparent 40%,rgba(1,8,24,.4) 100%),
+  url("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
+ background-size:cover,auto 100%;
+ background-position:center,0 center;
+ box-shadow:
+  inset -25px -8px 34px rgba(0,4,18,.72),
+  inset 10px 5px 24px rgba(183,222,255,.25),
+  0 0 0 1px rgba(154,210,255,.55),
+  0 0 18px rgba(91,177,255,.55),
+  0 0 55px rgba(48,126,220,.34);
+ animation:earth-turn 32s linear infinite,earth-float 6s ease-in-out infinite;
+}
+#worldPage .earth-planet:before,#countryPage .earth-planet:before{
+ content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:linear-gradient(105deg,rgba(255,255,255,.24),transparent 25% 55%,rgba(0,4,18,.48));
+ z-index:3;
+}
+#worldPage .earth-clouds,#countryPage .earth-clouds{
+ position:absolute;inset:-4%;border-radius:50%;z-index:2;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 25% 33%,rgba(255,255,255,.28) 0 2%,transparent 9%),
+  radial-gradient(ellipse at 65% 58%,rgba(255,255,255,.2) 0 3%,transparent 12%),
+  radial-gradient(ellipse at 48% 18%,rgba(255,255,255,.18) 0 2%,transparent 10%);
+ mix-blend-mode:screen;filter:blur(3px);animation:earth-cloud-drift 24s linear infinite;
+}
+#worldPage .earth-atmosphere,#countryPage .earth-atmosphere{
+ position:absolute;inset:-5%;border-radius:50%;z-index:4;pointer-events:none;
+ box-shadow:inset 8px 0 15px rgba(130,205,255,.22),0 0 10px 2px rgba(111,194,255,.36);
+}
+#worldPage .earth-glow,#countryPage .earth-glow{
+ position:absolute;left:50%;top:50%;width:255px;height:255px;transform:translate(-50%,-50%);
+ border-radius:50%;z-index:1;pointer-events:none;
+ background:radial-gradient(circle,rgba(55,145,232,.16),rgba(50,108,200,.08) 55%,transparent 72%);
+ filter:blur(8px);
+}
+#worldPage .earth-orbit,#countryPage .earth-orbit{
+ position:absolute;left:50%;top:50%;width:300px;height:105px;border:1px solid rgba(147,201,255,.36);
+ border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);pointer-events:none;
+}
+#worldPage .orbit-back,#countryPage .orbit-back{z-index:1;border-bottom-color:rgba(147,201,255,.08);border-left-color:rgba(147,201,255,.12)}
+#worldPage .orbit-front,#countryPage .orbit-front{
+ z-index:4;width:315px;height:116px;border-top-color:rgba(190,224,255,.58);
+ border-right-color:rgba(190,224,255,.15);filter:drop-shadow(0 0 4px rgba(111,186,255,.35));
+}
+#worldPage .satellite-orbit,#countryPage .satellite-orbit{
+ position:absolute;left:50%;top:50%;width:320px;height:120px;z-index:5;
+ transform:translate(-50%,-50%) rotate(-18deg);border-radius:50%;
+ animation:satellite-revolve 10s linear infinite;
+}
+#worldPage .satellite,#countryPage .satellite{
+ position:absolute;left:12%;top:3%;width:66px;height:30px;
+ transform:rotate(12deg);display:flex;align-items:center;justify-content:center;
+ filter:drop-shadow(0 0 7px rgba(104,185,255,.7));
+}
+#worldPage .sat-core,#countryPage .sat-core{
+ position:relative;width:19px;height:22px;border-radius:4px;z-index:2;
+ border:1px solid #d5e8ff;
+ background:linear-gradient(135deg,#e9f4ff,#6f8eae 45%,#263d5d 100%);
+ box-shadow:inset 0 0 4px #fff8,0 0 8px #6abaff;
+}
+#worldPage .sat-core:before,#countryPage .sat-core:before{
+ content:"";position:absolute;inset:4px 3px;border:1px solid rgba(255,255,255,.5);border-radius:2px;
+}
+#worldPage .sat-core i,#countryPage .sat-core i{
+ position:absolute;width:4px;height:4px;left:7px;top:8px;border-radius:50%;background:#ffdf91;box-shadow:0 0 6px #ffc45c;
+}
+#worldPage .sat-panel,#countryPage .sat-panel{
+ width:21px;height:24px;border:1px solid #a9d8ff;
+ background:repeating-linear-gradient(90deg,#173e71 0 4px,#5b9dd2 4px 5px);
+ box-shadow:inset 0 0 5px #a5d9ff66;
+}
+#worldPage .sat-panel-left,#countryPage .sat-panel-left{margin-right:2px;transform:skewY(8deg)}
+#worldPage .sat-panel-right,#countryPage .sat-panel-right{margin-left:2px;transform:skewY(-8deg)}
+#worldPage .sat-antenna,#countryPage .sat-antenna{
+ position:absolute;right:5px;top:-8px;width:1px;height:10px;background:#d9eaff;transform:rotate(28deg);
+}
+#worldPage .cosmos-caption,#countryPage .cosmos-caption{
+ position:relative;z-index:7;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-1px;text-align:center;
+}
+#worldPage .cosmos-caption span,#countryPage .cosmos-caption span{
+ color:#a9d7ff;font-size:10px;letter-spacing:2px;text-shadow:0 0 12px #63baff;
+}
+#worldPage .cosmos-caption strong,#countryPage .cosmos-caption strong{
+ color:#f0f7ff;font-size:18px;text-shadow:0 0 14px rgba(93,169,255,.55);
+}
+@keyframes earth-turn{from{background-position:center,0 center}to{background-position:center,100% center}}
+@keyframes earth-float{0%,100%{margin-top:0}50%{margin-top:-5px}}
+@keyframes earth-cloud-drift{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+@keyframes satellite-revolve{from{transform:translate(-50%,-50%) rotate(-18deg) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-18deg) rotate(360deg)}}
+@keyframes earth-stars{from{opacity:.42}to{opacity:.9}}
+@media(max-width:520px){
+ #worldPage .earth-satellite-cosmos,#countryPage .earth-satellite-cosmos{min-height:325px}
+ #worldPage .earth-satellite-scene,#countryPage .earth-satellite-scene{height:255px}
+ #worldPage .earth-planet,#countryPage .earth-planet{width:172px;height:172px}
+ #worldPage .earth-orbit,#countryPage .earth-orbit{width:275px;height:96px}
+ #worldPage .satellite-orbit,#countryPage .satellite-orbit{width:292px;height:108px}
+ #worldPage .orbit-front,#countryPage .orbit-front{width:286px;height:103px}
+}
+@media(prefers-reduced-motion:reduce){
+ #worldPage .earth-planet,#countryPage .earth-planet,#worldPage .satellite-orbit,#countryPage .satellite-orbit,
+ #worldPage .earth-clouds,#countryPage .earth-clouds,#worldPage .space-stars,#countryPage .space-stars{animation:none!important}
+}
 </style>
 </head>
 
@@ -1920,20 +2055,26 @@ body:has(#loadingPage.active) .world-label{
 </section>
 
 <section id="worldPage" class="page">
-<div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله متحرک با حلقه برافزایشی طلایی">
-  <div class="cosmos-nebula" aria-hidden="true"></div>
-  <div class="blackhole-stage">
-    <div class="blackhole-scene" aria-hidden="true">
-      <div class="bh-aura"></div>
-      <div class="bh-disk bh-disk-back"></div>
-      <div class="bh-lens"></div>
-      <div class="bh-horizon"></div>
-      <div class="bh-disk bh-disk-front"></div>
-      <div class="bh-corona"></div>
-      <div class="bh-stars"></div>
+<div class="selection-cosmos earth-satellite-cosmos" aria-label="کره زمین سه‌بعدی با ماهواره در مدار">
+  <div class="space-stars" aria-hidden="true"></div>
+  <div class="earth-satellite-scene" aria-hidden="true">
+    <div class="earth-orbit orbit-back"></div>
+    <div class="earth-planet">
+      <div class="earth-clouds"></div>
+      <div class="earth-atmosphere"></div>
     </div>
+    <div class="satellite-orbit">
+      <div class="satellite">
+        <span class="sat-panel sat-panel-left"></span>
+        <span class="sat-core"><i></i></span>
+        <span class="sat-panel sat-panel-right"></span>
+        <span class="sat-antenna"></span>
+      </div>
+    </div>
+    <div class="earth-orbit orbit-front"></div>
+    <div class="earth-glow"></div>
   </div>
-  <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
+  <div class="cosmos-caption"><span>WORLD AT ARMS • 1936</span><strong>جهان در دستان تو</strong></div>
 </div>
 <div class="panel">
 <div class="section-title"><h2>🌍 انتخاب جهان</h2><small>WORLD SELECTION</small></div>
@@ -2004,20 +2145,26 @@ body:has(#loadingPage.active) .world-label{
 </section>
 
 <section id="countryPage" class="page">
-<div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله متحرک با حلقه برافزایشی طلایی">
-  <div class="cosmos-nebula" aria-hidden="true"></div>
-  <div class="blackhole-stage">
-    <div class="blackhole-scene" aria-hidden="true">
-      <div class="bh-aura"></div>
-      <div class="bh-disk bh-disk-back"></div>
-      <div class="bh-lens"></div>
-      <div class="bh-horizon"></div>
-      <div class="bh-disk bh-disk-front"></div>
-      <div class="bh-corona"></div>
-      <div class="bh-stars"></div>
+<div class="selection-cosmos earth-satellite-cosmos" aria-label="کره زمین سه‌بعدی با ماهواره در مدار">
+  <div class="space-stars" aria-hidden="true"></div>
+  <div class="earth-satellite-scene" aria-hidden="true">
+    <div class="earth-orbit orbit-back"></div>
+    <div class="earth-planet">
+      <div class="earth-clouds"></div>
+      <div class="earth-atmosphere"></div>
     </div>
+    <div class="satellite-orbit">
+      <div class="satellite">
+        <span class="sat-panel sat-panel-left"></span>
+        <span class="sat-core"><i></i></span>
+        <span class="sat-panel sat-panel-right"></span>
+        <span class="sat-antenna"></span>
+      </div>
+    </div>
+    <div class="earth-orbit orbit-front"></div>
+    <div class="earth-glow"></div>
   </div>
-  <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
+  <div class="cosmos-caption"><span>WORLD AT ARMS • 1936</span><strong>جهان در دستان تو</strong></div>
 </div>
 <div class="panel">
 <div class="section-title">
