@@ -474,20 +474,24 @@ async function renderPage(page){
    rows.map(x=>`<tr><td>${esc(x.message_type)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(x.player_telegram_id||'—')}</td><td>${esc((x.message_text||'').slice(0,65))}</td><td>${pill(x.status)}</td><td>${date(x.created_at)}</td></tr>`)));
  }
  if(page==='warnings'){
-  const rows=await table('admin_warnings');
-  html=panel('⚑ صدور اخطار انضباطی',`<div class="notice">اخطار رسمی برای حفظ نظم و اجرای قوانین WORLD AT ARMS صادر می‌شود. سطح و موضوع را دقیق انتخاب کن؛ متن اخطار به فرمانده مقصد در تلگرام ارسال خواهد شد.</div>
-  <div class="grid2"><div class="field"><label>جهان مقصد (اختیاری)</label>${worldSelect('warnWorld')}</div><div class="field"><label>کشور مقصد (اختیاری)</label>${countrySelect('warnCountry')}</div>
-  <div class="field"><label>سطح اخطار</label><select id="warnLevel"><option value="level_1">اخطار سطح ۱ — فحاشی و توهین</option><option value="level_2">اخطار سطح ۲ — زیر پا گذاشتن قوانین</option><option value="level_3">اخطار سطح ۳ — تلاش برای سوءاستفاده از باگ‌های بازی</option></select></div>
-  <div class="field"><label>موضوع اخطار</label><input id="warnSubject" maxlength="120" placeholder="مثلاً توهین در گفت‌وگوی عمومی"></div></div>
-  <div class="field"><label>شرح و توضیحات اخطار</label><textarea id="warnText" rows="4" maxlength="1500" placeholder="شرح کوتاه و دقیق تخلف را بنویس..."></textarea></div>
-  <div class="notice">انتخاب کشور: ارسال فقط برای همان فرمانده. انتخاب جهان: ارسال برای فرماندهان تمام کشورهای آن جهان. بدون انتخاب مقصد: ارسال برای همه فرماندهان.</div>
-  <button class="btn primary" id="createWarning">⚑ ثبت و ارسال اخطار رسمی</button>`);
+  const rows=(await table('admin_warnings')).filter(x=>String(x.level||'').startsWith('level_'));
+  html=panel('⚑ مرکز اخطارهای انضباطی',`<div class="notice">از این بخش فقط اخطارهای رسمی سه‌گانه صادر می‌شود. پیام‌های عادی مدیریت در بخش جداگانهٔ «پیام مدیریت» نگهداری می‌شوند.</div>
+  <button class="btn primary" id="openWarningForm">＋ ثبت اخطار</button>
+  <div id="warningForm" class="hidden" style="margin-top:16px">
+   <div class="grid2"><div class="field"><label>جهان مقصد (اختیاری)</label>${worldSelect('warnWorld')}</div><div class="field"><label>کشور مقصد (اختیاری)</label>${countrySelect('warnCountry')}</div>
+   <div class="field"><label>سطح اخطار</label><select id="warnLevel"><option value="level_1">اخطار سطح ۱ — فحاشی و توهین</option><option value="level_2">اخطار سطح ۲ — زیر پا گذاشتن قوانین</option><option value="level_3">اخطار سطح ۳ — تلاش برای سوءاستفاده از باگ‌های بازی</option></select></div>
+   <div class="field"><label>موضوع اخطار</label><input id="warnSubject" maxlength="120" placeholder="مثلاً توهین در گفت‌وگوی عمومی"></div></div>
+   <div class="field"><label>شرح و توضیحات اخطار</label><textarea id="warnText" rows="4" maxlength="1500" placeholder="شرح کوتاه و دقیق تخلف را بنویس..."></textarea></div>
+   <div class="notice">انتخاب کشور: ارسال فقط برای همان فرمانده. انتخاب جهان: ارسال برای فرماندهان تمام کشورهای آن جهان. بدون انتخاب مقصد: ارسال برای همه فرماندهان.</div>
+   <button class="btn primary" id="createWarning">⚑ ثبت و ارسال اخطار رسمی</button>
+   <button class="btn" id="cancelWarningForm">انصراف</button>
+  </div>`);
   html+=panel('سوابق اخطارها',tableHTML(['سطح','جهان','کشور','موضوع و شرح','وضعیت','تاریخ','عملیات'],
-   rows.map(x=>`<tr><td>${esc(({level_1:'اخطار سطح ۱',level_2:'اخطار سطح ۲',level_3:'اخطار سطح ۳'})[x.level]||x.level)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(countryName(x.country_id))}</td><td>${esc(x.message)}</td><td>${pill(x.status)}</td><td>${date(x.created_at)}</td><td>${x.status==='active'?`<button class="btn small good" data-resolve-warning="${x.id}">مختومه</button>`:'—'}</td></tr>`)));
+   rows.map(x=>`<tr><td>${esc(({level_1:'اخطار سطح ۱',level_2:'اخطار سطح ۲',level_3:'اخطار سطح ۳'})[x.level]||x.level)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(countryName(x.country_id))}</td><td>${esc(x.message)}</td><td>${pill(x.status)}</td><td>${date(x.created_at)}</td><td>${x.status==='active'?'<button class="btn small good" data-resolve-warning="'+x.id+'">مختومه</button>':'—'}</td></tr>`)));
  }
  if(page==='adminMessages'){
-  const rows=await table('admin_warnings');
-  html=panel('🎖 ارسال پیام رسمی ستاد فرماندهی',`<div class="grid2"><div class="field"><label>جهان مقصد (اختیاری)</label>${worldSelect('warnWorld')}</div><div class="field"><label>کشور مقصد (اختیاری)</label>${countrySelect('warnCountry')}</div></div><div class="field"><label>متن پیام</label><textarea id="warnText" rows="5" placeholder="متن پیام خود را بنویس..."></textarea></div><div class="notice">با انتخاب کشور، پیام فقط برای همان فرمانده ارسال می‌شود. با انتخاب جهان، برای همه فرماندهان آن جهان و بدون انتخاب مقصد، برای همه فرماندهان ارسال خواهد شد.</div><button class="btn primary" id="createWarning">🎖 ارسال پیام مدیریت</button>`);
+  const rows=(await table('admin_warnings')).filter(x=>x.level==='admin_message');
+  html=panel('🎖 پیام مدیریت',`<div class="grid2"><div class="field"><label>جهان مقصد (اختیاری)</label>${worldSelect('warnWorld')}</div><div class="field"><label>کشور مقصد (اختیاری)</label>${countrySelect('warnCountry')}</div></div><div class="field"><label>متن پیام</label><textarea id="warnText" rows="5" placeholder="متن پیام خود را بنویس..."></textarea></div><div class="notice">با انتخاب کشور، پیام فقط برای همان فرمانده ارسال می‌شود. با انتخاب جهان، برای همه فرماندهان آن جهان و بدون انتخاب مقصد، برای همه فرماندهان ارسال خواهد شد.</div><button class="btn primary" id="createWarning">🎖 ارسال پیام مدیریت</button>`);
   html+=panel('سوابق پیام‌های مدیریت',tableHTML(['جهان','کشور','متن پیام','وضعیت','تاریخ'],
    rows.map(x=>`<tr><td>${esc(worldName(x.world_id))}</td><td>${esc(countryName(x.country_id))}</td><td>${esc(x.message)}</td><td>${pill(x.status)}</td><td>${date(x.created_at)}</td></tr>`)));
  }
@@ -891,6 +895,8 @@ function bindPageEvents(page){
  }
  if(page==='messages')on('#sendMessage',createMessage);
  if(page==='warnings'){
+  on('#openWarningForm',()=>$('#warningForm').classList.remove('hidden'));
+  on('#cancelWarningForm',()=>$('#warningForm').classList.add('hidden'));
   on('#createWarning',createWarning);
   document.querySelectorAll('[data-resolve-warning]').forEach(b=>b.onclick=()=>resolveWarning(b.dataset.resolveWarning).catch(fail));
   const w=$('#warnWorld'),c=$('#warnCountry');
