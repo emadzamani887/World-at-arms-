@@ -1070,7 +1070,126 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 .alliance-card{box-shadow:0 4px 12px #0000000c}
 @media(max-width:390px){.comm-tabs{gap:5px}.comm-tabs button{font-size:11px;padding:10px 3px}.comm-tab-count{min-width:17px;height:17px;padding:0 4px}}
 
-</style>
+
+/* فضای انتخاب جهان و کشور؛ تم بنفش فضایی با انیمیشن آرام */
+#worldPage,#countryPage{
+  min-height:calc(100vh - 118px);
+  padding:10px 0 24px;
+  background:
+    radial-gradient(ellipse at 50% 7%,rgba(111,62,165,.36),transparent 42%),
+    radial-gradient(ellipse at 0% 60%,rgba(66,35,104,.28),transparent 48%),
+    linear-gradient(160deg,#10091d 0%,#1b0d2b 52%,#10091d 100%)!important;
+  border-radius:24px;
+}
+#worldPage>.panel,#countryPage>.panel{
+  margin:12px 10px 14px;
+  background:linear-gradient(145deg,rgba(42,25,61,.92),rgba(27,15,43,.94))!important;
+  border:1px solid rgba(176,135,220,.25)!important;
+  color:#eee4ff;
+  box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06)!important;
+}
+#worldPage .section-title h2,#countryPage .section-title h2{color:#eadcff!important}
+#worldPage .section-title small,#countryPage .section-title small{color:#b8a2d4!important}
+#worldPage .world-oval-card,#countryPage .country-card{
+  background:linear-gradient(115deg,rgba(74,43,105,.92),rgba(39,25,58,.96))!important;
+  border:1px solid rgba(174,130,220,.35)!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.06)!important;
+}
+#worldPage .world-oval-card .world-info h4,#countryPage .country-card .country-name{color:#f0e5ff!important}
+#worldPage .world-oval-card .world-info p,#worldPage .world-oval-stat,
+#countryPage .country-card .country-status,#countryPage .country-card .country-owner{color:#c3b0d9!important}
+#worldPage .world-oval-stat{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)}
+#worldPage .world-enter,#countryPage .country-card .btn{
+  background:linear-gradient(120deg,#8650c5,#62349a)!important;
+  color:#fff!important;border:1px solid #a477d6!important;
+}
+#worldPage .state-box,#countryPage .state-box{
+  background:rgba(255,255,255,.045);border-color:rgba(190,157,225,.25);color:#c8b7dc;
+}
+#worldPage .notice,#countryPage .notice{
+  background:rgba(255,255,255,.055);border-color:rgba(190,157,225,.22);color:#c6b5d8;
+}
+#worldPage .search,#countryPage .search{
+  background:rgba(255,255,255,.07);border-color:rgba(190,157,225,.25);color:#f4eaff;
+}
+#worldPage .search::placeholder,#countryPage .search::placeholder{color:#aa96c0}
+#worldPage .btn-quiet,#countryPage .btn-quiet{
+  background:rgba(255,255,255,.08);border-color:rgba(190,157,225,.24);color:#e4d4f5;
+}
+.selection-cosmos{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:330px;margin:0 10px 14px;padding:24px 12px 18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid rgba(174,130,220,.2);border-radius:24px;
+  background:radial-gradient(ellipse at 50% 42%,rgba(111,65,161,.28),transparent 58%);
+}
+.cosmos-glow{
+  position:absolute;width:270px;height:270px;border-radius:50%;
+  background:radial-gradient(circle,rgba(137,82,202,.22),rgba(81,43,127,.08) 52%,transparent 72%);
+  filter:blur(8px);z-index:-1;
+}
+.earth{
+  position:relative;width:164px;height:164px;border-radius:50%;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 35% 27%,rgba(228,202,255,.9),transparent 16%),
+    radial-gradient(ellipse at 38% 35%,#9c73d2 0%,#67439d 42%,#28153f 78%);
+  border:1px solid rgba(219,189,255,.72);
+  box-shadow:0 0 18px rgba(180,126,255,.55),0 0 55px rgba(129,76,188,.34),inset -18px -8px 30px rgba(9,4,19,.78),inset 8px 5px 18px rgba(255,255,255,.24);
+  animation:earth-drift 52s ease-in-out infinite;
+}
+.earth:before,.earth:after{
+  content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;
+}
+.earth:before{
+  background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(229,207,255,.32) 17.5px 18.5px,transparent 19px 35px);
+  border-radius:50%;animation:earth-longitude 38s linear infinite;
+}
+.earth:after{
+  background:repeating-linear-gradient(0deg,transparent 0 24px,rgba(229,207,255,.23) 24.5px 25.5px,transparent 26px 49px);
+}
+.earth-grid{
+  position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(ellipse at 28% 42%,rgba(223,203,255,.8) 0 8%,transparent 8.5%),
+    radial-gradient(ellipse at 61% 28%,rgba(208,183,244,.66) 0 12%,transparent 12.5%),
+    radial-gradient(ellipse at 66% 68%,rgba(209,186,244,.58) 0 10%,transparent 10.5%),
+    radial-gradient(ellipse at 40% 72%,rgba(201,177,236,.42) 0 7%,transparent 7.5%);
+  opacity:.75;animation:earth-surface 70s linear infinite;
+}
+.earth-shine{
+  position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(110deg,rgba(255,255,255,.25),transparent 38% 72%,rgba(8,3,20,.46));
+}
+.earth-orbit{
+  position:absolute;left:50%;top:112px;width:230px;height:82px;
+  border:1px solid rgba(211,174,255,.62);border-radius:50%;
+  transform:translateX(-50%) rotate(-12deg);
+  box-shadow:0 0 9px rgba(164,112,226,.25);
+}
+.earth-orbit-back{z-index:-1;opacity:.65;transform:translateX(-50%) rotate(12deg) scale(.98)}
+.earth-orbit-front{z-index:2;animation:rocket-orbit 48s linear infinite}
+.orbit-rocket{
+  position:absolute;left:50%;top:-13px;display:block;font-size:23px;
+  filter:drop-shadow(0 0 8px #d9b5ff);
+  transform:translateX(-50%) rotate(35deg);
+}
+.cosmos-caption{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:27px;text-align:center}
+.cosmos-caption span{font-size:10px;letter-spacing:5px;color:#bda0df;font-weight:900}
+.cosmos-caption strong{font-size:19px;color:#f0e5ff;font-weight:900}
+@keyframes earth-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes earth-longitude{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@keyframes earth-surface{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes rocket-orbit{from{transform:translateX(-50%) rotate(-12deg)}to{transform:translateX(-50%) rotate(348deg)}}
+@media(max-width:520px){
+ .selection-cosmos{min-height:300px}
+ .earth{width:148px;height:148px}
+ .earth-orbit{top:103px;width:210px;height:76px}
+ .cosmos-caption strong{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .earth,.earth:before,.earth-grid,.earth-orbit-front{animation:none!important}
+}
+\n</style>
 </head>
 
 <body>
