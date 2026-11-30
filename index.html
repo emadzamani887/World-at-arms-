@@ -1468,6 +1468,21 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
  transform:translateZ(0);will-change:contents;
 }
 
+
+/* Golden black hole artwork: original generated image, animated subtly and GPU-friendly. */
+#worldPage .blackhole-image,#countryPage .blackhole-image{
+ display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:1;
+ filter:drop-shadow(0 0 15px rgba(255,185,75,.22));
+ animation:blackholeGoldenPulse 7s ease-in-out infinite;
+ transform-origin:50% 50%;
+}
+#worldPage .blackhole-stage,#countryPage .blackhole-stage{isolation:isolate;overflow:visible}
+@keyframes blackholeGoldenPulse{
+ 0%,100%{transform:scale(.97);filter:brightness(.96) drop-shadow(0 0 12px rgba(255,176,55,.2))}
+ 50%{transform:scale(1.035);filter:brightness(1.12) drop-shadow(0 0 24px rgba(255,190,75,.42))}
+}
+@media(prefers-reduced-motion:reduce){#worldPage .blackhole-image,#countryPage .blackhole-image{animation:none}}
+
 </style>
 </head>
 
@@ -1509,7 +1524,7 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 <div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله چرخان با دیسک برافزایشی نورانی">
   <div class="cosmos-nebula" aria-hidden="true"></div>
   <div class="blackhole-stage">
-    <canvas id="blackHoleCanvas" width="360" height="260" aria-hidden="true"></canvas>
+    <img class="blackhole-image" src="./assets/blackhole.webp" alt="" aria-hidden="true">
   </div>
   <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
 </div>
@@ -1585,7 +1600,7 @@ body:has(#worldPage.active) .logo,body:has(#countryPage.active) .logo{color:#ead
 <div class="selection-cosmos blackhole-cosmos" aria-label="سیاه‌چاله سه‌بعدی چرخان با دیسک درخشان">
   <div class="cosmos-nebula" aria-hidden="true"></div>
   <div class="blackhole-stage">
-    <canvas id="countryBlackHoleCanvas" width="360" height="260" aria-hidden="true"></canvas>
+    <img class="blackhole-image" src="./assets/blackhole.webp" alt="" aria-hidden="true">
   </div>
   <div class="cosmos-caption"><span>WORLD AT ARMS</span><strong>جهان در دستان تو</strong></div>
 </div>
