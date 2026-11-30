@@ -5026,7 +5026,17 @@ try{animateBlackHole();}catch(e){console.warn("BLACK HOLE RENDERER DISABLED",e);
 
 /* راه‌اندازی بازی */
 async function continueAfterRules(){
-/* هر بار ورود، انتخاب جهان نمایش داده می‌شود؛ ورود به کشور فقط با انتخاب خود بازیکن انجام می‌شود. */
+/* کشور ثبت‌شده را مستقیم باز کن؛ صفحه جهان‌ها فقط برای بازیکن بدون کشور نمایش داده شود. */
+try{
+const mine=await findMyCountry();
+if(mine){
+state.myCountry=mine;
+await openManagement(mine);
+return;
+}
+}catch(e){
+console.warn("FIND MY COUNTRY",e);
+}
 showPage("worldPage");
 setBox("worldList","در حال دریافت جهان‌ها...");
 await loadWorlds();
