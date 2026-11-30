@@ -1219,7 +1219,11 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 <div class="hq-grid">
 <div class="hq-card" id="openInfrastructure">
 <div class="hq-icon">🏗️</div><h3>زیرساخت کشور</h3>
-<p>مدیریت منابع، ساختمان‌ها، برق و تولید غذا</p>
+<p>مدیریت ساختمان‌ها، برق و تولید غذا</p>
+</div>
+<div class="hq-card" id="openEconomy">
+<div class="hq-icon">💰</div><h3>اقتصاد کشور</h3>
+<p>مدیریت ساختمان‌های اقتصادی و درآمد خزانه</p>
 </div>
 <div class="hq-card" id="openHQ">
 <div class="hq-icon">⚙️</div><h3>ستاد کل فرماندهی</h3>
@@ -1306,12 +1310,17 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 <button class="tab" data-infra-category="food">غذا</button>
 <button class="tab" data-infra-category="resources">منابع</button>
 <button class="tab" data-infra-category="nuclear">هسته‌ای</button>
-<button class="tab" data-infra-category="economy">اقتصاد</button>
 <button class="tab" data-infra-category="manpower">نیروی انسانی</button>
 </div>
 <div class="notice" id="infraEconomyIncome" style="display:none">درآمد روزانه اقتصاد: ۰</div>
 <div id="buildingList" class="building-grid"></div>
 </div>
+</section>
+
+<section id="economyPage" class="page">
+<div class="banner"><h2>💰 اقتصاد کشور</h2><p>مدیریت توسعه اقتصادی و درآمد خزانه</p></div>
+<button class="back-button" id="backEconomy">← بازگشت به مدیریت کشور</button>
+<div class="panel"><div class="section-title"><h3>ساختمان‌های اقتصادی</h3><small>ECONOMY</small></div><div class="notice" id="economyIncomeNotice">درآمد روزانه ساختمان‌های اقتصادی: ۰</div><div id="economyBuildingList" class="building-grid"></div></div>
 </section>
 
 <section id="hqPage" class="page">
@@ -1545,7 +1554,7 @@ const nav=$("bottomNav");
 if(nav){
 const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage"].includes(id);
 nav.classList.toggle("visible",shouldShow);
-const homePages=["managementPage","infrastructurePage","hqPage","arsenalPage","warRoomPage","communicationsPage"];
+const homePages=["managementPage","infrastructurePage","economyPage","hqPage","arsenalPage","warRoomPage","communicationsPage"];
 nav.querySelectorAll("[data-nav]").forEach(button=>{
 const target=button.dataset.nav;
 const active=target===id||(target==="managementPage"&&homePages.includes(id));
@@ -1919,7 +1928,7 @@ function renderCommunications(){
    const voter=v.country||{},kind=v.vote||"";
    return '<span class="resolution-voter vote-'+kind+'"><span class="voter-flag">'+escapeHTML(voter.flag_emoji||"🏳️")+'</span><strong>'+escapeHTML(voter.name||"کشور ناشناس")+'</strong><small>'+voteLabels[kind]+'</small></span>';
   }).join(""):"";
-  return '<article class="resolution-card" style="background-image:url(\''+bg+'\')"><div class="resolution-byline"><span class="flag">'+communicationsFlagMarkup(country,'flag')+'</span><strong>'+escapeHTML(country.name||"کشور ناشناس")+'</strong><span>•</span><small>'+escapeHTML(new Date(r.created_at).toLocaleString("fa-IR"))+'</small></div><strong>'+escapeHTML(r.title)+'</strong><p>'+escapeHTML(r.description)+'</p><span class="comm-status">'+status+'</span><div class="resolution-vote-actions"><button type="button" class="resolution-vote-btn vote-positive '+(r.my_vote==="positive"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="positive">رأی مثبت</button><button type="button" class="resolution-vote-btn vote-abstain '+(r.my_vote==="abstain"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="abstain">رأی ممتنع</button><button type="button" class="resolution-vote-btn vote-negative '+(r.my_vote==="negative"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="negative">رأی منفی</button></div><div class="resolution-voters">'+(votes.length?voterHTML+extraHTML:'<span class="vote-empty">هنوز کشوری رأی نداده است.</span>')+'</div><div class="resolution-voters hidden" data-vote-extra="'+escapeHTML(r.id)+'">'+hiddenHTML+'</div></article>';
+  return '<article class="resolution-card" style="background-image:url(\''+bg+'\')"><div class="resolution-byline"><span class="flag">'+communicationsFlagMarkup(country,'flag')+'</span><strong>'+escapeHTML(country.name||"کشور ناشناس")+'</strong><span>•</span><small>'+escapeHTML(new Date(r.created_at).toLocaleString("fa-IR"))+'</small></div><strong>'+escapeHTML(r.title)+'</strong><p>'+escapeHTML(r.description)+'</p><span class="comm-status">'+status+'</span><div class="resolution-vote-actions"><button type="button" class="resolution-vote-btn vote-positive '+(r.my_vote==="positive"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="positive" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="positive"?"✓ رأی مثبت ثبت شد":"رأی مثبت")+'</button><button type="button" class="resolution-vote-btn vote-abstain '+(r.my_vote==="abstain"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="abstain" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="abstain"?"✓ رأی ممتنع ثبت شد":"رأی ممتنع")+'</button><button type="button" class="resolution-vote-btn vote-negative '+(r.my_vote==="negative"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="negative" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="negative"?"✓ رأی منفی ثبت شد":"رأی منفی")+'</button></div><div class="resolution-voters">'+(votes.length?voterHTML+extraHTML:'<span class="vote-empty">هنوز کشوری رأی نداده است.</span>')+'</div><div class="resolution-voters hidden" data-vote-extra="'+escapeHTML(r.id)+'">'+hiddenHTML+'</div></article>';
  }).join(""):'<div class="comm-empty">هنوز قطعنامه‌ای در این جهان ثبت نشده است.</div>';
  if(resolutionsBox){
   resolutionsBox.querySelectorAll("[data-resolution-vote]").forEach(b=>b.addEventListener("click",()=>castResolutionVote(b.dataset.resolutionVote,b.dataset.vote,b)));
@@ -1982,6 +1991,8 @@ async function submitResolution(){
 
 async function castResolutionVote(resolutionId,vote,button){
  if(!resolutionId||!["positive","abstain","negative"].includes(vote))return;
+ const existing=(state.communicationsData?.resolutions||[]).find(r=>r.id===resolutionId);
+ if(existing?.my_vote){alert("رأی شما قبلاً ثبت شده و قابل تغییر نیست.");return;}
  const card=button?.closest(".resolution-card");
  card?.querySelectorAll("[data-resolution-vote]").forEach(b=>b.disabled=true);
  try{
@@ -2727,7 +2738,7 @@ button.textContent="⚡ فوری";
 /* نمایش ساختمان‌ها؛ هر نوع ساختمان فقط یک‌بار ساخته می‌شود و سپس ارتقا می‌گیرد. */
 function renderBuildings(category){
 state.currentInfraCategory=category;
-const economyNotice=$("infraEconomyIncome");
+const economyNotice=$(state.currentView==="economyPage"?"economyIncomeNotice":"infraEconomyIncome");
 if(economyNotice){
 const country=state.infraData?.country||getCountryData();
 economyNotice.style.display=category==="economy"?"block":"none";
@@ -2737,7 +2748,7 @@ document.querySelectorAll("[data-infra-category]").forEach(t=>{
 t.classList.toggle("active",t.dataset.infraCategory===category);
 });
 const list=buildingCatalog[category]||[];
-const box=$("buildingList");
+const box=$(state.currentView==="economyPage"?"economyBuildingList":"buildingList");
 if(!box)return;
 
 /* ساختمان‌های تکمیل‌شده و سفارش‌های در حال ساخت فقط در صف ساخت/وضعیت منابع مدیریت می‌شوند؛
@@ -3209,13 +3220,16 @@ document.addEventListener("click",async event=>{
   if(target==="communicationsPage"){showPage(target);selectCommunicationTab(state.commTab||"resolutions");await loadCommunications();return;}
   return;
  }
- const card=event.target.closest("#openInfrastructure,#openHQ,#openArsenal,#openWarRoom");
+ const card=event.target.closest("#openInfrastructure,#openEconomy,#openHQ,#openArsenal,#openWarRoom");
  if(!card)return;
  event.preventDefault();event.stopImmediatePropagation();
  if(card.id==="openInfrastructure"){
   showPage("infrastructurePage");
   try{await refreshInfrastructureState();}catch(e){alert("دریافت اطلاعات زیرساخت ناموفق بود:\n"+errorMessage(e));}
- }else if(card.id==="openHQ"){
+ }else if(card.id==="openEconomy"){
+   showPage("economyPage");
+   try{await refreshInfrastructureState();renderBuildings("economy");}catch(e){alert("دریافت اطلاعات اقتصاد ناموفق بود: "+errorMessage(e));}
+  }else if(card.id==="openHQ"){
   showPage("hqPage");renderUnits(state.currentUnitCategory);renderQueue();
  }else if(card.id==="openArsenal"){
   showPage("arsenalPage");renderArsenal(state.currentAmmoCategory);
@@ -3223,6 +3237,8 @@ document.addEventListener("click",async event=>{
   showPage("warRoomPage");renderWarRoom();
  }
 },true);
+
+$("backEconomy").addEventListener("click",()=>{showPage("managementPage");renderManagement();renderConstructionQueue();});
 
 $("backInfrastructure").addEventListener("click",()=>{
 showPage("managementPage");
