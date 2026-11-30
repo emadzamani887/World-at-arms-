@@ -2334,27 +2334,32 @@ if(!r.ok)throw new Error(data?.error||data?.message||raw||`HTTP ${r.status}`);
 return data;
 }
 
+/* درخواست‌های شبکه نباید برای همیشه صفحه ورود را متوقف کنند. */
+async function fetchWithTimeout(url,options={},timeoutMs=18000){
+const controller=new AbortController();
+const timer=setTimeout(()=>controller.abort(),timeoutMs);
+try{
+return await fetch(url,{...options,signal:controller.signal});
+}catch(e){
+if(e?.name==="AbortError")throw new Error("پاسخ سرور بیش از ۱۸ ثانیه طول کشید. اتصال را بررسی کن و دوباره تلاش کن.");
+throw e;
+}finally{clearTimeout(timer);}
+}
+
 async function dbGet(path){
-const r=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{
-headers:{
-apikey:SUPABASE_KEY,
-Authorization:`Bearer ${SUPABASE_KEY}`,
-Accept:"application/json"
-},
+const r=await fetchWithTimeout(SUPABASE_URL+"/rest/v1/"+path,{
+headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,Accept:"application/json"},
 cache:"no-store"
-});
+},15000);
 return readResponse(r);
 }
 
 async function postFunction(url,payload){
-const r=await fetch(url,{
+const r=await fetchWithTimeout(url,{
 method:"POST",
-headers:{
-"Content-Type":"application/json",
-apikey:SUPABASE_KEY
-},
+headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY},
 body:JSON.stringify(payload)
-});
+},18000);
 return readResponse(r);
 }
 
