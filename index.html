@@ -1962,6 +1962,25 @@ body:has(#loadingPage.active) .world-label{
  transform:translate(-50%,-50%) rotate(-18deg);border-radius:50%;
  animation:satellite-revolve 24s linear infinite;
 }
+/* Fantasy orbital scene: luminous planet surface and one moving star-like body. */
+#worldPage .earth-planet:after,#countryPage .earth-planet:after{
+ content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:4;
+ background:
+  radial-gradient(ellipse at 29% 32%,rgba(62,244,218,.72) 0 5%,transparent 17%),
+  radial-gradient(ellipse at 64% 27%,rgba(114,157,255,.62) 0 7%,transparent 20%),
+  radial-gradient(ellipse at 58% 66%,rgba(179,103,255,.58) 0 8%,transparent 22%),
+  radial-gradient(ellipse at 28% 72%,rgba(58,190,255,.45) 0 6%,transparent 18%),
+  linear-gradient(135deg,rgba(37,89,190,.18),rgba(14,18,55,.15));
+ mix-blend-mode:screen;opacity:.72;
+}
+#worldPage .orbiting-light,#countryPage .orbiting-light{
+ position:absolute;left:calc(50% - 6px);top:-6px;width:12px;height:12px;border-radius:50%;
+ display:block;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#d8fbff 35%,#55cfff 68%,#328cff 100%);
+ box-shadow:0 0 7px 3px rgba(120,215,255,.95),0 0 19px 7px rgba(69,160,255,.62),0 0 34px 12px rgba(100,111,255,.28);
+}
+#worldPage .orbiting-light:after,#countryPage .orbiting-light:after{
+ content:"";position:absolute;inset:-7px;border:1px solid rgba(167,232,255,.45);border-radius:50%;
+}
 #worldPage .satellite,#countryPage .satellite{
  position:absolute;left:calc(50% - 35px);top:-24px;width:70px;height:48px;
  display:flex;align-items:center;justify-content:center;
@@ -2080,29 +2099,8 @@ body:has(#loadingPage.active) .world-label{
       <div class="earth-clouds"></div>
       <div class="earth-atmosphere"></div>
     </div>
-    <div class="satellite-orbit">
-      <div class="satellite" aria-label="ماهواره مخابراتی">
-        <svg class="satellite-model" viewBox="0 0 180 92" role="img" aria-hidden="true">
-          <defs>
-            <linearGradient id="satBodyMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fbff"/><stop offset=".35" stop-color="#8fa9c2"/><stop offset=".7" stop-color="#354d69"/><stop offset="1" stop-color="#d7e9f8"/></linearGradient>
-            <linearGradient id="satPanelBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#72c8ff"/><stop offset=".45" stop-color="#174b83"/><stop offset="1" stop-color="#081e42"/></linearGradient>
-            <linearGradient id="satDish" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5cf"/><stop offset=".45" stop-color="#a9c5dc"/><stop offset="1" stop-color="#526d88"/></linearGradient>
-          </defs>
-          <g stroke="#c7e6ff" stroke-width="1.5" fill="none"><path d="M56 46H124M90 16V76"/><path d="M55 46L34 29M125 46l21-17"/></g>
-          <g stroke="#8dcfff" stroke-width="1.2">
-            <rect x="3" y="24" width="43" height="44" rx="2" fill="url(#satPanelBlue)"/>
-            <rect x="134" y="24" width="43" height="44" rx="2" fill="url(#satPanelBlue)"/>
-            <path d="M14 24v44M25 24v44M36 24v44M145 24v44M156 24v44M167 24v44M3 38h43M3 53h43M134 38h43M134 53h43" opacity=".8"/>
-          </g>
-          <g><rect x="66" y="25" width="48" height="42" rx="6" fill="url(#satBodyMetal)" stroke="#e5f4ff" stroke-width="1.8"/>
-            <path d="M72 31h36v30H72z" fill="#243d59" opacity=".7"/>
-            <rect x="78" y="36" width="24" height="18" rx="2" fill="#a8c8df" stroke="#f4fbff"/>
-            <circle cx="90" cy="45" r="4" fill="#ffdc8a"/><circle cx="90" cy="45" r="8" fill="#ffd47a" opacity=".18"/>
-          </g>
-          <g fill="none" stroke="#e7f4ff" stroke-width="2"><path d="M89 25V10l-8-7M91 25V10l8-7"/><path d="M114 43q22-23 32-7q-8 22-32 19z" fill="url(#satDish)"/><path d="M133 39l-15 6"/></g>
-          <path d="M90 67v11m-9 0h18" stroke="#d7eaff" stroke-width="2"/>
-        </svg>
-      </div>
+    <div class="satellite-orbit" aria-hidden="true">
+      <span class="orbiting-light"></span>
     </div>
     <div class="earth-orbit orbit-front"></div>
     <div class="earth-glow"></div>
@@ -2186,29 +2184,8 @@ body:has(#loadingPage.active) .world-label{
       <div class="earth-clouds"></div>
       <div class="earth-atmosphere"></div>
     </div>
-    <div class="satellite-orbit">
-      <div class="satellite" aria-label="ماهواره مخابراتی">
-        <svg class="satellite-model" viewBox="0 0 180 92" role="img" aria-hidden="true">
-          <defs>
-            <linearGradient id="satBodyMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fbff"/><stop offset=".35" stop-color="#8fa9c2"/><stop offset=".7" stop-color="#354d69"/><stop offset="1" stop-color="#d7e9f8"/></linearGradient>
-            <linearGradient id="satPanelBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#72c8ff"/><stop offset=".45" stop-color="#174b83"/><stop offset="1" stop-color="#081e42"/></linearGradient>
-            <linearGradient id="satDish" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5cf"/><stop offset=".45" stop-color="#a9c5dc"/><stop offset="1" stop-color="#526d88"/></linearGradient>
-          </defs>
-          <g stroke="#c7e6ff" stroke-width="1.5" fill="none"><path d="M56 46H124M90 16V76"/><path d="M55 46L34 29M125 46l21-17"/></g>
-          <g stroke="#8dcfff" stroke-width="1.2">
-            <rect x="3" y="24" width="43" height="44" rx="2" fill="url(#satPanelBlue)"/>
-            <rect x="134" y="24" width="43" height="44" rx="2" fill="url(#satPanelBlue)"/>
-            <path d="M14 24v44M25 24v44M36 24v44M145 24v44M156 24v44M167 24v44M3 38h43M3 53h43M134 38h43M134 53h43" opacity=".8"/>
-          </g>
-          <g><rect x="66" y="25" width="48" height="42" rx="6" fill="url(#satBodyMetal)" stroke="#e5f4ff" stroke-width="1.8"/>
-            <path d="M72 31h36v30H72z" fill="#243d59" opacity=".7"/>
-            <rect x="78" y="36" width="24" height="18" rx="2" fill="#a8c8df" stroke="#f4fbff"/>
-            <circle cx="90" cy="45" r="4" fill="#ffdc8a"/><circle cx="90" cy="45" r="8" fill="#ffd47a" opacity=".18"/>
-          </g>
-          <g fill="none" stroke="#e7f4ff" stroke-width="2"><path d="M89 25V10l-8-7M91 25V10l8-7"/><path d="M114 43q22-23 32-7q-8 22-32 19z" fill="url(#satDish)"/><path d="M133 39l-15 6"/></g>
-          <path d="M90 67v11m-9 0h18" stroke="#d7eaff" stroke-width="2"/>
-        </svg>
-      </div>
+    <div class="satellite-orbit" aria-hidden="true">
+      <span class="orbiting-light"></span>
     </div>
     <div class="earth-orbit orbit-front"></div>
     <div class="earth-glow"></div>
