@@ -473,7 +473,7 @@ async function renderPage(page){
  }
  if(page==='warnings'){
   const rows=await table('admin_warnings');
-  html=panel('ثبت اخطار جدید',`<div class="grid2"><div class="field"><label>جهان (اختیاری)</label>${worldSelect('warnWorld')}</div><div class="field"><label>کشور (اختیاری)</label>${countrySelect('warnCountry')}</div><div class="field"><label>سطح</label><select id="warnLevel"><option value="normal">عادی</option><option value="important">مهم</option><option value="critical">بحرانی</option></select></div></div><div class="field"><label>متن اخطار</label><textarea id="warnText" rows="3"></textarea></div><button class="btn primary" id="createWarning">ثبت اخطار</button>`);
+  html=panel('ثبت اخطار جدید',`<div class="grid2"><div class="field"><label>جهان (اختیاری)</label>${worldSelect('warnWorld')}</div><div class="field"><label>کشور (اختیاری)</label>${countrySelect('warnCountry')}</div><div class="field"><label>سطح</label><select id="warnLevel"><option value="normal">عادی</option><option value="important">مهم</option><option value="critical">بحرانی</option></select></div></div><div class="field"><label>متن پیام رسمی</label><textarea id="warnText" rows="3"></textarea></div><div class="notice">با انتخاب کشور، پیام فقط برای فرمانده همان کشور ارسال می‌شود. با انتخاب جهان، برای همه فرماندهان آن جهان و بدون انتخاب هیچ‌کدام، برای همه فرماندهان ارسال خواهد شد.</div><button class="btn primary" id="createWarning">ثبت و ارسال پیام</button>`);
   html+=panel('فهرست اخطارها',tableHTML(['سطح','جهان','کشور','متن','وضعیت','تاریخ','عملیات'],
    rows.map(x=>`<tr><td>${pill(x.level)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(countryName(x.country_id))}</td><td>${esc(x.message)}</td><td>${pill(x.status)}</td><td>${date(x.created_at)}</td><td>${x.status==='active'?`<button class="btn small good" data-resolve-warning="${x.id}">مختومه</button>`:'—'}</td></tr>`)));
  }
@@ -746,11 +746,29 @@ async function createMessage(){
 }
 async function createWarning(){
  const message=$('#warnText').value.trim();if(!message)return toast('متن اخطار را وارد کن.');
- const {error}=await db.from('admin_warnings').insert({
+ const {data:warning,error}=await db.from('admin_warnings').insert({
   world_id:$('#warnWorld').value||null,country_id:$('#warnCountry').value||null,
   level:$('#warnLevel').value,message,status:'active',admin_id:adminId
- });
- if(error)throw error;toast('اخطار ثبت شد.');await renderPage('warnings');
+ }).select('id').single();
+ if(error)throw error;
+ let deliveryText='اخطار در بازی ثبت شد، اما ارسال تلگرامی انجام نشد.';
+ try{
+  const {data:{session}}=await db.auth.getSession();
+  if(!session?.access_token)throw new Error('نشست مدیر منقضی شده است؛ دوباره وارد پنل شو.');
+  const response=await fetch(`${SUPABASE_URL}/functions/v1/dynamic-task`,{
+   method:'POST',
+   headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`},
+   body:JSON.stringify({action:'send_admin_warning',warning_id:warning.id})
+  });
+  const result=await response.json();
+  if(!response.ok||result?.success!==true)throw new Error(result?.error||'ارسال پیام به تلگرام ناموفق بود.');
+  deliveryText=`اخطار ثبت شد و پیام رسمی برای ${fa(result.sent)} فرمانده ارسال شد.`;
+  if(result.failed)deliveryText+=` (${fa(result.failed)} ارسال ناموفق)`;
+ }catch(sendError){
+  deliveryText+=' '+(sendError?.message||'خطای نامشخص');
+ }
+ toast(deliveryText);
+ await renderPage('warnings');
 }
 async function resolveWarning(id){
  if(!ask('این اخطار مختومه شود؟'))return;
