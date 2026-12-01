@@ -5049,7 +5049,8 @@ async function initializeWorldGlobe(){
    }
    if(!point)return null;
    const size=Math.max(7,Math.min(12,8+Math.max(0,point.span||1)*0.14));
-   return {...point,text:matchedRow?.name||f.__faName,size,country:f.__country};
+   const englishName=f.properties?.ADMIN||f.properties?.NAME_EN||f.properties?.NAME_LONG||f.__country?.name?.common||matchedRow?.name||f.__faName;
+   return {...point,text:englishName,size:9,country:f.__country};
   }).filter(Boolean);
   globeProgress(72,"ساخت کره زمین","نمای واقعی ماهواره‌ای، مرزها و نام فارسی");
   if(globeRuntime.globe){try{globeRuntime.globe._destructor?.();}catch(e){}}
@@ -5079,7 +5080,7 @@ async function initializeWorldGlobe(){
     el.className="globe-country-name";
     el.textContent=d.text;
     el.setAttribute("dir","rtl");
-    el.style.cssText="display:block;white-space:nowrap;font-family:Tahoma,Arial,sans-serif;font-size:13px;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none;user-select:none;";
+    el.style.cssText="display:block;white-space:nowrap;font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:700;line-height:1.1;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none;user-select:none;";
     return el;
    })
    .onPolygonClick(f=>showGlobeCountry(f.__country));
@@ -5112,7 +5113,7 @@ async function initializeWorldGlobe(){
   globeRuntime.globe=g;globeRuntime.map=g;globeRuntime.countries=countries.length?countries:features.map(f=>f.__country);globeRuntime.started=true;globeRuntime.paused=false;
   if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
   if(window.ResizeObserver){globeRuntime.resizeObserver=new ResizeObserver(()=>{if(globeRuntime.globe===g)g.width(host.clientWidth).height(host.clientHeight);});globeRuntime.resizeObserver.observe(host);}
-  globeProgress(100,"کره سه‌بعدی آماده است","نام فارسی کشورها و مرزهای سیاسی بارگذاری شدند");
+  globeProgress(100,"کره سه‌بعدی آماده است","نام انگلیسی کشورها و مرزهای سیاسی بارگذاری شدند");
   globeStatus("کره زمین سه‌بعدی آماده است");
   if(progress)setTimeout(()=>{progress.hidden=true;},900);
   const reset=$("globeReset");if(reset){reset.textContent="◎ نمای کل جهان";reset.onclick=()=>{g.pointOfView({lat:23,lng:18,altitude:2.25},900);};}
