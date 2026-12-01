@@ -698,11 +698,9 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 .globe-error[hidden]{display:none!important}
 .globe-error{position:absolute;z-index:7;inset:12px;display:grid;place-content:center;text-align:center;gap:12px;padding:20px;border-radius:15px;background:#081827ed;color:#f3d9d9;font-size:12px;line-height:2}
 .globe-error button{justify-self:center;padding:8px 18px;border-radius:999px;background:#126fb2;color:white;font:inherit}
-@media(max-width:520px){.world-globe-shell{height:clamp(390px,62vh,600px);min-height:390px;border-radius:17px}.country-fa-label{font-size:10px}.globe-loading{left:9px;right:9px;bottom:10px;padding:11px 12px}.globe-hint{font-size:8px}}
+@media(max-width:520px){.world-globe-shell{height:clamp(390px,62vh,600px);min-height:390px;border-radius:17px}.globe-loading{left:9px;right:9px;bottom:10px;padding:11px 12px}.globe-hint{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.globe-loading,.globe-progress-fill{transition:none}}
-
-
-.offline-world-map{width:100%;min-height:320px;position:relative;overflow:hidden;border:1px solid #42627b;border-radius:16px;background:#071827;padding:10px}.offline-world-map svg{display:block;width:100%;height:auto;max-height:440px}.offline-map-title{text-align:center;color:#e8d39e;font-weight:800;font-size:12px;padding:8px}.offline-map-note{text-align:center;color:#a9c5d8;font-size:10px;padding:8px;line-height:1.9}#globeError button{margin-top:10px;padding:8px 14px;border-radius:9px;background:#b58d45;color:#13202c;font-weight:800}
+#globeError button{margin-top:10px;padding:8px 14px;border-radius:9px;background:#b58d45;color:#13202c;font-weight:800}
 
 /* تم رنگی خانه: آبی، آبی پاستیلی، سبز و صورتی */
 #managementPage{background:linear-gradient(145deg,#eaf5ff 0%,#f4f0ff 36%,#e9faf3 68%,#fff0f7 100%);border-radius:22px;padding:10px}
@@ -4848,7 +4846,7 @@ function globeProgress(value,label,detail){
 }
 function globeStatus(msg){setText("globeStatusText",msg);}
 async function loadAtlasScript(url){
- const candidates=[url,"https://cdn.jsdelivr.net/npm/globe.gl@2.45.0/dist/globe.gl.min.js"];
+ const candidates=[url,"https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js"];
  let lastError=null;
  for(const src of [...new Set(candidates)]){
   try{
