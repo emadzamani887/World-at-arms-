@@ -2349,7 +2349,7 @@ body:has(#loadingPage.active) .world-label{
 <div><small>جهان</small><strong id="warRoomWorld">—</strong></div><div><small>کشور</small><strong id="warRoomCountry">—</strong></div>
 <div><small>خزانه</small><strong id="warRoomBalance">—</strong></div><div><small>قدرت بازی</small><strong id="warRoomPower">—</strong></div>
 </div>
-<div class="warroom-section-title">وضعیت جنگ‌های کشور</div><div id="warDeclarationsList" class="warroom-list"><div class="warroom-empty">در حال دریافت اطلاعات...</div></div>
+<div class="warroom-section-title">جنگ‌های فعال و سوابق صلح</div><div id="warDeclarationsList" class="warroom-list"><div class="warroom-empty">در حال دریافت اطلاعات...</div></div>
 <div class="warroom-shortcuts"><button id="warRoomToHQ">⚙️ ستاد کل</button><button id="warRoomToArsenal">⚒️ زرادخانه</button><button id="warRoomToInfra">🏗️ زیرساخت</button></div>
 </div>
 <div class="warroom-pane" id="declarePane">
@@ -2925,21 +2925,46 @@ box.querySelectorAll("[data-declare-war]").forEach(b=>b.addEventListener("click"
 }
 async function declareWar(targetId){
 const target=String(targetId||"");if(!target||!state.myCountry?.id)return;
-if(!confirm("اعلان جنگ برای این کشور ثبت شود؟"))return;
+if(!confirm("اعلان جنگ ثبت و برای تمام اعضای همین جهان ارسال شود؟"))return;
 try{
 const result=await postFunction(WAR_URL,{initData:getTelegramInitData(),country_id:state.myCountry.id,target_country_id:target});
 if(result?.success!==true)throw new Error(result?.error||"ثبت اعلان جنگ ناموفق بود.");
-alert("اعلان جنگ ثبت شد.");
+const delivery=result.delivery||{};
+alert("اعلان جنگ ثبت شد.\nپیام همگانی: "+fa(delivery.sent||0)+" از "+fa(delivery.recipients||0)+" عضو ارسال شد."+(delivery.failed?"\nارسال ناموفق: "+fa(delivery.failed):""));
 await loadWarDeclarations();selectWarTab("war");
 }catch(e){alert("ثبت اعلان جنگ ناموفق بود:\n"+errorMessage(e));}
+}
+async function requestPeace(declarationId){
+const id=String(declarationId||"");if(!id||!state.myCountry?.id)return;
+if(!confirm("با ثبت درخواست صلح، وضعیت جنگ فوراً پایان می‌یابد و پیام صلح برای اعضای همین جهان ارسال می‌شود. ادامه می‌دهی؟"))return;
+try{
+const result=await postFunction(WAR_URL,{initData:getTelegramInitData(),action:"peace",country_id:state.myCountry.id,declaration_id:id});
+if(result?.success!==true)throw new Error(result?.error||"ثبت صلح ناموفق بود.");
+const delivery=result.delivery||{};
+alert("صلح ثبت شد و جنگ پایان یافت.\nپیام همگانی: "+fa(delivery.sent||0)+" از "+fa(delivery.recipients||0)+" عضو ارسال شد."+(delivery.failed?"\nارسال ناموفق: "+fa(delivery.failed):""));
+await loadWarDeclarations();
+}catch(e){alert("ثبت صلح ناموفق بود:\n"+errorMessage(e));}
 }
 async function loadWarDeclarations(){
 const box=$("warDeclarationsList");if(!box||!state.myCountry?.id||!state.myCountry?.world_id)return;
 try{
-const rows=await dbGet("war_declarations?select=id,status,created_at,target:countries!war_declarations_target_country_id_fkey(name)&world_id=eq."+encodeURIComponent(state.myCountry.world_id)+"&attacker_country_id=eq."+encodeURIComponent(state.myCountry.id)+"&order=created_at.desc");
-if(!rows?.length){box.innerHTML='<div class="warroom-empty">هنوز اعلان جنگی ثبت نشده است.</div>';return;}
-box.innerHTML=rows.map(w=>'<article class="warroom-item"><strong>'+escapeHTML(w.target?.name||"کشور هدف")+'</strong><small>وضعیت: '+(w.status==="active"?"فعال":"پایان‌یافته")+' • '+escapeHTML(new Date(w.created_at).toLocaleString("fa-IR"))+'</small></article>').join("");
-}catch(e){box.innerHTML='<div class="warroom-empty">دریافت وضعیت جنگ‌ها ناموفق بود.</div>';}
+const countryId=encodeURIComponent(state.myCountry.id);
+const worldId=encodeURIComponent(state.myCountry.world_id);
+const relation="attacker:countries!war_declarations_attacker_country_id_fkey(name,flag_emoji),target:countries!war_declarations_target_country_id_fkey(name,flag_emoji)";
+const filter=encodeURIComponent("(attacker_country_id.eq."+state.myCountry.id+",target_country_id.eq."+state.myCountry.id+")");
+const rows=await dbGet("war_declarations?select=id,status,created_at,"+relation+"&world_id=eq."+worldId+"&or="+filter+"&order=created_at.desc");
+if(!rows?.length){box.innerHTML='<div class="warroom-empty">در این جهان هنوز جنگی برای کشور شما ثبت نشده است.</div>';return;}
+box.innerHTML=rows.map(w=>{
+const active=w.status==="active";
+const deadline=new Date(new Date(w.created_at).getTime()+12*60*60*1000);
+const remaining=deadline.getTime()-Date.now();
+const diplomacy=active?(remaining>0?"🕊 مهلت مذاکره تا "+deadline.toLocaleString("fa-IR"):"⌛ مهلت ۱۲ ساعته مذاکره پایان یافته؛ وضعیت جنگ همچنان فعال است."):"🕊 جنگ با توافق صلح پایان یافته است.";
+const attacker=(w.attacker?.flag_emoji||"🏳️")+" "+(w.attacker?.name||"کشور اول");
+const target=(w.target?.flag_emoji||"🏳️")+" "+(w.target?.name||"کشور دوم");
+return '<article class="warroom-item"><strong>'+escapeHTML(attacker)+' ⚔️ '+escapeHTML(target)+'</strong><small>وضعیت: '+(active?"🔴 در حال جنگ":"🕊 پایان‌یافته")+'<br>'+escapeHTML(diplomacy)+'<br>تاریخ اعلان: '+escapeHTML(new Date(w.created_at).toLocaleString("fa-IR"))+'</small>'+(active?'<button data-request-peace="'+escapeHTML(w.id)+'">🕊 درخواست صلح</button>':'')+'</article>';
+}).join("");
+box.querySelectorAll("[data-request-peace]").forEach(b=>b.addEventListener("click",()=>requestPeace(b.dataset.requestPeace)));
+}catch(e){box.innerHTML='<div class="warroom-empty">دریافت وضعیت جنگ‌ها ناموفق بود: '+escapeHTML(errorMessage(e))+'</div>';}
 }
 async function stationApi(action,extra={}){
 return postFunction(STATION_URL,{initData:getTelegramInitData(),country_id:state.myCountry?.id,action,...extra});
