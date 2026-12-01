@@ -3016,7 +3016,7 @@ else actionButton='<button data-request-peace="'+escapeHTML(w.id)+'">🤝 پذی
 if(negotiating){
 const myApproved=state.myCountry.id===w.attacker_country_id?Boolean(w.attacker_immediate_approved_at):Boolean(w.target_immediate_approved_at);
 const otherApproved=state.myCountry.id===w.attacker_country_id?Boolean(w.target_immediate_approved_at):Boolean(w.attacker_immediate_approved_at);
-approvalInfo='<small>تأیید شروع فوری: '+(w.attacker_immediate_approved_at?'۱':'۰')+' از ۲ کشور • '+(w.target_immediate_approved_at?'۱':'۰')+' از ۲ کشور</small>';
+approvalInfo='<small>تأیید کشور اول: '+(w.attacker_immediate_approved_at?'ثبت شده':'در انتظار')+' • تأیید کشور دوم: '+(w.target_immediate_approved_at?'ثبت شده':'در انتظار')+'</small>';
 immediateButton=myApproved?'<button disabled class="immediate-wait-button">⏳ تأیید شما ثبت شد؛ منتظر کشور مقابل</button>':'<button class="war-immediate-button" data-start-immediate="'+escapeHTML(w.id)+'">'+(otherApproved?'⚡ تأیید نهایی و شروع فوری جنگ':'⚡ درخواست شروع فوری جنگ')+'</button>';
 timerMarkup='<div class="war-negotiation-timer" data-war-countdown="'+deadline.getTime()+'">⏳ زمان باقی‌مانده مذاکره: <strong>۱۲:۰۰:۰۰</strong></div>';
 }
