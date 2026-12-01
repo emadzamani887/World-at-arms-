@@ -685,7 +685,7 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 /* نقشه سه‌بعدی جهان — بارگذاری تنبل و بدون مسدودکردن رابط */
 .globe-panel{padding:12px!important}
 .world-globe-shell{position:relative;width:100%;height:clamp(330px,54vh,540px);min-height:330px;overflow:hidden;border-radius:20px;border:1px solid #35516b;background:radial-gradient(ellipse at 50% 45%,#123b61 0%,#071a2d 58%,#030b16 100%);isolation:isolate;contain:layout paint size}
-.world-globe{position:relative;width:100%;height:clamp(390px,62vh,610px);min-height:390px;overflow:hidden;border:1px solid #263d50;border-radius:17px;touch-action:pan-y;background:#75cfff}.world-globe canvas{display:block;width:100%;height:100%;outline:none}
+.world-globe{position:relative;width:100%;height:clamp(390px,62vh,610px);min-height:390px;overflow:hidden;border:1px solid #263d50;border-radius:17px;touch-action:pan-y;background-color:#020611;background-image:radial-gradient(1px 1px at 7% 13%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 19% 72%,#d7eaff 98%,transparent),radial-gradient(1px 1px at 31% 29%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 44% 84%,#b8dcff 98%,transparent),radial-gradient(1px 1px at 58% 17%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 72% 61%,#d7eaff 98%,transparent),radial-gradient(1px 1px at 86% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 94% 79%,#fff 98%,transparent),radial-gradient(ellipse at 50% 48%,#102b49 0%,#050d1b 55%,#01040b 100%);background-size:100% 100%}.world-globe canvas{display:block;width:100%;height:100%;outline:none}
 .world-globe canvas{display:block;width:100%;height:100%;outline:none}
 .globe-loading{position:absolute;z-index:5;left:12px;right:12px;bottom:15px;margin:auto;max-width:440px;padding:13px 16px 11px;border:1px solid #397db3;border-radius:17px;background:linear-gradient(145deg,#071a2eeF,#0c2942F2);box-shadow:0 10px 35px #0009;backdrop-filter:blur(10px);transition:opacity .28s ease,transform .28s ease}
 .globe-loading.done{opacity:0;transform:translateY(8px);pointer-events:none}
@@ -4942,30 +4942,29 @@ async function initializeWorldGlobe(){
    let best=null,bestArea=0;
    for(const poly of polygons){
     const ring=poly?.[0];if(!ring||ring.length<4)continue;
-    const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
-    const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
-    const area=(maxX-minX)*(maxY-minY);
-    if(area>bestArea){bestArea=area;best={ring,minX,maxX,minY,maxY};}
+    let area=0;for(let i=0,j=ring.length-1;i<ring.length;j=i++)area+=ring[j][0]*ring[i][1]-ring[i][0]*ring[j][1];
+    area=Math.abs(area/2);if(area>bestArea){bestArea=area;best={ring};}
    }
    if(!best)return null;
-   const inside=(x,y)=>{let hit=false,r=best.ring;for(let i=0,j=r.length-1;i<r.length;j=i++){const p=r[i],q=r[j];if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1]||1e-12)+p[0])hit=!hit;}return hit;};
-   const cx=(best.minX+best.maxX)/2,cy=(best.minY+best.maxY)/2;
-   if(inside(cx,cy))return {lat:cy,lng:cx};
+   const ring=best.ring,xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
+   const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+   const inside=(x,y)=>{let hit=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const p=ring[i],q=ring[j];if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1]||1e-12)+p[0])hit=!hit;}return hit;};
    let selected=null,score=-1;
-   for(let gy=1;gy<22;gy++)for(let gx=1;gx<22;gx++){
-    const x=best.minX+(best.maxX-best.minX)*gx/22,y=best.minY+(best.maxY-best.minY)*gy/22;if(!inside(x,y))continue;
+   for(let gy=1;gy<32;gy++)for(let gx=1;gx<32;gx++){
+    const x=minX+(maxX-minX)*gx/32,y=minY+(maxY-minY)*gy/32;if(!inside(x,y))continue;
     let edge=Infinity;
-    for(let i=0;i<best.ring.length-1;i++){const p=best.ring[i],q=best.ring[i+1],dx=q[0]-p[0],dy=q[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy||1)));edge=Math.min(edge,Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy));}
+    for(let i=0;i<ring.length-1;i++){const p=ring[i],q=ring[i+1],dx=q[0]-p[0],dy=q[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy||1)));edge=Math.min(edge,Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy));}
     if(edge>score){score=edge;selected={lat:y,lng:x};}
    }
-   return selected||{lat:cy,lng:cx};
+   return selected;
   };
   const labels=features.map(f=>{
    const point=labelPoint(f);if(!point||!f.__faName)return null;
    const coords=(f.geometry.type==="Polygon"?f.geometry.coordinates[0]:f.geometry.coordinates?.[0]?.[0])||[];
    const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]);
    const span=Math.max((Math.max(...xs)-Math.min(...xs))*Math.cos(point.lat*Math.PI/180),Math.max(...ys)-Math.min(...ys));
-   const size=Math.max(9,Math.min(15,span*1.25));
+   if(span<2.8)return null;
+   const size=Math.max(8,Math.min(12,span*0.72));
    return {...point,text:f.__faName,size,country:f.__country};
   }).filter(Boolean);
   globeProgress(72,"ساخت کره زمین","نمای واقعی ماهواره‌ای، مرزها و نام فارسی");
@@ -4973,7 +4972,7 @@ async function initializeWorldGlobe(){
   host.innerHTML="";
   const g=Globe()(host)
    .width(host.clientWidth||720).height(host.clientHeight||520)
-   .backgroundColor("#75cfff")
+   .backgroundColor("rgba(0,0,0,0)")
    .globeImageUrl("https://cdn.jsdelivr.net/gh/vasturiano/three-globe/example/img/earth-blue-marble.jpg")
    .bumpImageUrl("https://cdn.jsdelivr.net/gh/vasturiano/three-globe/example/img/earth-topology.png")
    .showAtmosphere(true).atmosphereColor("#75cfff").atmosphereAltitude(0.19)
@@ -4995,7 +4994,7 @@ async function initializeWorldGlobe(){
     const el=document.createElement("div");
     el.textContent=d.text;
     el.setAttribute("dir","rtl");
-    el.style.cssText="font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;white-space:nowrap;pointer-events:auto;transform:translate(-50%,-50%);font-size:"+d.size+"px;font-weight:900;color:#168ee8;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 2px 5px #061b2b;letter-spacing:0";
+    el.style.cssText="font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;white-space:nowrap;pointer-events:auto;transform:translate(-50%,-50%);font-size:"+d.size+"px;font-weight:800;color:#e8f5ff;padding:1px 4px;border-radius:4px;background:rgba(3,14,28,.58);border:1px solid rgba(120,190,235,.38);text-shadow:0 1px 3px #000;letter-spacing:0;line-height:1.35";
     el.addEventListener("click",()=>showGlobeCountry(d.country));
     return el;
    })
