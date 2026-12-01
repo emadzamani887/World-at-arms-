@@ -5026,7 +5026,7 @@ async function initializeWorldGlobe(){
    .polygonLabel(f=>`<div style="font-family:Tahoma;direction:rtl;color:#fff;background:#102337;padding:8px 10px;border:1px solid #c9a85d;border-radius:8px">${escapeHTML(f.__faName||"کشور")}<br><small>${escapeHTML(f.__country?.capital?.[0]||"")}</small></div>`)
    .labelsData(countryLabels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-   .labelSize(d=>d.isPlayer?Math.max(0.2,d.scale):d.scale).labelColor(d=>d.isPlayer?"#ffffff":"#fffdf5").labelAltitude(0.012)
+   .labelSize(d=>d.isPlayer?Math.min(0.32,d.scale*1.08):d.scale).labelColor(() => "#f7f5ed").labelAltitude(0.006)
    .labelDotRadius(0).labelResolution(2)
    .pointsData(capitals)
    .pointLat(d=>d.lat).pointLng(d=>d.lng).pointColor(()=>"#ffd978").pointRadius(0.065).pointAltitude(0.012)
