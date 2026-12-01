@@ -4963,15 +4963,9 @@ async function initializeWorldGlobe(){
   };
   const labels=features.map(f=>{
    if(!f.__faName)return null;
-   // Prefer Natural Earth cartographic label anchors when available; these are
-   // curated to sit inside each country's visible main landmass.
-   let point=null;
-   const props=f.properties||{};
-   const anchorLat=Number(props.LABEL_Y),anchorLng=Number(props.LABEL_X);
-   if(Number.isFinite(anchorLat)&&Number.isFinite(anchorLng)&&Math.abs(anchorLat)<=90&&Math.abs(anchorLng)<=180){
-    point={lat:anchorLat,lng:anchorLng,span:3,area:1};
-   }
-   if(!point)point=labelPoint(f);
+   // Calculate the label anchor from the actual country polygon, not external
+   // map label coordinates, so the name stays on the country being hovered.
+   let point=labelPoint(f);
    // Fallback center for geometries missed by the interior-point scan.
    if(!point){
     const geom=f.geometry,polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
@@ -5012,16 +5006,20 @@ async function initializeWorldGlobe(){
    .polygonSideColor(()=>"rgba(24,38,48,0.22)")
    .polygonStrokeColor(()=>"rgba(18,25,30,0.88)")
    .polygonAltitude(0.0035)
-   .polygonLabel(f=>'<div style="font-family:Tahoma,sans-serif;direction:rtl;text-align:center;padding:4px 7px;border-radius:7px;background:#08131ddd;color:#fff;font-weight:800;border:1px solid #d5c6a2">'+escapeHTML(f.__faName||"کشور")+'</div>')
+   .polygonLabel(f=>'<span style="font-family:Tahoma,Vazirmatn,sans-serif;direction:rtl;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 3px #000,0 0 5px #000">'+escapeHTML(f.__faName||"کشور")+'</span>')
    .htmlElementsData([])
-   .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(0.035)
+   .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(0.012)
    .htmlElement(d=>{
     const el=document.createElement("div");
     el.className="globe-country-name";
     el.textContent=d.text;
     el.setAttribute("dir","rtl");
-    el.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;white-space:nowrap;font-family:Tahoma,Vazirmatn,sans-serif;font-size:"+Math.max(10,Math.min(14,d.size+2))+"px;font-weight:800;line-height:1.2;color:#073d79;text-shadow:0 1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff,0 -1px 0 #fff;background:rgba(255,255,255,.78);border:1px solid rgba(15,80,140,.55);border-radius:5px;padding:2px 5px;pointer-events:none;transform:translate(-50%,-50%);";
+    el.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;white-space:nowrap;font-family:Tahoma,Vazirmatn,sans-serif;font-size:13px;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none;transform:translate(-50%,-50%);";
     return el;
+   })
+   .onPolygonHover(f=>{
+    const label=f?labelByFeature.get(f):null;
+    g.htmlElementsData(label?[label]:[]);
    })
    .onPolygonClick(f=>showGlobeCountry(f.__country));
   try{const material=g.globeMaterial();if(material?.color)material.color.set("#ffffff");if(material?.emissive){material.emissive.set("#197eb6");material.emissiveIntensity=0.48;}if(material?.specular)material.specular.set("#9be2ff");if(material&&"shininess" in material)material.shininess=24;}catch(e){}
@@ -5031,21 +5029,9 @@ async function initializeWorldGlobe(){
    const h=Math.sin((la-lb)/2)**2+Math.cos(la)*Math.cos(lb)*Math.sin(dl/2)**2;
    return 2*Math.asin(Math.min(1,Math.sqrt(h)))/rad;
   };
-  const refreshCountryLabels=(altitude)=>{
-   // Limit labels to the visible hemisphere and separate nearby anchors.
-   const view=g.pointOfView();
-   const minDistance=altitude>1.8?8.5:altitude>1.35?5.5:3.2;
-   const candidates=labels.filter(d=>angularDistance(d,view)<78)
-    .sort((a,b)=>(b.span||0)-(a.span||0));
-   const visible=[];
-   for(const d of candidates){
-    if(!visible.some(v=>angularDistance(d,v)<minDistance))visible.push(d);
-   }
-   g.htmlElementsData(visible);
-  };
-  g.onZoom(pov=>refreshCountryLabels(pov.altitude));
+  // Keep every country label hidden until that exact polygon is hovered.
+  const labelByFeature=new Map(features.map((f,i)=>[f,labels[i]]).filter(([,label])=>!!label));
   g.pointOfView({lat:23,lng:18,altitude:2.25},0);
-  refreshCountryLabels(2.25);
   globeRuntime.globe=g;globeRuntime.map=g;globeRuntime.countries=countries.length?countries:features.map(f=>f.__country);globeRuntime.started=true;globeRuntime.paused=false;
   if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
   if(window.ResizeObserver){globeRuntime.resizeObserver=new ResizeObserver(()=>{if(globeRuntime.globe===g)g.width(host.clientWidth).height(host.clientHeight);});globeRuntime.resizeObserver.observe(host);}
