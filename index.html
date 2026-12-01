@@ -2382,6 +2382,7 @@ body:has(#loadingPage.active) .world-label{
 <button class="warroom-tab active" data-battle-category="air">✈️ هوایی</button><button class="warroom-tab" data-battle-category="ground">🪖 زمینی</button><button class="warroom-tab" data-battle-category="navy">⚓ دریایی</button>
 </div>
 <div id="battleComparison" class="warroom-list"><div class="warroom-empty">یک کشورِ در حال جنگ انتخاب کن.</div></div>
+<div class="warroom-location" id="missionControls"><div class="warroom-section-title">ثبت نتیجه مأموریت</div><p class="warroom-help">امتیاز مأموریت را وارد کن و واحد مقابل را انتخاب کن؛ نتیجه با امتیاز دفاعی همان واحد محاسبه و از موجودی آن کم می‌شود.</p><label for="missionTargetUnit" style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">واحد کشور مقابل</label><select id="missionTargetUnit" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><option value="">ابتدا کشور مقابل را انتخاب کن</option></select><label for="missionScore" style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">امتیاز مأموریت</label><input id="missionScore" type="number" min="0" max="1000000000" step="1" value="0" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><button id="applyMissionResult" type="button" style="margin-top:10px;width:100%;padding:11px;border:0;border-radius:9px;background:#168b78;color:white;font-weight:900" onclick="applyMissionResult()">ثبت نتیجه و به‌روزرسانی موجودی حریف</button><div id="missionResult" class="warroom-note"></div></div>
 <div class="warroom-note">قدرت تهاجمی و دفاعی در این بخش فقط امتیازهای عددی داخل بازی هستند؛ این مقایسه به‌تنهایی نتیجه یا تخریب خودکار ایجاد نمی‌کند.</div>
 </div>
 </div>
@@ -3109,9 +3110,27 @@ function renderBattleComparison(){
  const cats=waaBattleCategory==="air"?["air"]:waaBattleCategory==="ground"?["armor","support"]:["navy"];
  const calc=list=>{const a=(list||[]).filter(u=>cats.includes(u.category));return{count:a.reduce((n,u)=>n+Number(u.quantity||0),0),attack:a.reduce((n,u)=>n+Number(u.quantity||0)*Number(u.attack||0),0),defense:a.reduce((n,u)=>n+Number(u.quantity||0)*Number(u.defense||0),0)};};
  const mine=calc(waaBattleData.own_units),enemy=calc(waaBattleData.target_units),fmt=n=>fa(Math.round(n)),label=waaBattleCategory==="air"?"هوایی":waaBattleCategory==="ground"?"زمینی":"دریایی";
- box.innerHTML='<div class="warroom-item"><div class="war-pair"><div class="war-side"><strong>'+escapeHTML(waaBattleData.own_country_name||"کشور شما")+'</strong><small>تعداد نیرو: '+fmt(mine.count)+'</small></div><div class="war-versus">VS</div><div class="war-side"><strong>'+escapeHTML(waaBattleData.target_country_name||"کشور مقابل")+'</strong><small>تعداد نیرو: '+fmt(enemy.count)+'</small></div></div></div>'+
+ const targetSelect=$("missionTargetUnit");if(targetSelect){const targets=(waaBattleData.target_units||[]).filter(u=>cats.includes(u.category)&&Number(u.quantity||0)>0);const previous=targetSelect.value;targetSelect.innerHTML=targets.length?targets.map(u=>'<option value="'+escapeHTML(u.unit_key)+'">'+escapeHTML(u.unit_name||u.unit_key)+' • موجودی: '+fmt(u.quantity)+' • دفاع: '+fmt(u.defense)+'</option>').join(''):'<option value="">واحدی در این گروه موجود نیست</option>';if(targets.some(u=>u.unit_key===previous))targetSelect.value=previous;}\n  box.innerHTML='<div class="warroom-item"><div class="war-pair"><div class="war-side"><strong>'+escapeHTML(waaBattleData.own_country_name||"کشور شما")+'</strong><small>تعداد نیرو: '+fmt(mine.count)+'</small></div><div class="war-versus">VS</div><div class="war-side"><strong>'+escapeHTML(waaBattleData.target_country_name||"کشور مقابل")+'</strong><small>تعداد نیرو: '+fmt(enemy.count)+'</small></div></div></div>'+
  '<div class="warroom-stats"><div><small>قدرت تهاجمی شما • '+label+'</small><strong>'+fmt(mine.attack)+'</strong></div><div><small>قدرت دفاعی شما • '+label+'</small><strong>'+fmt(mine.defense)+'</strong></div><div><small>قدرت تهاجمی کشور مقابل</small><strong>'+fmt(enemy.attack)+'</strong></div><div><small>قدرت دفاعی کشور مقابل</small><strong>'+fmt(enemy.defense)+'</strong></div></div>'+
  '<div class="warroom-item"><strong>مقایسه امتیاز بازی</strong><small>تهاجم شما در برابر دفاع مقابل: <b>'+fmt(mine.attack)+'</b> در برابر <b>'+fmt(enemy.defense)+'</b></small><small>دفاع شما در برابر تهاجم مقابل: <b>'+fmt(mine.defense)+'</b> در برابر <b>'+fmt(enemy.attack)+'</b></small></div>';
+}
+async function applyMissionResult(){
+ const scoreInput=$("missionScore"),unitSelect=$("missionTargetUnit"),resultBox=$("missionResult");
+ const missionScore=Number(scoreInput?.value),targetUnitKey=String(unitSelect?.value||"");
+ if(!waaBattleTarget){alert("ابتدا کشور مقابل را انتخاب کن.");return;}
+ if(!targetUnitKey){alert("واحدی برای ثبت نتیجه انتخاب نشده است.");return;}
+ if(!Number.isSafeInteger(missionScore)||missionScore<0||missionScore>1000000000){alert("امتیاز مأموریت معتبر نیست.");return;}
+ if(missionScore===0){alert("امتیاز مأموریت باید بیشتر از صفر باشد.");return;}
+ if(!confirm("نتیجه مأموریت ثبت و موجودی واحد انتخاب‌شده از کشور مقابل به‌روزرسانی شود؟"))return;
+ const button=$("applyMissionResult");if(button){button.disabled=true;button.textContent="در حال ثبت نتیجه...";}
+ try{
+  const r=await stationApi("apply_mission_result",{target_country_id:waaBattleTarget,target_unit_key:targetUnitKey,mission_score:missionScore});
+  if(r?.success!==true)throw new Error(r?.error||"ثبت نتیجه ناموفق بود.");
+  if(waaBattleData){waaBattleData.target_units=(waaBattleData.target_units||[]).map(u=>u.unit_key===targetUnitKey?{...u,quantity:r.remaining_quantity}:u);}
+  renderBattleComparison();
+  if(resultBox)resultBox.textContent="نتیجه ثبت شد؛ "+r.unit_name+" به تعداد "+fa(r.losses)+" واحد کاهش یافت. موجودی باقی‌مانده: "+fa(r.remaining_quantity);
+ }catch(e){if(resultBox)resultBox.textContent=errorMessage(e);alert("ثبت نتیجه ناموفق بود: "+errorMessage(e));}
+ finally{if(button){button.disabled=false;button.textContent="ثبت نتیجه و به‌روزرسانی موجودی حریف";}}
 }
 async function saveUnitStation(unitKey,location){
 const input=$("station-"+location+"-"+unitKey),quantity=Number(input?.value);
