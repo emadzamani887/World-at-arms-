@@ -4941,16 +4941,24 @@ async function initializeWorldGlobe(){
   globeProgress(60,"پردازش اطلاعات کشورها","آماده‌سازی نام‌ها، مرزها و پایتخت‌ها");
   globeRuntime.countries=countries;
   const byCode=new Map(countries.map(c=>[c.cca3,c]));
+  const normalizeCountryName=value=>String(value||"").normalize("NFKC").toLocaleLowerCase("fa").replace(/[\\u200c\\s._-]+/g,"").trim();
+  const myCountryName=normalizeCountryName(state.myCountry?.name);
   const features=geo.features.map(f=>{
    const code=f.properties?.ADM0_A3||f.properties?.ISO_A3||f.properties?.SOV_A3;
    const c=byCode.get(code);
-   f.__country=c||null;
-   f.__faName=c?persianCountryName(c):(f.properties?.ADMIN||f.properties?.NAME||"");
+   const mapName=f.properties?.ADMIN||f.properties?.NAME||f.properties?.NAME_EN||"";
+   const faName=c?persianCountryName(c):mapName;
+   f.__country=c||{cca3:code,name:{common:mapName},translations:{},capital:[],region:"—"};
+   f.__faName=faName;
+   f.__isPlayerCountry=Boolean(myCountryName&&[faName,mapName,c?.name?.common,c?.name?.official].some(n=>normalizeCountryName(n)===myCountryName));
    return f;
   });
-  const countryLabels=countries.filter(c=>Array.isArray(c.latlng)&&c.latlng.length===2).map(c=>({
-   lat:c.latlng[0],lng:c.latlng[1],text:persianCountryName(c),country:c
-  }));
+  const countryLabels=features.map(f=>{
+   const c=f.__country,coords=c?.latlng,p=f.properties||{};
+   if(Array.isArray(coords)&&coords.length===2)return {lat:coords[0],lng:coords[1],text:f.__faName,country:c,isPlayer:f.__isPlayerCountry};
+   if(p.LABEL_X!==undefined&&p.LABEL_Y!==undefined)return {lat:p.LABEL_Y,lng:p.LABEL_X,text:f.__faName,country:c,isPlayer:f.__isPlayerCountry};
+   return null;
+  }).filter(d=>d&&d.text);
   const capitals=countries.filter(c=>Array.isArray(c.capitalInfo?.latlng)&&c.capitalInfo.latlng.length===2&&c.capital?.[0]).map(c=>({
    lat:c.capitalInfo.latlng[0],lng:c.capitalInfo.latlng[1],name:c.capital[0],country:c
   }));
@@ -4963,14 +4971,14 @@ async function initializeWorldGlobe(){
    .bumpImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png")
    .showAtmosphere(true).atmosphereColor("#55b9e8").atmosphereAltitude(0.16)
    .polygonsData(features)
-   .polygonCapColor(f=>f.__country?"rgba(191,160,91,0.12)":"rgba(130,155,175,0.08)")
+   .polygonCapColor(f=>f.__isPlayerCountry?"rgba(24,132,255,0.82)":"rgba(191,160,91,0.30)")
    .polygonSideColor(()=> "rgba(35,78,105,0.16)")
-   .polygonStrokeColor(()=> "rgba(225,205,151,0.52)")
+   .polygonStrokeColor(f=>f.__isPlayerCountry?"#58b7ff":"rgba(245,218,157,0.82)")
    .polygonAltitude(0.006)
    .polygonLabel(f=>`<div style="font-family:Tahoma;direction:rtl;color:#fff;background:#102337;padding:8px 10px;border:1px solid #c9a85d;border-radius:8px">${escapeHTML(f.__faName||"کشور")}<br><small>${escapeHTML(f.__country?.capital?.[0]||"")}</small></div>`)
    .labelsData(countryLabels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-   .labelSize(0.48).labelColor(()=>"#f5e3b2").labelAltitude(0.018)
+   .labelSize(d=>d.isPlayer?0.72:0.58).labelColor(d=>d.isPlayer?"#75c5ff":"#fff0c8").labelAltitude(0.025)
    .labelDotRadius(0.08).labelResolution(2)
    .pointsData(capitals)
    .pointLat(d=>d.lat).pointLng(d=>d.lng).pointColor(()=>"#ffd978").pointRadius(0.065).pointAltitude(0.012)
