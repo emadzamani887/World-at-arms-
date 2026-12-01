@@ -5346,8 +5346,16 @@ if(end>0){const left=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent
 });
 }
 
+/* ورود بازی را قبل از راه‌اندازی تایمرها آغاز کن؛ خطای یک تایمر نباید
+   اجرای init و ورود فرمانده را متوقف کند. */
+init();
+
 /* به‌روزرسانی تایمرها */
+try{
 updateGameDate();
+}catch(e){
+console.error("GAME DATE INIT ERROR",e);
+}
 
 setInterval(()=>{
 try{
@@ -5381,7 +5389,6 @@ return;
    دریافت اطلاعات فقط هنگام ورود، بازگشت یا فشردن دکمه به‌روزرسانی انجام می‌شود. */
 },5000);
 
-init();
 </script>
 </body>
 </html>
