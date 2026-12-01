@@ -4952,7 +4952,16 @@ async function initializeWorldGlobe(){
     if(area>bestArea){bestArea=area;bestRing={ring,twiceArea,cx,cy};}
    }
    if(!bestRing||!bestArea)return null;
-   const ring=bestRing.ring,xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
+   // Unwrap longitudes so countries crossing the +/-180° meridian keep a local center.
+   const rawRing=bestRing.ring;
+   const ring=rawRing.map((p,i)=>{
+    if(i===0)return [p[0],p[1]];
+    let lon=p[0],prev=rawRing[i-1][0];
+    while(lon-prev>180)lon-=360;
+    while(lon-prev< -180)lon+=360;
+    return [lon,p[1]];
+   });
+   const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
    const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
    const inside=(x,y)=>{
     let hit=false;
@@ -4980,7 +4989,8 @@ async function initializeWorldGlobe(){
     if(!best)return null;
     x=best.lng;y=best.lat;
    }
-   return {lat:y,lng:x,span:Math.max((maxX-minX)*Math.cos(y*Math.PI/180),maxY-minY),area:bestArea};
+   const normalizedLng=((x+540)%360)-180;
+   return {lat:y,lng:normalizedLng,span:Math.max(Math.min(360,maxX-minX)*Math.cos(y*Math.PI/180),maxY-minY),area:bestArea};
   };
 // Use exactly the countries configured for the selected game world.
   let worldCountryRows=[];
