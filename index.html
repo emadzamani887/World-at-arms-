@@ -4992,67 +4992,16 @@ async function initializeWorldGlobe(){
    const normalizedLng=((x+540)%360)-180;
    return {lat:y,lng:normalizedLng,span:Math.max(Math.min(360,maxX-minX)*Math.cos(y*Math.PI/180),maxY-minY),area:bestArea};
   };
-// Use exactly the countries configured for the selected game world.
-  let worldCountryRows=[];
-  if(state.activeWorld?.id){
-   try{
-    worldCountryRows=await dbGet("countries?select=name&world_id=eq."+encodeURIComponent(String(state.activeWorld.id))+"&order=name.asc");
-   }catch(e){console.warn("WORLD GLOBE COUNTRY NAMES",e);}
-  }
-  const normalizeFaName=v=>String(v||"").trim().toLocaleLowerCase("fa")
-   .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\u200c\sـ\-‐‑–—'’.,()]/g,"");
-  const worldNames=new Set((worldCountryRows||[]).map(c=>normalizeFaName(c.name)).filter(Boolean));
+ // Each label comes directly from the same GeoJSON country feature.
+  // No database-name matching: labels cannot be assigned to another country.
   const labels=features.map(f=>{
-   if(!f.__faName)return null;
-   const countryNames=[f.__faName,f.__country?.translations?.fas?.common,f.__country?.translations?.per?.common,
-    f.__country?.name?.common,f.properties?.ADMIN,f.properties?.NAME,f.properties?.NAME_EN].filter(Boolean);
-   const matchedRow=(worldCountryRows||[]).find(c=>countryNames.some(n=>normalizeFaName(n)===normalizeFaName(c.name)));
-   const matchedName=matchedRow?.name||countryNames.find(n=>worldNames.has(normalizeFaName(n)));
-   if(!worldNames.size||!matchedName)return null;
-    // Anchor each country's name to its own capital coordinates when available.
-    // This avoids centroid drift that can place labels in the ocean or on neighboring countries.
-    const capitalCoords=f.__country?.capitalInfo?.latlng||f.__country?.latlng;
-    let point=Array.isArray(capitalCoords)&&capitalCoords.length===2&&capitalCoords.every(Number.isFinite)
-     ? {lat:Number(capitalCoords[0]),lng:Number(capitalCoords[1]),span:2.5}
-     : labelPoint(f);
-    // Keep every label tied to its country's geometry; if the capital coordinate
-    // is missing or clearly outside the country's boundary, use its interior point.
-    if(point){
-     const geom=f.geometry,polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
-     const contains=(lng,lat,ring)=>{
-      let inside=false;
-      for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-       const a=ring[i],b=ring[j];
-       if(((a[1]>lat)!==(b[1]>lat))&&(lng<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1]||1e-12)+a[0]))inside=!inside;
-      }
-      return inside;
-     };
-     const normalized=((point.lng+540)%360)-180;
-     const inCountry=polys.some(poly=>poly?.[0]&&contains(normalized,point.lat,poly[0]));
-     if(!inCountry)point=labelPoint(f);
-    }
-// Fallback center for geometries missed by the interior-point scan.
-   if(!point){
-    const geom=f.geometry,polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
-    let best=null,bestArea=-1;
-    for(const poly of polys){
-     const ring=poly?.[0];if(!ring||ring.length<4)continue;
-     let area=0,cx=0,cy=0;
-     for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-      const cross=ring[j][0]*ring[i][1]-ring[i][0]*ring[j][1];area+=cross;
-      cx+=(ring[j][0]+ring[i][0])*cross;cy+=(ring[j][1]+ring[i][1])*cross;
-     }
-     const signed=area/2,absolute=Math.abs(signed);
-     if(absolute>bestArea){bestArea=absolute;best={lat:cy/(6*(signed||1)),lng:cx/(6*(signed||1)),span:2.5,area:absolute};}
-    }
-    point=best;
-   }
+   const name=String(f.properties?.ADMIN||f.properties?.NAME_EN||f.properties?.NAME_LONG||f.properties?.NAME||"").trim();
+   if(!name)return null;
+   const point=labelPoint(f);
    if(!point)return null;
-   const size=Math.max(7,Math.min(12,8+Math.max(0,point.span||1)*0.14));
-   const englishName=f.properties?.ADMIN||f.properties?.NAME_EN||f.properties?.NAME_LONG||f.__country?.name?.common||matchedRow?.name||f.__faName;
-   return {...point,text:englishName,size:9,country:f.__country};
+   return {lat:point.lat,lng:point.lng,text:name};
   }).filter(Boolean);
-  globeProgress(72,"ساخت کره زمین","نمای واقعی ماهواره‌ای، مرزها و نام فارسی");
+  globeProgress(72,"ساخت کره زمین","Satellite imagery, borders and country labels");
   if(globeRuntime.globe){try{globeRuntime.globe._destructor?.();}catch(e){}}
   host.innerHTML="";
   const g=Globe()(host)
@@ -5079,8 +5028,8 @@ async function initializeWorldGlobe(){
     const el=document.createElement("div");
     el.className="globe-country-name";
     el.textContent=d.text;
-    el.setAttribute("dir","rtl");
-    el.style.cssText="display:block;white-space:nowrap;font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:700;line-height:1.1;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none;user-select:none;";
+    el.setAttribute("dir","ltr");
+    el.style.cssText="display:block;white-space:nowrap;font-family:Tahoma,Arial,sans-serif;font-size:8px;font-weight:600;line-height:1.1;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none;user-select:none;";
     return el;
    })
    .onPolygonClick(f=>showGlobeCountry(f.__country));
@@ -5095,7 +5044,7 @@ async function initializeWorldGlobe(){
   let lastVisibleLabelIds="";
   const refreshWorldLabels=()=>{
    const view=g.pointOfView();
-   const visible=labels.filter(d=>angularDistance(d,view)<82);
+   const visible=labels.filter(d=>angularDistance(d,view)<89);
    const key=visible.map(d=>d.text+"@"+d.lat.toFixed(2)+","+d.lng.toFixed(2)).join("|");
    if(key!==lastVisibleLabelIds){
     lastVisibleLabelIds=key;
