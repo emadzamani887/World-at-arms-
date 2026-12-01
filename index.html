@@ -5081,7 +5081,11 @@ async function initializeWorldGlobe(){
     g.htmlElementsData(visible);
    }
   };
-  g.onRender(refreshWorldLabels);
+  // Globe.gl exposes OrbitControls events (not an onRender callback).
+  // The change event fires while the globe is dragged, zoomed, or auto-rotating.
+  const globeControls=g.controls();
+  globeControls.addEventListener("change",refreshWorldLabels);
+  g.onZoom(refreshWorldLabels);
   g.pointOfView({lat:23,lng:18,altitude:2.25},0);
   refreshWorldLabels();
   
