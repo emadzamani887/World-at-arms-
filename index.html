@@ -683,9 +683,9 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 
 
 /* نقشه سه‌بعدی جهان — بارگذاری تنبل و بدون مسدودکردن رابط */
-.globe-panel{padding:12px!important}
-.world-globe-shell{position:relative;width:100%;height:clamp(330px,54vh,540px);min-height:330px;overflow:hidden;border-radius:20px;border:1px solid #35516b;background:radial-gradient(ellipse at 50% 45%,#123b61 0%,#071a2d 58%,#030b16 100%);isolation:isolate;contain:layout paint size}
-.world-globe{position:relative;width:100%;height:clamp(390px,62vh,610px);min-height:390px;overflow:hidden;border:1px solid #263d50;border-radius:17px;touch-action:pan-y;background-color:#020611;background-image:radial-gradient(1px 1px at 7% 13%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 19% 72%,#d7eaff 98%,transparent),radial-gradient(1px 1px at 31% 29%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 44% 84%,#b8dcff 98%,transparent),radial-gradient(1px 1px at 58% 17%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 72% 61%,#d7eaff 98%,transparent),radial-gradient(1px 1px at 86% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 94% 79%,#fff 98%,transparent),radial-gradient(ellipse at 50% 48%,#102b49 0%,#050d1b 55%,#01040b 100%);background-size:100% 100%}.world-globe canvas{display:block;width:100%;height:100%;outline:none}
+.globe-panel{padding:14px!important;background:linear-gradient(145deg,#ffffff 0%,#f1faff 55%,#eef8ff 100%)!important;border:1px solid #c7e4f3!important;box-shadow:0 10px 28px rgba(65,145,185,.12)!important}
+.world-globe-shell{position:relative;width:100%;height:clamp(330px,54vh,540px);min-height:330px;overflow:hidden;border-radius:20px;border:1px solid #8bcde9;background:radial-gradient(ellipse at 50% 45%,#e4f7ff 0%,#c9eafa 58%,#a7d8f1 100%);isolation:isolate;contain:layout paint size}
+.world-globe{position:relative;width:100%;height:clamp(390px,62vh,610px);min-height:390px;overflow:hidden;border:1px solid #58a9d5;border-radius:17px;touch-action:pan-y;background-color:#020814;background-image:radial-gradient(1.4px 1.4px at 5% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 10% 66%,#d9f1ff 98%,transparent),radial-gradient(1.7px 1.7px at 18% 83%,#fff 98%,transparent),radial-gradient(1px 1px at 23% 30%,#e6f7ff 98%,transparent),radial-gradient(1.5px 1.5px at 32% 9%,#fff 98%,transparent),radial-gradient(1px 1px at 38% 72%,#d5eaff 98%,transparent),radial-gradient(1.6px 1.6px at 47% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 53% 91%,#d9f1ff 98%,transparent),radial-gradient(1.7px 1.7px at 61% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 68% 77%,#d9f1ff 98%,transparent),radial-gradient(1.5px 1.5px at 76% 34%,#fff 98%,transparent),radial-gradient(1px 1px at 82% 88%,#d9f1ff 98%,transparent),radial-gradient(1.7px 1.7px at 91% 19%,#fff 98%,transparent),radial-gradient(1px 1px at 96% 62%,#d9f1ff 98%,transparent),radial-gradient(ellipse at 70% 22%,rgba(16,119,190,.30),transparent 42%),radial-gradient(ellipse at 25% 80%,rgba(35,91,150,.25),transparent 38%),radial-gradient(ellipse at 50% 50%,#102d4b 0%,#071426 58%,#01040c 100%);background-size:100% 100%;box-shadow:0 12px 34px rgba(20,103,153,.22)}.world-globe canvas{display:block;width:100%;height:100%;outline:none}
 .world-globe canvas{display:block;width:100%;height:100%;outline:none}
 .globe-loading{position:absolute;z-index:5;left:12px;right:12px;bottom:15px;margin:auto;max-width:440px;padding:13px 16px 11px;border:1px solid #397db3;border-radius:17px;background:linear-gradient(145deg,#071a2eeF,#0c2942F2);box-shadow:0 10px 35px #0009;backdrop-filter:blur(10px);transition:opacity .28s ease,transform .28s ease}
 .globe-loading.done{opacity:0;transform:translateY(8px);pointer-events:none}
@@ -4950,21 +4950,21 @@ async function initializeWorldGlobe(){
    const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
    const inside=(x,y)=>{let hit=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const p=ring[i],q=ring[j];if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1]||1e-12)+p[0])hit=!hit;}return hit;};
    let selected=null,score=-1;
-   for(let gy=1;gy<32;gy++)for(let gx=1;gx<32;gx++){
-    const x=minX+(maxX-minX)*gx/32,y=minY+(maxY-minY)*gy/32;if(!inside(x,y))continue;
+   for(let gy=1;gy<40;gy++)for(let gx=1;gx<40;gx++){
+    const x=minX+(maxX-minX)*gx/40,y=minY+(maxY-minY)*gy/40;if(!inside(x,y))continue;
     let edge=Infinity;
     for(let i=0;i<ring.length-1;i++){const p=ring[i],q=ring[i+1],dx=q[0]-p[0],dy=q[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy||1)));edge=Math.min(edge,Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy));}
     if(edge>score){score=edge;selected={lat:y,lng:x};}
    }
+   if(!selected)return null;
+   selected.span=Math.max((maxX-minX)*Math.cos(selected.lat*Math.PI/180),maxY-minY);
+   selected.area=bestArea;
    return selected;
   };
   const labels=features.map(f=>{
    const point=labelPoint(f);if(!point||!f.__faName)return null;
-   const coords=(f.geometry.type==="Polygon"?f.geometry.coordinates[0]:f.geometry.coordinates?.[0]?.[0])||[];
-   const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]);
-   const span=Math.max((Math.max(...xs)-Math.min(...xs))*Math.cos(point.lat*Math.PI/180),Math.max(...ys)-Math.min(...ys));
-   if(span<2.8)return null;
-   const size=Math.max(8,Math.min(12,span*0.72));
+   if(point.span<1.6)return null;
+   const size=Math.max(8,Math.min(11,8+point.span*0.14));
    return {...point,text:f.__faName,size,country:f.__country};
   }).filter(Boolean);
   globeProgress(72,"ساخت کره زمین","نمای واقعی ماهواره‌ای، مرزها و نام فارسی");
@@ -4975,33 +4975,55 @@ async function initializeWorldGlobe(){
    .backgroundColor("rgba(0,0,0,0)")
    .globeImageUrl("https://cdn.jsdelivr.net/gh/vasturiano/three-globe/example/img/earth-blue-marble.jpg")
    .bumpImageUrl("https://cdn.jsdelivr.net/gh/vasturiano/three-globe/example/img/earth-topology.png")
-   .showAtmosphere(true).atmosphereColor("#75cfff").atmosphereAltitude(0.19)
+   .showAtmosphere(true).atmosphereColor("#55cfff").atmosphereAltitude(0.24)
    .showGraticules(false)
    .polygonsData(features)
    .polygonCapColor(f=>{
-    const palette=["#c7a77b","#8fae8c","#b98e83","#82aeb7","#c4b17c","#8f9db5","#b69a82","#789c8c","#c18f9d","#9bafaa","#a99ac1","#b2a17c","#789eb0","#b6a18f","#9d9b78","#a67f78"];
+    const palette=["#f0c77f","#85c9ef","#94d8ae","#efa6a6","#b7c5f2","#f1dc83","#d5a5e8","#80d7d0","#f5b27e","#a9d2fa","#c2e28f","#dfb9a2","#8edbc2","#eea6c3","#b2d3e8","#e2d39a"];
     const key=String(f.properties?.ADM0_A3||f.properties?.ISO_A3||f.__faName);
     let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
-    return palette[hash%palette.length]+"B8";
+    return palette[hash%palette.length]+"D4";
    })
    .polygonSideColor(()=>"rgba(24,38,48,0.22)")
    .polygonStrokeColor(()=>"rgba(18,25,30,0.88)")
    .polygonAltitude(0.0035)
    .polygonLabel(f=>'<div style="font-family:Tahoma,sans-serif;direction:rtl;text-align:center;padding:4px 7px;border-radius:7px;background:#08131ddd;color:#fff;font-weight:800;border:1px solid #d5c6a2">'+escapeHTML(f.__faName||"کشور")+'</div>')
-   .htmlElementsData(labels)
-   .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(0.012)
+   .htmlElementsData([])
+   .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(0.008)
+   .htmlTransitionDuration(0)
    .htmlElement(d=>{
     const el=document.createElement("div");
     el.textContent=d.text;
     el.setAttribute("dir","rtl");
-    el.style.cssText="font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;white-space:nowrap;pointer-events:auto;transform:translate(-50%,-50%);font-size:"+d.size+"px;font-weight:800;color:#e8f5ff;padding:1px 4px;border-radius:4px;background:rgba(3,14,28,.58);border:1px solid rgba(120,190,235,.38);text-shadow:0 1px 3px #000;letter-spacing:0;line-height:1.35";
-    el.addEventListener("click",()=>showGlobeCountry(d.country));
+    el.style.cssText="font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;white-space:nowrap;pointer-events:auto;font-size:"+d.size+"px;font-weight:800;color:#f4fbff;padding:1px 5px;border-radius:6px;background:rgba(4,27,46,.78);border:1px solid rgba(112,207,255,.5);box-shadow:0 2px 8px rgba(0,19,36,.48);text-shadow:0 1px 3px #00101d;letter-spacing:0;line-height:1.3;user-select:none";
+    el.addEventListener("click",ev=>{ev.stopPropagation();showGlobeCountry(d.country);});
     return el;
    })
+   .htmlElementVisibilityModifier((el,isVisible)=>{el.style.opacity=isVisible?"1":"0";el.style.pointerEvents=isVisible?"auto":"none";})
    .onPolygonClick(f=>showGlobeCountry(f.__country));
-  try{const material=g.globeMaterial();if(material?.color)material.color.set("#b6e8ff");}catch(e){}
+  try{const material=g.globeMaterial();if(material?.color)material.color.set("#ffffff");if(material?.emissive){material.emissive.set("#197eb6");material.emissiveIntensity=0.48;}if(material?.specular)material.specular.set("#9be2ff");if(material&&"shininess" in material)material.shininess=24;}catch(e){}
   g.controls().autoRotate=true;g.controls().autoRotateSpeed=0.32;g.controls().enableDamping=true;g.controls().dampingFactor=0.08;
+  const angularDistance=(a,b)=>{
+   const rad=Math.PI/180,la=a.lat*rad,lb=b.lat*rad,dl=(a.lng-b.lng)*rad;
+   const h=Math.sin((la-lb)/2)**2+Math.cos(la)*Math.cos(lb)*Math.sin(dl/2)**2;
+   return 2*Math.asin(Math.min(1,Math.sqrt(h)))/rad;
+  };
+  const refreshCountryLabels=(altitude)=>{
+   const view=g.pointOfView();
+   const minSpan=altitude>1.8?4.2:altitude>1.35?1.9:0;
+   const minGap=altitude>1.8?9.5:altitude>1.35?4.5:0;
+   const candidates=labels.filter(d=>d.span>=minSpan&&angularDistance(d,view)<86)
+    .sort((a,b)=>(b.span-angularDistance(b,view)*0.035)-(a.span-angularDistance(a,view)*0.035));
+   const visible=[];
+   for(const d of candidates){
+    const crowded=visible.some(v=>angularDistance(d,v)<(minGap+Math.min(5,(d.text.length+v.text.length)*0.11)));
+    if(!crowded)visible.push(d);
+   }
+   g.htmlElementsData(visible);
+  };
+  g.onZoom(pov=>refreshCountryLabels(pov.altitude));
   g.pointOfView({lat:23,lng:18,altitude:2.25},0);
+  refreshCountryLabels(2.25);
   globeRuntime.globe=g;globeRuntime.map=g;globeRuntime.countries=countries.length?countries:features.map(f=>f.__country);globeRuntime.started=true;globeRuntime.paused=false;
   if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
   if(window.ResizeObserver){globeRuntime.resizeObserver=new ResizeObserver(()=>{if(globeRuntime.globe===g)g.width(host.clientWidth).height(host.clientHeight);});globeRuntime.resizeObserver.observe(host);}
