@@ -5060,11 +5060,18 @@ async function initializeWorldGlobe(){
    const h=Math.sin((la-lb)/2)**2+Math.cos(la)*Math.cos(lb)*Math.sin(dl/2)**2;
    return 2*Math.asin(Math.min(1,Math.sqrt(h)))/rad;
   };
+  // HTML markers need explicit back-side culling during both auto-rotation and user drag.
+  let lastVisibleLabelIds="";
   const refreshWorldLabels=()=>{
    const view=g.pointOfView();
-   g.htmlElementsData(labels.filter(d=>angularDistance(d,view)<88));
+   const visible=labels.filter(d=>angularDistance(d,view)<82);
+   const key=visible.map(d=>d.text+"@"+d.lat.toFixed(2)+","+d.lng.toFixed(2)).join("|");
+   if(key!==lastVisibleLabelIds){
+    lastVisibleLabelIds=key;
+    g.htmlElementsData(visible);
+   }
   };
-  g.onZoom(()=>refreshWorldLabels());
+  g.onRender(refreshWorldLabels);
   g.pointOfView({lat:23,lng:18,altitude:2.25},0);
   refreshWorldLabels();
   
