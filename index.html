@@ -997,7 +997,7 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
 #warRoomPage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,13,25,.72),rgba(4,21,34,.88));z-index:-1}
 .warroom-space{color:#eaf4ff;max-width:980px;min-height:100%;margin:0 auto}.warroom-heading{padding:18px 14px 13px;text-align:center}.warroom-kicker{font-size:9px;letter-spacing:2px;color:#e5c779}.warroom-heading h2{margin:5px 0;color:#ffe29a;font-size:23px;text-shadow:0 0 14px #f4c86b88}.warroom-heading p{margin:0;color:#c5d6e8;font-size:11px}
 #warRoomPage .back-button{background:#102c40d9;color:#e7d59e;border-color:#58758b}
-.warroom-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}.warroom-tab{padding:12px 5px;border-radius:11px;border:1px solid #6c8494;background:#102b40e8;color:#d4e5f2;font-weight:800;font-size:12px}.warroom-tab.active{background:linear-gradient(120deg,#d9b866,#f2dfa5);border-color:#f5d98b;color:#1b2b36;box-shadow:0 0 16px #e4c46b55}
+.warroom-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 12px}.warroom-tab{padding:12px 5px;border-radius:11px;border:1px solid #6c8494;background:#102b40e8;color:#d4e5f2;font-weight:800;font-size:12px}.warroom-tab.active{background:linear-gradient(120deg,#d9b866,#f2dfa5);border-color:#f5d98b;color:#1b2b36;box-shadow:0 0 16px #e4c46b55}
 .warroom-content{background:#071b2bd9;border:1px solid #526d80;border-radius:16px;padding:12px;backdrop-filter:blur(8px)}.warroom-pane{display:none}.warroom-pane.active{display:block}.warroom-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.warroom-stats>div{background:#123149d9;border:1px solid #41647a;border-radius:11px;padding:11px}.warroom-stats small{display:block;color:#a8c0d0;font-size:10px}.warroom-stats strong{display:block;color:#ffe19a;font-size:15px;margin-top:5px;overflow-wrap:anywhere}.warroom-section-title{color:#f5d98b;font-size:15px;font-weight:900;margin:15px 0 8px}.warroom-help{color:#b5c9d8;font-size:11px;line-height:1.9;margin:0 0 10px}.warroom-list{display:grid;gap:8px}.warroom-empty{border:1px dashed #5c7688;border-radius:10px;padding:13px;text-align:center;color:#a9bdca;font-size:11px}.warroom-item{background:#102c40;border:1px solid #456579;border-radius:11px;padding:11px;color:#e8f2f8}.warroom-item strong{color:#ffe09a;font-size:13px}.war-pair{display:flex;align-items:center;justify-content:space-between;gap:8px}.war-side{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;flex:1;text-align:center}.war-side strong{overflow-wrap:anywhere}.war-country-title{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}.war-flag{width:54px;height:38px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px;background:#19394d;border:1px solid #7893a4;box-shadow:0 3px 9px #0005;font-size:25px}.war-flag img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}.war-versus{flex:0 0 auto;font-size:20px}.peace-proposal-pill{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:4px 11px;border-radius:999px;background:linear-gradient(135deg,#d9f7df,#bcebc8);border:1px solid #78c98b;color:#176b35;font-size:10px;font-weight:900;box-shadow:0 2px 8px #2c9b4a30;white-space:nowrap}.warroom-item button.peace-wait-button{background:#193a34;border-color:#42765e;color:#b8dfc7}.warroom-item small{display:block;color:#a9c1d1;font-size:10px;margin-top:4px;line-height:1.8}.warroom-item button{margin-top:8px;width:100%;padding:9px;border-radius:9px;border:1px solid #e1c477;background:linear-gradient(110deg,#d8b45d,#f2dfa4);color:#25303a;font-weight:900;font-size:11px}
 .warroom-item .war-target-in-war{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:8px;padding:5px 13px;border-radius:999px;background:linear-gradient(110deg,#6f1722,#bd3443);border:1px solid #f06b78;color:#fff;font-size:10px;font-weight:900;box-shadow:0 2px 8px #c9344544}
 .war-negotiation-timer{display:block;margin-top:8px;padding:9px 11px;border-radius:9px;background:linear-gradient(120deg,#4a1720,#6d2028);border:1px solid #d84c5c;color:#ff9da7;font-size:12px;font-weight:900;text-align:center;direction:rtl;box-shadow:0 0 14px #c9344540}
@@ -2350,7 +2350,7 @@ body:has(#loadingPage.active) .world-label{
 <div class="warroom-tabs" role="tablist">
 <button class="warroom-tab active" data-war-tab="war">⚔️ جنگ</button>
 <button class="warroom-tab" data-war-tab="declare">📜 اعلان جنگ</button>
-<button class="warroom-tab" data-war-tab="forces">🪖 نیروها</button>
+<button class="warroom-tab" data-war-tab="forces">🪖 نیروها</button><button class="warroom-tab" data-war-tab="battle">⚔️ حمله و نیروها</button>
 </div>
 <div class="warroom-content">
 <div class="warroom-pane active" id="warPane">
@@ -2373,6 +2373,16 @@ body:has(#loadingPage.active) .world-label{
 <div class="warroom-location"><h3>✈️ فرودگاه</h3><p>واحدهای نیروی هوایی</p><div id="airfieldStations" class="warroom-list"></div></div>
 <div class="warroom-location"><h3>🏛️ پایتخت</h3><p>واحدهای زمینی و پشتیبانی</p><div id="capitalStations" class="warroom-list"></div></div>
 <div class="warroom-note">ناو ترابری در این مرحله فقط به‌عنوان واحد دریایی در بندر ثبت می‌شود. قابلیت حمل نیرو و انتقال بین مناطق برای به‌روزرسانی بعدی در نظر گرفته شده است.</div>
+</div>
+<div class="warroom-pane" id="battlePane">
+<div class="warroom-section-title">⚔️ مقایسه قدرت نیروها</div>
+<p class="warroom-help">فقط کشورهای دارای جنگ فعال با کشور شما نمایش داده می‌شوند. امتیازها بر اساس آمار واحدهای ثبت‌شده در بازی محاسبه می‌شوند.</p>
+<div class="warroom-location"><label for="battleTargetSelect" style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin-bottom:8px">کشور مقابل</label><select id="battleTargetSelect" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><option value="">در حال دریافت فهرست جنگ‌ها...</option></select></div>
+<div class="warroom-tabs" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px">
+<button class="warroom-tab active" data-battle-category="air">✈️ هوایی</button><button class="warroom-tab" data-battle-category="ground">🪖 زمینی</button><button class="warroom-tab" data-battle-category="navy">⚓ دریایی</button>
+</div>
+<div id="battleComparison" class="warroom-list"><div class="warroom-empty">یک کشورِ در حال جنگ انتخاب کن.</div></div>
+<div class="warroom-note">قدرت تهاجمی و دفاعی در این بخش فقط امتیازهای عددی داخل بازی هستند؛ این مقایسه به‌تنهایی نتیجه یا تخریب خودکار ایجاد نمی‌کند.</div>
 </div>
 </div>
 </div>
@@ -2918,9 +2928,10 @@ loadWarTargets();
 function selectWarTab(tab){
 
 document.querySelectorAll("[data-war-tab]").forEach(b=>b.classList.toggle("active",b.dataset.warTab===tab));
-document.querySelectorAll(".warroom-pane").forEach(p=>p.classList.toggle("active",p.id===(tab==="war"?"warPane":tab==="declare"?"declarePane":"forcesPane")));
+document.querySelectorAll(".warroom-pane").forEach(p=>p.classList.toggle("active",p.id===({war:"warPane",declare:"declarePane",forces:"forcesPane",battle:"battlePane"}[tab]||"warPane")));
 if(tab==="forces")loadUnitStations();
 if(tab==="declare")loadWarTargets();
+if(tab==="battle")loadBattleTargets();
 }
 async function loadWarTargets(){
 const box=$("warTargetsList");if(!box||!state.myCountry?.world_id)return;
@@ -3070,6 +3081,36 @@ return '<div class="warroom-station-row"><div><strong>'+escapeHTML(u.unit_name||
 box.querySelectorAll("[data-station-save]").forEach(b=>b.addEventListener("click",()=>saveUnitStation(b.dataset.stationSave,b.dataset.stationLocation)));
 }
 }catch(e){Object.values(ids).forEach(id=>{if($(id))$(id).innerHTML='<div class="warroom-empty">'+escapeHTML(errorMessage(e))+'</div>';});}
+}
+let waaBattleCategory="air",waaBattleTarget="",waaBattleData=null;
+async function loadBattleTargets(){
+ const select=$("battleTargetSelect"),box=$("battleComparison");if(!select||!state.myCountry?.world_id||!state.myCountry?.id)return;
+ select.innerHTML='<option value="">در حال دریافت جنگ‌های فعال...</option>';box.innerHTML='<div class="warroom-empty">در حال دریافت فهرست جنگ‌ها...</div>';
+ try{
+  const wars=await dbGet("war_declarations?select=attacker_country_id,target_country_id&world_id=eq."+encodeURIComponent(state.myCountry.world_id)+"&status=eq.active");
+  const opponents=new Set();(wars||[]).forEach(w=>{if(w.attacker_country_id===state.myCountry.id)opponents.add(w.target_country_id);if(w.target_country_id===state.myCountry.id)opponents.add(w.attacker_country_id);});
+  const ids=[...opponents].filter(Boolean);
+  if(!ids.length){select.innerHTML='<option value="">جنگ فعالی ندارید</option>';box.innerHTML='<div class="warroom-empty">برای نمایش کشورها باید جنگی فعال باشد.</div>';waaBattleTarget="";waaBattleData=null;return;}
+  const rows=await dbGet("countries?select=id,name&world_id=eq."+encodeURIComponent(state.myCountry.world_id)+"&id=in.("+ids.join(",")+")&order=name.asc");
+  select.innerHTML='<option value="">انتخاب کشور مقابل</option>'+rows.map(c=>'<option value="'+escapeHTML(c.id)+'">'+escapeHTML(c.name||"کشور بدون نام")+'</option>').join("");
+  select.onchange=()=>{waaBattleTarget=select.value;loadBattleState();};
+  if(waaBattleTarget&&ids.includes(waaBattleTarget)){select.value=waaBattleTarget;await loadBattleState();}else{waaBattleTarget="";waaBattleData=null;box.innerHTML='<div class="warroom-empty">کشورِ در حال جنگ را انتخاب کن.</div>';}
+ }catch(e){select.innerHTML='<option value="">خطا در دریافت جنگ‌ها</option>';box.innerHTML='<div class="warroom-empty">'+escapeHTML(errorMessage(e))+'</div>';}
+ document.querySelectorAll("[data-battle-category]").forEach(b=>b.onclick=()=>{waaBattleCategory=b.dataset.battleCategory;document.querySelectorAll("[data-battle-category]").forEach(x=>x.classList.toggle("active",x===b));renderBattleComparison();});
+}
+async function loadBattleState(){
+ const box=$("battleComparison");if(!box||!waaBattleTarget)return;box.innerHTML='<div class="warroom-empty">در حال محاسبه امتیاز نیروها...</div>';
+ try{const r=await stationApi("battle_state",{target_country_id:waaBattleTarget});if(r?.success!==true)throw new Error(r?.error||"دریافت اطلاعات جنگ ناموفق بود.");waaBattleData=r;renderBattleComparison();}
+ catch(e){waaBattleData=null;box.innerHTML='<div class="warroom-empty">'+escapeHTML(errorMessage(e))+'</div>';}
+}
+function renderBattleComparison(){
+ const box=$("battleComparison");if(!box)return;if(!waaBattleData){box.innerHTML='<div class="warroom-empty">یک کشورِ در حال جنگ انتخاب کن.</div>';return;}
+ const cats=waaBattleCategory==="air"?["air"]:waaBattleCategory==="ground"?["armor","support"]:["navy"];
+ const calc=list=>{const a=(list||[]).filter(u=>cats.includes(u.category));return{count:a.reduce((n,u)=>n+Number(u.quantity||0),0),attack:a.reduce((n,u)=>n+Number(u.quantity||0)*Number(u.attack||0),0),defense:a.reduce((n,u)=>n+Number(u.quantity||0)*Number(u.defense||0),0)};};
+ const mine=calc(waaBattleData.own_units),enemy=calc(waaBattleData.target_units),fmt=n=>fa(Math.round(n)),label=waaBattleCategory==="air"?"هوایی":waaBattleCategory==="ground"?"زمینی":"دریایی";
+ box.innerHTML='<div class="warroom-item"><div class="war-pair"><div class="war-side"><strong>'+escapeHTML(waaBattleData.own_country_name||"کشور شما")+'</strong><small>تعداد نیرو: '+fmt(mine.count)+'</small></div><div class="war-versus">VS</div><div class="war-side"><strong>'+escapeHTML(waaBattleData.target_country_name||"کشور مقابل")+'</strong><small>تعداد نیرو: '+fmt(enemy.count)+'</small></div></div></div>'+
+ '<div class="warroom-stats"><div><small>قدرت تهاجمی شما • '+label+'</small><strong>'+fmt(mine.attack)+'</strong></div><div><small>قدرت دفاعی شما • '+label+'</small><strong>'+fmt(mine.defense)+'</strong></div><div><small>قدرت تهاجمی کشور مقابل</small><strong>'+fmt(enemy.attack)+'</strong></div><div><small>قدرت دفاعی کشور مقابل</small><strong>'+fmt(enemy.defense)+'</strong></div></div>'+
+ '<div class="warroom-item"><strong>مقایسه امتیاز بازی</strong><small>تهاجم شما در برابر دفاع مقابل: <b>'+fmt(mine.attack)+'</b> در برابر <b>'+fmt(enemy.defense)+'</b></small><small>دفاع شما در برابر تهاجم مقابل: <b>'+fmt(mine.defense)+'</b> در برابر <b>'+fmt(enemy.attack)+'</b></small></div>';
 }
 async function saveUnitStation(unitKey,location){
 const input=$("station-"+location+"-"+unitKey),quantity=Number(input?.value);
