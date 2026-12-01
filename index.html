@@ -2841,9 +2841,7 @@ if(productionQueue){productionQueue.className="empty-queue";productionQueue.text
 }
 }
 
-/* ورود بازی را بلافاصله پس از آماده‌شدن توابع اصلی شروع کن؛
-   خطای یک بخش جانبی/نقشه نباید اجرای ورود را متوقف کند. */
-void init();
+/* init در انتهای ثبت توابع و رویدادهای صفحه اجرا می‌شود. */
 
 async function refreshCountryState(){
 if(state.commanding)return;
@@ -5342,6 +5340,9 @@ rulesButton.textContent="تأیید قوانین و ورود به بازی";
 }
 });
 }
+
+/* راه‌اندازی پس از آماده‌شدن تمام توابع و اتصال رویدادها */
+void init();
 
 function updateQueueCountdowns(){
 document.querySelectorAll("[data-countdown-end]").forEach(el=>{
