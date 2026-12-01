@@ -2695,7 +2695,13 @@ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function readResponse(r){
-const raw=await r.text();
+/* بعضی اتصال‌ها پاسخ اولیه را می‌فرستند اما دریافت بدنه متوقف می‌شود؛
+   برای خواندن بدنه هم محدودیت زمانی مستقل اعمال می‌کنیم. */
+let bodyTimer;
+const raw=await Promise.race([
+r.text(),
+new Promise((_,reject)=>{bodyTimer=setTimeout(()=>reject(new Error("دریافت اطلاعات از سرور متوقف شد. اتصال را بررسی کن و دوباره تلاش کن.")),15000);})
+]).finally(()=>clearTimeout(bodyTimer));
 let data=null;
 try{data=raw?JSON.parse(raw):null;}catch{}
 if(!r.ok)throw new Error(data?.error||data?.message||raw||`HTTP ${r.status}`);
