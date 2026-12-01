@@ -684,7 +684,7 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 
 /* نقشه سه‌بعدی جهان — بارگذاری تنبل و بدون مسدودکردن رابط */
 .globe-panel{padding:12px!important}
-.world-globe-shell{position:relative;width:100%;height:clamp(390px,68vh,680px);min-height:390px;overflow:hidden;border-radius:20px;border:1px solid #35516b;background:radial-gradient(ellipse at 50% 45%,#123b61 0%,#071a2d 58%,#030b16 100%);isolation:isolate;contain:layout paint size}
+.world-globe-shell{position:relative;width:100%;height:clamp(330px,54vh,540px);min-height:330px;overflow:hidden;border-radius:20px;border:1px solid #35516b;background:radial-gradient(ellipse at 50% 45%,#123b61 0%,#071a2d 58%,#030b16 100%);isolation:isolate;contain:layout paint size}
 .world-globe{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .world-globe canvas{display:block;width:100%;height:100%;outline:none}
 .globe-loading{position:absolute;z-index:5;left:12px;right:12px;bottom:15px;margin:auto;max-width:440px;padding:13px 16px 11px;border:1px solid #397db3;border-radius:17px;background:linear-gradient(145deg,#071a2eeF,#0c2942F2);box-shadow:0 10px 35px #0009;backdrop-filter:blur(10px);transition:opacity .28s ease,transform .28s ease}
@@ -4868,7 +4868,9 @@ async function loadAtlasScript(url){
 }
 function persianCountryName(c){
  const faName=c?.translations?.fas?.common||c?.translations?.per?.common;
- return faName||c?.name?.common||"کشور ناشناخته";
+ if(faName)return faName;
+ try{if(c?.cca2){const localized=new Intl.DisplayNames(["fa"],{type:"region"}).of(c.cca2);if(localized&&localized!==c.cca2)return localized;}}catch(e){}
+ return c?.name?.common||"کشور ناشناخته";
 }
 function showGlobeCountry(c,capital){
  if(!c)return;
@@ -4924,7 +4926,7 @@ async function initializeWorldGlobe(){
   let countries=[];
   try{
    const countryRes=await fetchFirst([
-    "https://restcountries.com/v3.1/all?fields=name,translations,capital,capitalInfo,latlng,cca3,region",
+    "https://restcountries.com/v3.1/all?fields=name,translations,capital,capitalInfo,latlng,cca2,cca3,region",
     "https://restcountries.com/v3.1/all"
    ]);
    const rows=await countryRes.json();
@@ -4954,12 +4956,12 @@ async function initializeWorldGlobe(){
    return f;
   });
   const countryColor=(feature)=>{
-   if(feature.__isPlayerCountry)return {fill:"rgba(35,145,255,0.68)",stroke:"#72c5ff"};
+   if(feature.__isPlayerCountry)return {fill:"rgba(65,132,174,0.34)",stroke:"rgba(105,185,225,0.95)"};
    const key=String(feature.__country?.cca3||feature.properties?.ADM0_A3||feature.__faName||"country");
    let hash=2166136261;
    for(let i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619);}
    const hue=(hash>>>0)%360;
-   return {fill:`hsla(${hue},72%,54%,0.66)`,stroke:`hsl(${hue},78%,76%)`};
+   return {fill:`hsla(${hue},24%,54%,0.24)`,stroke:`hsla(${hue},20%,24%,0.88)`};
   };
   const getInteriorLabelPoint=(feature)=>{
    const geometry=feature.geometry;if(!geometry)return null;
@@ -5002,7 +5004,7 @@ async function initializeWorldGlobe(){
    const ring=(f.geometry?.type==="Polygon"?f.geometry.coordinates[0]:f.geometry?.coordinates?.[0]?.[0])||[];
    const longitudes=ring.map(p=>p[0]),latitudes=ring.map(p=>p[1]);
    const span=Math.max((Math.max(...longitudes)-Math.min(...longitudes))*Math.cos(point.lat*Math.PI/180),Math.max(...latitudes)-Math.min(...latitudes));
-   const scale=Math.max(0.12,Math.min(0.52,span/(String(f.__faName||"").length*1.25)));
+   const scale=Math.max(0.10,Math.min(0.30,span/(String(f.__faName||"").length*1.8)));
    return {...point,text:f.__faName,country:f.__country,isPlayer:f.__isPlayerCountry,scale};
   }).filter(d=>d&&d.text);
   const capitals=countries.filter(c=>Array.isArray(c.capitalInfo?.latlng)&&c.capitalInfo.latlng.length===2&&c.capital?.[0]).map(c=>({
@@ -5020,21 +5022,21 @@ async function initializeWorldGlobe(){
    .polygonCapColor(f=>countryColor(f).fill)
    .polygonSideColor(()=> "rgba(35,78,105,0.16)")
    .polygonStrokeColor(f=>countryColor(f).stroke)
-   .polygonAltitude(0.006)
+   .polygonAltitude(0.0025)
    .polygonLabel(f=>`<div style="font-family:Tahoma;direction:rtl;color:#fff;background:#102337;padding:8px 10px;border:1px solid #c9a85d;border-radius:8px">${escapeHTML(f.__faName||"کشور")}<br><small>${escapeHTML(f.__country?.capital?.[0]||"")}</small></div>`)
    .labelsData(countryLabels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
    .labelSize(d=>d.isPlayer?Math.max(0.2,d.scale):d.scale).labelColor(d=>d.isPlayer?"#ffffff":"#fffdf5").labelAltitude(0.012)
-   .labelDotRadius(0.08).labelResolution(2)
+   .labelDotRadius(0).labelResolution(2)
    .pointsData(capitals)
    .pointLat(d=>d.lat).pointLng(d=>d.lng).pointColor(()=>"#ffd978").pointRadius(0.065).pointAltitude(0.012)
    .pointLabel(d=>`<div style="font-family:Tahoma;direction:rtl;color:#fff;background:#102337;padding:7px;border:1px solid #d5b66e;border-radius:8px">🏛️ ${escapeHTML(d.name)}<br><small>${escapeHTML(persianCountryName(d.country))}</small></div>`)
    .onPointClick(d=>showGlobeCountry(d.country,d.name))
    .onPolygonClick(f=>{if(f.__country)showGlobeCountry(f.__country);});
   g.controls().autoRotate=true;g.controls().autoRotateSpeed=0.28;g.controls().enableDamping=true;g.controls().dampingFactor=0.08;
-  g.pointOfView({lat:20,lng:15,altitude:2.35},0);
+  g.pointOfView({lat:20,lng:15,altitude:2.75},0);
   globeRuntime.globe=g;globeRuntime.started=true;globeRuntime.paused=false;
-  globeProgress(100,"نقشه آماده است","نام فارسی کشورها، رنگ‌بندی مستقل و مرزها بارگذاری شدند");
+  globeProgress(100,"نقشه آماده است","نمای واقعی زمین و نام فارسی کشورها بارگذاری شدند");
   globeStatus("نقشه سه‌بعدی آماده است");
   if(progress){setTimeout(()=>{if(progress)progress.hidden=true;},1100);}
   if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
