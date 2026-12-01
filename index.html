@@ -3128,7 +3128,7 @@ async function applyMissionResult(){
   if(r?.success!==true)throw new Error(r?.error||"ثبت نتیجه ناموفق بود.");
   if(waaBattleData){waaBattleData.target_units=(waaBattleData.target_units||[]).map(u=>u.unit_key===targetUnitKey?{...u,quantity:r.remaining_quantity}:u);}
   renderBattleComparison();
-  if(resultBox)resultBox.textContent="نتیجه ثبت شد؛ "+r.unit_name+" به تعداد "+fa(r.losses)+" واحد کاهش یافت. موجودی باقی‌مانده: "+fa(r.remaining_quantity);
+  if(resultBox)resultBox.textContent="نتیجه مأموریت: "+fa(r.losses)+" عدد "+r.unit_name+" نابود شد. موجودی باقی‌مانده: "+fa(r.remaining_quantity);
  }catch(e){if(resultBox)resultBox.textContent=errorMessage(e);alert("ثبت نتیجه ناموفق بود: "+errorMessage(e));}
  finally{if(button){button.disabled=false;button.textContent="ثبت نتیجه و به‌روزرسانی موجودی حریف";}}
 }
