@@ -2841,6 +2841,10 @@ if(productionQueue){productionQueue.className="empty-queue";productionQueue.text
 }
 }
 
+/* ورود بازی را بلافاصله پس از آماده‌شدن توابع اصلی شروع کن؛
+   خطای یک بخش جانبی/نقشه نباید اجرای ورود را متوقف کند. */
+void init();
+
 async function refreshCountryState(){
 if(state.commanding)return;
 state.commanding=true;
@@ -5346,9 +5350,7 @@ if(end>0){const left=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent
 });
 }
 
-/* ورود بازی را قبل از راه‌اندازی تایمرها آغاز کن؛ خطای یک تایمر نباید
-   اجرای init و ورود فرمانده را متوقف کند. */
-init();
+/* ورود بازی در بالاترین نقطه امنِ راه‌اندازی آغاز شده است. */
 
 /* به‌روزرسانی تایمرها */
 try{
