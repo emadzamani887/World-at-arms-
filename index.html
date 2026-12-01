@@ -2843,7 +2843,7 @@ if(result.country){
 state.myCountry={...state.myCountry,...result.country};
 }
 
-renderManagement();
+if(state.currentView==="managementPage")renderManagement();
 /* فقط بخش فعال را دوباره‌سازی کن؛ ساخت دوباره فهرست‌های سنگینِ صفحات مخفی باعث لگ می‌شد. */
 if(state.currentView==="warRoomPage")renderWarRoom();
 if(state.currentView==="hqPage")renderUnits(state.currentUnitCategory);
