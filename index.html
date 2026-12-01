@@ -4983,11 +4983,11 @@ async function initializeWorldGlobe(){
  // Each label comes directly from the same GeoJSON country feature.
   // No database-name matching: labels cannot be assigned to another country.
   const labels=features.map(f=>{
-   const name=String(f.properties?.ADMIN||f.properties?.NAME_EN||f.properties?.NAME_LONG||f.properties?.NAME||"").trim();
-   if(!name)return null;
-   const point=labelPoint(f);
-   if(!point)return null;
-   return {lat:point.lat,lng:point.lng,text:name};
+   const country=f.__country;
+   const capital=Array.isArray(country?.capital)?country.capital[0]:"";
+   const coords=country?.capitalInfo?.latlng;
+   if(!capital||!Array.isArray(coords)||coords.length!==2||!Number.isFinite(coords[0])||!Number.isFinite(coords[1]))return null;
+   return {lat:coords[0],lng:coords[1],text:capital};
   }).filter(Boolean);
   globeProgress(72,"ساخت کره زمین","Satellite imagery, borders and country labels");
   if(globeRuntime.globe){try{globeRuntime.globe._destructor?.();}catch(e){}}
@@ -5009,15 +5009,15 @@ async function initializeWorldGlobe(){
    .polygonSideColor(()=>"rgba(24,38,48,0.22)")
    .polygonStrokeColor(()=>"rgba(18,25,30,0.88)")
    .polygonAltitude(0.0035)
-   .polygonLabel(f=>'<span style="font-family:Tahoma,Vazirmatn,sans-serif;direction:rtl;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 3px #000,0 0 5px #000">'+escapeHTML(f.__faName||"کشور")+'</span>')
+   .polygonLabel(()=> "")
    .htmlElementsData([])
    .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(0.012)
    .htmlElement(d=>{
     const el=document.createElement("div");
     el.className="globe-country-name";
-    el.textContent=d.text;
+    el.innerHTML='<span style="display:block;text-align:center;font-size:16px;line-height:12px;color:#ffd65a;font-weight:900;text-shadow:0 1px 3px #000,0 0 5px #000">☆</span><span style="display:block;margin-top:1px;white-space:nowrap;font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:700;line-height:1.1;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000">'+escapeHTML(d.text)+'</span>';
     el.setAttribute("dir","ltr");
-    el.style.cssText="display:block;white-space:nowrap;font-family:Tahoma,Arial,sans-serif;font-size:8px;font-weight:600;line-height:1.1;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none;user-select:none;";
+    el.style.cssText="display:block;text-align:center;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none;user-select:none;";
     return el;
    })
    .onPolygonClick(f=>showGlobeCountry(f.__country));
