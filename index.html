@@ -5009,8 +5009,28 @@ async function initializeWorldGlobe(){
    const matchedRow=(worldCountryRows||[]).find(c=>countryNames.some(n=>normalizeFaName(n)===normalizeFaName(c.name)));
    const matchedName=matchedRow?.name||countryNames.find(n=>worldNames.has(normalizeFaName(n)));
    if(!worldNames.size||!matchedName)return null;
-    // Always use the center calculated from this country's polygon, not its capital.
-    let point=labelPoint(f);
+    // Anchor each country's name to its own capital coordinates when available.
+    // This avoids centroid drift that can place labels in the ocean or on neighboring countries.
+    const capitalCoords=f.__country?.capitalInfo?.latlng||f.__country?.latlng;
+    let point=Array.isArray(capitalCoords)&&capitalCoords.length===2&&capitalCoords.every(Number.isFinite)
+     ? {lat:Number(capitalCoords[0]),lng:Number(capitalCoords[1]),span:2.5}
+     : labelPoint(f);
+    // Keep every label tied to its country's geometry; if the capital coordinate
+    // is missing or clearly outside the country's boundary, use its interior point.
+    if(point){
+     const geom=f.geometry,polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
+     const contains=(lng,lat,ring)=>{
+      let inside=false;
+      for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+       const a=ring[i],b=ring[j];
+       if(((a[1]>lat)!==(b[1]>lat))&&(lng<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1]||1e-12)+a[0]))inside=!inside;
+      }
+      return inside;
+     };
+     const normalized=((point.lng+540)%360)-180;
+     const inCountry=polys.some(poly=>poly?.[0]&&contains(normalized,point.lat,poly[0]));
+     if(!inCountry)point=labelPoint(f);
+    }
 // Fallback center for geometries missed by the interior-point scan.
    if(!point){
     const geom=f.geometry,polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
