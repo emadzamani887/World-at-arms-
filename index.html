@@ -4963,7 +4963,15 @@ async function initializeWorldGlobe(){
   };
   const labels=features.map(f=>{
    if(!f.__faName)return null;
-   let point=labelPoint(f);
+   // Prefer Natural Earth cartographic label anchors when available; these are
+   // curated to sit inside each country's visible main landmass.
+   let point=null;
+   const props=f.properties||{};
+   const anchorLat=Number(props.LABEL_Y),anchorLng=Number(props.LABEL_X);
+   if(Number.isFinite(anchorLat)&&Number.isFinite(anchorLng)&&Math.abs(anchorLat)<=90&&Math.abs(anchorLng)<=180){
+    point={lat:anchorLat,lng:anchorLng,span:3,area:1};
+   }
+   if(!point)point=labelPoint(f);
    // Fallback center for geometries missed by the interior-point scan.
    if(!point){
     const geom=f.geometry,polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
@@ -5023,9 +5031,17 @@ async function initializeWorldGlobe(){
    const h=Math.sin((la-lb)/2)**2+Math.cos(la)*Math.cos(lb)*Math.sin(dl/2)**2;
    return 2*Math.asin(Math.min(1,Math.sqrt(h)))/rad;
   };
-  const refreshCountryLabels=()=>{
-   // HTML labels render Persian text through the browser font engine.
-   g.htmlElementsData(labels);
+  const refreshCountryLabels=(altitude)=>{
+   // Limit labels to the visible hemisphere and separate nearby anchors.
+   const view=g.pointOfView();
+   const minDistance=altitude>1.8?8.5:altitude>1.35?5.5:3.2;
+   const candidates=labels.filter(d=>angularDistance(d,view)<78)
+    .sort((a,b)=>(b.span||0)-(a.span||0));
+   const visible=[];
+   for(const d of candidates){
+    if(!visible.some(v=>angularDistance(d,v)<minDistance))visible.push(d);
+   }
+   g.htmlElementsData(visible);
   };
   g.onZoom(pov=>refreshCountryLabels(pov.altitude));
   g.pointOfView({lat:23,lng:18,altitude:2.25},0);
