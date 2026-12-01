@@ -2354,7 +2354,7 @@ body:has(#loadingPage.active) .world-label{
 <div><small>جهان</small><strong id="warRoomWorld">—</strong></div><div><small>کشور</small><strong id="warRoomCountry">—</strong></div>
 <div><small>خزانه</small><strong id="warRoomBalance">—</strong></div><div><small>قدرت بازی</small><strong id="warRoomPower">—</strong></div>
 </div>
-<div class="warroom-section-title">جنگ‌های فعال و سوابق صلح</div><div id="warDeclarationsList" class="warroom-list"><div class="warroom-empty">در حال دریافت اطلاعات...</div></div>
+<div class="warroom-section-title">درخواست‌های جنگ، جنگ‌های فعال و سوابق صلح</div><div id="warDeclarationsList" class="warroom-list"><div class="warroom-empty">در حال دریافت اطلاعات...</div></div>
 
 </div>
 <div class="warroom-pane" id="declarePane">
@@ -2935,7 +2935,7 @@ try{
 const result=await postFunction(WAR_URL,{initData:getTelegramInitData(),country_id:state.myCountry.id,target_country_id:target});
 if(result?.success!==true)throw new Error(result?.error||"ثبت اعلان جنگ ناموفق بود.");
 const delivery=result.delivery||{};
-alert("اعلان جنگ ثبت شد.\nپیام همگانی: "+fa(delivery.sent||0)+" از "+fa(delivery.recipients||0)+" عضو ارسال شد."+(delivery.failed?"\nارسال ناموفق: "+fa(delivery.failed):""));
+alert("درخواست اعلان جنگ ثبت شد و مهلت مذاکره آغاز شد.\nپیام همگانی: "+fa(delivery.sent||0)+" از "+fa(delivery.recipients||0)+" عضو ارسال شد."+(delivery.failed?"\nارسال ناموفق: "+fa(delivery.failed):""));
 await loadWarDeclarations();selectWarTab("war");
 }catch(e){alert("ثبت اعلان جنگ ناموفق بود:\n"+errorMessage(e));}
 }
