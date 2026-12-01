@@ -4961,10 +4961,23 @@ async function initializeWorldGlobe(){
    selected.area=bestArea;
    return selected;
   };
+  // Use exactly the countries configured for the selected game world.
+  let worldCountryRows=[];
+  if(state.activeWorld?.id){
+   try{
+    worldCountryRows=await dbGet("countries?select=name&world_id=eq."+encodeURIComponent(String(state.activeWorld.id))+"&order=name.asc");
+   }catch(e){console.warn("WORLD GLOBE COUNTRY NAMES",e);}
+  }
+  const normalizeFaName=v=>String(v||"").trim().toLocaleLowerCase("fa")
+   .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\u200c\sـ\-‐‑–—'’.,()]/g,"");
+  const worldNames=new Set((worldCountryRows||[]).map(c=>normalizeFaName(c.name)).filter(Boolean));
   const labels=features.map(f=>{
    if(!f.__faName)return null;
-   // Calculate the label anchor from the actual country polygon, not external
-   // map label coordinates, so the name stays on the country being hovered.
+   const countryNames=[f.__faName,f.__country?.translations?.fas?.common,f.__country?.translations?.per?.common,
+    f.__country?.name?.common,f.properties?.ADMIN,f.properties?.NAME,f.properties?.NAME_EN].filter(Boolean);
+   const matchedName=countryNames.find(n=>worldNames.has(normalizeFaName(n)));
+   if(worldNames.size&&!matchedName)return null;
+   // Place each label inside the corresponding country polygon.
    let point=labelPoint(f);
    // Fallback center for geometries missed by the interior-point scan.
    if(!point){
@@ -5017,10 +5030,6 @@ async function initializeWorldGlobe(){
     el.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;white-space:nowrap;font-family:Tahoma,Vazirmatn,sans-serif;font-size:13px;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none;transform:translate(-50%,-50%);";
     return el;
    })
-   .onPolygonHover(f=>{
-    const label=f?labelByFeature.get(f):null;
-    g.htmlElementsData(label?[label]:[]);
-   })
    .onPolygonClick(f=>showGlobeCountry(f.__country));
   try{const material=g.globeMaterial();if(material?.color)material.color.set("#ffffff");if(material?.emissive){material.emissive.set("#197eb6");material.emissiveIntensity=0.48;}if(material?.specular)material.specular.set("#9be2ff");if(material&&"shininess" in material)material.shininess=24;}catch(e){}
   g.controls().autoRotate=true;g.controls().autoRotateSpeed=0.32;g.controls().enableDamping=true;g.controls().dampingFactor=0.08;
@@ -5029,9 +5038,15 @@ async function initializeWorldGlobe(){
    const h=Math.sin((la-lb)/2)**2+Math.cos(la)*Math.cos(lb)*Math.sin(dl/2)**2;
    return 2*Math.asin(Math.min(1,Math.sqrt(h)))/rad;
   };
-  // Keep every country label hidden until that exact polygon is hovered.
-  const labelByFeature=new Map(features.map((f,i)=>[f,labels[i]]).filter(([,label])=>!!label));
+  // Keep the selected world's names visible without requiring a hover.
+  const refreshWorldLabels=()=>{
+   const view=g.pointOfView();
+   const visible=labels.filter(d=>angularDistance(d,view)<88);
+   g.htmlElementsData(visible);
+  };
+  g.onZoom(()=>refreshWorldLabels());
   g.pointOfView({lat:23,lng:18,altitude:2.25},0);
+  refreshWorldLabels();
   globeRuntime.globe=g;globeRuntime.map=g;globeRuntime.countries=countries.length?countries:features.map(f=>f.__country);globeRuntime.started=true;globeRuntime.paused=false;
   if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
   if(window.ResizeObserver){globeRuntime.resizeObserver=new ResizeObserver(()=>{if(globeRuntime.globe===g)g.width(host.clientWidth).height(host.clientHeight);});globeRuntime.resizeObserver.observe(host);}
