@@ -4979,7 +4979,11 @@ async function initializeWorldGlobe(){
    const matchedName=matchedRow?.name||countryNames.find(n=>worldNames.has(normalizeFaName(n)));
    if(!worldNames.size||!matchedName)return null;
    // Place each label inside the corresponding country polygon.
-   let point=labelPoint(f);
+   // Prefer actual capital coordinates over estimated polygon centers.
+   const capitalPoint=f.__country?.capitalInfo?.latlng;
+   let point=Array.isArray(capitalPoint)&&capitalPoint.length===2&&capitalPoint.every(v=>Number.isFinite(Number(v)))
+    ? {lat:Number(capitalPoint[0]),lng:Number(capitalPoint[1]),span:1}
+    : labelPoint(f);
    // Fallback center for geometries missed by the interior-point scan.
    if(!point){
     const geom=f.geometry,polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
