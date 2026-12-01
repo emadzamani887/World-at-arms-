@@ -4953,11 +4953,57 @@ async function initializeWorldGlobe(){
    f.__isPlayerCountry=Boolean(myCountryName&&[faName,mapName,c?.name?.common,c?.name?.official].some(n=>normalizeCountryName(n)===myCountryName));
    return f;
   });
+  const countryColor=(feature)=>{
+   if(feature.__isPlayerCountry)return {fill:"rgba(35,145,255,0.68)",stroke:"#72c5ff"};
+   const key=String(feature.__country?.cca3||feature.properties?.ADM0_A3||feature.__faName||"country");
+   let hash=2166136261;
+   for(let i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619);}
+   const hue=(hash>>>0)%360;
+   return {fill:`hsla(${hue},72%,54%,0.66)`,stroke:`hsl(${hue},78%,76%)`};
+  };
+  const getInteriorLabelPoint=(feature)=>{
+   const geometry=feature.geometry;if(!geometry)return null;
+   const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.type==="MultiPolygon"?geometry.coordinates:[];
+   let best=null,bestArea=0;
+   for(const polygon of polygons){
+    const ring=polygon?.[0];if(!ring||ring.length<4)continue;
+    const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
+    const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+    const area=(maxX-minX)*(maxY-minY);
+    if(area>bestArea){bestArea=area;best={ring,minX,maxX,minY,maxY};}
+   }
+   if(!best)return null;
+   const inside=(x,y)=>{
+    let hit=false;const ring=best.ring;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+     const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+     if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi||1e-12)+xi))hit=!hit;
+    }
+    return hit;
+   };
+   const center=[(best.minX+best.maxX)/2,(best.minY+best.maxY)/2];
+   if(inside(center[0],center[1]))return {lat:center[1],lng:center[0]};
+   let chosen=null,bestScore=-1;
+   for(let gy=1;gy<25;gy++)for(let gx=1;gx<25;gx++){
+    const x=best.minX+(best.maxX-best.minX)*gx/25,y=best.minY+(best.maxY-best.minY)*gy/25;
+    if(!inside(x,y))continue;
+    let edge=Infinity;
+    for(let i=0;i<best.ring.length-1;i++){
+     const a=best.ring[i],b=best.ring[i+1],dx=b[0]-a[0],dy=b[1]-a[1];
+     const t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));
+     edge=Math.min(edge,Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy)));
+    }
+    if(edge>bestScore){bestScore=edge;chosen={lat:y,lng:x};}
+   }
+   return chosen||{lat:center[1],lng:center[0]};
+  };
   const countryLabels=features.map(f=>{
-   const c=f.__country,coords=c?.latlng,p=f.properties||{};
-   if(Array.isArray(coords)&&coords.length===2)return {lat:coords[0],lng:coords[1],text:f.__faName,country:c,isPlayer:f.__isPlayerCountry};
-   if(p.LABEL_X!==undefined&&p.LABEL_Y!==undefined)return {lat:p.LABEL_Y,lng:p.LABEL_X,text:f.__faName,country:c,isPlayer:f.__isPlayerCountry};
-   return null;
+   const point=getInteriorLabelPoint(f);if(!point)return null;
+   const ring=(f.geometry?.type==="Polygon"?f.geometry.coordinates[0]:f.geometry?.coordinates?.[0]?.[0])||[];
+   const longitudes=ring.map(p=>p[0]),latitudes=ring.map(p=>p[1]);
+   const span=Math.max((Math.max(...longitudes)-Math.min(...longitudes))*Math.cos(point.lat*Math.PI/180),Math.max(...latitudes)-Math.min(...latitudes));
+   const scale=Math.max(0.12,Math.min(0.52,span/(String(f.__faName||"").length*1.25)));
+   return {...point,text:f.__faName,country:f.__country,isPlayer:f.__isPlayerCountry,scale};
   }).filter(d=>d&&d.text);
   const capitals=countries.filter(c=>Array.isArray(c.capitalInfo?.latlng)&&c.capitalInfo.latlng.length===2&&c.capital?.[0]).map(c=>({
    lat:c.capitalInfo.latlng[0],lng:c.capitalInfo.latlng[1],name:c.capital[0],country:c
@@ -4971,14 +5017,14 @@ async function initializeWorldGlobe(){
    .bumpImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png")
    .showAtmosphere(true).atmosphereColor("#55b9e8").atmosphereAltitude(0.16)
    .polygonsData(features)
-   .polygonCapColor(f=>f.__isPlayerCountry?"rgba(24,132,255,0.82)":"rgba(191,160,91,0.30)")
+   .polygonCapColor(f=>countryColor(f).fill)
    .polygonSideColor(()=> "rgba(35,78,105,0.16)")
-   .polygonStrokeColor(f=>f.__isPlayerCountry?"#58b7ff":"rgba(245,218,157,0.82)")
+   .polygonStrokeColor(f=>countryColor(f).stroke)
    .polygonAltitude(0.006)
    .polygonLabel(f=>`<div style="font-family:Tahoma;direction:rtl;color:#fff;background:#102337;padding:8px 10px;border:1px solid #c9a85d;border-radius:8px">${escapeHTML(f.__faName||"کشور")}<br><small>${escapeHTML(f.__country?.capital?.[0]||"")}</small></div>`)
    .labelsData(countryLabels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-   .labelSize(d=>d.isPlayer?0.72:0.58).labelColor(d=>d.isPlayer?"#75c5ff":"#fff0c8").labelAltitude(0.025)
+   .labelSize(d=>d.isPlayer?Math.max(0.2,d.scale):d.scale).labelColor(d=>d.isPlayer?"#ffffff":"#fffdf5").labelAltitude(0.012)
    .labelDotRadius(0.08).labelResolution(2)
    .pointsData(capitals)
    .pointLat(d=>d.lat).pointLng(d=>d.lng).pointColor(()=>"#ffd978").pointRadius(0.065).pointAltitude(0.012)
@@ -4988,7 +5034,7 @@ async function initializeWorldGlobe(){
   g.controls().autoRotate=true;g.controls().autoRotateSpeed=0.28;g.controls().enableDamping=true;g.controls().dampingFactor=0.08;
   g.pointOfView({lat:20,lng:15,altitude:2.35},0);
   globeRuntime.globe=g;globeRuntime.started=true;globeRuntime.paused=false;
-  globeProgress(100,"نقشه آماده است","کشورها، مرزها و نشان‌های پایتخت بارگذاری شدند");
+  globeProgress(100,"نقشه آماده است","نام فارسی کشورها، رنگ‌بندی مستقل و مرزها بارگذاری شدند");
   globeStatus("نقشه سه‌بعدی آماده است");
   if(progress){setTimeout(()=>{if(progress)progress.hidden=true;},1100);}
   if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
