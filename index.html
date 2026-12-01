@@ -4854,7 +4854,7 @@ async function initializeWorldGlobe(){
   globeProgress(45,"دریافت کشورهای جهان انتخاب‌شده","خواندن کشورها و جنگ‌های همین World");
   const wid=state.activeWorld?.id||state.myCountry?.world_id;if(!wid)throw new Error("جهان فعالی انتخاب نشده است.");
   const rows=await dbGet("countries?select=id,name,player_telegram_id&world_id=eq."+encodeURIComponent(String(wid))+"&order=name.asc");if(!rows?.length)throw new Error("کشورهای این جهان پیدا نشدند.");
-  const wars=await dbGet("war_declarations?select=attacker_country_id,target_country_id,status&world_id=eq."+encodeURIComponent(String(wid))+"&status=in.(negotiation,active)");
+  const wars=await dbGet("war_declarations?select=attacker_country_id,target_country_id,status&world_id=eq."+encodeURIComponent(String(wid))+"&status=eq.active");
   const opponents=new Map();(wars||[]).forEach(w=>{for(const [a,b] of [[w.attacker_country_id,w.target_country_id],[w.target_country_id,w.attacker_country_id]]){if(!a||!b)continue;if(!opponents.has(String(a)))opponents.set(String(a),[]);opponents.get(String(a)).push(String(b));}});
   const rowById=new Map(rows.map(r=>[String(r.id),r]));
   const matched=rows.map(row=>({row,feature:features.find(f=>[f.__faName,f.__country?.name?.common,f.properties?.ADMIN,f.properties?.NAME,f.properties?.NAME_EN,f.properties?.NAME_LONG].filter(Boolean).some(v=>norm(v)===norm(row.name)))||null})).filter(x=>x.feature);
