@@ -5302,10 +5302,13 @@ if(__waaStartupTimedOut)return;
 if(mine){
 state.myCountry=mine;
 setLoadingStatus("بارگذاری اطلاعات کشور...");
-await openManagement(mine);
+const opening=openManagement(mine);
+__waaFinishStartup();
+await opening;
 return;
 }
 showPage("worldPage");
+__waaFinishStartup();
 setBox("worldList","در حال دریافت جهان‌ها...");
 await loadWorlds();
 if(!__waaStartupTimedOut)__waaFinishStartup();
