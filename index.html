@@ -685,7 +685,7 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 /* نقشه سه‌بعدی جهان — بارگذاری تنبل و بدون مسدودکردن رابط */
 .globe-panel{padding:12px!important}
 .world-globe-shell{position:relative;width:100%;height:clamp(330px,54vh,540px);min-height:330px;overflow:hidden;border-radius:20px;border:1px solid #35516b;background:radial-gradient(ellipse at 50% 45%,#123b61 0%,#071a2d 58%,#030b16 100%);isolation:isolate;contain:layout paint size}
-.world-globe{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-x pan-y;background:#0b2940}.world-globe .leaflet-container{width:100%;height:100%;background:#0b2940;font-family:Vazirmatn,Tahoma,sans-serif}.country-fa-label-wrap{background:transparent;border:0}.country-fa-label{display:block;white-space:nowrap;transform:translate(-50%,-50%);font-family:Vazirmatn,Tahoma,sans-serif;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000,1px 0 2px #000,-1px 0 2px #000,0 -1px 2px #000,0 2px 5px #000;pointer-events:auto}.atlas-fa-tooltip{font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl}
+.world-globe{position:relative;width:100%;height:clamp(390px,62vh,610px);min-height:390px;overflow:hidden;border:1px solid #263d50;border-radius:17px;touch-action:pan-x pan-y;background:#0b2940}.world-globe .leaflet-container{position:absolute;inset:0;width:100%;height:100%;background:#0b2940;font-family:Vazirmatn,Tahoma,sans-serif}.country-fa-label-wrap{background:transparent;border:0}.country-fa-label{display:block;white-space:nowrap;transform:translate(-50%,-50%);font-family:Vazirmatn,Tahoma,sans-serif;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000,1px 0 2px #000,-1px 0 2px #000,0 -1px 2px #000,0 2px 5px #000;pointer-events:auto}.atlas-fa-tooltip{font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl}
 .world-globe canvas{display:block;width:100%;height:100%;outline:none}
 .globe-loading{position:absolute;z-index:5;left:12px;right:12px;bottom:15px;margin:auto;max-width:440px;padding:13px 16px 11px;border:1px solid #397db3;border-radius:17px;background:linear-gradient(145deg,#071a2eeF,#0c2942F2);box-shadow:0 10px 35px #0009;backdrop-filter:blur(10px);transition:opacity .28s ease,transform .28s ease}
 .globe-loading.done{opacity:0;transform:translateY(8px);pointer-events:none}
@@ -4869,7 +4869,7 @@ async function loadAtlasScript(url){
 function persianCountryName(c){
  const faName=c?.translations?.fas?.common||c?.translations?.per?.common;
  if(faName)return faName;
- try{if(c?.cca2){const localized=new Intl.DisplayNames(["fa"],{type:"region"}).of(c.cca2);if(localized&&localized!==c.cca2)return localized;}}catch(e){}
+ try{const code=c?.cca2||c?.cca2?.toUpperCase();if(code){const localized=new Intl.DisplayNames(["fa"],{type:"region"}).of(code);if(localized&&localized!==code)return localized;}}catch(e){}
  return c?.name?.common||"کشور ناشناخته";
 }
 function showGlobeCountry(c,capital){
