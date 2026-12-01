@@ -4845,7 +4845,7 @@ function globeProgress(value,label,detail){
  setText("globeProgressLabel",label);setText("globeProgressDetail",detail||"");
 }
 function globeStatus(msg){setText("globeStatusText",msg);}
-async function loadAtlasScript(url){
+async async function loadAtlasScript(url){
  const candidates=[url,"https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js"];
  let lastError=null;
  for(const src of [...new Set(candidates)]){
@@ -4932,7 +4932,7 @@ async function initializeWorldGlobe(){
    let translated=c?.translations?.fas?.common||c?.translations?.per?.common||c?.translations?.fas?.official;
    if(!translated){try{if(iso2&&iso2!=="-99"){const localized=new Intl.DisplayNames(["fa"],{type:"region"}).of(iso2);if(localized&&localized!==iso2)translated=localized;}}catch(e){}}
    translated=translated||(c?.cca2?(()=>{try{return new Intl.DisplayNames(["fa"],{type:"region"}).of(c.cca2)}catch(e){return null}})():null)||p.ADMIN||p.NAME||p.NAME_EN||"کشور";
-   f.__country=c||{cca3:code,cca2:iso2,name:{common:p.ADMIN||p.NAME||translated},translations:{fas:{common:translated}},capital:[],region:"—"};
+   f.__country=c||{cca3:codes.find(x=>x.length===3)||null,cca2:iso2,name:{common:p.ADMIN||p.NAME||translated},translations:{fas:{common:translated}},capital:[],region:"—"};
    f.__faName=translated;
    return f;
   });
@@ -5013,7 +5013,7 @@ async function initializeWorldGlobe(){
   const rotate=$("globeRotate");if(rotate){rotate.textContent="⏸ توقف چرخش";rotate.onclick=()=>{globeRuntime.paused=!globeRuntime.paused;g.controls().autoRotate=!globeRuntime.paused;rotate.textContent=globeRuntime.paused?"▶ ادامه چرخش":"⏸ توقف چرخش";};}
  }catch(e){
   console.warn("WORLD 3D GLOBE",e);globeStatus("بارگذاری کره سه‌بعدی ناموفق بود");
-  if(error){error.hidden=false;error.innerHTML="اتصال به منابع کره سه‌بعدی برقرار نشد. اینترنت را بررسی و دوباره تلاش کن.<br><button type=\"button\" id=\"retryGlobe\">تلاش دوباره</button>";}
+  if(error){error.hidden=false;error.innerHTML="بارگذاری کره سه‌بعدی ناموفق بود: "+escapeHTML(e?.message||"خطای نامشخص")+"<br>اتصال اینترنت را بررسی کن و دوباره تلاش کن.<br><button type=\"button\" id=\"retryGlobe\">تلاش دوباره</button>";}
   const retry=$("retryGlobe");if(retry)retry.addEventListener("click",()=>{globeRuntime.started=false;initializeWorldGlobe();});
   globeProgress(0,"بارگذاری ناموفق بود","برای دریافت بافت واقعی زمین اتصال اینترنت لازم است");
  }finally{globeRuntime.loading=false;}
