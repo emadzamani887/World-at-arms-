@@ -2985,6 +2985,16 @@ alert("🤝 هر دو کشور صلح را تأیید کردند؛ جنگ پای
 await loadWarDeclarations();
 }catch(e){alert("ثبت درخواست صلح ناموفق بود:\n"+errorMessage(e));}
 }
+async function cancelPeaceProposal(declarationId){
+const id=String(declarationId||"");if(!id||!state.myCountry?.id)return;
+if(!confirm("پیشنهاد صلح لغو شود؟ کشور مقابل دیگر نمی‌تواند آن را بپذیرد و جنگ ادامه پیدا می‌کند."))return;
+try{
+const result=await postFunction(WAR_URL,{initData:getTelegramInitData(),action:"cancel_peace",country_id:state.myCountry.id,declaration_id:id});
+if(result?.success!==true)throw new Error(result?.error||"لغو پیشنهاد صلح ناموفق بود.");
+alert("↩️ پیشنهاد صلح شما لغو شد. جنگ همچنان ادامه دارد.");
+await loadWarDeclarations();
+}catch(e){alert("لغو پیشنهاد صلح ناموفق بود:\n"+errorMessage(e));}
+}
 async function loadWarDeclarations(){
 const box=$("warDeclarationsList");if(!box||!state.myCountry?.id||!state.myCountry?.world_id)return;
 try{
@@ -3010,7 +3020,7 @@ const targetProposal=proposer===w.target_country_id?'<span class="peace-proposal
 let actionButton="",immediateButton="",timerMarkup="",approvalInfo="";
 if(active||negotiating){
 if(!proposer)actionButton='<button data-request-peace="'+escapeHTML(w.id)+'">🕊 پیشنهاد صلح</button>';
-else if(proposer===state.myCountry.id)actionButton='<button disabled class="peace-wait-button">⏳ در انتظار پاسخ کشور مقابل</button>';
+else if(proposer===state.myCountry.id)actionButton='<button data-cancel-peace="'+escapeHTML(w.id)+'" class="peace-wait-button">↩️ لغو پیشنهاد صلح</button>';
 else actionButton='<button data-request-peace="'+escapeHTML(w.id)+'">🤝 پذیرش پیشنهاد صلح</button>';
 }
 if(negotiating){
@@ -3024,6 +3034,7 @@ return '<article class="warroom-item"><div class="war-pair"><div class="war-side
 }).join("");
 box.querySelectorAll("[data-start-immediate]").forEach(b=>b.addEventListener("click",()=>startImmediateWar(b.dataset.startImmediate)));
 box.querySelectorAll("[data-request-peace]").forEach(b=>b.addEventListener("click",()=>requestPeace(b.dataset.requestPeace)));
+box.querySelectorAll("[data-cancel-peace]").forEach(b=>b.addEventListener("click",()=>cancelPeaceProposal(b.dataset.cancelPeace)));
 if(!window.__waaWarCountdownTimer)window.__waaWarCountdownTimer=setInterval(updateWarCountdowns,1000);
 if(!window.__waaWarRefreshTimer)window.__waaWarRefreshTimer=setInterval(()=>{if($("warRoomPage")?.classList.contains("active")&&!document.hidden)loadWarDeclarations();},30000);
 updateWarCountdowns();
