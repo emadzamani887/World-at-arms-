@@ -4904,7 +4904,7 @@ async function initializeWorldGlobe(){
  if(progress)progress.hidden=false;if(error){error.hidden=true;error.textContent="";}
  try{
   globeProgress(8,"راه‌اندازی موتور سه‌بعدی","بارگذاری کتابخانه گرافیکی به‌صورت تنبل");
-  if(typeof window.Globe!=="function")await loadAtlasScript("https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js");
+  if(typeof window.Globe!=="function")await loadAtlasScript("https://cdn.jsdelivr.net/npm/globe.gl@2.45.0/dist/globe.gl.min.js");
   globeProgress(30,"دریافت مرزهای کشورها","دریافت نقشه سبک Natural Earth");
   const fetchFirst=async(urls)=>{
    let last=null;
@@ -4914,19 +4914,31 @@ async function initializeWorldGlobe(){
    }
    throw last||new Error("منبع داده نقشه در دسترس نیست.");
   };
-  const [geoRes,countryRes]=await Promise.all([
-   fetchFirst([
-    "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson",
-    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson"
-   ]),
-   fetchFirst([
+  const geoRes=await fetchFirst([
+   "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson",
+   "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson"
+  ]);
+  globeProgress(45,"دریافت اطلاعات تکمیلی کشورها","در صورت در دسترس نبودن سرویس دوم، نقشه از داده‌های مرزی ساخته می‌شود");
+  const geo=await geoRes.json();
+  if(!geo?.features?.length)throw new Error("داده‌های مرزی نقشه معتبر نیستند.");
+  let countries=[];
+  try{
+   const countryRes=await fetchFirst([
     "https://restcountries.com/v3.1/all?fields=name,translations,capital,capitalInfo,latlng,cca3,region",
     "https://restcountries.com/v3.1/all"
-   ])
-  ]);
-  globeProgress(55,"پردازش اطلاعات کشورها","آماده‌سازی نام فارسی، مرزها و پایتخت‌ها");
-  const [geo,countries]=await Promise.all([geoRes.json(),countryRes.json()]);
-  if(!geo?.features?.length||!Array.isArray(countries))throw new Error("ساختار داده‌های نقشه معتبر نیست.");
+   ]);
+   const rows=await countryRes.json();
+   if(Array.isArray(rows))countries=rows;
+  }catch(countryError){console.warn("WORLD ATLAS: اطلاعات تکمیلی کشورها دریافت نشد؛ از داده مرزی استفاده می‌شود.",countryError);}
+  if(!countries.length){
+   countries=geo.features.map(f=>{
+    const p=f.properties||{};
+    const code=p.ADM0_A3||p.ISO_A3||p.SOV_A3;
+    const name=p.ADMIN||p.NAME||p.NAME_EN||"کشور";
+    return {cca3:code,name:{common:name,official:name},translations:{},capital:[],region:"—"};
+   });
+  }
+  globeProgress(60,"پردازش اطلاعات کشورها","آماده‌سازی نام‌ها، مرزها و پایتخت‌ها");
   globeRuntime.countries=countries;
   const byCode=new Map(countries.map(c=>[c.cca3,c]));
   const features=geo.features.map(f=>{
@@ -4947,8 +4959,8 @@ async function initializeWorldGlobe(){
   host.innerHTML="";
   const g=window.Globe()(host)
    .backgroundColor("#071522")
-   .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
-   .bumpImageUrl("https://unpkg.com/three-globe/example/img/earth-topology.png")
+   .globeImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg")
+   .bumpImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png")
    .showAtmosphere(true).atmosphereColor("#55b9e8").atmosphereAltitude(0.16)
    .polygonsData(features)
    .polygonCapColor(f=>f.__country?"rgba(191,160,91,0.12)":"rgba(130,155,175,0.08)")
