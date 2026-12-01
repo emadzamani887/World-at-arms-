@@ -4990,11 +4990,11 @@ async function initializeWorldGlobe(){
    .polygonLabel(f=>'<div style="font-family:Tahoma,sans-serif;direction:rtl;text-align:center;padding:4px 7px;border-radius:7px;background:#08131ddd;color:#fff;font-weight:800;border:1px solid #d5c6a2">'+escapeHTML(f.__faName||"کشور")+'</div>')
    .labelsData([])
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-   .labelSize(d=>Math.max(0.22,Math.min(0.48,d.size/26)))
+   .labelSize(d=>Math.max(0.34,Math.min(0.62,d.size/19)))
    .labelTypeFace("Arial")
-   .labelColor(()=>"rgba(255,255,255,0.98)")
+   .labelColor(()=>"rgba(8,76,150,1)")
    .labelResolution(3)
-   .labelAltitude(0.018)
+   .labelAltitude(0.026)
    .labelDotRadius(0)
    .onPolygonClick(f=>showGlobeCountry(f.__country));
   try{const material=g.globeMaterial();if(material?.color)material.color.set("#ffffff");if(material?.emissive){material.emissive.set("#197eb6");material.emissiveIntensity=0.48;}if(material?.specular)material.specular.set("#9be2ff");if(material&&"shininess" in material)material.shininess=24;}catch(e){}
@@ -5004,18 +5004,9 @@ async function initializeWorldGlobe(){
    const h=Math.sin((la-lb)/2)**2+Math.cos(la)*Math.cos(lb)*Math.sin(dl/2)**2;
    return 2*Math.asin(Math.min(1,Math.sqrt(h)))/rad;
   };
-  const refreshCountryLabels=(altitude)=>{
-   const view=g.pointOfView();
-   const minSpan=altitude>1.8?4.2:altitude>1.35?1.9:0;
-   const minGap=altitude>1.8?9.5:altitude>1.35?4.5:0;
-   const candidates=labels.filter(d=>d.span>=minSpan&&angularDistance(d,view)<86)
-    .sort((a,b)=>(b.span-angularDistance(b,view)*0.035)-(a.span-angularDistance(a,view)*0.035));
-   const visible=[];
-   for(const d of candidates){
-    const crowded=visible.some(v=>angularDistance(d,v)<(minGap+Math.min(5,(d.text.length+v.text.length)*0.11)));
-    if(!crowded)visible.push(d);
-   }
-   g.labelsData(visible);
+  const refreshCountryLabels=()=>{
+   // Keep the label layer populated at every zoom; previous collision filtering hid names.
+   g.labelsData(labels);
   };
   g.onZoom(pov=>refreshCountryLabels(pov.altitude));
   g.pointOfView({lat:23,lng:18,altitude:2.25},0);
