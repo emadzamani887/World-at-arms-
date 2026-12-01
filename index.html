@@ -2815,17 +2815,20 @@ return rows.length?rows[0]:null;
 }
 
 async function openManagement(country){
+/* صفحه مدیریت را قبل از درخواست‌های شبکه نمایش بده تا هیچ پاسخ کندی
+   نتواند بازیکن را روی صفحه اتصال نگه دارد. */
 state.myCountry=country;
 state.snapshot=null;
 state.infraData=null;
-await loadSelectedWorldInfo();
-
 showPage("managementPage");
 setText("countryName",country.name||"کشور شما");
 renderCountryHeritage(country);
 setText("countryWorld","در حال دریافت اطلاعات جهان...");
 setText("constructionOrders","در حال دریافت پروژه‌های زیرساختی...");
 setText("productionOrders","در حال دریافت سفارش‌های تولید...");
+
+/* اطلاعات جهان تکمیلی است؛ شکست یا کندی آن نباید ورود به مدیریت را متوقف کند. */
+loadSelectedWorldInfo().catch(e=>console.warn("WORLD INFO",e));
 
 try{
 await refreshCountryState();
