@@ -4977,7 +4977,7 @@ async function initializeWorldGlobe(){
     f.__country?.name?.common,f.properties?.ADMIN,f.properties?.NAME,f.properties?.NAME_EN].filter(Boolean);
    const matchedRow=(worldCountryRows||[]).find(c=>countryNames.some(n=>normalizeFaName(n)===normalizeFaName(c.name)));
    const matchedName=matchedRow?.name||countryNames.find(n=>worldNames.has(normalizeFaName(n)));
-   if(worldNames.size&&!matchedName)return null;
+   if(!worldNames.size||!matchedName)return null;
    // Place each label inside the corresponding country polygon.
    let point=labelPoint(f);
    // Fallback center for geometries missed by the interior-point scan.
@@ -5021,33 +5021,20 @@ async function initializeWorldGlobe(){
    .polygonStrokeColor(()=>"rgba(18,25,30,0.88)")
    .polygonAltitude(0.0035)
    .polygonLabel(f=>'<span style="font-family:Tahoma,Vazirmatn,sans-serif;direction:rtl;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 3px #000,0 0 5px #000">'+escapeHTML(f.__faName||"کشور")+'</span>')
-   .htmlElementsData([])
-   .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(0.012)
-   .htmlElement(d=>{
-    const el=document.createElement("div");
-    el.className="globe-country-name";
-    el.textContent=d.text;
-    el.setAttribute("dir","rtl");
-    el.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;white-space:nowrap;font-family:Tahoma,Vazirmatn,sans-serif;font-size:13px;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none;";
-    return el;
-   })
+   .labelsData(labels)
+   .labelLat(d=>d.lat).labelLng(d=>d.lng)
+   .labelText(d=>d.text)
+   .labelSize(d=>Math.max(0.65,Math.min(1.15,(d.size||8)/10)))
+   .labelColor(() => "#ffffff")
+   .labelAltitude(0.012)
+   .labelResolution(3)
+   .labelIncludeDot(false)
    .onPolygonClick(f=>showGlobeCountry(f.__country));
   try{const material=g.globeMaterial();if(material?.color)material.color.set("#ffffff");if(material?.emissive){material.emissive.set("#197eb6");material.emissiveIntensity=0.48;}if(material?.specular)material.specular.set("#9be2ff");if(material&&"shininess" in material)material.shininess=24;}catch(e){}
   g.controls().autoRotate=true;g.controls().autoRotateSpeed=0.32;g.controls().enableDamping=true;g.controls().dampingFactor=0.08;
-  const angularDistance=(a,b)=>{
-   const rad=Math.PI/180,la=a.lat*rad,lb=b.lat*rad,dl=(a.lng-b.lng)*rad;
-   const h=Math.sin((la-lb)/2)**2+Math.cos(la)*Math.cos(lb)*Math.sin(dl/2)**2;
-   return 2*Math.asin(Math.min(1,Math.sqrt(h)))/rad;
-  };
-  // Keep the selected world's names visible without requiring a hover.
-  const refreshWorldLabels=()=>{
-   const view=g.pointOfView();
-   const visible=labels.filter(d=>angularDistance(d,view)<88);
-   g.htmlElementsData(visible);
-  };
-  g.onZoom(()=>refreshWorldLabels());
-  g.pointOfView({lat:23,lng:18,altitude:2.25},0);
-  refreshWorldLabels();
+  // Native 3D labels stay anchored to geographic coordinates during rotation.
+g.pointOfView({lat:23,lng:18,altitude:2.25},0);
+  
   globeRuntime.globe=g;globeRuntime.map=g;globeRuntime.countries=countries.length?countries:features.map(f=>f.__country);globeRuntime.started=true;globeRuntime.paused=false;
   if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
   if(window.ResizeObserver){globeRuntime.resizeObserver=new ResizeObserver(()=>{if(globeRuntime.globe===g)g.width(host.clientWidth).height(host.clientHeight);});globeRuntime.resizeObserver.observe(host);}
