@@ -685,7 +685,7 @@ input::placeholder,textarea::placeholder{color:#8798a8!important}
 /* نقشه سه‌بعدی جهان — بارگذاری تنبل و بدون مسدودکردن رابط */
 .globe-panel{padding:12px!important}
 .world-globe-shell{position:relative;width:100%;height:clamp(330px,54vh,540px);min-height:330px;overflow:hidden;border-radius:20px;border:1px solid #35516b;background:radial-gradient(ellipse at 50% 45%,#123b61 0%,#071a2d 58%,#030b16 100%);isolation:isolate;contain:layout paint size}
-.world-globe{position:relative;width:100%;height:clamp(390px,62vh,610px);min-height:390px;overflow:hidden;border:1px solid #263d50;border-radius:17px;touch-action:pan-y;background:#020914}.world-globe canvas{display:block;width:100%;height:100%;outline:none}
+.world-globe{position:relative;width:100%;height:clamp(390px,62vh,610px);min-height:390px;overflow:hidden;border:1px solid #263d50;border-radius:17px;touch-action:pan-y;background:#75cfff}.world-globe canvas{display:block;width:100%;height:100%;outline:none}
 .world-globe canvas{display:block;width:100%;height:100%;outline:none}
 .globe-loading{position:absolute;z-index:5;left:12px;right:12px;bottom:15px;margin:auto;max-width:440px;padding:13px 16px 11px;border:1px solid #397db3;border-radius:17px;background:linear-gradient(145deg,#071a2eeF,#0c2942F2);box-shadow:0 10px 35px #0009;backdrop-filter:blur(10px);transition:opacity .28s ease,transform .28s ease}
 .globe-loading.done{opacity:0;transform:translateY(8px);pointer-events:none}
@@ -4916,16 +4916,22 @@ async function initializeWorldGlobe(){
    const cr=await fetchFirst(["https://restcountries.com/v3.1/all?fields=name,translations,capital,capitalInfo,latlng,cca2,cca3,region"]);
    const rows=await cr.json();if(Array.isArray(rows))countries=rows;
   }catch(e){console.warn("REST Countries unavailable; using Persian locale names",e);}
-  const byCode=new Map(countries.filter(c=>c.cca3).map(c=>[c.cca3,c]));
+  const byCode=new Map();
   const normName=v=>String(v||"").toLocaleLowerCase("en").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]/g,"");
-  const byName=new Map(countries.flatMap(c=>[c.name?.common,c.name?.official].filter(Boolean).map(n=>[normName(n),c])));
+  const byName=new Map();
+  countries.forEach(c=>{
+   [c.cca3,c.cca2].filter(Boolean).forEach(code=>byCode.set(String(code).toUpperCase(),c));
+   [c.name?.common,c.name?.official,c.name?.nativeName?.eng?.common].filter(Boolean).forEach(n=>byName.set(normName(n),c));
+  });
   const features=geo.features.map(f=>{
-   const p=f.properties||{},code=p.ADM0_A3||p.ISO_A3||p.SOV_A3;
-   const c=byCode.get(code)||byName.get(normName(p.ADMIN||p.NAME||p.NAME_EN||p.SOVEREIGNT));
-   const iso2=c?.cca2||p.ISO_A2;
-   let translated=c?.translations?.fas?.common||c?.translations?.per?.common;
+   const p=f.properties||{};
+   const codes=[p.ADM0_A3,p.ISO_A3,p.ISO_A3_EH,p.SOV_A3,p.GU_A3,p.ISO_A2].filter(Boolean).map(x=>String(x).toUpperCase());
+   const aliases=[p.ADMIN,p.NAME,p.NAME_EN,p.NAME_LONG,p.FORMAL_EN,p.SOVEREIGNT].filter(Boolean);
+   const c=codes.map(code=>byCode.get(code)).find(Boolean)||aliases.map(n=>byName.get(normName(n))).find(Boolean);
+   const iso2=c?.cca2||(p.ISO_A2&&p.ISO_A2!=="-99"?p.ISO_A2:null);
+   let translated=c?.translations?.fas?.common||c?.translations?.per?.common||c?.translations?.fas?.official;
    if(!translated){try{if(iso2&&iso2!=="-99"){const localized=new Intl.DisplayNames(["fa"],{type:"region"}).of(iso2);if(localized&&localized!==iso2)translated=localized;}}catch(e){}}
-   translated=translated||p.ADMIN||p.NAME||p.NAME_EN||"کشور";
+   translated=translated||(c?.cca2?(()=>{try{return new Intl.DisplayNames(["fa"],{type:"region"}).of(c.cca2)}catch(e){return null}})():null)||p.ADMIN||p.NAME||p.NAME_EN||"کشور";
    f.__country=c||{cca3:code,cca2:iso2,name:{common:p.ADMIN||p.NAME||translated},translations:{fas:{common:translated}},capital:[],region:"—"};
    f.__faName=translated;
    return f;
@@ -4959,7 +4965,7 @@ async function initializeWorldGlobe(){
    const coords=(f.geometry.type==="Polygon"?f.geometry.coordinates[0]:f.geometry.coordinates?.[0]?.[0])||[];
    const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]);
    const span=Math.max((Math.max(...xs)-Math.min(...xs))*Math.cos(point.lat*Math.PI/180),Math.max(...ys)-Math.min(...ys));
-   const size=Math.max(0.28,Math.min(0.72,span/(String(f.__faName).length*1.35)));
+   const size=Math.max(9,Math.min(15,span*1.25));
    return {...point,text:f.__faName,size,country:f.__country};
   }).filter(Boolean);
   globeProgress(72,"ساخت کره زمین","نمای واقعی ماهواره‌ای، مرزها و نام فارسی");
@@ -4967,27 +4973,34 @@ async function initializeWorldGlobe(){
   host.innerHTML="";
   const g=Globe()(host)
    .width(host.clientWidth||720).height(host.clientHeight||520)
-   .backgroundColor("#020914")
+   .backgroundColor("#75cfff")
    .globeImageUrl("https://cdn.jsdelivr.net/gh/vasturiano/three-globe/example/img/earth-blue-marble.jpg")
    .bumpImageUrl("https://cdn.jsdelivr.net/gh/vasturiano/three-globe/example/img/earth-topology.png")
-   .showAtmosphere(true).atmosphereColor("#65b9ed").atmosphereAltitude(0.16)
+   .showAtmosphere(true).atmosphereColor("#75cfff").atmosphereAltitude(0.19)
    .showGraticules(false)
    .polygonsData(features)
    .polygonCapColor(f=>{
-    const palette=["#b99b78","#9eaa91","#b4a1a0","#8eabb0","#c1ad83","#9b9eaa","#b3a28c","#879d91","#b09a83","#9baeb0","#b5a0a0","#a4a68b"];
+    const palette=["#c7a77b","#8fae8c","#b98e83","#82aeb7","#c4b17c","#8f9db5","#b69a82","#789c8c","#c18f9d","#9bafaa","#a99ac1","#b2a17c","#789eb0","#b6a18f","#9d9b78","#a67f78"];
     const key=String(f.properties?.ADM0_A3||f.properties?.ISO_A3||f.__faName);
     let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
-    return palette[hash%palette.length]+"55";
+    return palette[hash%palette.length]+"B8";
    })
    .polygonSideColor(()=>"rgba(24,38,48,0.22)")
    .polygonStrokeColor(()=>"rgba(18,25,30,0.88)")
-   .polygonAltitude(0.002)
+   .polygonAltitude(0.0035)
    .polygonLabel(f=>'<div style="font-family:Tahoma,sans-serif;direction:rtl;text-align:center;padding:4px 7px;border-radius:7px;background:#08131ddd;color:#fff;font-weight:800;border:1px solid #d5c6a2">'+escapeHTML(f.__faName||"کشور")+'</div>')
-   .labelsData(labels)
-   .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-   .labelSize(d=>d.size).labelColor(() => "#fffaf0")
-   .labelAltitude(0.008).labelDotRadius(0).labelResolution(3)
+   .htmlElementsData(labels)
+   .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(0.012)
+   .htmlElement(d=>{
+    const el=document.createElement("div");
+    el.textContent=d.text;
+    el.setAttribute("dir","rtl");
+    el.style.cssText="font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;white-space:nowrap;pointer-events:auto;transform:translate(-50%,-50%);font-size:"+d.size+"px;font-weight:900;color:#168ee8;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 2px 5px #061b2b;letter-spacing:0";
+    el.addEventListener("click",()=>showGlobeCountry(d.country));
+    return el;
+   })
    .onPolygonClick(f=>showGlobeCountry(f.__country));
+  try{const material=g.globeMaterial();if(material?.color)material.color.set("#b6e8ff");}catch(e){}
   g.controls().autoRotate=true;g.controls().autoRotateSpeed=0.32;g.controls().enableDamping=true;g.controls().dampingFactor=0.08;
   g.pointOfView({lat:23,lng:18,altitude:2.25},0);
   globeRuntime.globe=g;globeRuntime.map=g;globeRuntime.countries=countries.length?countries:features.map(f=>f.__country);globeRuntime.started=true;globeRuntime.paused=false;
