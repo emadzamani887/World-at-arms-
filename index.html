@@ -5265,17 +5265,20 @@ function animateBlackHole(){
 try{animateBlackHole();}catch(e){console.warn("BLACK HOLE RENDERER DISABLED",e);}
 
 /* راه‌اندازی بازی */
+function setLoadingStatus(message){
+const main=$("loadingPage")?.querySelector(".loading-message");
+const sub=$("loadingPage")?.querySelector(".loading-subtitle");
+if(main)main.textContent=message;
+if(sub)sub.textContent="لطفاً چند لحظه صبر کنید؛ در صورت توقف، خطا نمایش داده می‌شود.";
+}
 async function continueAfterRules(){
-/* کشور ثبت‌شده را مستقیم باز کن؛ صفحه جهان‌ها فقط برای بازیکن بدون کشور نمایش داده شود. */
-try{
+setLoadingStatus("دریافت اطلاعات فرمانده...");
 const mine=await findMyCountry();
 if(mine){
 state.myCountry=mine;
+setLoadingStatus("بارگذاری اطلاعات کشور...");
 await openManagement(mine);
 return;
-}
-}catch(e){
-console.warn("FIND MY COUNTRY",e);
 }
 showPage("worldPage");
 setBox("worldList","در حال دریافت جهان‌ها...");
@@ -5283,24 +5286,29 @@ await loadWorlds();
 }
 async function init(){
 showPage("loadingPage");
+let stage="آماده‌سازی ورود تلگرام";
 try{
+setLoadingStatus(stage+"...");
 const telegramInitData=getTelegramInitData();
 const telegramUser=getTelegramUser();
 if(!telegramInitData||!telegramUser){
 throw new Error("اطلاعات ورود تلگرام دریافت نشد. بازی را از دکمه «ورود به بازی» داخل ربات باز کن و دوباره تلاش کن.");
 }
 state.player=telegramUser;
+stage="بررسی تأیید قوانین";
+setLoadingStatus(stage+"...");
 const consent=await postFunction(CLAIM_URL,{initData:telegramInitData,action:"check_consent"});
 if(consent?.success!==true)throw new Error(consent?.error||"بررسی تأیید قوانین ناموفق بود.");
 if(consent.accepted!==true){
 showPage("rulesPage");
 return;
 }
+stage="دریافت اطلاعات فرمانده";
 await continueAfterRules();
 }catch(e){
-console.error("INIT ERROR",e);
+console.error("INIT ERROR ["+stage+"]",e);
 showPage("worldPage");
-setBox("worldList","ورود به بازی ناموفق بود: "+errorMessage(e),true);
+setBox("worldList","ورود به بازی ناموفق بود ("+stage+"): "+errorMessage(e),true);
 }
 }
 const rulesCheckbox=$("acceptRulesCheckbox");
