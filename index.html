@@ -4936,32 +4936,53 @@ async function initializeWorldGlobe(){
    f.__faName=translated;
    return f;
   });
+  // Calculate a stable interior center from each country's own boundary.
   const labelPoint=feature=>{
    const geom=feature.geometry;if(!geom)return null;
    const polygons=geom.type==="Polygon"?[geom.coordinates]:geom.type==="MultiPolygon"?geom.coordinates:[];
-   let best=null,bestArea=0;
+   let bestRing=null,bestArea=0;
    for(const poly of polygons){
     const ring=poly?.[0];if(!ring||ring.length<4)continue;
-    let area=0;for(let i=0,j=ring.length-1;i<ring.length;j=i++)area+=ring[j][0]*ring[i][1]-ring[i][0]*ring[j][1];
-    area=Math.abs(area/2);if(area>bestArea){bestArea=area;best={ring};}
+    let twiceArea=0,cx=0,cy=0;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+     const cross=ring[j][0]*ring[i][1]-ring[i][0]*ring[j][1];
+     twiceArea+=cross;cx+=(ring[j][0]+ring[i][0])*cross;cy+=(ring[j][1]+ring[i][1])*cross;
+    }
+    const area=Math.abs(twiceArea/2);
+    if(area>bestArea){bestArea=area;bestRing={ring,twiceArea,cx,cy};}
    }
-   if(!best)return null;
-   const ring=best.ring,xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
+   if(!bestRing||!bestArea)return null;
+   const ring=bestRing.ring,xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
    const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
-   const inside=(x,y)=>{let hit=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const p=ring[i],q=ring[j];if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1]||1e-12)+p[0])hit=!hit;}return hit;};
-   let selected=null,score=-1;
-   for(let gy=1;gy<40;gy++)for(let gx=1;gx<40;gx++){
-    const x=minX+(maxX-minX)*gx/40,y=minY+(maxY-minY)*gy/40;if(!inside(x,y))continue;
-    let edge=Infinity;
-    for(let i=0;i<ring.length-1;i++){const p=ring[i],q=ring[i+1],dx=q[0]-p[0],dy=q[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy||1)));edge=Math.min(edge,Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy));}
-    if(edge>score){score=edge;selected={lat:y,lng:x};}
+   const inside=(x,y)=>{
+    let hit=false;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+     const a=ring[i],b=ring[j];
+     if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1]||1e-12)+a[0])hit=!hit;
+    }
+    return hit;
+   };
+   const signed=bestRing.twiceArea/2;
+   let x=bestRing.cx/(6*signed),y=bestRing.cy/(6*signed);
+   if(!Number.isFinite(x)||!Number.isFinite(y)||!inside(x,y)){
+    let best=null,bestClearance=-1;
+    for(let gy=1;gy<80;gy++)for(let gx=1;gx<80;gx++){
+     const px=minX+(maxX-minX)*gx/80,py=minY+(maxY-minY)*gy/80;
+     if(!inside(px,py))continue;
+     let clearance=Infinity;
+     for(let i=0;i<ring.length-1;i++){
+      const a=ring[i],b=ring[i+1],dx=b[0]-a[0],dy=b[1]-a[1];
+      const t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy||1)));
+      clearance=Math.min(clearance,Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy));
+     }
+     if(clearance>bestClearance){bestClearance=clearance;best={lat:py,lng:px};}
+    }
+    if(!best)return null;
+    x=best.lng;y=best.lat;
    }
-   if(!selected)return null;
-   selected.span=Math.max((maxX-minX)*Math.cos(selected.lat*Math.PI/180),maxY-minY);
-   selected.area=bestArea;
-   return selected;
+   return {lat:y,lng:x,span:Math.max((maxX-minX)*Math.cos(y*Math.PI/180),maxY-minY),area:bestArea};
   };
-  // Use exactly the countries configured for the selected game world.
+// Use exactly the countries configured for the selected game world.
   let worldCountryRows=[];
   if(state.activeWorld?.id){
    try{
@@ -4978,13 +4999,9 @@ async function initializeWorldGlobe(){
    const matchedRow=(worldCountryRows||[]).find(c=>countryNames.some(n=>normalizeFaName(n)===normalizeFaName(c.name)));
    const matchedName=matchedRow?.name||countryNames.find(n=>worldNames.has(normalizeFaName(n)));
    if(!worldNames.size||!matchedName)return null;
-   // Place each label inside the corresponding country polygon.
-   // Prefer actual capital coordinates over estimated polygon centers.
-   const capitalPoint=f.__country?.capitalInfo?.latlng;
-   let point=Array.isArray(capitalPoint)&&capitalPoint.length===2&&capitalPoint.every(v=>Number.isFinite(Number(v)))
-    ? {lat:Number(capitalPoint[0]),lng:Number(capitalPoint[1]),span:1}
-    : labelPoint(f);
-   // Fallback center for geometries missed by the interior-point scan.
+    // Always use the center calculated from this country's polygon, not its capital.
+    let point=labelPoint(f);
+// Fallback center for geometries missed by the interior-point scan.
    if(!point){
     const geom=f.geometry,polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
     let best=null,bestArea=-1;
