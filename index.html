@@ -1809,7 +1809,7 @@ body:has(#loadingPage.active) .world-label{
 .loading-message{font-size:15px;font-weight:900;color:#f0e5ff;text-align:center}
 .loading-progress{width:min(230px,75%);height:4px;overflow:hidden;border-radius:10px;background:rgba(210,181,245,.16);margin-top:3px}
 .loading-progress i{display:block;width:38%;height:100%;border-radius:10px;background:linear-gradient(90deg,#9a6bc5,#e1c4ff);animation:loading-progress-move 1.7s ease-in-out infinite}
-.loading-subtitle{font-size:10px;color:#a994c1;text-align:center}
+.loading-subtitle{font-size:10px;color:#a994c1;text-align:center}.loading-error{display:none;width:min(560px,100%);box-sizing:border-box;margin-top:8px;padding:14px;border:1px solid #e66b78;border-radius:13px;background:rgba(85,18,36,.94);color:#fff;text-align:right;direction:rtl;font-size:12px;line-height:1.9}.loading-error strong{display:block;color:#ffd2d7;font-size:14px;margin-bottom:5px}.loading-error button{margin-top:10px;padding:9px 16px;border:0;border-radius:9px;background:#f0c4d0;color:#391322;font-weight:900}
 @keyframes loading-planet-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes loading-progress-move{0%{transform:translateX(260%)}100%{transform:translateX(-280%)}}
 @media(max-width:520px){.loading-cosmos{min-height:390px;border-radius:24px}.loading-planet{width:102px;height:102px}}
@@ -2568,6 +2568,24 @@ body:has(#loadingPage.active) .world-label{
 
 <script>
 "use strict";
+let __waaStartupResolved=false,__waaStartupTimedOut=false,__waaStartupStage="بارگذاری کد بازی";
+function __waaShowStartupError(title,detail){
+ const host=document.querySelector("#loadingPage .loading-cosmos");if(!host)return;
+ let box=document.getElementById("loadingStartupError");
+ if(!box){box=document.createElement("div");box.id="loadingStartupError";box.className="loading-error";host.appendChild(box);}
+ box.replaceChildren();
+ const h=document.createElement("strong"),body=document.createElement("span"),retry=document.createElement("button");
+ h.textContent=title;body.textContent=detail;retry.type="button";retry.textContent="تلاش دوباره";retry.onclick=()=>location.reload();
+ box.append(h,body,retry);box.style.display="block";
+}
+function __waaFinishStartup(){__waaStartupResolved=true;clearTimeout(__waaStartupWatchdog);}
+const __waaStartupWatchdog=setTimeout(()=>{
+ if(__waaStartupResolved)return;
+ __waaStartupTimedOut=true;
+ __waaShowStartupError("ورود در ۱۰ ثانیه انجام نشد","مرحله: "+__waaStartupStage+" | پاسخ ورود دریافت نشد.");
+},10000);
+window.addEventListener("error",event=>{if(!__waaStartupResolved&&!__waaStartupTimedOut)__waaShowStartupError("خطای اجرای بازی",String(event.message||"خطای جاوااسکریپت")+" | مرحله: "+__waaStartupStage);});
+window.addEventListener("unhandledrejection",event=>{if(!__waaStartupResolved&&!__waaStartupTimedOut)__waaShowStartupError("خطای پردازش ورود",String(event.reason?.message||event.reason||"وعده ناموفق")+" | مرحله: "+__waaStartupStage);});
 
 const SUPABASE_URL="https://hgaliwladnrtfdkwbtzz.supabase.co";
 const SUPABASE_KEY="sb_publishable_UNoDUa2CHIf4SUbjygOR6g__l3Q0Ezb";
@@ -5271,14 +5289,16 @@ try{animateBlackHole();}catch(e){console.warn("BLACK HOLE RENDERER DISABLED",e);
 
 /* راه‌اندازی بازی */
 function setLoadingStatus(message){
+__waaStartupStage=String(message||"در حال ورود");
 const main=$("loadingPage")?.querySelector(".loading-message");
 const sub=$("loadingPage")?.querySelector(".loading-subtitle");
 if(main)main.textContent=message;
-if(sub)sub.textContent="لطفاً چند لحظه صبر کنید؛ در صورت توقف، خطا نمایش داده می‌شود.";
+if(sub)sub.textContent="اگر ورود بیش از ۱۰ ثانیه طول بکشد، علت توقف همین‌جا نمایش داده می‌شود.";
 }
 async function continueAfterRules(){
 setLoadingStatus("دریافت اطلاعات فرمانده...");
 const mine=await findMyCountry();
+if(__waaStartupTimedOut)return;
 if(mine){
 state.myCountry=mine;
 setLoadingStatus("بارگذاری اطلاعات کشور...");
@@ -5288,6 +5308,7 @@ return;
 showPage("worldPage");
 setBox("worldList","در حال دریافت جهان‌ها...");
 await loadWorlds();
+if(!__waaStartupTimedOut)__waaFinishStartup();
 }
 async function init(){
 showPage("loadingPage");
@@ -5303,17 +5324,20 @@ state.player=telegramUser;
 stage="بررسی تأیید قوانین";
 setLoadingStatus(stage+"...");
 const consent=await postFunction(CLAIM_URL,{initData:telegramInitData,action:"check_consent"});
+if(__waaStartupTimedOut)return;
 if(consent?.success!==true)throw new Error(consent?.error||"بررسی تأیید قوانین ناموفق بود.");
 if(consent.accepted!==true){
+__waaFinishStartup();
 showPage("rulesPage");
 return;
 }
 stage="دریافت اطلاعات فرمانده";
 await continueAfterRules();
 }catch(e){
+if(__waaStartupTimedOut)return;
 console.error("INIT ERROR ["+stage+"]",e);
-showPage("worldPage");
-setBox("worldList","ورود به بازی ناموفق بود ("+stage+"): "+errorMessage(e),true);
+__waaFinishStartup();
+__waaShowStartupError("ورود به بازی ناموفق بود","مرحله: "+stage+" | علت: "+errorMessage(e));
 }
 }
 const rulesCheckbox=$("acceptRulesCheckbox");
