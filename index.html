@@ -5005,14 +5005,16 @@ async function initializeWorldGlobe(){
    .polygonStrokeColor(()=>"rgba(18,25,30,0.88)")
    .polygonAltitude(0.0035)
    .polygonLabel(f=>'<div style="font-family:Tahoma,sans-serif;direction:rtl;text-align:center;padding:4px 7px;border-radius:7px;background:#08131ddd;color:#fff;font-weight:800;border:1px solid #d5c6a2">'+escapeHTML(f.__faName||"کشور")+'</div>')
-   .labelsData([])
-   .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-   .labelSize(d=>Math.max(0.34,Math.min(0.62,d.size/19)))
-   .labelTypeFace("Arial")
-   .labelColor(()=>"rgba(8,76,150,1)")
-   .labelResolution(3)
-   .labelAltitude(0.026)
-   .labelDotRadius(0)
+   .htmlElementsData([])
+   .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(0.035)
+   .htmlElement(d=>{
+    const el=document.createElement("div");
+    el.className="globe-country-name";
+    el.textContent=d.text;
+    el.setAttribute("dir","rtl");
+    el.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;white-space:nowrap;font-family:Tahoma,Vazirmatn,sans-serif;font-size:"+Math.max(10,Math.min(14,d.size+2))+"px;font-weight:800;line-height:1.2;color:#073d79;text-shadow:0 1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff,0 -1px 0 #fff;background:rgba(255,255,255,.78);border:1px solid rgba(15,80,140,.55);border-radius:5px;padding:2px 5px;pointer-events:none;transform:translate(-50%,-50%);";
+    return el;
+   })
    .onPolygonClick(f=>showGlobeCountry(f.__country));
   try{const material=g.globeMaterial();if(material?.color)material.color.set("#ffffff");if(material?.emissive){material.emissive.set("#197eb6");material.emissiveIntensity=0.48;}if(material?.specular)material.specular.set("#9be2ff");if(material&&"shininess" in material)material.shininess=24;}catch(e){}
   g.controls().autoRotate=true;g.controls().autoRotateSpeed=0.32;g.controls().enableDamping=true;g.controls().dampingFactor=0.08;
@@ -5022,8 +5024,8 @@ async function initializeWorldGlobe(){
    return 2*Math.asin(Math.min(1,Math.sqrt(h)))/rad;
   };
   const refreshCountryLabels=()=>{
-   // Keep the label layer populated at every zoom; previous collision filtering hid names.
-   g.labelsData(labels);
+   // HTML labels render Persian text through the browser font engine.
+   g.htmlElementsData(labels);
   };
   g.onZoom(pov=>refreshCountryLabels(pov.altitude));
   g.pointOfView({lat:23,lng:18,altitude:2.25},0);
