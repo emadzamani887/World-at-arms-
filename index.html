@@ -2961,7 +2961,7 @@ try{
 const worldId=encodeURIComponent(state.myCountry.world_id);
 const relation="attacker:countries!war_declarations_attacker_country_id_fkey(name,flag_emoji),target:countries!war_declarations_target_country_id_fkey(name,flag_emoji)";
 const filter=encodeURIComponent("(attacker_country_id.eq."+state.myCountry.id+",target_country_id.eq."+state.myCountry.id+")");
-const rows=await dbGet("war_declarations?select=id,status,created_at,peace_proposed_by_country_id,peace_proposed_at,"+relation+"&world_id=eq."+worldId+"&or="+filter+"&order=created_at.desc");
+const rows=await dbGet("war_declarations?select=id,status,created_at,attacker_country_id,target_country_id,peace_proposed_by_country_id,peace_proposed_at,"+relation+"&world_id=eq."+worldId+"&or="+filter+"&order=created_at.desc");
 window.__waaWars=rows||[];
 if(!rows?.length){box.innerHTML='<div class="warroom-empty">در این جهان هنوز جنگی برای کشور شما ثبت نشده است.</div>';return;}
 box.innerHTML=rows.map(w=>{
