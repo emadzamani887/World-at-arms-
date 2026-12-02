@@ -339,6 +339,10 @@ tbody tr:hover{background:#edf8f8!important}
    <button data-page="adminMessages"><span>🎖</span>پیام مدیریت</button>
    <button data-page="resolutions"><span>▤</span>قطعنامه‌ها</button>
    <button data-page="logs"><span>◷</span>گزارش فعالیت</button>
+   <button data-page="wars"><span>⚔</span>مدیریت جنگ‌ها</button>
+   <button data-page="settings"><span>☷</span>تنظیمات سامانه</button>
+   <button data-page="statistics"><span>▥</span>آمار و تحلیل</button>
+   <button data-page="security"><span>🛡</span>امنیت و نظارت</button>
   </nav>
   <div class="side-foot">
    <button class="btn" id="logoutBtn" style="width:100%">خروج امن از پنل</button>
@@ -439,7 +443,11 @@ const titles={
  warnings:['اخطارهای مدیریتی','پیگیری اخطارهای ثبت‌شده'],
  adminMessages:['پیام مدیریت','ارسال پیام رسمی ستاد فرماندهی به فرماندهان'],
  resolutions:['مرکز قطعنامه‌ها','مدیریت قطعنامه‌های جهان‌ها'],
- logs:['گزارش فعالیت','سوابق ثبت‌شده در دیتابیس']
+ logs:['گزارش فعالیت','سوابق ثبت‌شده در دیتابیس'],
+ wars:['مدیریت جنگ‌ها','جنگ‌های فعال، آتش‌بس و مأموریت‌ها'],
+ settings:['تنظیمات سامانه','پیکربندی عمومی و مقادیر قابل تنظیم'],
+ statistics:['آمار و تحلیل','نمای کلی عملکرد جهان‌ها و اقتصاد'],
+ security:['امنیت و نظارت','سوابق مدیریتی و فعالیت‌های حساس']
 };
 async function loadBase(){
  const [w,c]=await Promise.all([
@@ -561,9 +569,10 @@ async function renderPage(page){
  }
  if(page==='players'){
   const players=countries.filter(c=>c.player_telegram_id);
-  html=panel('انتقال مالکیت بازیکن',`<div class="grid2"><div class="field"><label>جهان</label>${worldSelect('transferWorld')}</div><div class="field"><label>شناسه تلگرام بازیکن</label><input id="transferPlayer" placeholder="Telegram ID"></div><div class="field"><label>کشور مقصد آزاد</label>${countrySelect('transferCountry')}</div></div><button class="btn primary" id="transferBtn">انتقال بازیکن</button><p class="muted">کشور مقصد باید آزاد و متعلق به همان جهان باشد.</p>`);
-  html+=panel('بازیکنان ثبت‌شده',tableHTML(['شناسه تلگرام','نام کاربری','کشور','جهان','موجودی','انتخاب‌شده در'],
-   players.map(c=>`<tr><td>${esc(c.player_telegram_id)}</td><td>${esc(c.player_telegram_username||'—')}</td><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.balance)}</td><td>${date(c.selected_at)}</td></tr>`)));
+  html=panel('جستجو و مدیریت بازیکنان','<input class="search" id="playerSearch" placeholder="آیدی تلگرام، یوزرنیم، کشور یا جهان..." style="width:100%"><div class="muted" style="margin-top:8px">برای مشاهده جزئیات و مدیریت دسترسی، روی بازیکن کلیک کن.</div>');
+  html+=panel('انتقال مالکیت بازیکن',`<div class="grid2"><div class="field"><label>جهان</label>${worldSelect('transferWorld')}</div><div class="field"><label>شناسه تلگرام بازیکن</label><input id="transferPlayer" placeholder="Telegram ID"></div><div class="field"><label>کشور مقصد آزاد</label>${countrySelect('transferCountry')}</div></div><button class="btn primary" id="transferBtn">انتقال بازیکن</button><p class="muted">کشور مقصد باید آزاد و متعلق به همان جهان باشد.</p>`);
+  html+=panel('بازیکنان ثبت‌شده',tableHTML(['شناسه تلگرام','نام کاربری','کشور','جهان','موجودی','انتخاب‌شده در','پرونده'],
+   players.map(c=>`<tr data-player-row="${c.id}"><td>${esc(c.player_telegram_id)}</td><td>${esc(c.player_telegram_username||'—')}</td><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.balance)}</td><td>${date(c.selected_at)}</td><td><button class="btn small" data-player-detail="${c.id}">جزئیات</button></td></tr>`)));
    }
  if(page==='userInfo'){
   const {data:accessRows,error:accessError}=await db.from('user_privacy_records').select('*').order('last_seen_at',{ascending:false});
@@ -626,6 +635,38 @@ async function renderPage(page){
   const rows=await table('activity_logs');
   html=panel('گزارش فعالیت مدیران',tableHTML(['نوع رویداد','توضیحات','جهان','کشور','شناسه بازیکن','تاریخ'],
    rows.map(x=>`<tr><td>${esc(x.event_type)}</td><td>${esc(x.description)}</td><td>${esc(x.world_name||worldName(x.world_id))}</td><td>${esc(x.country_name||countryName(x.country_id))}</td><td>${esc(x.player_telegram_id||'—')}</td><td>${date(x.created_at)}</td></tr>`)));
+ }
+
+ if(page==='wars'){
+  const [wars,missions]=await Promise.all([table('war_declarations'),table('country_missions')]);
+  const activeWars=wars.filter(x=>['active','negotiation'].includes(x.status));
+  const activeMissions=missions.filter(x=>x.status==='registered');
+  html=panel('جنگ‌های فعال و در حال مذاکره',tableHTML(['جهان','مهاجم','هدف','وضعیت','تاریخ','عملیات'],activeWars.map(w=>`<tr><td>${esc(worldName(w.world_id))}</td><td>${esc(countryName(w.attacker_country_id))}</td><td>${esc(countryName(w.target_country_id))}</td><td>${pill(w.status)}</td><td>${date(w.created_at)}</td><td><button class="btn small danger" data-end-war="${w.id}">پایان جنگ / آتش‌بس</button></td></tr>`)));
+  html+=panel('مأموریت‌های در جریان',tableHTML(['مبدأ','مقصد','نوع مبدأ','نوع مقصد','تعداد نیرو','وضعیت','زمان ثبت','عملیات'],activeMissions.map(m=>`<tr><td>${esc(countryName(m.country_id))}</td><td>${esc(countryName(m.target_country_id))}</td><td>${esc(m.origin_type)} / ${esc(m.origin_unit_key)}</td><td>${esc(m.destination_type)}</td><td>${fa(m.unit_count)}</td><td>${pill(m.status)}</td><td>${date(m.created_at)}</td><td><button class="btn small danger" data-cancel-mission="${m.id}">لغو مأموریت</button></td></tr>`)));
+ }
+ if(page==='settings'){
+  const rows=await table('bot_settings'),cfg=Object.fromEntries(rows.map(x=>[x.key,x.value]));
+  html=panel('تنظیمات عمومی و اقتصادی',`<div class="notice">تنظیمات در دیتابیس ذخیره می‌شوند. اثرگذاری هر کلید روی بازی نیازمند پشتیبانی پردازشگر بازی از همان کلید است.</div>
+   <div class="field"><label>قیمت‌ها و بسته‌های فروشگاه (JSON)</label><textarea id="cfgShop" rows="5">${esc(JSON.stringify(cfg.shop_prices??{country_price:500000,diamond_packages:[]},null,2))}</textarea></div>
+   <div class="field"><label>قوانین و اقتصاد (JSON)</label><textarea id="cfgRules" rows="5">${esc(JSON.stringify(cfg.game_rules??{daily_income_multiplier:1,building_price_multiplier:1},null,2))}</textarea></div>
+   <div class="field"><label>فعال/غیرفعال‌سازی قابلیت‌ها (JSON)</label><textarea id="cfgFeatures" rows="5">${esc(JSON.stringify(cfg.feature_flags??{},null,2))}</textarea></div>
+   <div class="field"><label>پیش‌فرض جهان‌های جدید (JSON)</label><textarea id="cfgWorlds" rows="4">${esc(JSON.stringify(cfg.world_defaults??{country_capacity:32,time_speed:1},null,2))}</textarea></div>
+   <button class="btn primary" id="saveAdminSettings">ذخیره تنظیمات</button>`);
+  html+=panel('کلیدهای ذخیره‌شده',tableHTML(['کلید','مقدار','آخرین تغییر'],rows.map(x=>`<tr><td>${esc(x.key)}</td><td dir="ltr">${esc(JSON.stringify(x.value).slice(0,140))}</td><td>${date(x.updated_at)}</td></tr>`)));
+ }
+ if(page==='statistics'){
+  const [tx,logs,wars,missions,units]=await Promise.all([table('wallet_transactions'),table('activity_logs'),table('war_declarations'),table('country_missions'),table('country_units')]);
+  const active=countries.filter(c=>c.player_telegram_id).length,sum=tx.reduce((n,x)=>n+Number(x.amount||0),0);
+  const stats=[['جهان‌ها',worlds.length],['کشورهای دارای بازیکن',active],['کشورهای آزاد',countries.length-active],['جنگ‌های فعال',wars.filter(x=>x.status==='active').length],['مأموریت‌های جاری',missions.filter(x=>x.status==='registered').length],['ردیف‌های نیرو',units.length],['تراکنش‌ها',tx.length],['مجموع مبالغ تراکنش‌ها',fa(sum)],['گزارش فعالیت',logs.length]];
+  html=`<div class="stats">${stats.map(x=>`<div class="stat"><div class="cap">${x[0]}</div><strong>${typeof x[1]==='number'?fa(x[1]):x[1]}</strong></div>`).join('')}</div>`;
+  html+=panel('آمار جهان‌ها',tableHTML(['جهان','کشورها','بازیکنان','کشورهای آزاد','وضعیت'],worlds.map(w=>{const cs=countries.filter(c=>c.world_id===w.id);return `<tr><td>${esc(w.name)}</td><td>${fa(cs.length)}</td><td>${fa(cs.filter(c=>c.player_telegram_id).length)}</td><td>${fa(cs.filter(c=>!c.player_telegram_id).length)}</td><td>${pill(w.status)}</td></tr>`})));
+  html+=panel('خلاصه اقتصادی جهان‌ها',tableHTML(['جهان','مجموع موجودی','درآمد روزانه','الماس کل'],worlds.map(w=>{const cs=countries.filter(c=>c.world_id===w.id);return `<tr><td>${esc(w.name)}</td><td>${fa(cs.reduce((n,c)=>n+Number(c.balance||0),0))}</td><td>${fa(cs.reduce((n,c)=>n+Number(c.daily_income||0),0))}</td><td>${fa(cs.reduce((n,c)=>n+Number(c.diamonds||0),0))}</td></tr>`})));
+ }
+ if(page==='security'){
+  const [logs,privacy]=await Promise.all([table('activity_logs'),table('user_privacy_records')]);
+  html=panel('امنیت و کنترل دسترسی','<div class="notice">ورود پنل با Supabase Auth و بررسی دسترسی از طریق تابع is_waa_admin انجام می‌شود. تعلیق بازیکن از صفحه بازیکنان قابل انجام است.</div>');
+  html+=panel('اقدامات مدیران',tableHTML(['نوع','شرح','جهان','کشور','شناسه مدیر','زمان'],logs.slice(0,100).map(x=>`<tr><td>${esc(x.event_type)}</td><td>${esc(x.description)}</td><td>${esc(x.world_name||worldName(x.world_id))}</td><td>${esc(x.country_name||countryName(x.country_id))}</td><td dir="ltr">${esc(x.admin_id||'—')}</td><td>${date(x.created_at)}</td></tr>`)));
+  html+=panel('آخرین حضور کاربران',tableHTML(['آیدی تلگرام','یوزرنیم','IP ثبت‌شده','آخرین حضور','نسخه قوانین'],privacy.map(x=>`<tr><td dir="ltr">${esc(x.telegram_id)}</td><td>${esc(x.telegram_username||'—')}</td><td dir="ltr">${esc(x.ip_address||'—')}</td><td>${date(x.last_seen_at)}</td><td>${esc(x.policy_version||'—')}</td></tr>`)));
  }
  $('#pageContent').innerHTML=html;
  bindPageEvents(page);
@@ -1025,6 +1066,31 @@ async function deleteResolution(id){
  if(error)throw error;toast('قطعنامه حذف شد.');await renderPage('resolutions');
 }
 
+
+async function showPlayerDetail(id){
+ const c=countries.find(x=>x.id===id);if(!c)return;
+ const [units,tx,logs]=await Promise.all([db.from('country_units').select('*').eq('country_id',id),db.from('wallet_transactions').select('*').eq('country_id',id).order('created_at',{ascending:false}).limit(12),db.from('activity_logs').select('*').eq('country_id',id).order('created_at',{ascending:false}).limit(12)]);
+ if(units.error)throw units.error;if(tx.error)throw tx.error;if(logs.error)throw logs.error;
+ const fields=['balance','diamonds','uranium','iron','oil','food','manpower','electricity'];
+ modal('پرونده بازیکن: '+c.name,`<div class="grid2">${fields.map(k=>`<div class="stat"><div class="cap">${k}</div><strong>${fa(c[k])}</strong></div>`).join('')}</div><p>آیدی تلگرام: <b dir="ltr">${esc(c.player_telegram_id)}</b></p><p>یوزرنیم: <b>${esc(c.player_telegram_username||'—')}</b></p><h3>نیروها</h3>${tableHTML(['نوع نیرو','تعداد'],(units.data||[]).map(u=>`<tr><td>${esc(u.unit_key||u.unit_type||'—')}</td><td>${fa(u.quantity)}</td></tr>`))}<h3>تراکنش‌های اخیر</h3>${tableHTML(['مبلغ','نوع','دلیل','تاریخ'],(tx.data||[]).map(t=>`<tr><td>${fa(t.amount)}</td><td>${esc(t.transaction_type)}</td><td>${esc(t.reason)}</td><td>${date(t.created_at)}</td></tr>`))}<h3>فعالیت‌های اخیر</h3>${tableHTML(['شرح','زمان'],(logs.data||[]).map(l=>`<tr><td>${esc(l.description)}</td><td>${date(l.created_at)}</td></tr>`))}<button class="btn ${c.is_locked?'good':'danger'}" id="togglePlayerLock">${c.is_locked?'بازکردن دسترسی':'تعلیق / قفل بازیکن'}</button>`);
+ $('#modalSave').classList.add('hidden');
+ $('#togglePlayerLock').onclick=async()=>{if(!ask(c.is_locked?'دسترسی این بازیکن باز شود؟':'دسترسی این بازیکن قفل شود؟'))return;const {error}=await db.from('countries').update({is_locked:!c.is_locked}).eq('id',id);if(error)throw error;await logAction('player_access',`وضعیت دسترسی بازیکن ${c.player_telegram_id} تغییر کرد.`,c.world_id,id);closeModal();toast('وضعیت دسترسی تغییر کرد.');await renderPage('players')};
+}
+async function saveAdminSettings(){
+ const pairs=[['shop_prices','#cfgShop'],['game_rules','#cfgRules'],['feature_flags','#cfgFeatures'],['world_defaults','#cfgWorlds']];
+ for(const [key,sel] of pairs){let value;try{value=JSON.parse($(sel).value)}catch{throw new Error('JSON تنظیمات '+key+' معتبر نیست.')}const {error}=await db.from('bot_settings').upsert({key,value,updated_at:new Date().toISOString()},{onConflict:'key'});if(error)throw error;}
+ await logAction('settings_updated','تنظیمات عمومی سامانه ویرایش شد.');toast('تنظیمات ذخیره شد.');await renderPage('settings');
+}
+async function endWar(id){
+ if(!ask('پایان این جنگ ثبت شود؟'))return;
+ const {error}=await db.from('war_declarations').update({status:'ended'}).eq('id',id);if(error)throw error;
+ await logAction('war_ended','مدیر وضعیت جنگ را پایان‌یافته کرد.');toast('جنگ پایان‌یافته شد.');await renderPage('wars');
+}
+async function cancelMission(id){
+ if(!ask('این مأموریت لغو شود؟'))return;
+ const {error}=await db.from('country_missions').update({status:'cancelled',resolved_at:new Date().toISOString()}).eq('id',id).eq('status','registered');if(error)throw error;
+ await logAction('mission_cancelled','مدیر مأموریت را لغو کرد.');toast('مأموریت لغو شد.');await renderPage('wars');
+}
 /* =========================
    PAGE EVENT BINDINGS
 ========================= */
@@ -1071,7 +1137,16 @@ function bindPageEvents(page){
    });
   };
  }
- if(page==='players')on('#transferBtn',transferPlayer);
+ if(page==='players'){
+  on('#transferBtn',transferPlayer);
+  const search=$('#playerSearch');if(search)search.oninput=()=>{const q=search.value.toLowerCase();document.querySelectorAll('[data-player-row]').forEach(row=>row.style.display=row.textContent.toLowerCase().includes(q)?'':'none')};
+  document.querySelectorAll('[data-player-detail]').forEach(b=>b.onclick=()=>showPlayerDetail(b.dataset.playerDetail).catch(fail));
+ }
+ if(page==='wars'){
+  document.querySelectorAll('[data-end-war]').forEach(b=>b.onclick=()=>endWar(b.dataset.endWar).catch(fail));
+  document.querySelectorAll('[data-cancel-mission]').forEach(b=>b.onclick=()=>cancelMission(b.dataset.cancelMission).catch(fail));
+ }
+ if(page==='settings')on('#saveAdminSettings',saveAdminSettings);
  if(page==='userInfo'){
   const search=$('#userInfoSearch');
   if(search)search.oninput=()=>{
