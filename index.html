@@ -2929,6 +2929,7 @@ if(state.currentView==="hqPage")renderUnits(state.currentUnitCategory);
 if(state.currentView==="arsenalPage")renderArsenal(state.currentAmmoCategory);
 if(state.currentView==="managementPage")renderQueue();
 await refreshInfrastructureState();
+if(globeRuntime.started)refreshGlobeForceMarkers().catch(e=>console.warn("GLOBE MARKER REFRESH",e));
 
 }catch(e){
 throw e;
