@@ -5132,34 +5132,39 @@ async function initializeWorldGlobe(){
    throw last||new Error("داده نقشه در دسترس نیست");
   };
   const geoRes=await fetchFirst([
-   "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson",
-   "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson"
+   "https://cdn.jsdelivr.net/gh/aourednik/historical-basemaps@master/geojson/world_1930.geojson",
+   "https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_1930.geojson"
   ]);
-  const geo=await geoRes.json();if(!geo?.features?.length)throw new Error("مرز کشورها دریافت نشد");
-  globeProgress(38,"دریافت نام کشورها","آماده‌سازی اطلاعات فارسی و پایتخت‌ها");
-  let countries=[];
-  try{
-   const cr=await fetchFirst(["https://restcountries.com/v3.1/all?fields=name,translations,capital,capitalInfo,latlng,cca2,cca3,region"]);
-   const rows=await cr.json();if(Array.isArray(rows))countries=rows;
-  }catch(e){console.warn("REST Countries unavailable; using Persian locale names",e);}
-  const byCode=new Map(),byName=new Map();
-  const normName=v=>String(v||"").toLocaleLowerCase("en").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
-  countries.forEach(c=>{
-   [c.cca3,c.cca2].filter(Boolean).forEach(code=>byCode.set(String(code).toUpperCase(),c));
-   [c.name?.common,c.name?.official,c.name?.nativeName?.eng?.common].filter(Boolean).forEach(n=>byName.set(normName(n),c));
-  });
+  const geo=await geoRes.json();if(!geo?.features?.length)throw new Error("مرزهای تاریخی دریافت نشد");
+  globeProgress(38,"بارگذاری مرزهای تاریخی","استفاده از نزدیک‌ترین لایه تاریخی موجود به سال ۱۹۳۶");
+  const historicFaNames={
+   "USSR":"اتحاد جماهیر شوروی","Germany":"آلمان","Poland":"لهستان","Czechoslovakia":"چکسلواکی",
+   "Austria":"اتریش","Italy":"ایتالیا","Ethiopia":"اتیوپی","Spain":"اسپانیا","France":"فرانسه",
+   "United Kingdom":"بریتانیا","United States":"ایالات متحده","Japan":"ژاپن","China":"چین",
+   "Iran":"ایران","Persia":"ایران","Turkey":"ترکیه","Yugoslavia":"یوگسلاوی","Romania":"رومانی",
+   "Hungary":"مجارستان","Bulgaria":"بلغارستان","Greece":"یونان","Afghanistan":"افغانستان",
+   "Iraq":"عراق","Saudi Arabia":"عربستان سعودی","Egypt":"مصر","Netherlands":"هلند",
+   "Belgium":"بلژیک","Switzerland":"سوئیس","Sweden":"سوئد","Norway":"نروژ","Finland":"فنلاند",
+   "Portugal":"پرتغال","Denmark":"دانمارک","Ireland":"ایرلند","Canada":"کانادا","Mexico":"مکزیک",
+   "Brazil":"برزیل","Argentina":"آرژانتین","Australia":"استرالیا","New Zealand":"نیوزیلند",
+   "India":"هند","Siam":"سیام","Thailand":"تایلند","Mongolia":"مغولستان","Manchuria":"منچوری",
+   "Korea":"کره","Dutch East Indies":"هند شرقی هلند","French Indo-China":"هندوچین فرانسه",
+   "Eritrea (Italy)":"اریتره (مستعمره ایتالیا)","Somaliland (Italy)":"سومالی‌لند ایتالیا"
+  };
   const features=geo.features.map(f=>{
-   const p=f.properties||{};
-   const codes=[p.ADM0_A3,p.ISO_A3,p.ISO_A3_EH,p.SOV_A3,p.GU_A3,p.ISO_A2].filter(Boolean).map(x=>String(x).toUpperCase());
-   const aliases=[p.ADMIN,p.NAME,p.NAME_EN,p.NAME_LONG,p.FORMAL_EN,p.SOVEREIGNT].filter(Boolean);
-   const c=codes.map(code=>byCode.get(code)).find(Boolean)||aliases.map(n=>byName.get(normName(n))).find(Boolean);
-   const iso2=c?.cca2||(p.ISO_A2&&p.ISO_A2!=="-99"?p.ISO_A2:null);
-   let translated=c?.translations?.fas?.common||c?.translations?.per?.common||c?.translations?.fas?.official;
-   if(!translated){try{if(iso2&&iso2!=="-99"){const localized=new Intl.DisplayNames(["fa"],{type:"region"}).of(iso2);if(localized&&localized!==iso2)translated=localized;}}catch(e){}}
-   translated=translated||(c?.cca2?(()=>{try{return new Intl.DisplayNames(["fa"],{type:"region"}).of(c.cca2)}catch(e){return null}})():null)||p.ADMIN||p.NAME||p.NAME_EN||"کشور";
-   f.__country=c||{cca3:codes.find(x=>x.length===3)||null,cca2:iso2,name:{common:p.ADMIN||p.NAME||translated},translations:{fas:{common:translated}},capital:[],region:"—"};
-   f.__faName=translated;return f;
+   const p=f.properties||{},rawName=String(p.NAME||"کشور").trim();
+   const translated=historicFaNames[rawName]||rawName;
+   f.__faName=translated;
+   f.__country={
+    name:{common:rawName,official:rawName},
+    translations:{fas:{common:translated}},
+    capital:[],region:"مرز تاریخی",
+    cca3:null,cca2:null,
+    historicName:rawName
+   };
+   return f;
   });
+  const countries=features.map(f=>f.__country);
   globeProgress(70,"ترسیم نقشه مستطیلی","مرزبندی کشورها و جای‌گذاری پایتخت‌ها");
   const palette=["#d86f78","#6d9fc8","#73b28a","#d9a64d","#a78cc6","#d58f62","#68b8b2","#c878a1","#9fae65","#d5c06f","#7d9bb8","#c47e6f"];
   const pathMarkup=features.map((f,index)=>{
@@ -5174,7 +5179,7 @@ async function initializeWorldGlobe(){
    const [x,y]=projectAtlasPoint(ll[1],ll[0]);
    return '<g class="atlas-capital" data-atlas-capital="'+index+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle r="3.1"></circle><circle class="atlas-capital-halo" r="6.8"></circle><title>'+escapeHTML(f.__country?.capital?.[0]||"پایتخت")+'</title></g>';
   }).join("");
-  host.innerHTML='<div class="atlas-viewport" id="atlasViewport"><div class="atlas-paper" id="atlasPaper"><div class="atlas-paper-top"><span>WORLD AT ARMS • 1936</span><span>POLITICAL MAP • 1936</span></div><svg class="atlas-svg" viewBox="0 0 1200 620" role="img" aria-label="نقشه سیاسی مستطیلی جهان"><defs><pattern id="atlas-grid" width="60" height="40" patternUnits="userSpaceOnUse"><path d="M60 0H0V40" fill="none" stroke="#8eb2bb" stroke-opacity=".22" stroke-width=".8"/></pattern></defs><rect x="0" y="0" width="1200" height="620" fill="url(#atlas-grid)"/><g class="atlas-land">'+pathMarkup+'</g><g class="atlas-capitals">'+capitals+'</g></svg><div class="atlas-paper-bottom"><span>STRATEGIC WORLD MAP</span><span>— 1936 —</span></div></div></div>';
+  host.innerHTML='<div class="atlas-viewport" id="atlasViewport"><div class="atlas-paper" id="atlasPaper"><div class="atlas-paper-top"><span>WORLD AT ARMS • 1936</span><span>HISTORICAL POLITICAL MAP • 1936</span></div><svg class="atlas-svg" viewBox="0 0 1200 620" role="img" aria-label="نقشه سیاسی مستطیلی جهان"><defs><pattern id="atlas-grid" width="60" height="40" patternUnits="userSpaceOnUse"><path d="M60 0H0V40" fill="none" stroke="#8eb2bb" stroke-opacity=".22" stroke-width=".8"/></pattern></defs><rect x="0" y="0" width="1200" height="620" fill="url(#atlas-grid)"/><g class="atlas-land">'+pathMarkup+'</g><g class="atlas-capitals">'+capitals+'</g></svg><div class="atlas-paper-bottom"><span>STRATEGIC WORLD MAP</span><span>مرجع مرزها: لایه تاریخی ۱۹۳۰</span></div></div></div>';
   host.querySelectorAll(".atlas-country").forEach(path=>{
    const select=()=>{const f=features[Number(path.dataset.atlasIndex)];showGlobeCountry(f.__country);host.querySelectorAll(".atlas-country.is-selected").forEach(el=>el.classList.remove("is-selected"));path.classList.add("is-selected");};
    path.addEventListener("click",select);path.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
@@ -5207,8 +5212,8 @@ async function initializeWorldGlobe(){
   applyAtlasView();
   const rotate=$("globeRotate");if(rotate)rotate.hidden=true;
   globeRuntime.started=true;globeRuntime.paused=false;
-  globeProgress(100,"نقشه جهان آماده است","کشورها، مرزها و نشان پایتخت‌ها بارگذاری شدند");
-  globeStatus("اطلس مستطیلی جهان آماده است");
+  globeProgress(100,"نقشه تاریخی آماده است","مرزهای تاریخی بارگذاری شدند؛ لایه مرجع موجود مربوط به ۱۹۳۰ است.");
+  globeStatus("اطلس تاریخی آماده است • مرجع مرزها: ۱۹۳۰");
   if(progress)setTimeout(()=>{progress.hidden=true;},700);
  }catch(e){
   console.warn("WORLD PAPER ATLAS",e);globeStatus("بارگذاری نقشه ناموفق بود");
