@@ -4025,7 +4025,8 @@ infraData:null,
 infraBusy:false,
 orderBusy:false,
 instantBusy:new Set(),
-constructionBusy:new Set()
+constructionBusy:new Set(),
+premiumActiveUntil:null
 };
 
 const $=id=>document.getElementById(id);
@@ -4068,7 +4069,7 @@ function updateCheckoutTimer(){const el=$("checkoutTimer");if(!el)return;let raw
 function refreshPendingCheckoutNotice(){const x=getPendingCheckout(),shop=$("pendingShopCheckout"),country=$("pendingCountryCheckout");if(shop){shop.classList.toggle("hidden",!x);shop.innerHTML=x?"⏳ پرداخت ناتمام: <b>"+escapeHTML(x.label||"خرید")+"</b> <button type='button' class='btn btn-primary btn-small' id='resumeShopCheckout'>ادامه پرداخت</button>":"";}if(country){country.classList.toggle("hidden",!x);country.innerHTML=x?"⏳ پرداخت ناتمام: <b>"+escapeHTML(x.label||"خرید")+"</b> <button type='button' class='btn btn-primary btn-small' id='resumeCountryCheckout'>ادامه پرداخت</button>":"";}const a=$("resumeShopCheckout"),b=$("resumeCountryCheckout");if(a)a.onclick=resumePendingCheckout;if(b)b.onclick=resumePendingCheckout;}
 function beginCheckout(type){const now=Date.now(),old=getPendingCheckout();const matches=old&&old.type===type&&(type==="shop"?(old.kind===state.shopKind&&old.packageCode===state.shopPackage?.code):String(old.countryId)===String(state.purchaseCountryId));const x=matches?old:{type:type,kind:state.shopKind||null,packageCode:state.shopPackage?.code||null,countryId:state.purchaseCountryId||null,worldId:state.myCountry?.world_id||state.activeWorld?.id||null,label:type==="shop"?(state.shopPackage?.name||"خرید فروشگاه"):"خرید کشور ویژه",expiresAt:now+1800000,receiptText:""};savePendingCheckout(x);checkoutReturnPage=type==="shop"?"shopPage":"countryPage";$("shopPurchaseModal").classList.remove("show");$("purchaseModal").classList.remove("show");$("shopCheckoutPanel").classList.toggle("hidden",type!=="shop");$("countryCheckoutPanel").classList.toggle("hidden",type!=="country");if(type==="shop"){setText("shopCheckoutTitle",(state.shopKind==="diamonds"?"💎":"💵")+" خرید "+(state.shopPackage?.name||"بسته")+" | "+fa(state.shopPackage?.price||0)+" تومان");$("shopReceiptText").value=x.receiptText||"";}else $("receiptText").value=x.receiptText||"";showPage("checkoutPage");updateCheckoutTimer();refreshPendingCheckoutNotice();}
 function exitCheckoutPage(){const x=getPendingCheckout();if(x){if(x.type==="shop")x.receiptText=$("shopReceiptText").value||"";else x.receiptText=$("receiptText").value||"";savePendingCheckout(x);}showPage(checkoutReturnPage||"shopPage");refreshPendingCheckoutNotice();}
-async function resumePendingCheckout(){const x=getPendingCheckout();if(!x)return refreshPendingCheckoutNotice();if(x.type==="shop"){const p=SHOP_PACKAGES[x.kind]?.find(v=>v.code===x.packageCode);if(!p)return alert("اطلاعات بسته پیدا نشد؛ خرید را دوباره انتخاب کن.");state.shopKind=x.kind;state.shopPackage=p;setText("shopPurchaseTitle",x.kind==="diamonds"?"💎 درخواست خرید الماس":"💵 درخواست خرید پول");setText("shopPurchaseInfo",p.name+" | مبلغ: "+fa(p.price)+" تومان");setText("shopCheckoutTitle",(x.kind==="diamonds"?"💎":"💵")+" خرید "+p.name+" | "+fa(p.price)+" تومان");$("shopReceiptText").value=x.receiptText||"";beginCheckout("shop");}else{if(!state.countries?.length)await loadCountries();const v=state.countries.find(v=>String(v.id)===String(x.countryId));if(!v)return alert("کشور انتخابی پیدا نشد؛ دوباره فهرست کشورها را باز کن.");state.purchaseCountryId=x.countryId;setText("purchaseCountryName","کشور انتخابی: "+v.name+" | مبلغ: "+fa(v.price||0)+" تومان");setText("countryCheckoutTitle","🏳️ خرید کشور "+v.name);$("receiptText").value=x.receiptText||"";beginCheckout("country");}}
+async function resumePendingCheckout(){const x=getPendingCheckout();if(!x)return refreshPendingCheckoutNotice();if(x.type==="shop"){const p=SHOP_PACKAGES[x.kind]?.find(v=>v.code===x.packageCode);if(!p)return alert("اطلاعات بسته پیدا نشد؛ خرید را دوباره انتخاب کن.");state.shopKind=x.kind;state.shopPackage=p;setText("shopPurchaseTitle",x.kind==="diamonds"?"💎 درخواست خرید الماس":x.kind==="premium"?"👑 درخواست خرید پرمیوم":"💵 درخواست خرید پول");setText("shopPurchaseInfo",p.name+" | مبلغ: "+fa(p.price)+" تومان");setText("shopCheckoutTitle",(x.kind==="diamonds"?"💎":x.kind==="premium"?"👑":"💵")+" خرید "+p.name+" | "+fa(p.price)+" تومان");$("shopReceiptText").value=x.receiptText||"";beginCheckout("shop");}else{if(!state.countries?.length)await loadCountries();const v=state.countries.find(v=>String(v.id)===String(x.countryId));if(!v)return alert("کشور انتخابی پیدا نشد؛ دوباره فهرست کشورها را باز کن.");state.purchaseCountryId=x.countryId;setText("purchaseCountryName","کشور انتخابی: "+v.name+" | مبلغ: "+fa(v.price||0)+" تومان");setText("countryCheckoutTitle","🏳️ خرید کشور "+v.name);$("receiptText").value=x.receiptText||"";beginCheckout("country");}}
 
 function showPage(id){
 document.querySelectorAll(".page").forEach(p=>{
@@ -4239,6 +4240,7 @@ state.snapshot=null;
 state.infraData=null;
 showPage("managementPage");
 setText("countryName",country.name||"کشور شما");
+refreshPremiumStatus().then(active=>{const el=$("countryName");if(el&&active&&!el.querySelector(".vip-badge"))el.insertAdjacentHTML("beforeend",' <span class="vip-badge">VIP</span>');});
 renderCountryHeritage(country);
 setText("countryWorld","در حال دریافت اطلاعات جهان...");
 setText("constructionOrders","در حال دریافت پروژه‌های زیرساختی...");
@@ -4294,6 +4296,7 @@ const d=getCountryData();
 if(!d||!Object.keys(d).length)return;
 
 setText("countryName",d.name||state.myCountry?.name||"کشور شما");
+if(state.premiumActiveUntil&&new Date(state.premiumActiveUntil).getTime()>Date.now()){const el=$("countryName");if(el&&!el.querySelector(".vip-badge"))el.insertAdjacentHTML("beforeend",' <span class="vip-badge">VIP</span>');}
 renderCountryHeritage({...state.myCountry,...d});
 setText("countryWorld",d.world_name||state.activeWorld?.name||"جهان شما");
 setText("politicalSystem",d.political_system||"نامشخص");
@@ -5036,7 +5039,7 @@ return `
 <article class="country-card">
 <div class="country-title">
 <span class="flag">${historicalFlagUrl(c)||fallbackFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c)||fallbackFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" style="${flagImageStyle(c)}" alt="پرچم ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.remove();}">`:""}</span></span>
-<span class="country-name">${escapeHTML(c.name)}</span>
+<span class="country-name">${escapeHTML(c.name)}</span>${mine&&state.premiumActiveUntil&&new Date(state.premiumActiveUntil).getTime()>Date.now()?'<span class="vip-badge">VIP</span>':""}
 </div>
 <div class="country-status ${cls}">${status}</div>
 ${taken&&c.player_telegram_username?`<div class="country-owner">@${escapeHTML(c.player_telegram_username)}</div>`:""}
@@ -5270,7 +5273,25 @@ const SHOP_PACKAGES={
   {code:"premium_30d",name:"حساب پرمیوم ۳۰ روزه",amount:30,price:100000}
  ]
 };
+async function refreshPremiumStatus(){
+ try{
+  if(!state.player?.id){state.premiumActiveUntil=null;return false;}
+  const response=await fetch(PURCHASE_URL,{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY},body:JSON.stringify({action:"premium_status",initData:getTelegramInitData()})});
+  const data=await readResponse(response);
+  state.premiumActiveUntil=data?.active===true?data.active_until:null;
+  return !!state.premiumActiveUntil;
+ }catch(e){console.warn("PREMIUM STATUS",e);state.premiumActiveUntil=null;return false;}
+}
+function premiumRemainingLabel(){
+ if(!state.premiumActiveUntil)return "";
+ const ms=new Date(state.premiumActiveUntil).getTime()-Date.now();
+ if(ms<=0){state.premiumActiveUntil=null;return "";}
+ const days=Math.ceil(ms/86400000);
+ const hours=Math.floor((ms%86400000)/3600000);
+ return days+" روز"+(days<=1?" و "+hours+" ساعت":"");
+}
 function renderShopHome(){
+ refreshPremiumStatus().then(active=>{const card=$("shopPremiumCategory");if(card&&active){card.classList.add("purchased");const sub=card.querySelector("small");if(sub)sub.textContent="خریداری شده • "+premiumRemainingLabel()+" باقی‌مانده";const price=card.querySelector(".shop-premium-price");if(price)price.textContent="✓ فعال";}});
  setText("shopDiamonds",fa(getDiamondBalance()));
  state.shopKind=null;state.shopPackage=null;
  const root=$("shopContent");if(!root)return;
@@ -5278,7 +5299,7 @@ function renderShopHome(){
   <div class="shop-category-grid">
    <button class="shop-category-card shop-money-category" type="button" data-shop-kind="money"><span class="shop-category-icon">💵</span><strong>پول</strong><small>بسته‌های دلار برای خزانه کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span></button>
    <button class="shop-category-card shop-diamond-category" type="button" data-shop-kind="diamonds"><span class="shop-category-icon">💎</span><strong>الماس</strong><small>خرید الماس برای حساب کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span></button>
-   <button class="shop-category-card shop-premium-category" type="button" data-shop-kind="premium"><span class="shop-category-icon">👑</span><span class="shop-premium-copy"><strong>حساب پرمیوم</strong><small>۳۰ روز امکانات ویژه برای حساب تلگرام</small></span><span class="shop-premium-price">۱۰۰٬۰۰۰ تومان</span></button>
+   <button id="shopPremiumCategory" class="shop-category-card shop-premium-category" type="button" data-shop-kind="premium"><span class="shop-category-icon">👑</span><span class="shop-premium-copy"><strong>حساب پرمیوم</strong><small>۳۰ روز امکانات ویژه برای حساب تلگرام</small></span><span class="shop-premium-price">۱۰۰٬۰۰۰ تومان</span></button>
   </div>
   <div id="shopPackagePanel" class="hidden"><div class="shop-package-heading"><button id="shopBackCategories" type="button" class="btn btn-quiet">→ بازگشت</button><strong id="shopPackageTitle">بسته‌ها</strong></div><div id="shopPackageGrid" class="shop-package-grid"></div></div>
   <p class="shop-purchase-note">اعتبار فقط پس از بررسی و تأیید درخواست توسط مدیریت به کشور افزوده می‌شود.</p>`;
