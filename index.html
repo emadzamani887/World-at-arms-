@@ -2080,6 +2080,30 @@ body:has(#loadingPage.active) .world-label{
  #worldPage .earth-planet,#countryPage .earth-planet,#worldPage .satellite-orbit,#countryPage .satellite-orbit,
  #worldPage .satellite,#countryPage .satellite,#worldPage .earth-clouds,#countryPage .earth-clouds,#worldPage .space-stars,#countryPage .space-stars{animation:none!important}
 }
+
+#warRoomPage .operation-intro{padding:14px 12px 17px;text-align:center;border-bottom:1px solid #ffffff20;margin-bottom:12px}
+#warRoomPage .operation-eyebrow{font-size:9px;letter-spacing:2px;color:#91c9e8;font-weight:900}
+#warRoomPage .operation-intro h3{margin:5px 0;color:#ffe29a;font-size:19px}
+#warRoomPage .operation-intro p{margin:0 auto;max-width:520px;color:#c2d5e2;font-size:11px;line-height:1.9}
+#warRoomPage .operation-card{margin:12px 0;padding:14px;border:1px solid #45677c;border-radius:15px;background:linear-gradient(145deg,#102d42f2,#0a2031f5);box-shadow:0 8px 24px #0003}
+#warRoomPage .operation-card-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+#warRoomPage .operation-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#1d4963;font-size:19px}
+#warRoomPage .operation-card-head strong{display:block;color:#ffe29a;font-size:14px}
+#warRoomPage .operation-card-head small{display:block;color:#a9c5d5;font-size:10px;margin-top:2px}
+#warRoomPage .operation-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#warRoomPage .operation-field{min-width:0;display:flex;flex-direction:column;gap:6px}
+#warRoomPage .operation-field.full{grid-column:1/-1}
+#warRoomPage .operation-field label{font-size:11px;font-weight:800;color:#c8ddeb}
+#warRoomPage .operation-field select,#warRoomPage .operation-field input{width:100%;min-width:0;padding:11px 10px;border:1px solid #496d82;border-radius:10px;background:#071b2b;color:#f0f7fb;font:inherit;font-size:12px;outline:none}
+#warRoomPage .operation-field select:focus,#warRoomPage .operation-field input:focus{border-color:#e4c879;box-shadow:0 0 0 2px #e4c87925}
+#warRoomPage .operation-field small{font-size:9px;color:#91afc0;line-height:1.7}
+#warRoomPage .operation-submit{width:100%;margin-top:14px;padding:13px;border:1px solid #a7d8c8;border-radius:11px;background:linear-gradient(110deg,#277f78,#3a9c8b);color:white;font-weight:900;font-size:13px;box-shadow:0 5px 14px #0003}
+#warRoomPage .operation-feedback{margin-top:9px;color:#b9e8d8;font-size:11px;line-height:1.8;text-align:center}
+#warRoomPage .operation-history-card .warroom-item{background:#0b2436;border-color:#36566b}
+#warRoomPage .operation-history-card .warroom-item strong{color:#f5d98b}
+#warRoomPage .operation-history-card .warroom-item small{line-height:1.9}
+@media(max-width:420px){#warRoomPage .operation-form-grid{grid-template-columns:1fr}#warRoomPage .operation-field.full{grid-column:auto}#warRoomPage .operation-card{padding:11px}}
+
 </style>
 </head>
 
@@ -2375,39 +2399,21 @@ body:has(#loadingPage.active) .world-label{
 <div class="warroom-note">ناو ترابری در این مرحله فقط به‌عنوان واحد دریایی در بندر ثبت می‌شود. قابلیت حمل نیرو و انتقال بین مناطق برای به‌روزرسانی بعدی در نظر گرفته شده است.</div>
 </div>
 <div class="warroom-pane" id="battlePane">
-<div class="warroom-section-title">⚔️ مقایسه قدرت نیروها</div>
-<p class="warroom-help">فقط کشورهای دارای جنگ فعال با کشور شما نمایش داده می‌شوند. امتیازها بر اساس آمار واحدهای ثبت‌شده در بازی محاسبه می‌شوند.</p>
-<div class="warroom-location"><label for="battleTargetSelect" style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin-bottom:8px">کشور مقابل</label><select id="battleTargetSelect" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><option value="">در حال دریافت فهرست جنگ‌ها...</option></select></div>
-<div class="warroom-tabs" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px">
-<button class="warroom-tab active" data-battle-category="air">✈️ هوایی</button><button class="warroom-tab" data-battle-category="ground">🪖 زمینی</button><button class="warroom-tab" data-battle-category="navy">⚓ دریایی</button>
+<div class="operation-intro"><span class="operation-eyebrow">COMMAND CENTER</span><h3>⚔️ مرکز عملیات</h3><p>کشور هدف را انتخاب کن، نیرو و مبدأ را مشخص کن و عملیات را ثبت کن. اطلاعات نظامی کشور مقابل نمایش داده نمی‌شود.</p></div>
+<div class="operation-card">
+<div class="operation-card-head"><span class="operation-icon">🎯</span><div><strong>عملیات جدید</strong><small>ثبت و اعزام مأموریت</small></div></div>
+<div class="operation-form-grid">
+<div class="operation-field full"><label for="battleTargetSelect">کشور هدف</label><select id="battleTargetSelect"><option value="">در حال دریافت فهرست جنگ‌ها...</option></select></div>
+<div class="operation-field"><label for="dispatchForceType">نوع نیرو</label><select id="dispatchForceType"><option value="air">✈️ نیروی هوایی</option><option value="navy">⚓ نیروی دریایی</option><option value="ground">🪖 نیروی زمینی</option></select></div>
+<div class="operation-field"><label for="dispatchOrigin">مبدأ و واحد مستقر</label><select id="dispatchOrigin"><option value="">ابتدا نوع نیرو را انتخاب کن</option></select></div>
+<div class="operation-field"><label for="dispatchDestination">محل عملیات</label><select id="dispatchDestination"><option value="capital">پایتخت</option><option value="garrison">پادگان</option><option value="airfield">فرودگاه</option><option value="port">بندر</option></select></div>
+<div class="operation-field"><label for="dispatchUnitCount">تعداد واحد</label><input id="dispatchUnitCount" type="number" min="1" step="1" value="1"></div>
+<div class="operation-field full"><label for="dispatchCargoPoints">امتیاز محموله بازی</label><input id="dispatchCargoPoints" type="number" min="0" step="1" value="0"><small>این مقدار فقط امتیاز انتزاعی داخل بازی است.</small></div>
 </div>
-<div id="battleComparison" class="warroom-list"><div class="warroom-empty">یک کشورِ در حال جنگ انتخاب کن.</div></div>
-<div class="warroom-location" id="dispatchMissionPanel">
-<div class="warroom-section-title">🧭 ثبت مأموریت جدید</div>
-<p class="warroom-help">نوع نیرو، پایگاه مبدأ، کشور و محل مقصد را انتخاب کن. مهمات در این بخش به‌صورت امتیاز انتزاعی بازی ثبت می‌شود.</p>
-<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">نوع نیروی اعزامی</label>
-<select id="dispatchForceType" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e">
-<option value="air">نیروی هوایی</option><option value="navy">نیروی دریایی</option><option value="ground">نیروی زمینی</option>
-</select>
-<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">کشور مقصد</label>
-<select id="dispatchTarget" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><option value="">ابتدا کشور مقابل را انتخاب کن</option></select>
-<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">پایگاه مبدأ و واحد مستقر</label>
-<select id="dispatchOrigin" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><option value="">در حال دریافت استقرارها...</option></select>
-<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">مقصد مأموریت</label>
-<select id="dispatchDestination" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e">
-<option value="capital">پایتخت</option><option value="garrison">پادگان</option><option value="airfield">فرودگاه</option><option value="port">بندر</option>
-</select>
-<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">تعداد واحد اعزامی</label>
-<input id="dispatchUnitCount" type="number" min="1" step="1" value="1" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e">
-<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">مهمات / امتیاز محموله بازی (اختیاری)</label>
-<input id="dispatchCargoPoints" type="number" min="0" step="1" value="0" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e">
-<button id="dispatchMissionButton" type="button" style="margin-top:10px;width:100%;padding:11px;border:0;border-radius:9px;background:#168b78;color:white;font-weight:900" onclick="createDispatchMission()">ثبت مأموریت</button>
-<div id="dispatchMissionResult" class="warroom-note"></div>
+<button id="dispatchMissionButton" class="operation-submit" type="button" onclick="createDispatchMission()">🚀 ثبت و اعزام عملیات</button>
+<div id="dispatchMissionResult" class="operation-feedback" aria-live="polite"></div>
 </div>
-<div class="warroom-location"><div class="warroom-section-title">📋 تاریخچه مأموریت‌ها</div><div id="dispatchMissionHistory" class="warroom-list"><div class="warroom-empty">هنوز مأموریتی ثبت نشده است.</div></div></div>
-<div class="warroom-location" id="missionControls"><div class="warroom-section-title">ثبت نتیجه مأموریت</div><p class="warroom-help">امتیاز مأموریت را وارد کن و واحد مقابل را انتخاب کن؛ نتیجه با امتیاز دفاعی همان واحد محاسبه و از موجودی آن کم می‌شود.</p><label for="missionTargetUnit" style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">واحد کشور مقابل</label><select id="missionTargetUnit" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><option value="">ابتدا کشور مقابل را انتخاب کن</option></select><label for="missionScore" style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">امتیاز مأموریت</label><input id="missionScore" type="number" min="0" max="1000000000" step="1" value="0" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><button id="applyMissionResult" type="button" style="margin-top:10px;width:100%;padding:11px;border:0;border-radius:9px;background:#168b78;color:white;font-weight:900" onclick="applyMissionResult()">ثبت نتیجه و به‌روزرسانی موجودی حریف</button><div id="missionResult" class="warroom-note"></div></div>
-<div class="warroom-note">قدرت تهاجمی و دفاعی در این بخش فقط امتیازهای عددی داخل بازی هستند؛ این مقایسه به‌تنهایی نتیجه یا تخریب خودکار ایجاد نمی‌کند.</div>
-</div>
+<div class="operation-card operation-history-card"><div class="operation-card-head"><span class="operation-icon">📋</span><div><strong>سوابق عملیات</strong><small>گزارش مأموریت‌های کشور شما</small></div></div><div id="dispatchMissionHistory" class="warroom-list"><div class="warroom-empty">هنوز عملیاتی ثبت نشده است.</div></div></div>
 </div>
 </div>
 </section>
@@ -3148,8 +3154,8 @@ async function loadBattleTargets(){
   if(!ids.length){select.innerHTML='<option value="">جنگ فعالی ندارید</option>';box.innerHTML='<div class="warroom-empty">برای نمایش کشورها باید جنگی فعال باشد.</div>';waaBattleTarget="";waaBattleData=null;return;}
   const rows=await dbGet("countries?select=id,name&world_id=eq."+encodeURIComponent(state.myCountry.world_id)+"&id=in.("+ids.join(",")+")&order=name.asc");
   select.innerHTML='<option value="">انتخاب کشور مقابل</option>'+rows.map(c=>'<option value="'+escapeHTML(c.id)+'">'+escapeHTML(c.name||"کشور بدون نام")+'</option>').join("");
-  select.onchange=()=>{waaBattleTarget=select.value;loadBattleState();};
-  if(waaBattleTarget&&ids.includes(waaBattleTarget)){select.value=waaBattleTarget;await loadBattleState();}else{waaBattleTarget="";waaBattleData=null;box.innerHTML='<div class="warroom-empty">کشورِ در حال جنگ را انتخاب کن.</div>';}
+  select.onchange=()=>{waaBattleTarget=select.value;const result=$("dispatchMissionResult");if(result)result.textContent="";};
+  if(waaBattleTarget&&ids.includes(waaBattleTarget)){select.value=waaBattleTarget;}else{waaBattleTarget="";waaBattleData=null;}
  }catch(e){select.innerHTML='<option value="">خطا در دریافت جنگ‌ها</option>';box.innerHTML='<div class="warroom-empty">'+escapeHTML(errorMessage(e))+'</div>';}
  document.querySelectorAll("[data-battle-category]").forEach(b=>b.onclick=()=>{waaBattleCategory=b.dataset.battleCategory;document.querySelectorAll("[data-battle-category]").forEach(x=>x.classList.toggle("active",x===b));renderBattleComparison();});
 }
@@ -3225,7 +3231,7 @@ async function createDispatchMission(){
  try{
   const r=await stationApi("create_mission",{target_country_id:target,origin_type:parts[0],unit_key:parts[1],destination_type:destination,unit_count:count,cargo_points:cargo});
   if(r?.success!==true)throw new Error(r?.error||"ثبت مأموریت ناموفق بود.");
-  if(box)box.textContent="مأموریت ثبت شد. تعداد باقی‌مانده در مبدأ: "+fa(r.remaining_stationed);
+  if(box)box.textContent="✅ عملیات با موفقیت ثبت شد و در صف اجرا قرار گرفت.";
   await loadUnitStations();
  }catch(e){if(box)box.textContent="ثبت مأموریت ناموفق بود: "+errorMessage(e);}
  finally{if(button){button.disabled=false;button.textContent="ثبت مأموریت";}}
