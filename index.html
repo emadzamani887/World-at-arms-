@@ -2105,15 +2105,12 @@ body:has(#loadingPage.active) .world-label{
 @media(max-width:420px){#warRoomPage .operation-form-grid{grid-template-columns:1fr}#warRoomPage .operation-field.full{grid-column:auto}#warRoomPage .operation-card{padding:11px}}
 
 
-/* Strategy map frame with interactive zoom and pan */
-.world-globe.paper-world-map{height:auto;min-height:0;overflow:hidden;padding:clamp(7px,1.3vw,14px);border:1px solid #293d4d;border-radius:5px;background:#111b26;box-shadow:0 12px 30px rgba(0,0,0,.28);touch-action:pan-y}
-.atlas-viewport{position:relative;width:100%;height:clamp(300px,62vw,650px);overflow:hidden;cursor:grab;touch-action:none;background:#0b3550;border:1px solid #516477;user-select:none}
-.atlas-viewport:active{cursor:grabbing}
-.atlas-paper{position:absolute;left:0;top:0;width:100%;min-height:100%;padding:clamp(5px,1vw,12px);transform-origin:center center;will-change:transform;background:#0d3550;background-image:linear-gradient(rgba(170,196,202,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(170,196,202,.06) 1px,transparent 1px);background-size:5% 8%;box-shadow:none}
-.atlas-paper-top,.atlas-paper-bottom{display:flex;justify-content:space-between;gap:8px;color:#c6b38d;font:700 clamp(7px,1.2vw,10px) Georgia,serif;letter-spacing:1px;padding:2px 3px 6px}
-.atlas-paper-bottom{padding:6px 3px 1px}
-.atlas-svg{display:block;width:100%;height:auto;min-height:280px;aspect-ratio:1200/620;border:1px solid rgba(147,171,177,.35);background:#103c59}
-.atlas-svg>rect{fill:#103c59!important}
+/* Interactive 3D historical globe */
+.world-globe.paper-world-map{position:relative;width:100%;height:clamp(360px,68vw,680px);min-height:360px;overflow:hidden;padding:0;border:1px solid #42566a;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,#123c58 0%,#071522 72%);box-shadow:0 14px 36px rgba(0,0,0,.38);touch-action:pan-y}
+#worldGlobe canvas{display:block;width:100%;height:100%;outline:none}
+.globe-toolbar strong{color:#e8d8b8}
+.globe-live{color:#8ed8ca}
+.globe-live i{background:#5ad5ad}
 .atlas-country{stroke:#243b4b;stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round;fill-opacity:.94;cursor:pointer;vector-effect:non-scaling-stroke;transition:filter .15s,fill-opacity .15s}
 .atlas-country:hover{filter:brightness(1.2);fill-opacity:1;stroke:#e6d39e;stroke-width:1.8}
 .atlas-country.is-selected{stroke:#ffe09a;stroke-width:2.8;filter:brightness(1.18);fill-opacity:1}
@@ -2228,28 +2225,28 @@ body:has(#loadingPage.active) .world-label{
 <div class="banner"><h2>🗺️ نقشه جهان</h2><p>WORLD AT ARMS • HISTORICAL PAPER ATLAS</p></div>
 <div class="panel globe-panel">
   <div class="globe-toolbar">
-    <div><strong>اطلس مستطیلی جهان</strong><small id="globeStatusText">آماده‌سازی سامانه نقشه...</small></div>
-    <div class="globe-live"><i></i> PAPER WORLD MAP • 2D</div>
+    <div><strong>کرهٔ سه‌بعدی جهان • مرزهای تاریخی</strong><small id="globeStatusText">آماده‌سازی سامانه نقشه...</small></div>
+    <div class="globe-live"><i></i> 3D HISTORICAL GLOBE</div>
   </div>
   <div class="globe-progress" id="globeProgressWrap">
     <div class="globe-progress-head"><span id="globeProgressLabel">در حال آماده‌سازی نقشه</span><b id="globeProgressValue">۰٪</b></div>
     <div class="globe-progress-track"><span id="globeProgressBar"></span></div>
     <small id="globeProgressDetail">بررسی منابع گرافیکی و داده‌های جغرافیایی</small>
   </div>
-  <div id="worldGlobe" class="world-globe paper-world-map" aria-label="نقشه مستطیلی جهان"></div>
+  <div id="worldGlobe" class="world-globe paper-world-map" aria-label="کره سه‌بعدی جهان با مرزهای تاریخی"></div>
   <div id="globeError" class="globe-error" hidden></div>
   <div class="globe-controls">
     <div class="atlas-zoom-controls"><button type="button" id="atlasZoomOut" aria-label="کوچک‌نمایی">−</button><span id="atlasZoomValue">۱۰۰٪</span><button type="button" id="atlasZoomIn" aria-label="بزرگ‌نمایی">+</button><button type="button" id="globeReset">◎ نمای کامل</button></div>
   </div>
   <div class="globe-legend">
     <span><i class="legend-country"></i> مرز کشورهای جهان</span>
-    <span><i class="legend-capital">✦</i> پایتخت‌ها</span>
-    <span>برای مشاهده اطلاعات، روی هر کشور یا نشان پایتخت بزنید.</span>
+    <span><i class="legend-capital">✦</i> نام کشورها</span>
+    <span>برای چرخاندن کره بکشید؛ روی کشور بزنید تا اطلاعاتش نمایش داده شود.</span>
   </div>
 </div>
 <div class="panel globe-info-panel">
   <div class="section-title"><h3>📍 اطلاعات موقعیت</h3><small>WORLD DIRECTORY</small></div>
-  <div id="globeCountryInfo" class="globe-country-info">برای مشاهده اطلاعات، روی یک کشور یا نشان پایتخت بزنید.</div>
+  <div id="globeCountryInfo" class="globe-country-info">روی یک کشور بزنید یا نامش را جست‌وجو کنید.</div>
   <div class="globe-search-row">
     <input id="globeSearchInput" type="search" placeholder="جست‌وجوی کشور یا پایتخت..." autocomplete="off">
     <button type="button" id="globeSearchButton">جست‌وجو</button>
@@ -5101,14 +5098,12 @@ function atlasGeometryPath(geometry){
  return parts.join(" ");
 }
 function focusGlobeCountry(c){
- if(!c)return;
- const feature=globeRuntime.features?.find(f=>f.__country===c||f.__country?.cca3&&f.__country.cca3===c.cca3);
- document.querySelectorAll(".atlas-country.is-selected").forEach(el=>el.classList.remove("is-selected"));
- if(feature){
-  const path=$("worldGlobe")?.querySelector('[data-atlas-code="'+String(feature.__country?.cca3||"").replace(/[^A-Z0-9-]/gi,"")+'"]');
-  if(path)path.classList.add("is-selected");
+ if(!c||!globeRuntime.globe)return;
+ const feature=globeRuntime.features?.find(f=>f.__country===c||f.__country?.historicName===c.historicName);
+ if(feature?.__labelPoint){
+  globeRuntime.globe.pointOfView({lat:feature.__labelPoint[1],lng:feature.__labelPoint[0],altitude:1.55},900);
  }
- showGlobeCountry(c,c.capital?.[0]);
+ showGlobeCountry(c);
 }
 function renderAtlasSearchResults(query){
  const box=$("globeSearchResults");if(!box)return;
@@ -5124,19 +5119,22 @@ async function initializeWorldGlobe(){
  if(globeRuntime.started||globeRuntime.loading)return;
  globeRuntime.loading=true;
  const progress=$("globeProgressWrap"),error=$("globeError"),host=$("worldGlobe");
- if(progress)progress.hidden=false;if(error){error.hidden=true;error.textContent="";}
+ if(progress)progress.hidden=false;if(error)error.hidden=true;
  try{
-  globeProgress(10,"آماده‌سازی اطلس جهان","دریافت مرزهای جغرافیایی");
+  globeProgress(8,"راه‌اندازی کره سه‌بعدی","بارگذاری موتور گرافیکی");
+  await loadAtlasScript("https://cdn.jsdelivr.net/npm/globe.gl@2.45.0/dist/globe.gl.min.js");
+  globeProgress(24,"دریافت مرزهای تاریخی","بارگذاری لایه نزدیک به سال ۱۹۳۶");
   const fetchFirst=async(urls)=>{
-   let last=null;for(const url of urls){try{const res=await fetch(url,{cache:"force-cache",mode:"cors"});if(res.ok)return res;last=new Error("HTTP "+res.status);}catch(e){last=e;}}
+   let last=null;
+   for(const url of urls){try{const res=await fetch(url,{cache:"force-cache",mode:"cors"});if(res.ok)return res;last=new Error("HTTP "+res.status);}catch(e){last=e;}}
    throw last||new Error("داده نقشه در دسترس نیست");
   };
   const geoRes=await fetchFirst([
    "https://cdn.jsdelivr.net/gh/aourednik/historical-basemaps@master/geojson/world_1930.geojson",
    "https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_1930.geojson"
   ]);
-  const geo=await geoRes.json();if(!geo?.features?.length)throw new Error("مرزهای تاریخی دریافت نشد");
-  globeProgress(38,"بارگذاری مرزهای تاریخی","استفاده از نزدیک‌ترین لایه تاریخی موجود به سال ۱۹۳۶");
+  const geo=await geoRes.json();
+  if(!geo?.features?.length)throw new Error("مرزهای تاریخی دریافت نشد");
   const historicFaNames={
    "USSR":"اتحاد جماهیر شوروی","Germany":"آلمان","Poland":"لهستان","Czechoslovakia":"چکسلواکی",
    "Austria":"اتریش","Italy":"ایتالیا","Ethiopia":"اتیوپی","Spain":"اسپانیا","France":"فرانسه",
@@ -5151,75 +5149,120 @@ async function initializeWorldGlobe(){
    "Korea":"کره","Dutch East Indies":"هند شرقی هلند","French Indo-China":"هندوچین فرانسه",
    "Eritrea (Italy)":"اریتره (مستعمره ایتالیا)","Somaliland (Italy)":"سومالی‌لند ایتالیا"
   };
-  const features=geo.features.map(f=>{
-   const p=f.properties||{},rawName=String(p.NAME||"کشور").trim();
-   const translated=historicFaNames[rawName]||rawName;
-   f.__faName=translated;
-   f.__country={
-    name:{common:rawName,official:rawName},
-    translations:{fas:{common:translated}},
-    capital:[],region:"مرز تاریخی",
-    cca3:null,cca2:null,
-    historicName:rawName
-   };
+  const pointInRing=(point,ring)=>{
+   const [x,y]=point;let inside=false;
+   for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+    const hit=((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi||1e-12)+xi);
+    if(hit)inside=!inside;
+   }
+   return inside;
+  };
+  const representativePoint=(feature)=>{
+   const geom=feature.geometry;if(!geom)return [0,0];
+   const polys=geom.type==="Polygon"?[geom.coordinates]:geom.type==="MultiPolygon"?geom.coordinates:[];
+   let best=null,bestArea=-1;
+   for(const poly of polys){
+    const ring=poly?.[0];if(!ring||ring.length<4)continue;
+    let area=0,cx=0,cy=0;
+    for(let i=0;i<ring.length-1;i++){
+     const [x1,y1]=ring[i],[x2,y2]=ring[i+1],cross=x1*y2-x2*y1;
+     area+=cross;cx+=(x1+x2)*cross;cy+=(y1+y2)*cross;
+    }
+    const abs=Math.abs(area);
+    if(abs>bestArea){bestArea=abs;best={ring,poly,centroid:Math.abs(area)>1e-9?[cx/(3*area),cy/(3*area)]:null};}
+   }
+   if(!best)return [0,0];
+   if(best.centroid&&pointInRing(best.centroid,best.ring))return best.centroid;
+   const ring=best.ring;
+   let sx=0,sy=0;for(const p of ring){sx+=p[0];sy+=p[1];}
+   const avg=[sx/ring.length,sy/ring.length];
+   if(pointInRing(avg,ring))return avg;
+   const minX=Math.min(...ring.map(p=>p[0])),maxX=Math.max(...ring.map(p=>p[0]));
+   const minY=Math.min(...ring.map(p=>p[1])),maxY=Math.max(...ring.map(p=>p[1]));
+   for(let step=0;step<7;step++){
+    const n=2**(step+2);
+    for(let iy=0;iy<=n;iy++)for(let ix=0;ix<=n;ix++){
+     const p=[minX+(maxX-minX)*ix/n,minY+(maxY-minY)*iy/n];
+     if(pointInRing(p,ring))return p;
+    }
+   }
+   return ring[0];
+  };
+  const features=geo.features.map((f,index)=>{
+   const rawName=String(f.properties?.NAME||"کشور").trim(),translated=historicFaNames[rawName]||rawName;
+   const pt=representativePoint(f);
+   f.__faName=translated;f.__labelPoint=pt;f.__atlasIndex=index;
+   f.__country={name:{common:rawName,official:rawName},translations:{fas:{common:translated}},capital:[],region:"مرز تاریخی",cca3:null,cca2:null,historicName:rawName};
    return f;
   });
   const countries=features.map(f=>f.__country);
-  globeProgress(70,"ترسیم نقشه مستطیلی","مرزبندی کشورها و جای‌گذاری پایتخت‌ها");
-  const palette=["#d86f78","#6d9fc8","#73b28a","#d9a64d","#a78cc6","#d58f62","#68b8b2","#c878a1","#9fae65","#d5c06f","#7d9bb8","#c47e6f"];
-  const pathMarkup=features.map((f,index)=>{
-   const key=String(f.properties?.ADM0_A3||f.properties?.ISO_A3||f.__faName);
-   let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
-   const code=String(f.__country?.cca3||key).replace(/[^A-Z0-9-]/gi,"");
-   return '<path class="atlas-country" data-atlas-index="'+index+'" data-atlas-code="'+code+'" d="'+atlasGeometryPath(f.geometry)+'" fill="'+palette[hash%palette.length]+'" tabindex="0" role="button" aria-label="'+escapeHTML(f.__faName)+'"><title>'+escapeHTML(f.__faName)+'</title></path>';
-  }).join("");
-  const capitals=features.map((f,index)=>{
-   const ll=f.__country?.capitalInfo?.latlng;
-   if(!Array.isArray(ll)||ll.length!==2||!ll.every(Number.isFinite))return "";
-   const [x,y]=projectAtlasPoint(ll[1],ll[0]);
-   return '<g class="atlas-capital" data-atlas-capital="'+index+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle r="3.1"></circle><circle class="atlas-capital-halo" r="6.8"></circle><title>'+escapeHTML(f.__country?.capital?.[0]||"پایتخت")+'</title></g>';
-  }).join("");
-  host.innerHTML='<div class="atlas-viewport" id="atlasViewport"><div class="atlas-paper" id="atlasPaper"><div class="atlas-paper-top"><span>WORLD AT ARMS • 1936</span><span>HISTORICAL POLITICAL MAP • 1936</span></div><svg class="atlas-svg" viewBox="0 0 1200 620" role="img" aria-label="نقشه سیاسی مستطیلی جهان"><defs><pattern id="atlas-grid" width="60" height="40" patternUnits="userSpaceOnUse"><path d="M60 0H0V40" fill="none" stroke="#8eb2bb" stroke-opacity=".22" stroke-width=".8"/></pattern></defs><rect x="0" y="0" width="1200" height="620" fill="url(#atlas-grid)"/><g class="atlas-land">'+pathMarkup+'</g><g class="atlas-capitals">'+capitals+'</g></svg><div class="atlas-paper-bottom"><span>STRATEGIC WORLD MAP</span><span>مرجع مرزها: لایه تاریخی ۱۹۳۰</span></div></div></div>';
-  host.querySelectorAll(".atlas-country").forEach(path=>{
-   const select=()=>{const f=features[Number(path.dataset.atlasIndex)];showGlobeCountry(f.__country);host.querySelectorAll(".atlas-country.is-selected").forEach(el=>el.classList.remove("is-selected"));path.classList.add("is-selected");};
-   path.addEventListener("click",select);path.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
-  });
-  host.querySelectorAll("[data-atlas-capital]").forEach(marker=>marker.addEventListener("click",()=>{
-   const f=features[Number(marker.dataset.atlasCapital)];showGlobeCountry(f.__country,f.__country?.capital?.[0]);
-   host.querySelectorAll(".atlas-country.is-selected").forEach(el=>el.classList.remove("is-selected"));
-   host.querySelector('[data-atlas-index="'+marker.dataset.atlasCapital+'"]')?.classList.add("is-selected");
-  }));
-  globeRuntime.features=features;globeRuntime.countries=countries.length?countries:features.map(f=>f.__country);globeRuntime.globe={};
+  globeProgress(62,"ترسیم کره زمین","مرزهای کشورها و برچسب‌های داخل محدوده");
+  host.innerHTML="";
+  const palette=["#c96e6e","#6c9fc4","#77ad82","#d1a04d","#9b83bb","#c8845c","#5daaa5","#bd7898","#9ba85f","#c4b35e","#718da9","#b66e61"];
+  const colorFor=f=>{const key=f.properties?.NAME||f.__faName;let h=0;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;return palette[h%palette.length];};
+  const labels=features.map(f=>({name:f.__faName,lat:f.__labelPoint[1],lng:f.__labelPoint[0],feature:f}));
+  const globe=window.Globe()(host)
+   .width(host.clientWidth||900).height(host.clientHeight||560)
+   .backgroundColor("rgba(0,0,0,0)")
+   .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
+   .bumpImageUrl("https://unpkg.com/three-globe/example/img/earth-topology.png")
+   .showAtmosphere(true).atmosphereColor("#66bde8").atmosphereAltitude(0.16)
+   .polygonsData(features)
+   .polygonGeoJsonGeometry(f=>f.geometry)
+   .polygonCapColor(f=>colorFor(f))
+   .polygonSideColor(()=> "rgba(12,28,42,0.65)")
+   .polygonStrokeColor(()=> "rgba(245,231,195,0.82)")
+   .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
+   .polygonLabel(f=>"<b>"+escapeHTML(f.__faName)+"</b><br>مرز تاریخی")
+   .polygonsTransitionDuration(250)
+   .labelsData(labels)
+   .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.name)
+   .labelSize(d=>Math.max(0.22,Math.min(0.62,0.52/(1+Math.max(0,d.name.length-7)*0.10))))
+   .labelDotRadius(0.12).labelColor(()=>"rgba(255,248,225,0.96)")
+   .labelResolution(3).labelAltitude(0.012).labelIncludeDot(false)
+   .onPolygonClick(f=>{
+    if(!f)return;
+    globeRuntime.selected=f.__country;
+    globe.polygonAltitude(d=>d===f?0.02:0.006);
+    showGlobeCountry(f.__country);
+   })
+   .onLabelClick(d=>{
+    if(!d?.feature)return;
+    globeRuntime.selected=d.feature.__country;
+    globe.polygonAltitude(f=>f===d.feature?0.02:0.006);
+    showGlobeCountry(d.feature.__country);
+    globe.pointOfView({lat:d.lat,lng:d.lng,altitude:1.55},700);
+   });
+  globe.controls().autoRotate=false;
+  globe.controls().enableDamping=true;
+  globe.controls().dampingFactor=0.08;
+  globe.pointOfView({lat:24,lng:35,altitude:2.15},0);
+  globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;
   const searchInput=$("globeSearchInput"),searchButton=$("globeSearchButton");
   if(searchInput&&!searchInput.dataset.atlasBound){searchInput.dataset.atlasBound="1";searchInput.addEventListener("input",()=>renderAtlasSearchResults(searchInput.value));}
   if(searchButton&&!searchButton.dataset.atlasBound){searchButton.dataset.atlasBound="1";searchButton.addEventListener("click",()=>renderAtlasSearchResults(searchInput?.value||""));}
-  const viewport=$("atlasViewport"),paper=$("atlasPaper");
-  let zoom=1,panX=0,panY=0,pointers=new Map(),dragStart=null,pinchStart=null;
-  const applyAtlasView=()=>{if(paper)paper.style.transform="translate("+panX+"px,"+panY+"px) scale("+zoom+")";const label=$("atlasZoomValue");if(label)label.textContent=Math.round(zoom*100)+"٪";};
-  const setAtlasZoom=(next,cx,cy)=>{const before=zoom;zoom=Math.max(1,Math.min(4.5,next));if(viewport&&cx!==undefined&&cy!==undefined){const rect=viewport.getBoundingClientRect(),x=cx-rect.left-rect.width/2,y=cy-rect.top-rect.height/2,ratio=zoom/before;panX=x-(x-panX)*ratio;panY=y-(y-panY)*ratio;}applyAtlasView();};
-  const resetAtlasView=()=>{zoom=1;panX=0;panY=0;applyAtlasView();host.querySelectorAll(".atlas-country.is-selected").forEach(el=>el.classList.remove("is-selected"));globeRuntime.selected=null;const info=$("globeCountryInfo");if(info)info.textContent="برای مشاهده اطلاعات، روی یک کشور یا نشان پایتخت بزن.";};
-  $("atlasZoomIn")?.addEventListener("click",()=>setAtlasZoom(zoom+.25));
-  $("atlasZoomOut")?.addEventListener("click",()=>setAtlasZoom(zoom-.25));
-  const reset=$("globeReset");if(reset){reset.textContent="◎ نمای کامل";reset.onclick=resetAtlasView;}
-  if(viewport&&!viewport.dataset.zoomBound){viewport.dataset.zoomBound="1";
-   viewport.addEventListener("wheel",e=>{e.preventDefault();setAtlasZoom(zoom*(e.deltaY<0?1.16:.86),e.clientX,e.clientY);},{passive:false});
-   viewport.addEventListener("pointerdown",e=>{if(e.target.closest(".atlas-country,.atlas-capital"))return;viewport.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1)dragStart={x:e.clientX,y:e.clientY,panX,panY};if(pointers.size===2){const pts=[...pointers.values()];pinchStart={distance:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),zoom};}});
-   viewport.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1&&dragStart){panX=dragStart.panX+e.clientX-dragStart.x;panY=dragStart.panY+e.clientY-dragStart.y;applyAtlasView();}else if(pointers.size===2&&pinchStart){const pts=[...pointers.values()],dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);setAtlasZoom(pinchStart.zoom*dist/Math.max(1,pinchStart.distance),(pts[0].x+pts[1].x)/2,(pts[0].y+pts[1].y)/2);}});
-   const endPointer=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinchStart=null;if(!pointers.size)dragStart=null;};
-   viewport.addEventListener("pointerup",endPointer);viewport.addEventListener("pointercancel",endPointer);
-   viewport.addEventListener("dblclick",e=>{if(zoom>1.1)resetAtlasView();else setAtlasZoom(2,e.clientX,e.clientY);});
-  }
-  applyAtlasView();
-  const rotate=$("globeRotate");if(rotate)rotate.hidden=true;
+  const zoomIn=$("atlasZoomIn"),zoomOut=$("atlasZoomOut"),zoomValue=$("atlasZoomValue");
+  let altitude=2.15;
+  const updateZoom=()=>{if(zoomValue)zoomValue.textContent=Math.round(100*2.15/altitude)+"٪";};
+  if(zoomIn)zoomIn.onclick=()=>{altitude=Math.max(0.72,altitude-0.18);globe.pointOfView({altitude},350);updateZoom();};
+  if(zoomOut)zoomOut.onclick=()=>{altitude=Math.min(4.5,altitude+0.18);globe.pointOfView({altitude},350);updateZoom();};
+  const reset=$("globeReset");
+  if(reset)reset.onclick=()=>{altitude=2.15;globe.pointOfView({lat:24,lng:35,altitude},700);globeRuntime.selected=null;globe.polygonAltitude(()=>0.006);updateZoom();const info=$("globeCountryInfo");if(info)info.textContent="روی یک کشور بزنید یا نامش را جست‌وجو کنید.";};
+  const rotate=$("globeRotate");
+  if(rotate){rotate.hidden=false;rotate.onclick=()=>{const controls=globe.controls();controls.autoRotate=!controls.autoRotate;rotate.textContent=controls.autoRotate?"توقف چرخش":"چرخش خودکار";};}
+  if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
+  globeRuntime.resizeObserver=new ResizeObserver(()=>{if(host.clientWidth&&host.clientHeight)globe.width(host.clientWidth).height(host.clientHeight);});
+  globeRuntime.resizeObserver.observe(host);
   globeRuntime.started=true;globeRuntime.paused=false;
-  globeProgress(100,"نقشه تاریخی آماده است","مرزهای تاریخی بارگذاری شدند؛ لایه مرجع موجود مربوط به ۱۹۳۰ است.");
-  globeStatus("اطلس تاریخی آماده است • مرجع مرزها: ۱۹۳۰");
+  globeProgress(100,"کره سه‌بعدی آماده است","مرزهای تاریخی و نام کشورها بارگذاری شدند؛ نام‌ها روی محدوده جغرافیایی خودشان قرار گرفته‌اند.");
+  globeStatus("کره سه‌بعدی جهان آماده است • مرز تاریخی نزدیک به ۱۹۳۶");
   if(progress)setTimeout(()=>{progress.hidden=true;},700);
  }catch(e){
-  console.warn("WORLD PAPER ATLAS",e);globeStatus("بارگذاری نقشه ناموفق بود");
-  if(error){error.hidden=false;error.innerHTML="بارگذاری نقشه ناموفق بود: "+escapeHTML(e?.message||"خطای نامشخص")+"<br>اتصال اینترنت را بررسی کن و دوباره تلاش کن.<br><button type=\"button\" id=\"retryGlobe\">تلاش دوباره</button>";}
+  console.warn("WORLD 3D GLOBE",e);globeStatus("بارگذاری کره سه‌بعدی ناموفق بود");
+  if(error){error.hidden=false;error.innerHTML="بارگذاری کره سه‌بعدی ناموفق بود: "+escapeHTML(e?.message||"خطای نامشخص")+"<br>اتصال اینترنت را بررسی کن و دوباره تلاش کن.<br><button type=\"button\" id=\"retryGlobe\">تلاش دوباره</button>";}
   const retry=$("retryGlobe");if(retry)retry.addEventListener("click",()=>{globeRuntime.started=false;initializeWorldGlobe();});
-  globeProgress(0,"بارگذاری ناموفق بود","دریافت داده‌های جغرافیایی لازم است");
+  globeProgress(0,"بارگذاری ناموفق بود","دریافت موتور سه‌بعدی و داده‌های جغرافیایی لازم است");
  }finally{globeRuntime.loading=false;}
 }
 function setGlobeVisible(visible){
