@@ -5086,10 +5086,10 @@ async function refreshGlobeForceMarkers(){
   const countryRows=await dbGet("countries?select=id,name,world_id&world_id=eq."+encodeURIComponent(worldId));
   const ids=(countryRows||[]).map(x=>x.id).filter(Boolean);
   if(!ids.length)throw new Error("کشورهای این جهان پیدا نشدند.");
-  const idFilter="("+ids.join(",")+")";
+  /* These tables are small for this private world; read them directly and keep only this world's country IDs. */
   const [unitRows,stationRows]=await Promise.all([
-   dbGet("country_units?select=country_id,unit_key,category,quantity&country_id=in."+encodeURIComponent(idFilter)),
-   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=in."+encodeURIComponent(idFilter))
+   dbGet("country_units?select=country_id,unit_key,category,quantity"),
+   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity")
   ]);
   const byId=new Map((countryRows||[]).map(c=>[c.id,{name:c.name,ground:0,air:0,navy:0}]));
   for(const u of unitRows||[]){
