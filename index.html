@@ -2920,6 +2920,136 @@ button:focus-visible{outline:2px solid #8feaff!important;outline-offset:2px}
 .hq-grid .hq-card#openArsenal{background-position:center,100% center!important}
 .hq-grid .hq-card h3,.hq-grid .hq-card p,.hq-grid .hq-card .hq-icon{position:relative;z-index:1;color:#fff!important;text-shadow:0 2px 5px #000!important}
 
+
+
+/* VIVID REVAMP — رنگ‌های زنده و کادرهای برجسته در سراسر بازی */
+:root{
+ --bg:#101a35;--panel:#1b2c50;--panel2:#263c68;
+ --text:#f7f5ff;--muted:#c0c9e6;--border:#526da8;
+ --gold:#ffd166;--gold2:#ffad42;--green:#42d6a4;
+ --red:#ff667d;--blue:#55c7ff;--pink:#ff83c5;
+}
+body{
+ background:
+  radial-gradient(ellipse at 8% 4%,#713dbb88 0%,transparent 34%),
+  radial-gradient(ellipse at 94% 8%,#087eaa77 0%,transparent 32%),
+  radial-gradient(ellipse at 50% 100%,#b34c7970 0%,transparent 40%),
+  linear-gradient(145deg,#101a35 0%,#17284d 48%,#251c49 100%)!important;
+ color:#f7f5ff!important;
+}
+.topbar{
+ background:linear-gradient(105deg,#174e76,#4b3684 52%,#873d78)!important;
+ border:1px solid #65c9f0!important;
+ box-shadow:0 9px 28px #02081777,0 0 18px #42c8e733!important;
+}
+.topbar *{color:#fff!important}
+.game-year-center{background:linear-gradient(120deg,#ffbf69,#ff6f91)!important;color:#291d43!important;border-color:#ffe0a6!important;box-shadow:0 0 20px #ff9a6a66!important}
+.page .banner,.management-head{
+ background:linear-gradient(115deg,#145d83,#4d3c91 55%,#a23f79)!important;
+ border:1px solid #62d7e9!important;box-shadow:0 10px 26px #050d2677!important;color:#fff!important;
+}
+.page .banner h2,.page .banner p,.management-head h2,.management-head p{color:#fff!important}
+.panel,.hq-card,.resource-card,.secondary-card,.building-card,.ammo-card,.unit-card,
+.operation-card,.warroom-content,.notice,.resolution-card,.alliance-card,
+.shop-category-card,.country-card,.world-card{
+ background:linear-gradient(145deg,#243d68 0%,#344477 54%,#50376f 100%)!important;
+ border:1px solid #6688d0!important;
+ color:#fff!important;
+ box-shadow:0 9px 24px #050c2477,inset 0 1px #ffffff20!important;
+}
+.hq-card{position:relative;overflow:hidden}
+.hq-card:before,.building-card:before,.resource-card:before{
+ content:"";position:absolute;inset:0 auto 0 0;width:4px;
+ background:linear-gradient(180deg,#52e0d0,#62aaff,#ff80bd,#ffd166);
+}
+.hq-card:hover,.building-card:hover,.unit-card:hover,.ammo-card:hover{
+ transform:translateY(-2px);border-color:#ffe08a!important;
+ box-shadow:0 13px 28px #03081799,0 0 18px #69d7ff44!important;
+}
+.hq-card h3,.panel h2,.panel h3,.section-title h2,.section-title h3,
+.resource-card strong,.secondary-card strong,.building-card strong,
+.unit-card strong,.ammo-card strong{color:#fff!important}
+.hq-card p,.panel p,.resource-card span,.secondary-card span,
+.building-card small,.unit-card small{color:#d5def7!important}
+.stat,.mini-stat,.season,.treasury-details,.daily-income,.diamond-balance,
+.warroom-stats>div,.operation-field{
+ background:linear-gradient(135deg,#203f69,#453d78)!important;
+ border:1px solid #6386c7!important;color:#fff!important;
+}
+.stat strong,.mini-stat strong,.treasury-balance{color:#ffe18a!important}
+.btn,.primary-button,.action-button,.operation-submit{
+ background:linear-gradient(110deg,#16b8c5,#4779ed 55%,#9858dc)!important;
+ color:#fff!important;border:1px solid #78e5ee!important;
+ box-shadow:0 5px 16px #0a6caa55!important;font-weight:900!important;
+}
+.btn:hover,.primary-button:hover,.action-button:hover,.operation-submit:hover{
+ filter:brightness(1.14) saturate(1.2);box-shadow:0 7px 22px #35c8e966!important;
+}
+.back-button{background:linear-gradient(110deg,#ed8a43,#d94e76)!important;color:#fff!important;border:1px solid #ffd08a!important}
+input,select,textarea{
+ background:#142747!important;color:#fff!important;border:1px solid #6c91d5!important;
+}
+input::placeholder,textarea::placeholder{color:#aab9dc!important}
+button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
+#managementPage .treasury-main{background:linear-gradient(120deg,#175b78,#3153a0 58%,#713e91)!important;border:1px solid #66d8e6!important;color:#fff!important}
+#managementPage .treasury-label,#managementPage .treasury-balance,
+#managementPage .daily-income strong,#managementPage .diamond-balance strong{color:#fff!important}
+#infrastructurePage .building-card{background:linear-gradient(145deg,#126b69,#236a88 52%,#384c91)!important;border-color:#5ce0c4!important}
+#economyPage .building-card{background:linear-gradient(145deg,#176c58,#347b72 52%,#536b9d)!important;border-color:#72e6a8!important}
+#hqPage .unit-card{background:linear-gradient(145deg,#37458e,#57418e 60%,#803f8e)!important;border-color:#b5a0ff!important}
+#arsenalPage .ammo-card,#arsenalPage .unit-card{background:linear-gradient(145deg,#145b86,#3154a0 55%,#5a478f)!important;border-color:#68d7f0!important}
+#communicationsPage{background:linear-gradient(145deg,#172e5c,#403675 55%,#763c72)!important;color:#fff!important}
+#countryPage .country-card{background:linear-gradient(120deg,#165d79,#384a91 55%,#75447f)!important}
+#worldPage .world-card{background:linear-gradient(120deg,#087d83,#315ca3 55%,#704a9c)!important}
+#shopPage .shop-category-card{background:linear-gradient(145deg,#76501f,#a34c5b 52%,#5b438e)!important}
+#mapPage .globe-panel{background:linear-gradient(145deg,#153f67,#273b78 55%,#4b3476)!important}
+
+/* اتاق جنگ — عکس آرشیوی واقعی از اتاق عملیات دریایی در جنگ جهانی دوم */
+#warRoomPage.page.active{
+ background:
+  radial-gradient(ellipse at 50% 0%,#284b78 0%,transparent 55%),
+  linear-gradient(145deg,#101d39,#1c294d 55%,#3b2854)!important;
+}
+#warRoomPage:before{background:linear-gradient(180deg,#101b36aa,#111c39ee)!important}
+#warRoomPage .warroom-heading{
+ position:relative;isolation:isolate;overflow:hidden;
+ min-height:176px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ padding:22px 14px;border:1px solid #e6c77b;border-radius:20px;
+ background:
+  linear-gradient(90deg,rgba(8,19,39,.88),rgba(15,27,48,.42) 48%,rgba(8,19,39,.88)),
+  url('https://commons.wikimedia.org/wiki/Special:FilePath/Operations_Room_at_Derby_House.jpg') center 42%/cover!important;
+ box-shadow:0 12px 30px #030817aa,0 0 22px #e2bd6840!important;
+}
+#warRoomPage .warroom-heading h2{color:#ffe3a0!important;font-size:27px!important;text-shadow:0 3px 14px #000!important}
+#warRoomPage .warroom-heading p{color:#f3f5ff!important}
+#warRoomPage .warroom-kicker{color:#7ee9ef!important;letter-spacing:2.5px}
+#warRoomPage .warroom-tabs{gap:7px}
+#warRoomPage .warroom-tab{
+ background:linear-gradient(140deg,#244b78,#473d82)!important;
+ color:#f3f5ff!important;border:1px solid #7194d4!important;
+ box-shadow:0 5px 14px #03081766!important;
+}
+#warRoomPage .warroom-tab.active{
+ background:linear-gradient(120deg,#ffd166,#ff9c68 55%,#ff719a)!important;
+ color:#30203d!important;border-color:#fff0b0!important;
+ box-shadow:0 0 18px #ffbb6b66!important;
+}
+#warRoomPage .warroom-content{
+ background:linear-gradient(145deg,#172c4deF,#28345feF 55%,#3b2b5feF)!important;
+ border:1px solid #7295d2!important;box-shadow:0 12px 28px #03081788!important;
+}
+#warRoomPage .warroom-stats>div{background:linear-gradient(135deg,#164e70,#3b4384)!important;border-color:#64cfe1!important}
+#warRoomPage .warroom-stats strong{color:#ffe18a!important}
+#warRoomPage .warroom-section-title{color:#ffe18a!important}
+#warRoomPage .operation-card{background:linear-gradient(145deg,#263f70,#493d80)!important;border-color:#d58cb8!important}
+#warRoomPage .operation-card-head strong{color:#ffe3a0!important}
+#warRoomPage .warroom-location{background:linear-gradient(135deg,#1d5571,#3b4781)!important;border:1px solid #61cbd7!important;border-radius:14px;padding:12px;margin:12px 0}
+@media(max-width:520px){
+ #warRoomPage .warroom-heading{min-height:155px}
+ #warRoomPage .warroom-heading h2{font-size:23px!important}
+ .hq-card,.panel,.building-card,.unit-card,.ammo-card{border-radius:16px!important}
+}
+
 </style>
 </head>
 
