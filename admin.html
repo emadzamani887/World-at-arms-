@@ -594,6 +594,7 @@ async function renderPage(page){
  } 
  if(page==='purchases'){
   const rows=await table('purchase_requests');
+  rows.sort((a,b)=>Number(b.status==='pending'&&b.purchase_type==='premium')-Number(a.status==='pending'&&a.purchase_type==='premium') || new Date(b.created_at)-new Date(a.created_at));
   html=panel('درخواست‌های خرید',tableHTML(['بازیکن','جهان','نوع درخواست / بسته','مبلغ پرداختی','وضعیت','رسید','تاریخ','عملیات'],
    rows.map(x=>`<tr><td>${esc(x.player_telegram_username||x.player_telegram_id)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(x.purchase_type==='country'?countryName(x.country_id):(x.package_name||'خرید فروشگاه'))}</td><td>${fa(x.price)} تومان</td><td>${pill(x.status)}</td><td title="${esc(x.receipt_text)}">${esc((x.receipt_text||'').slice(0,45))}</td><td>${date(x.created_at)}</td><td>${x.status==='pending'?`<div class="actions"><button class="btn small good" data-review="${x.id}" data-kind="${x.purchase_type==='premium'?'premium':x.purchase_type==='country'?'country':'shop'}" data-decision="approved">تأیید</button><button class="btn small danger" data-review="${x.id}" data-kind="${x.purchase_type==='premium'?'premium':x.purchase_type==='country'?'country':'shop'}" data-decision="rejected">رد</button></div>`:'—'}</td></tr>`)));
  }
