@@ -3396,6 +3396,57 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #shopPage .shop-category-card .shop-category-icon{filter:drop-shadow(0 2px 5px #001a2a99)}
 #shopPage .shop-category-card:active,#shopPage .shop-package-card:active{transform:scale(.985)}
 
+/* PREMIUM SHOP PRODUCT: compact horizontal capsule */
+#shopPage .shop-category-card.shop-premium-category{
+ grid-column:1 / -1;
+ min-height:86px;
+ height:86px;
+ max-height:86px;
+ padding:10px 18px;
+ border-radius:999px;
+ display:flex;
+ flex-direction:row;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ background:linear-gradient(145deg,#073b35 0%,#087e72 48%,#19b99b 100%);
+ border:1px solid #65e5c7;
+ color:#eafffa;
+ box-shadow:0 8px 20px #087e7240,inset 0 1px #ffffff55;
+ text-align:right;
+}
+#shopPage .shop-premium-category .shop-category-icon{
+ flex:0 0 auto;
+ font-size:27px;
+ filter:drop-shadow(0 3px 7px #00ffd080);
+}
+#shopPage .shop-premium-copy{
+ min-width:0;
+ flex:1 1 auto;
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:4px;
+}
+#shopPage .shop-premium-copy strong{font-size:15px;line-height:1.2}
+#shopPage .shop-premium-copy small{font-size:9px;line-height:1.5;color:#d2fff4;text-align:right}
+#shopPage .shop-premium-price{
+ flex:0 0 auto;
+ font-size:10px;
+ font-weight:900;
+ white-space:nowrap;
+ padding:7px 10px;
+ border-radius:999px;
+ background:#ffffff20;
+ border:1px solid #ffffff55;
+ color:#fff;
+}
+@media(max-width:380px){
+ #shopPage .shop-category-card.shop-premium-category{gap:8px;padding:9px 12px;height:80px;min-height:80px}
+ #shopPage .shop-premium-copy strong{font-size:13px}
+ #shopPage .shop-premium-copy small{font-size:8px}
+ #shopPage .shop-premium-price{font-size:9px;padding:6px 8px}
+}
 </style>
 </head>
 
@@ -5214,6 +5265,9 @@ const SHOP_PACKAGES={
   {code:"money_10m",name:"۱۰ میلیون دلار",amount:10000000,price:45000},
   {code:"money_20m",name:"۲۰ میلیون دلار",amount:20000000,price:75000},
   {code:"money_30m",name:"۳۰ میلیون دلار",amount:30000000,price:100000}
+ ],
+ premium:[
+  {code:"premium_30d",name:"حساب پرمیوم ۳۰ روزه",amount:30,price:100000}
  ]
 };
 function renderShopHome(){
@@ -5224,6 +5278,7 @@ function renderShopHome(){
   <div class="shop-category-grid">
    <button class="shop-category-card shop-money-category" type="button" data-shop-kind="money"><span class="shop-category-icon">💵</span><strong>پول</strong><small>بسته‌های دلار برای خزانه کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span></button>
    <button class="shop-category-card shop-diamond-category" type="button" data-shop-kind="diamonds"><span class="shop-category-icon">💎</span><strong>الماس</strong><small>خرید الماس برای حساب کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span></button>
+   <button class="shop-category-card shop-premium-category" type="button" data-shop-kind="premium"><span class="shop-category-icon">👑</span><span class="shop-premium-copy"><strong>حساب پرمیوم</strong><small>۳۰ روز امکانات ویژه برای حساب تلگرام</small></span><span class="shop-premium-price">۱۰۰٬۰۰۰ تومان</span></button>
   </div>
   <div id="shopPackagePanel" class="hidden"><div class="shop-package-heading"><button id="shopBackCategories" type="button" class="btn btn-quiet">→ بازگشت</button><strong id="shopPackageTitle">بسته‌ها</strong></div><div id="shopPackageGrid" class="shop-package-grid"></div></div>
   <p class="shop-purchase-note">اعتبار فقط پس از بررسی و تأیید درخواست توسط مدیریت به کشور افزوده می‌شود.</p>`;
@@ -5232,6 +5287,7 @@ function renderShopHome(){
 function showShopPackages(kind){
  if(!SHOP_PACKAGES[kind])return;
  state.shopKind=kind;
+ if(kind==="premium"){openShopPurchase("premium",SHOP_PACKAGES.premium[0]);return;}
  const panel=$("shopPackagePanel"),grid=$("shopPackageGrid");
  if(!panel||!grid)return;
  panel.classList.remove("hidden");
