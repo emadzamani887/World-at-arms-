@@ -5077,7 +5077,7 @@ function globeMarkerHtml(d){
  shell.title=d.country+" • "+d.city;
  return shell;
 }
-async function refreshGlobeForceMarkers(){
+async async function refreshGlobeForceMarkers(){
  const globe=globeRuntime.globe,features=globeRuntime.features;
  if(!globe||!features?.length)return;
  try{
