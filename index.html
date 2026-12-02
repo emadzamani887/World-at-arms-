@@ -5116,11 +5116,16 @@ async function refreshGlobeForceMarkers(){
    if(loc.capital)markers.push({kind:"capital",country:name,city:loc.capital[0],lat:loc.capital[1],lng:loc.capital[2],ground:fa(totals.ground),air:fa(totals.air)});
    if(loc.port)markers.push({kind:"port",country:name,city:loc.port[0],lat:loc.port[1],lng:loc.port[2],navy:fa(totals.navy)});
   }
-  globe.htmlElementsData(markers)
-   .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(d=>0.018)
-   .htmlElement(d=>globeMarkerHtml(d)).htmlTransitionDuration(0);
+  /* HTML cards plus label fallback for mobile WebViews. */
+  try{
+   globe.htmlElementsData(markers)
+    .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(d=>0.018)
+    .htmlElement(d=>globeMarkerHtml(d)).htmlTransitionDuration(0);
+  }catch(layerError){console.warn("GLOBE HTML MARKER LAYER",layerError);}
+  const markerLabels=markers.map(d=>({kind:"forceMarker",lat:d.lat,lng:d.lng,name:d.kind==="capital"?"▰ "+d.city+"  زمینی "+d.ground+"  ✈ "+d.air:"⚓ "+d.city+"  🚢 "+d.navy,feature:{__labelArea:0.01}}));
+  globe.labelsData([...(globeRuntime.baseLabels||[]),...markerLabels]);
   globeRuntime.markerData=markers;
-  globeStatus("۲۵ کشور اصلی • نشانگر پایتخت، نیروها و بندرها");
+  globeStatus("نشانگر نیروها و بندرها: "+markers.length+" موقعیت");
  }catch(e){
   console.warn("WORLD GLOBE FORCE MARKERS",e);
   globeStatus("نقشه بارگذاری شد؛ دریافت آمار نیروها ناموفق بود.");
@@ -5397,9 +5402,9 @@ async function initializeWorldGlobe(){
    .polygonsTransitionDuration(250)
    .labelsData(labels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.name)
-   .labelSize(d=>Math.max(0.095,Math.min(0.56,Math.sqrt(Math.max(0.01,d.feature.__labelArea))/11.5,6.2/Math.max(4,d.name.length))))
-   .labelDotRadius(0.12).labelColor(()=>"rgba(255,248,225,0.96)")
-   .labelResolution(3).labelAltitude(0.012).labelIncludeDot(false)
+   .labelSize(d=>d.kind==="forceMarker"?0.34:Math.max(0.095,Math.min(0.56,Math.sqrt(Math.max(0.01,d.feature?.__labelArea||0.01))/11.5,6.2/Math.max(4,d.name.length))))
+   .labelDotRadius(0.12).labelColor(d=>d.kind==="forceMarker"?"rgba(255,220,145,0.99)":"rgba(255,248,225,0.96)")
+   .labelResolution(3).labelAltitude(d=>d.kind==="forceMarker"?0.025:0.012).labelIncludeDot(false)
    .onPolygonClick(f=>{
     if(!f)return;
     globeRuntime.selected=f.__country;
@@ -5413,7 +5418,7 @@ async function initializeWorldGlobe(){
     showGlobeCountry(d.feature.__country);
     globe.pointOfView({lat:d.lat,lng:d.lng,altitude:1.55},700);
    });
-  globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;
+  globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
   await refreshGlobeForceMarkers();
   globe.controls().autoRotate=false;
   globe.controls().enableDamping=true;
