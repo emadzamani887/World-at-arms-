@@ -595,7 +595,7 @@ async function renderPage(page){
  if(page==='purchases'){
   const rows=await table('purchase_requests');
   html=panel('درخواست‌های خرید',tableHTML(['بازیکن','جهان','نوع درخواست / بسته','مبلغ پرداختی','وضعیت','رسید','تاریخ','عملیات'],
-   rows.map(x=>`<tr><td>${esc(x.player_telegram_username||x.player_telegram_id)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(x.purchase_type==='country'?countryName(x.country_id):(x.package_name||'خرید فروشگاه'))}</td><td>${fa(x.price)} تومان</td><td>${pill(x.status)}</td><td title="${esc(x.receipt_text)}">${esc((x.receipt_text||'').slice(0,45))}</td><td>${date(x.created_at)}</td><td>${x.status==='pending'?`<div class="actions"><button class="btn small good" data-review="${x.id}" data-kind="${x.purchase_type==='country'?'country':'shop'}" data-decision="approved">تأیید</button><button class="btn small danger" data-review="${x.id}" data-kind="${x.purchase_type==='country'?'country':'shop'}" data-decision="rejected">رد</button></div>`:'—'}</td></tr>`)));
+   rows.map(x=>`<tr><td>${esc(x.player_telegram_username||x.player_telegram_id)}</td><td>${esc(worldName(x.world_id))}</td><td>${esc(x.purchase_type==='country'?countryName(x.country_id):(x.package_name||'خرید فروشگاه'))}</td><td>${fa(x.price)} تومان</td><td>${pill(x.status)}</td><td title="${esc(x.receipt_text)}">${esc((x.receipt_text||'').slice(0,45))}</td><td>${date(x.created_at)}</td><td>${x.status==='pending'?`<div class="actions"><button class="btn small good" data-review="${x.id}" data-kind="${x.purchase_type==='premium'?'premium':x.purchase_type==='country'?'country':'shop'}" data-decision="approved">تأیید</button><button class="btn small danger" data-review="${x.id}" data-kind="${x.purchase_type==='premium'?'premium':x.purchase_type==='country'?'country':'shop'}" data-decision="rejected">رد</button></div>`:'—'}</td></tr>`)));
  }
  if(page==='economy'){
   const rows=await table('wallet_transactions');
@@ -951,11 +951,11 @@ async function transferPlayer(){
 }
 async function reviewPurchase(id,decision,kind='country'){
  if(!ask(decision==='approved'?'این درخواست تأیید شود؟':'این درخواست رد شود؟'))return;
- const rpcName=kind==='shop'?'admin_review_shop_purchase':'admin_review_purchase';
+ const rpcName=kind==='premium'?'admin_review_premium_purchase':kind==='shop'?'admin_review_shop_purchase':'admin_review_purchase';
  const {data,error}=await db.rpc(rpcName,{p_request_id:id,p_decision:decision});
  if(error)throw error;
  if(data!==true)throw Error('بررسی درخواست انجام نشد.');
- toast(kind==='shop'&&decision==='approved'?'خرید تأیید و اعتبار به کشور افزوده شد.':'درخواست بررسی شد.');
+ toast(kind==='premium'?(decision==='approved'?'حساب پرمیوم برای ۳۰ روز فعال شد.':'درخواست پرمیوم رد شد.'):kind==='shop'&&decision==='approved'?'خرید تأیید و اعتبار به کشور افزوده شد.':'درخواست بررسی شد.');
  await renderPage('purchases');
 }
 async function submitEconomy(){
