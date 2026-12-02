@@ -3254,6 +3254,27 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
  margin:0!important;text-align:center!important;z-index:2!important;
  color:#fff!important;text-shadow:0 2px 8px #000,0 0 14px #000!important;
 }
+
+/* FINAL PHOTO FIT: preserve source images, crop only with cover */
+#homePage .hq-grid .hq-card#openInfrastructure,
+#homePage .hq-grid .hq-card#openHQ,
+#homePage .hq-grid .hq-card#openEconomy,
+#homePage .hq-grid .hq-card#openWarRoom,
+#homePage .hq-grid .hq-card#openArsenal{
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-origin:border-box!important;
+  background-clip:border-box!important;
+  image-rendering:auto!important;
+  filter:none!important;
+}
+/* Crop the unchanged photographs to the card frame; never stretch them */
+#homePage .hq-grid .hq-card#openInfrastructure{background-position:center 50%!important}
+#homePage .hq-grid .hq-card#openHQ{background-position:center 58%!important}
+#homePage .hq-grid .hq-card#openEconomy{background-position:center 50%!important}
+#homePage .hq-grid .hq-card#openWarRoom{background-position:center 48%!important}
+#homePage .hq-grid .hq-card#openArsenal{background-position:center 52%!important}
+
 </style>
 </head>
 
