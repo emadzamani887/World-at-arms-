@@ -426,6 +426,15 @@ background:#edf3fc;color:#71809a;border:1px solid #d7ddec;
 }
 .receipt{min-height:100px;resize:vertical}
 footer{text-align:center;color:#98a1b5;font-size:10px;padding:20px 5px 8px}
+.checkout-shell{max-width:620px;margin:12px auto;padding:16px;border:1px solid #6c557f;border-radius:22px;background:radial-gradient(circle at 8% 0%,#49345f,transparent 42%),linear-gradient(145deg,#21172f,#120d1e);box-shadow:0 14px 40px #09061155;color:#f2ecfa}
+.checkout-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}.checkout-heading h2{margin:2px 0;color:#f0d58f;font-size:21px}.checkout-eyebrow{font-size:9px;letter-spacing:1.5px;color:#b9a7ce}
+.checkout-timer-card{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;border-radius:14px;background:linear-gradient(110deg,#3b2b50,#2b203c);border:1px solid #806493;margin-bottom:14px;color:#d9cce7;font-size:12px}.checkout-timer-card strong{font-size:22px;color:#ffd779;font-variant-numeric:tabular-nums}
+.checkout-panel{padding:15px;border-radius:17px;border:1px solid #655078;background:linear-gradient(145deg,#302341,#21172f);box-shadow:inset 0 1px #ffffff12}.checkout-package-title{font-size:16px;font-weight:900;color:#f0d58f;margin-bottom:13px}
+.checkout-payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.checkout-payment-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:13px 8px;border-radius:14px;text-align:center;border:1px solid #78638d;background:linear-gradient(140deg,#49365e,#30213f)}
+.checkout-payment-card small{font-size:11px;color:#d2c3e3}.checkout-payment-card strong{font-size:16px;color:#ffe2a0;overflow-wrap:anywhere}.checkout-payment-card .btn{color:#f5eafa!important;background:#58436d!important;border-color:#9678aa!important}.recipient-card-payment{background:linear-gradient(140deg,#3b3155,#29213d);border-color:#8c78b4}
+.checkout-panel .form-label{color:#d5c6e4}.checkout-panel .field,.checkout-panel .receipt{background:#171122;color:#f6efff;border-color:#59466e}
+.checkout-finalize{width:100%;margin-top:12px;padding:14px;border:1px solid #d5b66e;border-radius:13px;background:linear-gradient(110deg,#e8c66f,#bd8d4e);color:#281c30;font-weight:900;font-size:13px;box-shadow:0 6px 16px #0004}
+@media(max-width:480px){.checkout-payment-grid{grid-template-columns:1fr}.checkout-heading{align-items:flex-start;flex-direction:column}.checkout-shell{padding:12px}}
 
 .treasury-summary{margin:0 0 12px}
 .treasury-main{
@@ -3498,6 +3507,7 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 <section id="shopPage" class="page">
 <div class="banner"><h2>🛒 فروشگاه</h2><p>خرید اعتبار و امکانات ویژه کشور</p></div>
 <div class="panel shop-panel">
+<div id="pendingShopCheckout" class="notice hidden"></div>
   <div class="shop-balance">💎 موجودی الماس: <strong id="shopDiamonds">۰</strong></div>
   <div id="shopContent">
     <div class="shop-category-grid">
@@ -3533,6 +3543,7 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
   </div>
   <div class="cosmos-caption"><span>WorldInWar • 1936</span><strong>جهان در دستان تو</strong></div>
 </div>
+<div id="pendingCountryCheckout" class="notice hidden"></div>
 <div class="panel">
 <div class="section-title">
 <h2 id="worldTitle">کشورهای جهان</h2>
@@ -3810,64 +3821,29 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 </div>
 </div>
 
-<div class="modal" id="purchaseModal">
-<div class="modal-box">
-<div class="modal-title">💳 درخواست کشور ویژه</div>
-<div class="modal-info" id="purchaseCountryName"></div>
-<div style="display:grid;gap:9px;margin:12px 0">
- <div style="border:1px solid #d6a84b;background:linear-gradient(135deg,rgba(214,168,75,.18),rgba(70,48,20,.22));padding:12px;border-radius:14px;text-align:center;box-shadow:0 5px 16px #0002">
-  <div style="font-size:12px;color:#e8c879;margin-bottom:7px">💳 شماره کارت</div>
-  <div style="display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap">
-   <strong dir="ltr" style="color:#f2c76b;font-size:17px;letter-spacing:1px">6219861957120990</strong>
-   <button type="button" id="copyCountryCard" style="border:1px solid #d6a84b;border-radius:9px;padding:7px 11px;background:#5a421d;color:#fff4d2;font-weight:800;cursor:pointer">کپی <span aria-hidden="true">⧉</span></button>
-  </div>
- </div>
- <div style="border:1px solid #8e78b4;background:linear-gradient(135deg,rgba(142,120,180,.18),rgba(50,38,72,.25));padding:12px;border-radius:14px;text-align:center;box-shadow:0 5px 16px #0002">
-  <div style="font-size:12px;color:#cbb9ec;margin-bottom:6px">👤 نام گیرنده</div>
-  <strong style="color:#e2d4ff;font-size:16px">طبخی</strong>
- </div>
-</div>
-<label class="form-label" for="receiptImage">📷 تصویر رسید (اختیاری)</label>
-<input class="field" id="receiptImage" type="file" accept="image/*">
-<div id="receiptImagePreview" class="notice hidden"></div>
-<label class="form-label" for="receiptText">توضیحات (اختیاری)</label>
-<textarea class="receipt" id="receiptText" maxlength="1500" placeholder="اگر توضیحی داری اینجا بنویس..."></textarea>
-<div class="modal-actions">
-<button class="close-button" id="closePurchase">انصراف</button>
-<button class="confirm-button" id="sendPurchase">ارسال درخواست</button>
-</div>
-</div>
-</div>
 
-<div class="modal" id="shopPurchaseModal">
-<div class="modal-box">
-  <div class="modal-title" id="shopPurchaseTitle">💳 درخواست خرید فروشگاه</div>
-  <div class="modal-info" id="shopPurchaseInfo"></div>
-  <div style="display:grid;gap:9px;margin:12px 0">
- <div style="border:1px solid #79b9df;background:linear-gradient(135deg,#eaf7ff,#dceeff);padding:12px;border-radius:14px;text-align:center;box-shadow:0 5px 16px #0002">
-  <div style="font-size:12px;color:#397db0;margin-bottom:7px">💳 شماره کارت</div>
-  <div style="display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap">
-   <strong dir="ltr" style="color:#236caa;font-size:17px;letter-spacing:1px">6219861957120990</strong>
-   <button type="button" id="copyShopCard" style="border:1px solid #6aa9d3;border-radius:9px;padding:7px 11px;background:#d2eaff;color:#245b87;font-weight:800;cursor:pointer">کپی <span aria-hidden="true">⧉</span></button>
-  </div>
- </div>
- <div style="border:1px solid #b39cdb;background:linear-gradient(135deg,#f5f0ff,#e9e0fa);padding:12px;border-radius:14px;text-align:center;box-shadow:0 5px 16px #0002">
-  <div style="font-size:12px;color:#7555a5;margin-bottom:6px">👤 نام گیرنده</div>
-  <strong style="color:#65478f;font-size:16px">طبخی</strong>
- </div>
-</div>
-  <label class="form-label" for="shopReceiptImage">📷 تصویر رسید (اختیاری)</label>
-  <input class="field" id="shopReceiptImage" type="file" accept="image/*">
-  <div id="shopReceiptImagePreview" class="notice hidden"></div>
-  <label class="form-label" for="shopReceiptText">توضیحات یا شماره پیگیری پرداخت</label>
-  <textarea class="receipt" id="shopReceiptText" maxlength="1500" placeholder="شماره پیگیری یا توضیح پرداخت را وارد کن..."></textarea>
-  <div class="modal-actions">
-    <button class="close-button" id="closeShopPurchase">انصراف</button>
-    <button class="confirm-button" id="sendShopPurchase">ثبت درخواست</button>
-  </div>
-</div>
-</div>
-<footer>WorldInWar © 2026 • STRATEGIC COMMAND NETWORK</footer>
+<div class="modal" id="purchaseModal"><div class="modal-box">
+<div class="modal-title">💳 درخواست خرید کشور ویژه</div><div class="modal-info" id="purchaseCountryName"></div>
+<div class="notice">پس از ثبت خرید وارد صفحه پرداخت می‌شوی. برای تکمیل درخواست ۳۰ دقیقه فرصت داری؛ تا نهایی‌سازی، درخواستی برای مدیریت ارسال نمی‌شود.</div>
+<div class="modal-actions"><button class="close-button" id="closePurchase">انصراف</button><button class="confirm-button" id="beginCountryCheckout">ثبت خرید و ادامه پرداخت</button></div></div></div>
+<div class="modal" id="shopPurchaseModal"><div class="modal-box">
+<div class="modal-title" id="shopPurchaseTitle">💳 درخواست خرید فروشگاه</div><div class="modal-info" id="shopPurchaseInfo"></div>
+<div class="notice">پس از ثبت خرید وارد صفحه پرداخت می‌شوی. برای تکمیل درخواست ۳۰ دقیقه فرصت داری؛ تا نهایی‌سازی، درخواستی برای مدیریت ارسال نمی‌شود.</div>
+<div class="modal-actions"><button class="close-button" id="closeShopPurchase">انصراف</button><button class="confirm-button" id="beginShopCheckout">ثبت خرید و ادامه پرداخت</button></div></div></div>
+<section id="checkoutPage" class="page"><div class="checkout-shell">
+<div class="checkout-heading"><button type="button" class="btn btn-quiet" id="exitCheckoutPage">← خروج از پرداخت</button><div><div class="checkout-eyebrow">WORLDINWAR • SECURE CHECKOUT</div><h2>تکمیل خرید</h2></div></div>
+<div class="checkout-timer-card"><span>⏳ زمان باقی‌مانده برای نهایی‌سازی</span><strong id="checkoutTimer">۳۰:۰۰</strong></div>
+<div id="countryCheckoutPanel" class="checkout-panel hidden"><div class="checkout-package-title" id="countryCheckoutTitle">🏳️ خرید کشور ویژه</div>
+<div class="checkout-payment-grid"><div class="checkout-payment-card country-card-payment"><small>💳 شماره کارت</small><strong dir="ltr">6219861957120990</strong><button type="button" class="btn btn-small" id="copyCountryCard">کپی شماره کارت ⧉</button></div><div class="checkout-payment-card recipient-card-payment"><small>👤 نام گیرنده</small><strong>طبخی</strong></div></div>
+<label class="form-label" for="receiptImage">📷 تصویر رسید (اختیاری)</label><input class="field" id="receiptImage" type="file" accept="image/*"><div id="receiptImagePreview" class="notice hidden"></div>
+<label class="form-label" for="receiptText">توضیحات یا شماره پیگیری پرداخت</label><textarea class="receipt" id="receiptText" maxlength="1500" placeholder="شماره پیگیری یا توضیح پرداخت را وارد کن..."></textarea>
+<div class="notice">پس از بررسی اطلاعات، دکمه نهایی‌کردن خرید را بزن تا درخواست برای مدیریت ارسال شود.</div><button type="button" class="checkout-finalize" id="sendPurchase">نهایی‌کردن خرید و ارسال درخواست</button></div>
+<div id="shopCheckoutPanel" class="checkout-panel hidden"><div class="checkout-package-title" id="shopCheckoutTitle">💎 خرید بسته فروشگاه</div>
+<div class="checkout-payment-grid"><div class="checkout-payment-card shop-card-payment"><small>💳 شماره کارت</small><strong dir="ltr">6219861957120990</strong><button type="button" class="btn btn-small" id="copyShopCard">کپی شماره کارت ⧉</button></div><div class="checkout-payment-card recipient-card-payment"><small>👤 نام گیرنده</small><strong>طبخی</strong></div></div>
+<label class="form-label" for="shopReceiptImage">📷 تصویر رسید (اختیاری)</label><input class="field" id="shopReceiptImage" type="file" accept="image/*"><div id="shopReceiptImagePreview" class="notice hidden"></div>
+<label class="form-label" for="shopReceiptText">توضیحات یا شماره پیگیری پرداخت</label><textarea class="receipt" id="shopReceiptText" maxlength="1500" placeholder="شماره پیگیری یا توضیح پرداخت را وارد کن..."></textarea>
+<div class="notice">پس از بررسی اطلاعات، دکمه نهایی‌کردن خرید را بزن تا درخواست برای مدیریت ارسال شود.</div><button type="button" class="checkout-finalize" id="sendShopPurchase">نهایی‌کردن خرید و ارسال درخواست</button></div>
+</div></section><footer>WorldInWar © 2026 • STRATEGIC COMMAND NETWORK</footer>
 </div>
 
 <nav class="bottom-nav" id="bottomNav" aria-label="منوی اصلی">
@@ -4004,15 +3980,27 @@ const el=$(id);
 if(el)el.textContent=value;
 }
 
+
+const PENDING_CHECKOUT_KEY="worldinwar_pending_checkout_v1";let checkoutReturnPage="shopPage";
+function getPendingCheckout(){try{const x=JSON.parse(localStorage.getItem(PENDING_CHECKOUT_KEY)||"null");if(!x)return null;if(Number(x.expiresAt)<=Date.now()){localStorage.removeItem(PENDING_CHECKOUT_KEY);return null;}return x;}catch(e){return null;}}
+function savePendingCheckout(x){localStorage.setItem(PENDING_CHECKOUT_KEY,JSON.stringify(x));}
+function clearPendingCheckout(){localStorage.removeItem(PENDING_CHECKOUT_KEY);refreshPendingCheckoutNotice();}
+function updateCheckoutTimer(){const x=getPendingCheckout(),el=$("checkoutTimer");if(!el)return;if(!x){el.textContent="۰۰:۰۰";return;}const left=Math.max(0,Math.ceil((x.expiresAt-Date.now())/1000));el.textContent=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,"0")).join(":");if(left===0){clearPendingCheckout();showPage(checkoutReturnPage);alert("مهلت ۳۰ دقیقه‌ای پرداخت تمام شد. برای شروع دوباره، خرید را از ابتدا انتخاب کن.");}}
+function refreshPendingCheckoutNotice(){const x=getPendingCheckout(),shop=$("pendingShopCheckout"),country=$("pendingCountryCheckout");if(shop){shop.classList.toggle("hidden",!x);shop.innerHTML=x?"⏳ پرداخت ناتمام: <b>"+escapeHTML(x.label||"خرید")+"</b> <button type='button' class='btn btn-primary btn-small' id='resumeShopCheckout'>ادامه پرداخت</button>":"";}if(country){country.classList.toggle("hidden",!x);country.innerHTML=x?"⏳ پرداخت ناتمام: <b>"+escapeHTML(x.label||"خرید")+"</b> <button type='button' class='btn btn-primary btn-small' id='resumeCountryCheckout'>ادامه پرداخت</button>":"";}const a=$("resumeShopCheckout"),b=$("resumeCountryCheckout");if(a)a.onclick=resumePendingCheckout;if(b)b.onclick=resumePendingCheckout;}
+function beginCheckout(type){const now=Date.now(),old=getPendingCheckout();const x=old&&old.type===type?old:{type:type,kind:state.shopKind||null,packageCode:state.shopPackage?.code||null,countryId:state.purchaseCountryId||null,worldId:state.myCountry?.world_id||state.activeWorld?.id||null,label:type==="shop"?(state.shopPackage?.name||"خرید فروشگاه"):"خرید کشور ویژه",expiresAt:now+1800000,receiptText:""};savePendingCheckout(x);checkoutReturnPage=type==="shop"?"shopPage":"countryPage";$("shopPurchaseModal").classList.remove("show");$("purchaseModal").classList.remove("show");$("shopCheckoutPanel").classList.toggle("hidden",type!=="shop");$("countryCheckoutPanel").classList.toggle("hidden",type!=="country");if(type==="shop")$("shopReceiptText").value=x.receiptText||"";else $("receiptText").value=x.receiptText||"";showPage("checkoutPage");updateCheckoutTimer();refreshPendingCheckoutNotice();}
+function exitCheckoutPage(){const x=getPendingCheckout();if(!x)return;if(x.type==="shop")x.receiptText=$("shopReceiptText").value||"";else x.receiptText=$("receiptText").value||"";savePendingCheckout(x);showPage(checkoutReturnPage);refreshPendingCheckoutNotice();}
+async function resumePendingCheckout(){const x=getPendingCheckout();if(!x)return refreshPendingCheckoutNotice();if(x.type==="shop"){const p=SHOP_PACKAGES[x.kind]?.find(v=>v.code===x.packageCode);if(!p)return alert("اطلاعات بسته پیدا نشد؛ خرید را دوباره انتخاب کن.");state.shopKind=x.kind;state.shopPackage=p;setText("shopPurchaseTitle",x.kind==="diamonds"?"💎 درخواست خرید الماس":"💵 درخواست خرید پول");setText("shopPurchaseInfo",p.name+" | مبلغ: "+fa(p.price)+" تومان");setText("shopCheckoutTitle",(x.kind==="diamonds"?"💎":"💵")+" خرید "+p.name+" | "+fa(p.price)+" تومان");$("shopReceiptText").value=x.receiptText||"";beginCheckout("shop");}else{if(!state.countries?.length)await loadCountries();const v=state.countries.find(v=>String(v.id)===String(x.countryId));if(!v)return alert("کشور انتخابی پیدا نشد؛ دوباره فهرست کشورها را باز کن.");state.purchaseCountryId=x.countryId;setText("purchaseCountryName","کشور انتخابی: "+v.name+" | مبلغ: "+fa(v.price||0)+" تومان");setText("countryCheckoutTitle","🏳️ خرید کشور "+v.name);$("receiptText").value=x.receiptText||"";beginCheckout("country");}}
+
 function showPage(id){
 document.querySelectorAll(".page").forEach(p=>{
 p.classList.toggle("active",p.id===id);
 });
 state.currentView=id;
+refreshPendingCheckoutNotice();
 
 const nav=$("bottomNav");
 if(nav){
-const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage","warRoomPage"].includes(id);
+const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage","warRoomPage","checkoutPage"].includes(id);
 nav.classList.toggle("visible",shouldShow);
 const homePages=["managementPage","infrastructurePage","economyPage","hqPage","arsenalPage","communicationsPage"];
 nav.querySelectorAll("[data-nav]").forEach(button=>{
@@ -5024,9 +5012,8 @@ if(!c||isTaken(c)||!isPremium(c))return;
 
 state.purchaseCountryId=id;
 setText("purchaseCountryName",`کشور انتخابی: ${c.name} | مبلغ: ${fa(c.price||0)} تومان`);
-$("receiptText").value="";
-if($("receiptImage"))$("receiptImage").value="";
-if($("receiptImagePreview"))$("receiptImagePreview").classList.add("hidden");
+setText("countryCheckoutTitle",`🏳️ خرید کشور ${c.name}`);
+$("receiptText").value="";$("receiptImage").value="";$("receiptImagePreview").classList.add("hidden");
 $("purchaseModal").classList.add("show");
 }
 
@@ -5148,6 +5135,7 @@ alert(r?.notification_sent===false
 ?"درخواست شما در سامانه ثبت شد، اما ارسال پیام به مدیریت ناموفق بود. درخواست از پنل مدیریت قابل بررسی است."
 :"درخواست همراه با اطلاعات رسید برای مدیریت ارسال شد.");
 $("purchaseModal").classList.remove("show");
+clearPendingCheckout();
 $("receiptText").value="";
 $("receiptImage").value="";
 $("receiptImagePreview").classList.add("hidden");
@@ -5273,6 +5261,7 @@ async function sendShopPurchase(){
    ?"درخواست در سامانه ثبت شد؛ اما پیام تأیید ربات ارسال نشد."
    :"درخواست خرید با موفقیت ثبت شد. پیام تأیید از طریق ربات برایت ارسال شد.");
   $("shopPurchaseModal").classList.remove("show");
+  clearPendingCheckout();
   $("shopReceiptText").value="";$("shopReceiptImage").value="";
   $("shopReceiptImagePreview").classList.add("hidden");
   state.shopPackage=null;
@@ -6188,6 +6177,12 @@ preview.textContent="تصویر انتخاب‌شده: "+file.name+" ("+Math.max
 preview.classList.remove("hidden");
 });
 $("sendPurchase").addEventListener("click",sendPurchase);
+$("beginCountryCheckout").addEventListener("click",()=>beginCheckout("country"));
+$("beginShopCheckout").addEventListener("click",()=>beginCheckout("shop"));
+$("exitCheckoutPage").addEventListener("click",exitCheckoutPage);
+$("receiptText").addEventListener("input",()=>{const x=getPendingCheckout();if(x?.type==="country"){x.receiptText=$("receiptText").value;savePendingCheckout(x);}});
+$("shopReceiptText").addEventListener("input",()=>{const x=getPendingCheckout();if(x?.type==="shop"){x.receiptText=$("shopReceiptText").value;savePendingCheckout(x);}});
+
 $("closeShopPurchase").addEventListener("click",closeShopPurchase);
 $("sendShopPurchase").addEventListener("click",sendShopPurchase);
 $("shopReceiptImage")?.addEventListener("change",()=>{
@@ -7094,6 +7089,7 @@ setInterval(()=>{
 try{
 updateSeasonTimer();
 updateQueueCountdowns();
+updateCheckoutTimer();
 }catch(e){
 console.error("TIMER UPDATE ERROR",e);
 }
