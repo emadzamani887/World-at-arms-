@@ -520,6 +520,10 @@ async function renderPage(page){
    <button class="btn small danger" data-delete-world="${w.id}">حذف جهان</button>
    </div></td></tr>`)));
  }
+ if(page==='worlds'){
+  const {data:cal,error:calError}=await db.from('world_calendar').select('*');if(calError)throw calError;
+  html+=panel('تقویم و سال هر جهان',tableHTML(['جهان','سال بازی','فصل','پایان فصل','عملیات'],(cal||[]).map(x=>`<tr><td>${esc(worldName(x.world_id))}</td><td>${fa(x.game_year)}</td><td>${esc(x.season)}</td><td>${date(x.season_ends_at)}</td><td><button class="btn small" data-edit-calendar="${x.world_id}">تغییر سال و فصل</button></td></tr>`)));
+ }
  if(page==='countries'){
   const activeCountries=countries.filter(c=>c.player_telegram_id);
   const freeCountries=countries.filter(c=>!c.player_telegram_id);
@@ -645,7 +649,7 @@ async function renderPage(page){
   html+=panel('مأموریت‌های در جریان',tableHTML(['مبدأ','مقصد','نوع مبدأ','نوع مقصد','تعداد نیرو','وضعیت','زمان ثبت','عملیات'],activeMissions.map(m=>`<tr><td>${esc(countryName(m.country_id))}</td><td>${esc(countryName(m.target_country_id))}</td><td>${esc(m.origin_type)} / ${esc(m.origin_unit_key)}</td><td>${esc(m.destination_type)}</td><td>${fa(m.unit_count)}</td><td>${pill(m.status)}</td><td>${date(m.created_at)}</td><td><button class="btn small danger" data-cancel-mission="${m.id}">لغو مأموریت</button></td></tr>`)));
  }
  if(page==='settings'){
-  const rows=await table('bot_settings'),cfg=Object.fromEntries(rows.map(x=>[x.key,x.value]));
+  const {data:settingRows,error:settingError}=await db.from('bot_settings').select('*').order('updated_at',{ascending:false});if(settingError)throw settingError;const rows=settingRows||[],cfg=Object.fromEntries(rows.map(x=>[x.key,x.value]));
   html=panel('تنظیمات عمومی و اقتصادی',`<div class="notice">تنظیمات در دیتابیس ذخیره می‌شوند. اثرگذاری هر کلید روی بازی نیازمند پشتیبانی پردازشگر بازی از همان کلید است.</div>
    <div class="field"><label>قیمت‌ها و بسته‌های فروشگاه (JSON)</label><textarea id="cfgShop" rows="5">${esc(JSON.stringify(cfg.shop_prices??{country_price:500000,diamond_packages:[]},null,2))}</textarea></div>
    <div class="field"><label>قوانین و اقتصاد (JSON)</label><textarea id="cfgRules" rows="5">${esc(JSON.stringify(cfg.game_rules??{daily_income_multiplier:1,building_price_multiplier:1},null,2))}</textarea></div>
@@ -655,7 +659,7 @@ async function renderPage(page){
   html+=panel('کلیدهای ذخیره‌شده',tableHTML(['کلید','مقدار','آخرین تغییر'],rows.map(x=>`<tr><td>${esc(x.key)}</td><td dir="ltr">${esc(JSON.stringify(x.value).slice(0,140))}</td><td>${date(x.updated_at)}</td></tr>`)));
  }
  if(page==='statistics'){
-  const [tx,logs,wars,missions,units]=await Promise.all([table('wallet_transactions'),table('activity_logs'),table('war_declarations'),table('country_missions'),table('country_units')]);
+  const [tx,logs,wars,missions,unitsResult]=await Promise.all([table('wallet_transactions'),table('activity_logs'),table('war_declarations'),table('country_missions'),db.from('country_units').select('*')]);if(unitsResult.error)throw unitsResult.error;const units=unitsResult.data||[];
   const active=countries.filter(c=>c.player_telegram_id).length,sum=tx.reduce((n,x)=>n+Number(x.amount||0),0);
   const stats=[['جهان‌ها',worlds.length],['کشورهای دارای بازیکن',active],['کشورهای آزاد',countries.length-active],['جنگ‌های فعال',wars.filter(x=>x.status==='active').length],['مأموریت‌های جاری',missions.filter(x=>x.status==='registered').length],['ردیف‌های نیرو',units.length],['تراکنش‌ها',tx.length],['مجموع مبالغ تراکنش‌ها',fa(sum)],['گزارش فعالیت',logs.length]];
   html=`<div class="stats">${stats.map(x=>`<div class="stat"><div class="cap">${x[0]}</div><strong>${typeof x[1]==='number'?fa(x[1]):x[1]}</strong></div>`).join('')}</div>`;
@@ -663,7 +667,7 @@ async function renderPage(page){
   html+=panel('خلاصه اقتصادی جهان‌ها',tableHTML(['جهان','مجموع موجودی','درآمد روزانه','الماس کل'],worlds.map(w=>{const cs=countries.filter(c=>c.world_id===w.id);return `<tr><td>${esc(w.name)}</td><td>${fa(cs.reduce((n,c)=>n+Number(c.balance||0),0))}</td><td>${fa(cs.reduce((n,c)=>n+Number(c.daily_income||0),0))}</td><td>${fa(cs.reduce((n,c)=>n+Number(c.diamonds||0),0))}</td></tr>`})));
  }
  if(page==='security'){
-  const [logs,privacy]=await Promise.all([table('activity_logs'),table('user_privacy_records')]);
+  const [logs,privacyResult]=await Promise.all([table('activity_logs'),db.from('user_privacy_records').select('*').order('last_seen_at',{ascending:false})]);if(privacyResult.error)throw privacyResult.error;const privacy=privacyResult.data||[];
   html=panel('امنیت و کنترل دسترسی','<div class="notice">ورود پنل با Supabase Auth و بررسی دسترسی از طریق تابع is_waa_admin انجام می‌شود. تعلیق بازیکن از صفحه بازیکنان قابل انجام است.</div>');
   html+=panel('اقدامات مدیران',tableHTML(['نوع','شرح','جهان','کشور','شناسه مدیر','زمان'],logs.slice(0,100).map(x=>`<tr><td>${esc(x.event_type)}</td><td>${esc(x.description)}</td><td>${esc(x.world_name||worldName(x.world_id))}</td><td>${esc(x.country_name||countryName(x.country_id))}</td><td dir="ltr">${esc(x.admin_id||'—')}</td><td>${date(x.created_at)}</td></tr>`)));
   html+=panel('آخرین حضور کاربران',tableHTML(['آیدی تلگرام','یوزرنیم','IP ثبت‌شده','آخرین حضور','نسخه قوانین'],privacy.map(x=>`<tr><td dir="ltr">${esc(x.telegram_id)}</td><td>${esc(x.telegram_username||'—')}</td><td dir="ltr">${esc(x.ip_address||'—')}</td><td>${date(x.last_seen_at)}</td><td>${esc(x.policy_version||'—')}</td></tr>`)));
@@ -1067,6 +1071,13 @@ async function deleteResolution(id){
 }
 
 
+async function editWorldCalendar(worldId){
+ const {data,error}=await db.from('world_calendar').select('*').eq('world_id',worldId).maybeSingle();if(error)throw error;
+ if(!data)return toast('برای این جهان تقویم ثبت نشده است.');
+ modal('تنظیم تقویم جهان',`<div class="field"><label>سال بازی</label><input id="calYear" type="number" min="1939" value="${data.game_year}"></div><div class="field"><label>فصل</label><select id="calSeason"><option>بهار</option><option>تابستان</option><option>پاییز</option><option>زمستان</option></select></div>`);
+ $('#calSeason').value=data.season;
+ $('#modalSave').onclick=async()=>{const year=Number($('#calYear').value),season=$('#calSeason').value;if(!Number.isInteger(year)||year<1939)return toast('سال باید ۱۹۳۹ یا بیشتر باشد.');const {error}=await db.from('world_calendar').update({game_year:year,season,updated_at:new Date().toISOString()}).eq('world_id',worldId);if(error)throw error;await logAction('calendar_updated',`تقویم جهان به سال ${year} و فصل ${season} تغییر کرد.`,worldId);closeModal();toast('تقویم جهان به‌روزرسانی شد.');await renderPage('worlds')};
+}
 async function showPlayerDetail(id){
  const c=countries.find(x=>x.id===id);if(!c)return;
  const [units,tx,logs]=await Promise.all([db.from('country_units').select('*').eq('country_id',id),db.from('wallet_transactions').select('*').eq('country_id',id).order('created_at',{ascending:false}).limit(12),db.from('activity_logs').select('*').eq('country_id',id).order('created_at',{ascending:false}).limit(12)]);
@@ -1098,6 +1109,7 @@ function bindPageEvents(page){
  const on=(selector,fn)=>{const el=$(selector);if(el)el.onclick=()=>Promise.resolve(fn()).catch(fail)};
  if(page==='worlds'){
   on('#createWorld',createWorld);
+  document.querySelectorAll('[data-edit-calendar]').forEach(b=>b.onclick=()=>editWorldCalendar(b.dataset.editCalendar).catch(fail));
   document.querySelectorAll('[data-edit-world]').forEach(b=>b.onclick=()=>editWorld(b.dataset.editWorld));
   document.querySelectorAll('[data-toggle-world]').forEach(b=>b.onclick=()=>toggleWorld(b.dataset.toggleWorld).catch(fail));
   document.querySelectorAll('[data-reset-world]').forEach(b=>b.onclick=()=>resetWorld(b.dataset.resetWorld).catch(fail));
