@@ -5060,18 +5060,34 @@ const globeMarkerLocations={
  "یونان":{capital:["Athens",37.9838,23.7275],airfield:["Larissa",39.6390,22.4191],port:["Piraeus",37.9420,23.6460]}
 };
 function globeMarkerHtml(d){
- const shell=document.createElement("div");
- shell.style.cssText="position:relative;width:132px;height:44px;pointer-events:none;display:block;overflow:visible;font-family:Tahoma,Arial,sans-serif;";
- const shift=d.kind==="capital"?-44:d.kind==="airfield"?0:44;
  const btn=document.createElement("button");
  const icon=d.kind==="capital"?' <svg viewBox="0 0 32 24" width="23" height="19" aria-hidden="true"><path d="M2 14h28l-3 6H5z" fill="#b8c5d0" stroke="#fff" stroke-width="1"/><path d="M7 9h16l5 5H4z" fill="#79936d" stroke="#fff" stroke-width="1"/><path d="M12 5h8v5h-8zM19 6h10v2H19z" fill="#d2dccb"/><circle cx="9" cy="19" r="2" fill="#26313d"/><circle cx="16" cy="19" r="2" fill="#26313d"/><circle cx="23" cy="19" r="2" fill="#26313d"/></svg>':d.kind==="airfield"?"✈":"🚢";
  const title=d.kind==="capital"?"نیروهای زمینی":d.kind==="airfield"?"نیروی هوایی":"نیروی دریایی";
  btn.type="button";btn.innerHTML=icon;btn.title=d.country+" • "+d.city+" • "+title;
  btn.setAttribute("aria-label",btn.title);
- btn.style.cssText="position:absolute;left:calc(50% + "+shift+"px);top:6px;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;border:2px solid #ffe2a0;background:#0c1c2b;color:white;font-size:20px;line-height:30px;padding:0;box-shadow:0 2px 12px rgba(0,0,0,.95);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:5;";
+ btn.style.cssText="position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #ffe2a0;background:#0c1c2b;color:white;font-size:19px;line-height:28px;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.9);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;";
  btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();openGlobeUnitPopup(d);});
- shell.appendChild(btn);
- return shell;
+ return btn;
+}
+function updateGlobeForceOverlay(){
+ const host=$("worldGlobe"),globe=globeRuntime.globe;
+ if(!host||!globe)return;
+ let layer=host.querySelector("#globeForceOverlay");
+ if(!layer){
+  layer=document.createElement("div");layer.id="globeForceOverlay";
+  layer.style.cssText="position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;";
+  host.appendChild(layer);
+ }
+ const markers=globeRuntime.markerData||[];
+ const active=new Set(markers.map(m=>m.kind));
+ for(const child of [...layer.children])if(!active.has(child.dataset.kind))child.remove();
+ for(const marker of markers){
+  let el=layer.querySelector('[data-kind="'+marker.kind+'"]');
+  if(!el){el=globeMarkerHtml(marker);el.dataset.kind=marker.kind;layer.appendChild(el);}
+  const p=globe.getScreenCoords(marker.lat,marker.lng,0.02);
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)){el.style.display="none";continue;}
+  el.style.display="flex";el.style.left=p.x+"px";el.style.top=p.y+"px";
+ }
 }
 function openGlobeUnitPopup(marker){
  const old=document.getElementById("globeUnitPopup");if(old)old.remove();
@@ -5170,12 +5186,10 @@ async function refreshGlobeForceMarkers(){
   if(!Number.isFinite(lat)||!Number.isFinite(lng))continue;
   markers.push({kind,country:canonical,city:place[0],lat,lng,countryId:null});
  }
- globe.htmlElementsData(markers)
-  .htmlLat(d=>d.lat).htmlLng(d=>d.lng)
-  .htmlAltitude(d=>0.045)
-  .htmlElement(d=>globeMarkerHtml(d))
-  .htmlTransitionDuration(0);
+ // The icons are ordinary 2D buttons projected onto the globe surface, not 3D objects.
+ globe.htmlElementsData([]);
  globeRuntime.markerData=markers;
+ updateGlobeForceOverlay();
  globeRuntime.ownCountryFeature=ownFeature;
  try{
   const worldId=state.myCountry?.world_id||state.activeWorld?.id||getCountryData()?.world_id;
@@ -5505,6 +5519,12 @@ async function initializeWorldGlobe(){
   globe.controls().autoRotate=false;
   globe.controls().enableDamping=true;
   globe.controls().dampingFactor=0.08;
+  if(globeRuntime.forceOverlayControl&&globeRuntime.forceOverlayControl.removeEventListener){
+   globeRuntime.forceOverlayControl.removeEventListener("change",updateGlobeForceOverlay);
+  }
+  globeRuntime.forceOverlayControl=globe.controls();
+  globeRuntime.forceOverlayControl.addEventListener("change",updateGlobeForceOverlay);
+  updateGlobeForceOverlay();
   globe.pointOfView({lat:48,lng:17,altitude:2.05},0);
   updateMyCountryColor();
   const searchInput=$("globeSearchInput"),searchButton=$("globeSearchButton");
