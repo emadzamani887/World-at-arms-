@@ -2506,63 +2506,72 @@ input:focus,textarea:focus,select:focus,.field:focus{
 
 
 
-/* HOME: COMPLETE COUNTRY STATUS PANEL COLOR OVERRIDE */
-#managementPage > .panel:first-of-type{
- background:linear-gradient(145deg,#2b1d3d 0%,#1b142b 100%)!important;
- border:1px solid #765889!important;
- color:#f2ecfa!important;
+/* HOME: APPLY PURPLE + GOLD THEME TO THE ENTIRE HOME PAGE */
+#managementPage{color:#eee5f7!important}
+#managementPage .management-head{
+ background:radial-gradient(circle at 8% 0%,#624879 0%,transparent 48%),linear-gradient(125deg,#382647,#21172f 62%,#30213f)!important;
+ border:1px solid #80618e!important;box-shadow:0 8px 22px #0005,inset 0 1px #ffffff12!important;
 }
-#managementPage > .panel:first-of-type .section-title,
-#managementPage > .panel:first-of-type .treasury-summary,
-#managementPage > .panel:first-of-type .treasury-details,
-#managementPage > .panel:first-of-type .stock-line{
- color:#d9cce6!important;
+#managementPage .management-head:after{background:linear-gradient(90deg,#120b1d55,#120b1d22)!important}
+#managementPage .management-flag{background:#2b1d3d!important;border-color:#d8b66a!important;box-shadow:0 4px 14px #0008!important}
+#managementPage .eyebrow,#managementPage .management-name,#managementPage .management-sub,#managementPage .owner-status{
+ color:#f0d58f!important;text-shadow:0 1px 5px #000b!important
 }
-#managementPage > .panel:first-of-type .section-title h3,
-#managementPage > .panel:first-of-type .section-title small{
- color:#f0d58f!important;
+#managementPage .panel{
+ background:linear-gradient(145deg,#2b1d3d 0%,#1d152b 100%)!important;
+ border:1px solid #765889!important;color:#e8dff1!important;
+ box-shadow:0 7px 22px #0004,inset 0 1px #ffffff0a!important
 }
-#managementPage > .panel:first-of-type .treasury-main{
+#managementPage .section-title h2,#managementPage .section-title h3,
+#managementPage .section-title small{color:#f0d58f!important}
+#managementPage .treasury-main{
  background:linear-gradient(130deg,#382647 0%,#251832 100%)!important;
- border:1px solid #a07a91!important;
- color:#f2ecfa!important;
+ border:1px solid #a07a91!important;color:#f2ecfa!important;
+ box-shadow:0 7px 18px #0005,inset 0 1px #ffffff10!important
 }
-#managementPage > .panel:first-of-type .treasury-main:after{
- background:#d8b66a12!important;
-}
-#managementPage > .panel:first-of-type .treasury-label,
-#managementPage > .panel:first-of-type .daily-income,
-#managementPage > .panel:first-of-type .diamond-balance,
-#managementPage > .panel:first-of-type .diamond-balance small,
-#managementPage > .panel:first-of-type .treasury-details span{
- color:#d2c2df!important;
-}
-#managementPage > .panel:first-of-type .treasury-balance,
-#managementPage > .panel:first-of-type .daily-income strong,
-#managementPage > .panel:first-of-type .diamond-balance strong,
-#managementPage > .panel:first-of-type .diamond-icon{
- color:#f0d58f!important;
-}
-#managementPage > .panel:first-of-type .power-oval{
+#managementPage .treasury-main:after{background:#d8b66a12!important}
+#managementPage .treasury-label,#managementPage .daily-income,
+#managementPage .diamond-balance,#managementPage .diamond-balance small{color:#d2c2df!important}
+#managementPage .treasury-balance,#managementPage .daily-income strong,
+#managementPage .diamond-balance strong,#managementPage .diamond-icon{color:#f0d58f!important}
+#managementPage .power-oval{
  background:linear-gradient(110deg,#352342,#21172f 55%,#3b2948)!important;
- border:1px solid #80618e!important;
- box-shadow:0 6px 18px #0005,inset 0 1px #ffffff12!important;
+ border:1px solid #80618e!important;box-shadow:0 6px 18px #0005,inset 0 1px #ffffff12!important
 }
-#managementPage > .panel:first-of-type .power-oval-item span{
- color:#cbbbd9!important;
+#managementPage .power-oval-item span{color:#cbbbd9!important}
+#managementPage .power-oval-item strong{color:#f0d58f!important}
+#managementPage .divider{background:#6b527c!important}
+#managementPage .stock-line{color:#cbbbd9!important;border-color:#6b527c!important}
+#managementPage .stock-line strong{color:#f0d58f!important}
+#managementPage .construction-pill,#managementPage .order-pill,
+#managementPage .queue-card,#managementPage .empty-queue{
+ background:linear-gradient(120deg,#382747,#261a35)!important;
+ border:1px solid #765889!important;color:#d9cce6!important;
+ box-shadow:0 4px 12px #0004!important
 }
-#managementPage > .panel:first-of-type .power-oval-item strong{
- color:#f0d58f!important;
+#managementPage .construction-symbol{background:#49345a!important;border:1px solid #80618e!important;color:#f0d58f!important}
+#managementPage .construction-name,#managementPage .order-pill-name,
+#managementPage .queue-card strong{color:#f0d58f!important}
+#managementPage .construction-meta,#managementPage .order-pill-meta,
+#managementPage .construction-time,#managementPage .order-pill-status,
+#managementPage .order-pill-status span{color:#cbbbd9!important}
+#managementPage .construction-cost,#managementPage .order-pill-cost{color:#e4c985!important}
+#managementPage .hq-grid .hq-card{
+ background:linear-gradient(145deg,#382747,#24182f)!important;
+ border:1px solid #765889!important;color:#e8dff1!important;
+ box-shadow:0 5px 16px #0005,inset 0 1px #ffffff0a!important
 }
-#managementPage > .panel:first-of-type .divider{
- background:#6b527c!important;
+#managementPage .hq-grid .hq-card:hover{border-color:#d8b66a!important;box-shadow:0 7px 18px #0006,0 0 12px #d8b66a20!important}
+#managementPage .hq-grid .hq-card h3{color:#f0d58f!important}
+#managementPage .hq-grid .hq-card p{color:#cbbbd9!important}
+#managementPage .hq-grid .hq-icon{color:#e4c985!important}
+#managementPage .toolbar .btn,#managementPage .btn-quiet{
+ background:linear-gradient(120deg,#49345b,#2b1d3d)!important;
+ border:1px solid #80618e!important;color:#f0d58f!important
 }
-#managementPage > .panel:first-of-type .stock-line{
- color:#cbbbd9!important;
- border-color:#6b527c!important;
-}
-#managementPage > .panel:first-of-type .stock-line strong{
- color:#f0d58f!important;
+#managementPage .btn-primary,#managementPage .btn-gold{
+ background:linear-gradient(120deg,#b18a4b,#e5c779)!important;
+ border:1px solid #f0d58f!important;color:#21172b!important
 }
 
 </style>
