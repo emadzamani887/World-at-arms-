@@ -5228,6 +5228,42 @@ function renderAtlasSearchResults(query){
   const c=rows[Number(btn.dataset.atlasResult)];focusGlobeCountry(c);
  }));
 }
+function loadAtlasScript(source){
+ const urls=(Array.isArray(source)?source:[source]).filter(Boolean);
+ if(!urls.length)return Promise.reject(new Error("آدرس موتور کره سه‌بعدی مشخص نیست"));
+ window.__atlasScriptLoads=window.__atlasScriptLoads||{};
+ const loadOne=url=>{
+  if(window.Globe)return Promise.resolve();
+  if(window.__atlasScriptLoads[url])return window.__atlasScriptLoads[url];
+  window.__atlasScriptLoads[url]=new Promise((resolve,reject)=>{
+   let script=[...document.scripts].find(item=>item.src===url);
+   if(script&&script.dataset.atlasLoaded==="true"&&window.Globe){resolve();return;}
+   if(!script){script=document.createElement("script");script.src=url;script.async=true;script.crossOrigin="anonymous";}
+   const cleanup=()=>{
+    script.removeEventListener("load",onLoad);
+    script.removeEventListener("error",onError);
+   };
+   const onLoad=()=>{
+    cleanup();
+    if(window.Globe){script.dataset.atlasLoaded="true";resolve();}
+    else{delete window.__atlasScriptLoads[url];reject(new Error("موتور کره بارگذاری شد اما تابع Globe در دسترس نیست"));}
+   };
+   const onError=()=>{
+    cleanup();
+    delete window.__atlasScriptLoads[url];
+    if(script.parentNode)script.parentNode.removeChild(script);
+    reject(new Error("بارگذاری موتور کره ناموفق بود: "+url));
+   };
+   script.addEventListener("load",onLoad,{once:true});
+   script.addEventListener("error",onError,{once:true});
+   if(!script.parentNode)document.head.appendChild(script);
+  });
+  return window.__atlasScriptLoads[url];
+ };
+ return urls.reduce((chain,url)=>chain.catch(()=>loadOne(url)),Promise.reject()).catch(error=>{
+  throw new Error("بارگذاری موتور کره سه‌بعدی ناموفق بود؛ اتصال اینترنت یا دسترسی به CDN را بررسی کن. "+(error?.message||""));
+ });
+}
 async function initializeWorldGlobe(){
  if(globeRuntime.started||globeRuntime.loading)return;
  globeRuntime.loading=true;
@@ -5235,7 +5271,7 @@ async function initializeWorldGlobe(){
  if(progress)progress.hidden=false;if(error)error.hidden=true;
  try{
   globeProgress(8,"راه‌اندازی کره سه‌بعدی","بارگذاری موتور گرافیکی");
-  await loadAtlasScript("https://cdn.jsdelivr.net/npm/globe.gl@2.45.0/dist/globe.gl.min.js");
+  await loadAtlasScript(["https://cdn.jsdelivr.net/npm/globe.gl@2.45.0/dist/globe.gl.min.js","https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js"]);
   globeProgress(24,"دریافت مرزهای تاریخی","بارگذاری مرزهای سال ۱۹۳۸");
   const fetchFirst=async(urls)=>{
    let last=null;
