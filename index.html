@@ -5251,8 +5251,28 @@ async function initializeWorldGlobe(){
   const countries=features.map(f=>f.__country);
   globeProgress(62,"ترسیم کره زمین","مرزهای کشورها و برچسب‌های داخل محدوده");
   host.innerHTML="";
-  /* کشورها بدون رنگ‌بندی مجزا نمایش داده می‌شوند؛ فقط مرزها مشخص هستند. */
-  const colorFor=()=> "rgba(0,0,0,0)";
+  /* رنگ‌های پاستلی و نیمه‌شفاف؛ بافت کره از زیر رنگ‌ها دیده می‌شود. */
+  const coreCountryColors={
+   "اتحاد جماهیر شوروی":"rgba(220,65,75,0.30)",
+   "آلمان":"rgba(145,151,160,0.30)",
+   "فرانسه":"rgba(75,145,225,0.30)",
+   "بریتانیا":"rgba(225,125,170,0.30)"
+  };
+  const extraCountryPalette=[
+   "rgba(235,190,105,0.27)","rgba(105,190,165,0.27)","rgba(175,145,220,0.27)",
+   "rgba(225,145,115,0.27)","rgba(105,175,205,0.27)","rgba(190,190,115,0.27)",
+   "rgba(205,145,190,0.27)","rgba(125,185,135,0.27)","rgba(215,170,115,0.27)",
+   "rgba(130,155,210,0.27)","rgba(205,125,125,0.27)","rgba(115,190,185,0.27)",
+   "rgba(185,165,125,0.27)","rgba(160,145,205,0.27)","rgba(210,175,195,0.27)",
+   "rgba(145,180,125,0.27)","rgba(210,150,105,0.27)","rgba(120,165,190,0.27)",
+   "rgba(190,135,145,0.27)","rgba(160,185,155,0.27)","rgba(180,160,130,0.27)"
+  ];
+  const colorFor=f=>{
+   const name=canonicalCountryName(f?.__faName);
+   if(coreCountryColors[name])return coreCountryColors[name];
+   const index=Math.max(0,features.findIndex(item=>item===f));
+   return extraCountryPalette[index%extraCountryPalette.length];
+  };
   
   const myCountryAliases={"شوروی":"USSR","اتحاد جماهیر شوروی":"USSR","بریتانیا":"United Kingdom","انگلستان":"United Kingdom","ایالات متحده":"United States","آمریکا":"United States","ایران":"Iran","آلمان":"Germany","فرانسه":"France","ایتالیا":"Italy","ژاپن":"Japan","چین":"China","لهستان":"Poland","اسپانیا":"Spain","ترکیه":"Turkey","عربستان سعودی":"Saudi Arabia","مصر":"Egypt"};
   const updateMyCountryColor=()=>{
@@ -5272,9 +5292,9 @@ async function initializeWorldGlobe(){
    .showAtmosphere(true).atmosphereColor("#66bde8").atmosphereAltitude(0.16)
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
-   .polygonCapColor(()=> "rgba(0,0,0,0)")
-   .polygonSideColor(()=> "rgba(0,0,0,0)")
-   .polygonStrokeColor(()=> "rgba(210,220,230,0.72)")
+   .polygonCapColor(f=>colorFor(f))
+   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.12)"))
+   .polygonStrokeColor(()=> "rgba(225,232,240,0.62)")
    .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
    .polygonLabel(f=>"<b>"+escapeHTML(f.__englishName)+"</b><br>Historical border")
    .polygonsTransitionDuration(250)
