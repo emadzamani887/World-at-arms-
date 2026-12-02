@@ -3373,6 +3373,29 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
  display:inline!important;font-size:11px!important;line-height:1!important;
  color:#75d8ff!important;filter:drop-shadow(0 1px 3px #4ba9e8aa)!important;
 }
+
+/* WorldInWar shop: force distinct category and package colors */
+#shopPage .shop-category-card.shop-diamond-category,
+#shopPage .shop-package-card:not(.money){
+ background:linear-gradient(135deg,#164e83 0%,#167ca5 48%,#35c5d5 100%)!important;
+ border:1px solid #8cecff!important;
+ color:#fff!important;
+ box-shadow:0 8px 22px #00bde944,inset 0 1px 0 #ffffff55!important;
+}
+#shopPage .shop-category-card.shop-money-category,
+#shopPage .shop-package-card.money{
+ background:linear-gradient(135deg,#145b43 0%,#16876b 48%,#55b96c 100%)!important;
+ border:1px solid #9af0ad!important;
+ color:#fff!important;
+ box-shadow:0 8px 22px #21d18a44,inset 0 1px 0 #ffffff55!important;
+}
+#shopPage .shop-category-card strong,#shopPage .shop-package-card strong,
+#shopPage .shop-category-card small,#shopPage .shop-package-card span,
+#shopPage .shop-category-card .shop-category-arrow,
+#shopPage .shop-package-card em{color:#fff!important}
+#shopPage .shop-category-card .shop-category-icon{filter:drop-shadow(0 2px 5px #001a2a99)}
+#shopPage .shop-category-card:active,#shopPage .shop-package-card:active{transform:scale(.985)}
+
 </style>
 </head>
 
