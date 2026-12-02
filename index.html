@@ -5225,15 +5225,16 @@ async function initializeWorldGlobe(){
    const polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
    let mapArea=0;
    for(const poly of polys){const ring=poly?.[0];if(!ring)continue;let a=0;for(let i=0;i<ring.length-1;i++)a+=ring[i][0]*ring[i+1][1]-ring[i+1][0]*ring[i][1];mapArea+=Math.abs(a/2);}
-   f.__faName=translated;f.__labelPoint=pt;f.__labelArea=mapArea;f.__atlasIndex=index;
-   f.__country={name:{common:rawName,official:rawName},translations:{fas:{common:translated}},capital:[],region:"مرز تاریخی",cca3:null,cca2:null,historicName:rawName};
+   const englishName=(rawName&&!/^\?+$/.test(rawName))?rawName:String(f.properties?.NAME_EN||f.properties?.ADMIN||f.properties?.name||"Country "+(index+1)).trim();
+   f.__faName=translated;f.__englishName=englishName;f.__labelPoint=pt;f.__labelArea=mapArea;f.__atlasIndex=index;
+   f.__country={name:{common:englishName,official:englishName},translations:{fas:{common:translated}},capital:[],region:"Historical border",cca3:null,cca2:null,historicName:englishName};
    return f;
   });
   const countries=features.map(f=>f.__country);
   globeProgress(62,"ترسیم کره زمین","مرزهای کشورها و برچسب‌های داخل محدوده");
   host.innerHTML="";
-  /* رنگ هر کشور از شاخص ثابت خودش ساخته می‌شود تا رنگ‌ها بین کشورها تکراری نباشند. */
-  const colorFor=f=>{const hue=((Number(f.__atlasIndex)||0)*137.508+18)%360;return "hsl("+hue.toFixed(1)+",66%,52%)";};
+  /* کشورها بدون رنگ‌بندی مجزا نمایش داده می‌شوند؛ فقط مرزها مشخص هستند. */
+  const colorFor=()=> "rgba(0,0,0,0)";
   const normalizeCountryName=value=>String(value||"").trim().toLocaleLowerCase("fa").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
   const myCountryAliases={"شوروی":"USSR","اتحاد جماهیر شوروی":"USSR","بریتانیا":"United Kingdom","انگلستان":"United Kingdom","ایالات متحده":"United States","آمریکا":"United States","ایران":"Iran","آلمان":"Germany","فرانسه":"France","ایتالیا":"Italy","ژاپن":"Japan","چین":"China","لهستان":"Poland","اسپانیا":"Spain","ترکیه":"Turkey","عربستان سعودی":"Saudi Arabia","مصر":"Egypt"};
   const updateMyCountryColor=()=>{
@@ -5242,10 +5243,9 @@ async function initializeWorldGlobe(){
    const searchName=myCountryAliases[myName]||myName;
    const mine=features.find(f=>normalizeCountryName(f.properties?.NAME)===normalizeCountryName(searchName)||normalizeCountryName(f.__faName)===normalizeCountryName(myName));
    if(!mine){row.innerHTML="کشور شما رنگش: <strong>در نقشه پیدا نشد</strong>";return;}
-   const color=colorFor(mine);
-   row.innerHTML='کشور شما رنگش: <span class="my-country-color-dot" style="background:'+color+'"></span><strong>'+escapeHTML(mine.__faName)+'</strong>';
+   row.textContent="کشور شما: "+(mine.__englishName||mine.properties?.NAME||"Unknown");
   };
-  const labels=features.map(f=>({name:f.__faName,lat:f.__labelPoint[1],lng:f.__labelPoint[0],feature:f}));
+  const labels=features.map(f=>({name:f.__englishName,lat:f.__labelPoint[1],lng:f.__labelPoint[0],feature:f}));
   const globe=window.Globe()(host)
    .width(host.clientWidth||900).height(host.clientHeight||560)
    .backgroundColor("rgba(0,0,0,0)")
@@ -5254,11 +5254,11 @@ async function initializeWorldGlobe(){
    .showAtmosphere(true).atmosphereColor("#66bde8").atmosphereAltitude(0.16)
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
-   .polygonCapColor(f=>colorFor(f))
-   .polygonSideColor(()=> "rgba(12,28,42,0.65)")
-   .polygonStrokeColor(()=> "rgba(245,231,195,0.82)")
+   .polygonCapColor(()=> "rgba(0,0,0,0)")
+   .polygonSideColor(()=> "rgba(0,0,0,0)")
+   .polygonStrokeColor(()=> "rgba(210,220,230,0.72)")
    .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
-   .polygonLabel(f=>"<b>"+escapeHTML(f.__faName)+"</b><br>مرز تاریخی")
+   .polygonLabel(f=>"<b>"+escapeHTML(f.__englishName)+"</b><br>Historical border")
    .polygonsTransitionDuration(250)
    .labelsData(labels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.name)
