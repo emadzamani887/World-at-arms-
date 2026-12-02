@@ -2120,7 +2120,11 @@ body:has(#loadingPage.active) .world-label{
 .atlas-zoom-controls button{min-width:40px;height:38px;border:1px solid #536a7b;border-radius:5px;background:#172b3b;color:#f1cb75;font-size:20px;font-weight:800}
 .atlas-zoom-controls button#globeReset{font-size:12px;padding:0 12px}
 #atlasZoomValue{min-width:48px;text-align:center;color:#e8d6ae;font-size:12px;font-variant-numeric:tabular-nums}
-.globe-panel .globe-legend,.globe-panel .globe-legend span{color:#c3b28e}</style>
+.globe-panel .globe-legend,.globe-panel .globe-legend span{color:#c3b28e}
+.globe-my-country-color{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:11px 13px;border:1px solid #c9dced;border-radius:12px;background:linear-gradient(110deg,#e7f5ff,#fff0f6);color:#536b87;font-size:13px;font-weight:800;text-align:center}
+.globe-my-country-color strong{color:#765b89}
+.my-country-color-dot{display:inline-block;width:17px;height:17px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #647b91;vertical-align:middle}
+</style>
 </head>
 
 <body>
@@ -2243,6 +2247,7 @@ body:has(#loadingPage.active) .world-label{
     <span><i class="legend-capital">✦</i> نام کشورها</span>
     <span>برای چرخاندن کره بکشید؛ روی کشور بزنید تا اطلاعاتش نمایش داده شود.</span>
   </div>
+  <div id="globeMyCountryColor" class="globe-my-country-color">کشور شما رنگش: در حال شناسایی...</div>
 </div>
 <div class="panel globe-info-panel">
   <div class="section-title"><h3>📍 اطلاعات موقعیت</h3><small>WORLD DIRECTORY</small></div>
@@ -5123,31 +5128,55 @@ async function initializeWorldGlobe(){
  try{
   globeProgress(8,"راه‌اندازی کره سه‌بعدی","بارگذاری موتور گرافیکی");
   await loadAtlasScript("https://cdn.jsdelivr.net/npm/globe.gl@2.45.0/dist/globe.gl.min.js");
-  globeProgress(24,"دریافت مرزهای تاریخی","بارگذاری لایه نزدیک به سال ۱۹۳۶");
+  globeProgress(24,"دریافت مرزهای تاریخی","بارگذاری مرزهای سال ۱۹۳۸");
   const fetchFirst=async(urls)=>{
    let last=null;
    for(const url of urls){try{const res=await fetch(url,{cache:"force-cache",mode:"cors"});if(res.ok)return res;last=new Error("HTTP "+res.status);}catch(e){last=e;}}
    throw last||new Error("داده نقشه در دسترس نیست");
   };
   const geoRes=await fetchFirst([
-   "https://cdn.jsdelivr.net/gh/aourednik/historical-basemaps@master/geojson/world_1930.geojson",
-   "https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_1930.geojson"
+   "https://cdn.jsdelivr.net/gh/aourednik/historical-basemaps@master/geojson/world_1938.geojson",
+   "https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_1938.geojson"
   ]);
   const geo=await geoRes.json();
   if(!geo?.features?.length)throw new Error("مرزهای تاریخی دریافت نشد");
   const historicFaNames={
    "USSR":"اتحاد جماهیر شوروی","Germany":"آلمان","Poland":"لهستان","Czechoslovakia":"چکسلواکی",
-   "Austria":"اتریش","Italy":"ایتالیا","Ethiopia":"اتیوپی","Spain":"اسپانیا","France":"فرانسه",
-   "United Kingdom":"بریتانیا","United States":"ایالات متحده","Japan":"ژاپن","China":"چین",
+   "Austria":"اتریش","Italy":"ایتالیا","Ethiopia (Italy)":"اتیوپی","Ethiopia":"اتیوپی","Spain":"اسپانیا","France":"فرانسه",
+   "United Kingdom":"بریتانیا","United States":"ایالات متحده","Japan":"ژاپن","China":"چین","Chinese warlords":"فرمانروایان چین",
    "Iran":"ایران","Persia":"ایران","Turkey":"ترکیه","Yugoslavia":"یوگسلاوی","Romania":"رومانی",
    "Hungary":"مجارستان","Bulgaria":"بلغارستان","Greece":"یونان","Afghanistan":"افغانستان",
    "Iraq":"عراق","Saudi Arabia":"عربستان سعودی","Egypt":"مصر","Netherlands":"هلند",
    "Belgium":"بلژیک","Switzerland":"سوئیس","Sweden":"سوئد","Norway":"نروژ","Finland":"فنلاند",
    "Portugal":"پرتغال","Denmark":"دانمارک","Ireland":"ایرلند","Canada":"کانادا","Mexico":"مکزیک",
    "Brazil":"برزیل","Argentina":"آرژانتین","Australia":"استرالیا","New Zealand":"نیوزیلند",
-   "India":"هند","Siam":"سیام","Thailand":"تایلند","Mongolia":"مغولستان","Manchuria":"منچوری",
-   "Korea":"کره","Dutch East Indies":"هند شرقی هلند","French Indo-China":"هندوچین فرانسه",
-   "Eritrea (Italy)":"اریتره (مستعمره ایتالیا)","Somaliland (Italy)":"سومالی‌لند ایتالیا"
+   "India":"هند","Siam":"سیام","Mongolia":"مغولستان","Manchuria":"منچوری","Dutch East Indies":"هند شرقی هلند",
+   "French Indo-China":"هندوچین فرانسه","Cambodia":"کامبوج","Laos":"لائوس","Thailand":"تایلند",
+   "Algeria (France)":"الجزایر","Angola (Portugal)":"آنگولا","Belgian Congo":"کنگوی بلژیک",
+   "Congo (France)":"کنگو","Eritrea (Italy)":"اریتره","French Cameroons":"کامِرون فرانسه",
+   "French Equatorial Africa":"آفریقای استوایی فرانسه","French Guiana":"گویان فرانسه",
+   "French Somaliland":"سومالی‌لند فرانسه","French West Africa":"آفریقای غربی فرانسه",
+   "Gold Coast":"ساحل طلا","British Raj":"هند بریتانیا","British Somaliland":"سومالی‌لند بریتانیا",
+   "Gilbert and Ellice Islands":"جزایر گیلبرت و الیس","Mandatory Palestine (GB)":"فلسطین تحت قیمومت بریتانیا",
+   "Mesopotamia (GB)":"بین‌النهرین","Morocco (France)":"مراکش","Mozambique (Portugal)":"موزامبیک",
+   "Northern Rhodesia":"رودزیای شمالی","Southern Rhodesia":"رودزیای جنوبی","Oman (British Raj)":"عمان",
+   "Union of South Africa":"اتحاد آفریقای جنوبی","United Kingdom":"بریتانیا","Walbis Bay":"والویس بی",
+   "Rio De Oro":"ریو د اورو","Spanish Sahara":"صحرای اسپانیا","Syria (France)":"سوریه",
+   "Tanzania, United Republic of":"تانگانیکا","Trucial Oman":"عمان متصالحه","Yemen (UK)":"یمن تحت‌الحمایه بریتانیا",
+   "Rapa Nui":"جزیره ایستر","Hejaz":"حجاز","Hail":"حائل","Muscat and Oman":"مسقط و عمان",
+   "New Hebrides":"هبراید جدید","New Caledonia":"کالدونیای جدید","Saipan":"سایپان",
+   "Qatar":"قطر","Kuwait":"کویت","Jordan":"اردن","Libya":"لیبی","Tunisia":"تونس",
+   "Albania":"آلبانی","Andorra":"آندورا","Argentina":"آرژانتین","Brazil":"برزیل",
+   "Chile":"شیلی","Colombia":"کلمبیا","Peru":"پرو","Venezuela":"ونزوئلا","Uruguay":"اروگوئه",
+   "Paraguay":"پاراگوئه","Bolivia":"بولیوی","Ecuador":"اکوادور","Cuba":"کوبا",
+   "Haiti":"هائیتی","Honduras":"هندوراس","Guatemala":"گواتمالا","Nicaragua":"نیکاراگوئه",
+   "Panama":"پاناما","Costa Rica":"کاستاریکا","El Salvador":"السالوادور","Dominican Republic":"جمهوری دومینیکن",
+   "Jamaica":"جامائیکا","Haiti":"هائیتی","Liberia":"لیبریا","Sudan":"سودان","Nigeria":"نیجریه",
+   "Kenya":"کنیا","Uganda":"اوگاندا","Togo":"توگو","Gambia, The":"گامبیا","Sierra Leone":"سیرالئون",
+   "Gold Coast":"ساحل طلا","Madagascar (France)":"ماداگاسکار","Malaya":"مالایا","Malaysia":"مالایا",
+   "Philippines":"فیلیپین","New Zealand":"نیوزیلند","Iceland":"ایسلند","Luxembourg":"لوکزامبورگ",
+   "Estonia":"استونی","Latvia":"لتونی","Lithuania":"لیتوانی","Finland":"فنلاند","Norway":"نروژ",
+   "Samoa":"ساموآ","Tibet":"تبت","Yemen":"یمن","Walbis Bay":"والویس بی"
   };
   const pointInRing=(point,ring)=>{
    const [x,y]=point;let inside=false;
@@ -5190,7 +5219,8 @@ async function initializeWorldGlobe(){
    return ring[0];
   };
   const features=geo.features.map((f,index)=>{
-   const rawName=String(f.properties?.NAME||"کشور").trim(),translated=historicFaNames[rawName]||rawName;
+   const rawName=String(f.properties?.NAME||"کشور").trim();
+   const translated=historicFaNames[rawName]||(rawName&& !/^\?+$/.test(rawName) ? rawName : "کشور "+(index+1));
    const pt=representativePoint(f),geom=f.geometry;
    const polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
    let mapArea=0;
@@ -5202,8 +5232,19 @@ async function initializeWorldGlobe(){
   const countries=features.map(f=>f.__country);
   globeProgress(62,"ترسیم کره زمین","مرزهای کشورها و برچسب‌های داخل محدوده");
   host.innerHTML="";
-  const palette=["#c96e6e","#6c9fc4","#77ad82","#d1a04d","#9b83bb","#c8845c","#5daaa5","#bd7898","#9ba85f","#c4b35e","#718da9","#b66e61"];
-  const colorFor=f=>{const key=f.properties?.NAME||f.__faName;let h=0;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;return palette[h%palette.length];};
+  /* رنگ هر کشور از شاخص ثابت خودش ساخته می‌شود تا رنگ‌ها بین کشورها تکراری نباشند. */
+  const colorFor=f=>{const hue=((Number(f.__atlasIndex)||0)*137.508+18)%360;return "hsl("+hue.toFixed(1)+",66%,52%)";};
+  const normalizeCountryName=value=>String(value||"").trim().toLocaleLowerCase("fa").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
+  const myCountryAliases={"شوروی":"USSR","اتحاد جماهیر شوروی":"USSR","بریتانیا":"United Kingdom","انگلستان":"United Kingdom","ایالات متحده":"United States","آمریکا":"United States","ایران":"Iran","آلمان":"Germany","فرانسه":"France","ایتالیا":"Italy","ژاپن":"Japan","چین":"China","لهستان":"Poland","اسپانیا":"Spain","ترکیه":"Turkey","عربستان سعودی":"Saudi Arabia","مصر":"Egypt"};
+  const updateMyCountryColor=()=>{
+   const row=$("globeMyCountryColor");if(!row)return;
+   const myName=String(state.myCountry?.name||"").trim();
+   const searchName=myCountryAliases[myName]||myName;
+   const mine=features.find(f=>normalizeCountryName(f.properties?.NAME)===normalizeCountryName(searchName)||normalizeCountryName(f.__faName)===normalizeCountryName(myName));
+   if(!mine){row.innerHTML="کشور شما رنگش: <strong>در نقشه پیدا نشد</strong>";return;}
+   const color=colorFor(mine);
+   row.innerHTML='کشور شما رنگش: <span class="my-country-color-dot" style="background:'+color+'"></span><strong>'+escapeHTML(mine.__faName)+'</strong>';
+  };
   const labels=features.map(f=>({name:f.__faName,lat:f.__labelPoint[1],lng:f.__labelPoint[0],feature:f}));
   const globe=window.Globe()(host)
    .width(host.clientWidth||900).height(host.clientHeight||560)
@@ -5221,7 +5262,7 @@ async function initializeWorldGlobe(){
    .polygonsTransitionDuration(250)
    .labelsData(labels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.name)
-   .labelSize(d=>Math.max(0.075,Math.min(0.46,Math.sqrt(Math.max(0.01,d.feature.__labelArea))/13,5.2/Math.max(4,d.name.length))))
+   .labelSize(d=>Math.max(0.095,Math.min(0.56,Math.sqrt(Math.max(0.01,d.feature.__labelArea))/11.5,6.2/Math.max(4,d.name.length))))
    .labelDotRadius(0.12).labelColor(()=>"rgba(255,248,225,0.96)")
    .labelResolution(3).labelAltitude(0.012).labelIncludeDot(false)
    .onPolygonClick(f=>{
@@ -5242,6 +5283,7 @@ async function initializeWorldGlobe(){
   globe.controls().dampingFactor=0.08;
   globe.pointOfView({lat:24,lng:35,altitude:2.15},0);
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;
+  updateMyCountryColor();
   const searchInput=$("globeSearchInput"),searchButton=$("globeSearchButton");
   if(searchInput&&!searchInput.dataset.atlasBound){searchInput.dataset.atlasBound="1";searchInput.addEventListener("input",()=>renderAtlasSearchResults(searchInput.value));}
   if(searchButton&&!searchButton.dataset.atlasBound){searchButton.dataset.atlasBound="1";searchButton.addEventListener("click",()=>renderAtlasSearchResults(searchInput?.value||""));}
@@ -5258,8 +5300,8 @@ async function initializeWorldGlobe(){
   globeRuntime.resizeObserver=new ResizeObserver(()=>{if(host.clientWidth&&host.clientHeight)globe.width(host.clientWidth).height(host.clientHeight);});
   globeRuntime.resizeObserver.observe(host);
   globeRuntime.started=true;globeRuntime.paused=false;
-  globeProgress(100,"کره سه‌بعدی آماده است","مرزهای تاریخی و نام کشورها بارگذاری شدند؛ نام‌ها روی محدوده جغرافیایی خودشان قرار گرفته‌اند.");
-  globeStatus("کره سه‌بعدی جهان آماده است • مرز تاریخی نزدیک به ۱۹۳۶");
+  globeProgress(100,"کره سه‌بعدی آماده است","مرزهای سال ۱۹۳۸، رنگ‌بندی کشورها و نام کشورها بارگذاری شدند.");
+  globeStatus("کره سه‌بعدی جهان آماده است • مرزهای تاریخی سال ۱۹۳۸");
   if(progress)setTimeout(()=>{progress.hidden=true;},700);
  }catch(e){
   console.warn("WORLD 3D GLOBE",e);globeStatus("بارگذاری کره سه‌بعدی ناموفق بود");
