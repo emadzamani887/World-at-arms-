@@ -441,13 +441,12 @@ border-radius:50%;background:#ffffff55;pointer-events:none;
 }
 .treasury-label{font-size:12px;font-weight:800;color:#58738f;position:relative;z-index:1}
 .treasury-balance{font-size:31px;font-weight:900;line-height:1.35;color:#476d94;position:relative;z-index:1}
-.treasury-details{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:3px;position:relative;z-index:1}
-.daily-income{display:flex;align-items:center;gap:7px;font-size:10px;color:#607b96}
+.treasury-details{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px;margin-top:7px;position:relative;z-index:1}
+.daily-income{display:flex;align-items:center;gap:6px;font-size:10px;color:#607b96}
 .daily-income strong{font-size:11px;color:#4c6e91}
-.diamond-balance{display:flex;align-items:center;gap:5px;font-size:9px;color:#6b6d98}
-.diamond-balance #diamonds{font-size:10px;font-weight:900;color:#80638e}
-.diamond-balance small{font-size:9px;color:#8b7c9e}
-.diamond-icon{font-size:12px;color:#8a9bd0}
+.diamond-balance{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#6b6d98;direction:ltr}
+.diamond-balance #diamonds{font-size:11px;font-weight:900;color:#80638e}
+.diamond-icon{font-size:14px;color:#8a9bd0;line-height:1}
 
 .power-oval{
 display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
@@ -3538,10 +3537,10 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 <div class="treasury-main">
 <div class="treasury-label">موجودی خزانه</div>
 <div class="treasury-balance money" id="balance">$0</div>
-</div>
 <div class="treasury-details">
 <div class="daily-income"><span>درآمد روزانه</span><strong class="money" id="dailyIncome">$0</strong></div>
-<div class="diamond-balance"><span class="diamond-icon" aria-hidden="true">💎</span><strong id="diamonds">۰</strong><small>الماس</small></div>
+<div class="diamond-balance"><span class="diamond-icon" aria-hidden="true">💎</span><strong id="diamonds">۰</strong></div>
+</div>
 </div>
 </div>
 
