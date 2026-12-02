@@ -5033,107 +5033,111 @@ function globeProgress(value,label,detail){
 function globeStatus(msg){setText("globeStatusText",msg);}
 
 const globeMarkerLocations={
- "آلمان":{capital:["Berlin",52.5200,13.4050],port:["Hamburg",53.5511,9.9937]},
- "آمریکا":{capital:["Washington",38.9072,-77.0369],port:["New York",40.7128,-74.0060]},
- "اتحاد جماهیر شوروی":{capital:["Moscow",55.7558,37.6173],port:["Leningrad",59.9311,30.3609]},
- "اتریش":{capital:["Vienna",48.2082,16.3738]},
- "اسپانیا":{capital:["Madrid",40.4168,-3.7038],port:["Barcelona",41.3874,2.1686]},
- "ایتالیا":{capital:["Rome",41.9028,12.4964],port:["Naples",40.8518,14.2681]},
- "ایران":{capital:["Tehran",35.6892,51.3890],port:["Bandar Abbas",27.1832,56.2666]},
- "بریتانیا":{capital:["London",51.5072,-0.1276],port:["Portsmouth",50.8198,-1.0880]},
- "بلژیک":{capital:["Brussels",50.8503,4.3517],port:["Antwerp",51.2194,4.4025]},
- "بلغارستان":{capital:["Sofia",42.6977,23.3219],port:["Varna",43.2141,27.9147]},
- "ترکیه":{capital:["Ankara",39.9334,32.8597],port:["Istanbul",41.0082,28.9784]},
- "چکسلواکی":{capital:["Prague",50.0755,14.4378]},
- "چین":{capital:["Nanjing",32.0603,118.7969],port:["Shanghai",31.2304,121.4737]},
- "دانمارک":{capital:["Copenhagen",55.6761,12.5683],port:["Copenhagen",55.6761,12.5683]},
- "رومانی":{capital:["Bucharest",44.4268,26.1025],port:["Constanta",44.1598,28.6348]},
- "ژاپن":{capital:["Tokyo",35.6762,139.6503],port:["Yokohama",35.4437,139.6380]},
- "فرانسه":{capital:["Paris",48.8566,2.3522],port:["Marseille",43.2965,5.3698]},
- "فنلاند":{capital:["Helsinki",60.1699,24.9384],port:["Helsinki",60.1699,24.9384]},
- "کانادا":{capital:["Ottawa",45.4215,-75.6972],port:["Halifax",44.6488,-63.5752]},
- "لهستان":{capital:["Warsaw",52.2297,21.0122],port:["Gdynia",54.5189,18.5305]},
- "مجارستان":{capital:["Budapest",47.4979,19.0402]},
- "نروژ":{capital:["Oslo",59.9139,10.7522],port:["Bergen",60.3913,5.3221]},
- "هلند":{capital:["Amsterdam",52.3676,4.9041],port:["Rotterdam",51.9244,4.4777]},
- "یوگسلاوی":{capital:["Belgrade",44.7866,20.4489],port:["Split",43.5081,16.4402]},
- "یونان":{capital:["Athens",37.9838,23.7275],port:["Piraeus",37.9420,23.6460]}
+ "آلمان":{capital:["Berlin",52.5200,13.4050],airfield:["Dresden",51.0504,13.7373],port:["Hamburg",53.5511,9.9937]},
+ "آمریکا":{capital:["Washington",38.9072,-77.0369],airfield:["Chicago",41.8781,-87.6298],port:["New York",40.7128,-74.0060]},
+ "اتحاد جماهیر شوروی":{capital:["Moscow",55.7558,37.6173],airfield:["Kazan",55.7961,49.1064],port:["Leningrad",59.9311,30.3609]},
+ "اتریش":{capital:["Vienna",48.2082,16.3738],airfield:["Graz",47.0707,15.4395]},
+ "اسپانیا":{capital:["Madrid",40.4168,-3.7038],airfield:["Seville",37.3891,-5.9845],port:["Barcelona",41.3874,2.1686]},
+ "ایتالیا":{capital:["Rome",41.9028,12.4964],airfield:["Florence",43.7696,11.2558],port:["Naples",40.8518,14.2681]},
+ "ایران":{capital:["Tehran",35.6892,51.3890],airfield:["Isfahan",32.6546,51.6680],port:["Bandar Abbas",27.1832,56.2666]},
+ "بریتانیا":{capital:["London",51.5072,-0.1276],airfield:["Birmingham",52.4862,-1.8904],port:["Portsmouth",50.8198,-1.0880]},
+ "بلژیک":{capital:["Brussels",50.8503,4.3517],airfield:["Liege",50.6326,5.5797],port:["Antwerp",51.2194,4.4025]},
+ "بلغارستان":{capital:["Sofia",42.6977,23.3219],airfield:["Plovdiv",42.1354,24.7453],port:["Varna",43.2141,27.9147]},
+ "ترکیه":{capital:["Ankara",39.9334,32.8597],airfield:["Konya",37.8746,32.4932],port:["Istanbul",41.0082,28.9784]},
+ "چکسلواکی":{capital:["Prague",50.0755,14.4378],airfield:["Brno",49.1951,16.6068]},
+ "چین":{capital:["Nanjing",32.0603,118.7969],airfield:["Wuhan",30.5928,114.3055],port:["Shanghai",31.2304,121.4737]},
+ "دانمارک":{capital:["Copenhagen",55.6761,12.5683],airfield:["Aarhus",56.1629,10.2039],port:["Copenhagen",55.6761,12.5683]},
+ "رومانی":{capital:["Bucharest",44.4268,26.1025],airfield:["Brasov",45.6579,25.6012],port:["Constanta",44.1598,28.6348]},
+ "ژاپن":{capital:["Tokyo",35.6762,139.6503],airfield:["Nagoya",35.1815,136.9066],port:["Yokohama",35.4437,139.6380]},
+ "فرانسه":{capital:["Paris",48.8566,2.3522],airfield:["Lyon",45.7640,4.8357],port:["Marseille",43.2965,5.3698]},
+ "فنلاند":{capital:["Helsinki",60.1699,24.9384],airfield:["Tampere",61.4978,23.7610],port:["Turku",60.4518,22.2666]},
+ "کانادا":{capital:["Ottawa",45.4215,-75.6972],airfield:["Toronto",43.6532,-79.3832],port:["Halifax",44.6488,-63.5752]},
+ "لهستان":{capital:["Warsaw",52.2297,21.0122],airfield:["Krakow",50.0647,19.9450],port:["Gdynia",54.5189,18.5305]},
+ "مجارستان":{capital:["Budapest",47.4979,19.0402],airfield:["Debrecen",47.5316,21.6273]},
+ "نروژ":{capital:["Oslo",59.9139,10.7522],airfield:["Trondheim",63.4305,10.3951],port:["Bergen",60.3913,5.3221]},
+ "هلند":{capital:["Amsterdam",52.3676,4.9041],airfield:["Eindhoven",51.4416,5.4697],port:["Rotterdam",51.9244,4.4777]},
+ "یوگسلاوی":{capital:["Belgrade",44.7866,20.4489],airfield:["Nis",43.3209,21.8958],port:["Split",43.5081,16.4402]},
+ "یونان":{capital:["Athens",37.9838,23.7275],airfield:["Larissa",39.6390,22.4191],port:["Piraeus",37.9420,23.6460]}
 };
 function globeMarkerHtml(d){
  const shell=document.createElement("div");
- shell.style.cssText="transform:translate(-50%,-100%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;filter:drop-shadow(0 2px 5px rgba(0,0,0,.8));font-family:Tahoma,Arial,sans-serif;";
- const card=document.createElement("div");
- card.style.cssText="background:rgba(10,18,28,.91);border:1px solid rgba(220,230,245,.62);border-radius:8px;padding:4px 6px;color:#fff;font-size:10px;line-height:1.45;box-shadow:0 2px 9px rgba(0,0,0,.38);";
- const row=(icon,label,count)=>'<div style="display:flex;align-items:center;gap:4px"><span style="font-size:15px;line-height:1">'+icon+'</span><span style="color:#cbd5e1">'+label+'</span><b style="color:#fff;font-size:11px;margin-inline-start:2px">'+escapeHTML(count)+'</b></div>';
- if(d.kind==="capital"){
-  card.innerHTML='<div style="font-weight:700;color:#f5d58b;text-align:center;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:2px;padding-bottom:2px">'+escapeHTML(d.city)+'</div>'+row('<svg viewBox="0 0 32 22" width="18" height="14" aria-label="tank"><path d="M3 12h26l-2 6H5z" fill="#aeb9c4" stroke="#fff" stroke-width="1"/><path d="M7 8h17l4 4H4z" fill="#819a70" stroke="#fff" stroke-width="1"/><path d="M12 5h9v4h-9zM20 6h9v2h-9z" fill="#c6d2b8"/><circle cx="9" cy="17" r="2" fill="#26313d"/><circle cx="16" cy="17" r="2" fill="#26313d"/><circle cx="23" cy="17" r="2" fill="#26313d"/></svg>',"زمینی",d.ground)+row("✈","هوایی",d.air);
- }else{
-  card.innerHTML='<div style="font-weight:700;color:#8fd6ff;text-align:center;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:2px;padding-bottom:2px">⚓ '+escapeHTML(d.city)+'</div>'+row("🚢","دریایی",d.navy);
- }
- shell.appendChild(card);
- const dot=document.createElement("div");
- dot.style.cssText="width:5px;height:5px;border-radius:50%;background:#ffe3a0;border:1px solid #fff;box-shadow:0 0 7px rgba(255,220,140,.9);";
- shell.appendChild(dot);
- shell.title=d.country+" • "+d.city;
+ shell.style.cssText="transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;font-family:Tahoma,Arial,sans-serif;";
+ const btn=document.createElement("button");
+ const icon=d.kind==="capital"?"🛡️":d.kind==="airfield"?"✈️":"⚓";
+ const title=d.kind==="capital"?"نیروهای زمینی":d.kind==="airfield"?"نیروی هوایی":"نیروی دریایی";
+ btn.type="button";btn.textContent=icon;btn.title=d.country+" • "+d.city+" • "+title;
+ btn.setAttribute("aria-label",btn.title);
+ btn.style.cssText="width:32px;height:32px;border-radius:50%;border:2px solid #ffe2a0;background:rgba(12,28,43,.96);color:white;font-size:19px;line-height:26px;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.8);cursor:pointer;pointer-events:auto;";
+ btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();openGlobeUnitPopup(d);});
+ shell.appendChild(btn);
  return shell;
 }
-async async function refreshGlobeForceMarkers(){
- const globe=globeRuntime.globe,features=globeRuntime.features;
- if(!globe||!features?.length)return;
+function openGlobeUnitPopup(marker){
+ const old=document.getElementById("globeUnitPopup");if(old)old.remove();
+ const rows=(globeRuntime.unitRows||[]).filter(u=>u.country_id===marker.countryId&&Number(u.quantity||0)>0);
+ const categories=marker.kind==="capital"?["armor","support"]:marker.kind==="airfield"?["air"]:["navy"];
+ const selected=rows.filter(u=>categories.includes(u.category));
+ const stationType=marker.kind==="capital"?"capital":marker.kind==="airfield"?"airfield":"port";
+ const stations=globeRuntime.stationRows||[];
+ const title=marker.kind==="capital"?"نیروهای زمینی":marker.kind==="airfield"?"نیروی هوایی":"نیروی دریایی";
+ const overlay=document.createElement("div");overlay.id="globeUnitPopup";
+ overlay.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(3,10,18,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Tahoma,Arial,sans-serif;";
+ const panel=document.createElement("div");
+ panel.style.cssText="width:min(440px,100%);max-height:78vh;overflow:auto;background:#f8f4e8;color:#243447;border:2px solid #c6a86a;border-radius:16px;padding:16px;box-shadow:0 16px 50px rgba(0,0,0,.5);";
+ const header=document.createElement("div");
+ header.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;";
+ const heading=document.createElement("strong");heading.textContent=marker.country+" • "+title+" ("+marker.city+")";heading.style.cssText="font-size:15px;line-height:1.8;";
+ const close=document.createElement("button");close.type="button";close.textContent="✕";close.style.cssText="border:0;border-radius:8px;background:#24384a;color:#fff;padding:7px 11px;font-size:17px;";
+ close.addEventListener("click",()=>overlay.remove());header.append(heading,close);panel.appendChild(header);
+ if(!selected.length){
+  const empty=document.createElement("p");empty.textContent="هنوز نیروی ساخته‌شده‌ای در این بخش ثبت نشده است.";empty.style.cssText="padding:14px;background:#fff;border-radius:10px;text-align:center;line-height:1.8;";panel.appendChild(empty);
+ }else{
+  for(const u of selected){
+   const assigned=stations.filter(st=>st.country_id===marker.countryId&&st.unit_key===u.unit_key&&st.location_type===stationType).reduce((n,st)=>n+Number(st.quantity||0),0);
+   const item=document.createElement("div");item.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #d8d0bd;border-radius:10px;padding:11px;margin:7px 0;";
+   const name=document.createElement("strong");name.textContent=u.unit_name||u.unit_key;
+   const count=document.createElement("span");count.textContent="موجودی: "+fa(u.quantity)+" • مستقر: "+fa(assigned);count.style.cssText="font-size:12px;color:#40566a;text-align:left;";
+   item.append(name,count);panel.appendChild(item);
+  }
+ }
+ overlay.appendChild(panel);overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove();});
+ document.body.appendChild(overlay);
+}
+async function refreshGlobeForceMarkers(){
+ const globe=globeRuntime.globe;if(!globe)return;
+ const markers=[];
+ for(const [name,loc] of Object.entries(globeMarkerLocations)){
+  if(loc.capital)markers.push({kind:"capital",country:name,city:loc.capital[0],lat:loc.capital[1],lng:loc.capital[2]});
+  if(loc.airfield)markers.push({kind:"airfield",country:name,city:loc.airfield[0],lat:loc.airfield[1],lng:loc.airfield[2]});
+  if(loc.port)markers.push({kind:"port",country:name,city:loc.port[0],lat:loc.port[1],lng:loc.port[2]});
+ }
+ /* Show the clickable symbols first; data loading must not prevent the map controls from appearing. */
+ globe.htmlElementsData(markers).htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(d=>0.035).htmlElement(d=>globeMarkerHtml(d)).htmlTransitionDuration(0);
+ globeRuntime.markerData=markers;
  try{
   const worldId=state.myCountry?.world_id||state.activeWorld?.id;
-  if(!worldId)throw new Error("شناسه جهان برای خواندن آمار نیروها موجود نیست.");
+  if(!worldId)throw new Error("شناسه جهان پیدا نشد.");
   const countryRows=await dbGet("countries?select=id,name,world_id&world_id=eq."+encodeURIComponent(worldId));
-  const ids=(countryRows||[]).map(x=>x.id).filter(Boolean);
-  if(!ids.length)throw new Error("کشورهای این جهان پیدا نشدند.");
-  /* These tables are small for this private world; read them directly and keep only this world's country IDs. */
   const [unitRows,stationRows]=await Promise.all([
-   dbGet("country_units?select=country_id,unit_key,category,quantity"),
+   dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity"),
    dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity")
   ]);
-  const byId=new Map((countryRows||[]).map(c=>[c.id,{name:c.name,ground:0,air:0,navy:0}]));
-  for(const u of unitRows||[]){
-   const row=byId.get(u.country_id);if(!row)continue;
-   const q=Math.max(0,Number(u.quantity)||0);
-   if(u.category==="armor"||u.category==="ground")row.ground+=q;
-   else if(u.category==="air")row.air+=q;
-   else if(u.category==="navy")row.navy+=q;
+  const normalize=value=>String(value||"").replace(/ي/g,"ی").replace(/ك/g,"ک").trim();
+  const byName=new Map((countryRows||[]).map(c=>[normalize(c.name),c]));
+  for(const marker of markers){
+   const aliases=marker.country==="آمریکا"?["آمریکا","ایالات متحده","ایالات متحده آمریکا","United States"]:[marker.country];
+   const country=aliases.map(a=>byName.get(normalize(a))).find(Boolean);
+   marker.countryId=country?.id||null;
   }
-  /* station rows are retained as a fallback for older unit deployments where totals are not yet populated. */
-  for(const st of stationRows||[]){
-   const row=byId.get(st.country_id);if(!row)continue;
-   const q=Math.max(0,Number(st.quantity)||0);
-   if(st.location_type==="capital"&&row.ground===0&&/infantry|tank|armor/i.test(st.unit_key||""))row.ground+=q;
-   if(st.location_type==="airfield"&&row.air===0)row.air+=q;
-   if(st.location_type==="port"&&row.navy===0)row.navy+=q;
-  }
-  const normalizeCountryName=value=>String(value||"").replace(/ي/g,"ی").replace(/ك/g,"ک").trim();
-  const lookup=new Map([...byId.values()].map(v=>[normalizeCountryName(v.name),v]));
-  /* Marker positions come from the atlas list, not GeoJSON feature-name matching.
-     This guarantees that all 25 country markers render even when historical labels differ. */
-  const markers=[];
-  for(const [name,loc] of Object.entries(globeMarkerLocations)){
-   const aliases=name==="آمریکا"?["آمریکا","ایالات متحده","ایالات متحده آمریکا","United States"]:[name];
-   const totals=aliases.map(a=>lookup.get(normalizeCountryName(a))).find(Boolean)||{ground:0,air:0,navy:0};
-   if(loc.capital)markers.push({kind:"capital",country:name,city:loc.capital[0],lat:loc.capital[1],lng:loc.capital[2],ground:fa(totals.ground),air:fa(totals.air)});
-   if(loc.port)markers.push({kind:"port",country:name,city:loc.port[0],lat:loc.port[1],lng:loc.port[2],navy:fa(totals.navy)});
-  }
-  /* HTML cards plus label fallback for mobile WebViews. */
-  try{
-   globe.htmlElementsData(markers)
-    .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(d=>0.018)
-    .htmlElement(d=>globeMarkerHtml(d)).htmlTransitionDuration(0);
-  }catch(layerError){console.warn("GLOBE HTML MARKER LAYER",layerError);}
-  const markerLabels=markers.map(d=>({kind:"forceMarker",lat:d.lat,lng:d.lng,name:d.kind==="capital"?"▰ "+d.city+"  زمینی "+d.ground+"  ✈ "+d.air:"⚓ "+d.city+"  🚢 "+d.navy}));
-  globe.labelsData([...(globeRuntime.baseLabels||[]),...markerLabels]);
-  globeRuntime.markerData=markers;
-  globeStatus("نشانگر نیروها و بندرها: "+markers.length+" موقعیت");
+  globeRuntime.unitRows=unitRows||[];
+  globeRuntime.stationRows=stationRows||[];
+  globeStatus("آیکون‌های زمینی، هوایی و دریایی آماده‌اند؛ برای دیدن فهرست نیروها روی هر آیکون بزن.");
  }catch(e){
-  console.warn("WORLD GLOBE FORCE MARKERS",e);
-  globeStatus("نقشه بارگذاری شد؛ دریافت آمار نیروها ناموفق بود.");
+  console.warn("WORLD GLOBE UNIT DATA",e);
+  globeRuntime.unitRows=[];globeRuntime.stationRows=[];
+  globeStatus("آیکون‌ها آماده‌اند؛ دریافت فهرست نیروها ناموفق بود.");
  }
 }
-
 async function loadAtlasScript(url){
  const candidates=[url,"https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js"];
  let lastError=null;
