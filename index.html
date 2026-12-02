@@ -5122,7 +5122,7 @@ async function refreshGlobeForceMarkers(){
     .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(d=>0.018)
     .htmlElement(d=>globeMarkerHtml(d)).htmlTransitionDuration(0);
   }catch(layerError){console.warn("GLOBE HTML MARKER LAYER",layerError);}
-  const markerLabels=markers.map(d=>({kind:"forceMarker",lat:d.lat,lng:d.lng,name:d.kind==="capital"?"▰ "+d.city+"  زمینی "+d.ground+"  ✈ "+d.air:"⚓ "+d.city+"  🚢 "+d.navy,feature:{__labelArea:0.01}}));
+  const markerLabels=markers.map(d=>({kind:"forceMarker",lat:d.lat,lng:d.lng,name:d.kind==="capital"?"▰ "+d.city+"  زمینی "+d.ground+"  ✈ "+d.air:"⚓ "+d.city+"  🚢 "+d.navy}));
   globe.labelsData([...(globeRuntime.baseLabels||[]),...markerLabels]);
   globeRuntime.markerData=markers;
   globeStatus("نشانگر نیروها و بندرها: "+markers.length+" موقعیت");
