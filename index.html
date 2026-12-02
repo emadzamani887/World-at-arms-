@@ -3275,6 +3275,61 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #homePage .hq-grid .hq-card#openWarRoom{background-position:center 48%!important}
 #homePage .hq-grid .hq-card#openArsenal{background-position:center 52%!important}
 
+
+/* FINAL HOME TREASURY + INFRA RESOURCE PALETTE */
+#infrastructurePage .resource-grid .resource-card{
+ background:linear-gradient(145deg,#49345b 0%,#30213f 58%,#21172f 100%)!important;
+ border:1px solid #9876a8!important;
+ color:#f0e5f5!important;
+ box-shadow:inset 0 1px #ffffff16,0 7px 18px #0005!important;
+}
+#infrastructurePage .resource-grid .resource-card span{color:#d9c6e8!important}
+#infrastructurePage .resource-grid .resource-card strong{color:#f3d991!important}
+#infrastructurePage .resource-grid .resource-card small{color:#bda9ce!important}
+#infrastructurePage .resource-secondary .secondary-card{
+ background:linear-gradient(145deg,#392847,#251a34)!important;
+ border:1px solid #765b8a!important;color:#e8dcef!important;
+}
+#infrastructurePage .resource-secondary .secondary-card span{color:#cdbbdc!important}
+#infrastructurePage .resource-secondary .secondary-card strong{color:#f0d58f!important}
+#infrastructurePage #infraResourceIncome,#infrastructurePage #infraFoodConsumption{
+ background:linear-gradient(145deg,#30213f,#21172f)!important;
+ border:1px solid #765b8a!important;color:#ddcde8!important;
+}
+#managementPage .treasury-summary{display:flex!important;flex-direction:column!important;gap:3px!important}
+#managementPage .treasury-main{width:100%!important}
+#managementPage .treasury-summary>.treasury-details{
+ align-self:flex-end!important;display:flex!important;flex-direction:row!important;
+ justify-content:flex-end!important;align-items:center!important;gap:12px!important;
+ width:auto!important;margin:3px 4px 0 0!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#managementPage .treasury-summary>.treasury-details .daily-income,
+#managementPage .treasury-summary>.treasury-details .diamond-balance{
+ display:inline-flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex-wrap:nowrap!important;gap:4px!important;min-height:0!important;
+ padding:0!important;margin:0!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ color:#d5c6e2!important;font-size:10px!important;
+}
+#managementPage .treasury-summary>.treasury-details .daily-income span,
+#managementPage .treasury-summary>.treasury-details .diamond-balance small{
+ color:#cbbbd9!important;font-size:9px!important
+}
+#managementPage .treasury-summary>.treasury-details .daily-income strong,
+#managementPage .treasury-summary>.treasury-details .diamond-balance strong{
+ color:#f5d98e!important;font-size:10px!important;font-weight:800!important
+}
+#managementPage .treasury-summary>.treasury-details .diamond-icon{
+ font-size:14px!important;line-height:1!important;color:#75d8ff!important;
+ filter:drop-shadow(0 1px 3px #4ba9e8aa)!important
+}
+@media(max-width:420px){
+ #managementPage .treasury-summary>.treasury-details{gap:9px!important;margin-right:2px!important}
+ #managementPage .treasury-summary>.treasury-details .daily-income,
+ #managementPage .treasury-summary>.treasury-details .diamond-balance{gap:3px!important;font-size:9px!important}
+}
+
 </style>
 </head>
 
@@ -3483,10 +3538,10 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 <div class="treasury-main">
 <div class="treasury-label">موجودی خزانه</div>
 <div class="treasury-balance money" id="balance">$0</div>
+</div>
 <div class="treasury-details">
 <div class="daily-income"><span>درآمد روزانه</span><strong class="money" id="dailyIncome">$0</strong></div>
-<div class="diamond-balance"><span class="diamond-icon">◆</span><strong id="diamonds">۰</strong><small>الماس</small></div>
-</div>
+<div class="diamond-balance"><span class="diamond-icon" aria-hidden="true">💎</span><strong id="diamonds">۰</strong><small>الماس</small></div>
 </div>
 </div>
 
