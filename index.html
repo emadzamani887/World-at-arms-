@@ -2124,6 +2124,45 @@ body:has(#loadingPage.active) .world-label{
 .globe-my-country-color{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:11px 13px;border:1px solid #c9dced;border-radius:12px;background:linear-gradient(110deg,#e7f5ff,#fff0f6);color:#536b87;font-size:13px;font-weight:800;text-align:center}
 .globe-my-country-color strong{color:#765b89}
 .my-country-color-dot{display:inline-block;width:17px;height:17px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #647b91;vertical-align:middle}
+
+/* ارتباطات: بازطراحی مطابق رابط بنفش و تیره */
+#communicationsPage{background:radial-gradient(ellipse at 50% 0%,#28153f 0%,transparent 48%),linear-gradient(180deg,#090611 0%,#10091c 100%)!important;color:#f4edf9!important;padding:12px 12px 96px!important;border-radius:0!important;min-height:calc(100vh - 70px)}
+#communicationsPage .comm-back,#communicationsPage .comm-hero,#communicationsPage .comm-unread-wrap{display:none!important}
+#communicationsPage .comm-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0 16px;padding:7px;background:#1a1027;border:1px solid #39264f;border-radius:19px;box-shadow:0 7px 22px #0006}
+#communicationsPage .comm-tabs button{min-width:0;min-height:88px;padding:9px 3px;border:1px solid transparent;border-radius:14px;background:transparent;color:#a99bb8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:11px;box-shadow:none;line-height:1.4}
+#communicationsPage .comm-tabs button.active{background:linear-gradient(145deg,#39204f,#281638);border-color:#68458b;color:#e8caff;box-shadow:0 0 18px #9b54d744,inset 0 0 14px #9b54d722}
+#communicationsPage .comm-tab-icon{font-size:25px;line-height:1;color:#b9a2d2}
+#communicationsPage .comm-tabs button.active .comm-tab-icon{color:#c78aff}
+#communicationsPage .comm-tab-count{position:absolute;top:3px;right:calc(50% - 30px);min-width:18px;height:18px;padding:0 4px;font-size:10px}
+#communicationsPage .comm-tabs button{position:relative}
+#communicationsPage .comm-panel{display:none;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#f4edf9!important}
+#communicationsPage .comm-panel.active{display:block}
+#communicationsPage .comm-panel h3{color:#f3eaff;border:0}
+#communicationsPage .resolution-create-trigger{border:0;border-radius:17px;background:linear-gradient(110deg,#16d8e6,#00b8c9);color:#062d36;padding:19px 14px;margin:0 0 18px;font-size:17px;box-shadow:0 0 22px #00d9e955}
+#communicationsPage .resolution-composer{background:#1b1128;border:1px solid #52386b;color:#f3eaff}
+#communicationsPage .resolution-composer h3{color:#f3eaff!important}
+#communicationsPage .comm-field{background:#100a19;border-color:#55416a;color:#fff}
+#communicationsPage .comm-submit{background:linear-gradient(110deg,#16d8e6,#00aebe);color:#062d36}
+#communicationsPage .divider{border-color:#392849}
+#communicationsPage .resolution-card{min-height:650px;display:flex;flex-direction:column;justify-content:space-between;padding:24px 18px 18px;border:1px solid #49345d;border-radius:24px;margin:15px 0;background-position:center;background-size:cover;box-shadow:0 12px 32px #0008}
+#communicationsPage .resolution-card:before{background:linear-gradient(180deg,#09071330 0%,#09071318 38%,#090713bb 78%,#090713ed 100%)}
+#communicationsPage .resolution-card .resolution-byline{order:0;justify-content:flex-end;flex-wrap:wrap;font-size:13px}
+#communicationsPage .resolution-card>strong{font-size:19px;color:#fff;text-shadow:0 2px 6px #000}
+#communicationsPage .resolution-card p{font-size:15px;line-height:2;color:#fff;text-shadow:0 2px 5px #000}
+#communicationsPage .resolution-card .comm-status{align-self:flex-end;background:#21152cdd;color:#eee;border:1px solid #76578d}
+#communicationsPage .resolution-vote-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0 8px}
+#communicationsPage .resolution-vote-btn{border-radius:16px;padding:13px 5px;font-size:13px;font-weight:900;background:#1b1529c9}
+#communicationsPage .resolution-vote-btn.vote-positive{border:2px solid #49c99d;color:#8ce5c5}
+#communicationsPage .resolution-vote-btn.vote-negative{border:2px solid #d8758d;color:#f0a3b4}
+#communicationsPage .resolution-vote-btn.vote-abstain{grid-column:1/-1;border-color:#c5a65f;color:#f0d99d}
+#communicationsPage .resolution-voters{margin-top:10px}
+#communicationsPage .resolution-voter{background:#160f25d9}
+#communicationsPage .comm-empty{background:#1b1128;border-color:#49345d;color:#c5b5d3}
+#communicationsPage .comm-news-empty{min-height:220px;border:1px dashed #624778;border-radius:20px;background:#1a1027;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#c8b5dc}
+#communicationsPage .comm-news-empty>span{font-size:36px;color:#c58bff;margin-bottom:12px}
+#communicationsPage .comm-news-empty strong{font-size:18px;color:#fff}
+#communicationsPage .comm-news-empty p{font-size:12px;line-height:1.9}
+@media(max-width:390px){#communicationsPage .comm-tabs button{font-size:10px;min-height:80px}}
 </style>
 </head>
 
@@ -2505,9 +2544,13 @@ body:has(#loadingPage.active) .world-label{
   </div>
   <div class="comm-unread-wrap"><div class="comm-unread-sticker is-empty" id="commUnreadSticker"><span>🔔 پیام‌های خوانده‌نشده</span><span class="comm-unread-count" id="commUnreadCount">۰</span></div></div>
   <div class="comm-tabs">
-    <button class="active" data-comm-tab="resolutions">📜 قطعنامه‌ها <span class="comm-tab-count hidden" id="commUnreadResolutions">۰</span></button>
-    <button data-comm-tab="alliances">🤝 اتحادیه</button>
-    <button data-comm-tab="messages">📨 پیام مدیریت <span class="comm-tab-count hidden" id="commUnreadMessages">۰</span></button>
+    <button data-comm-tab="messages"><span class="comm-tab-icon">✉</span><span>پیام خصوصی</span><span class="comm-tab-count hidden" id="commUnreadMessages">۰</span></button>
+    <button data-comm-tab="news"><span class="comm-tab-icon">▤</span><span>اخبار</span></button>
+    <button data-comm-tab="alliances"><span class="comm-tab-icon">♧</span><span>اتحادیه</span></button>
+    <button class="active" data-comm-tab="resolutions"><span class="comm-tab-icon">◎</span><span>سازمان ملل</span><span class="comm-tab-count hidden" id="commUnreadResolutions">۰</span></button>
+  </div>
+  <div class="comm-panel" id="commPaneNews">
+    <div class="comm-news-empty"><span>▤</span><strong>اخبار جهان</strong><p>خبرهای رسمی و رویدادهای جهان در این بخش نمایش داده می‌شوند.</p></div>
   </div>
   <div class="comm-panel active" id="commPaneResolutions">
     <button type="button" class="resolution-create-trigger" id="openResolutionComposer">＋ ثبت قطعنامه</button>
@@ -3301,7 +3344,7 @@ function updateCommunicationsUnread(){
 function selectCommunicationTab(tab){
  state.commTab=tab;
  document.querySelectorAll("[data-comm-tab]").forEach(b=>b.classList.toggle("active",b.dataset.commTab===tab));
- document.querySelectorAll(".comm-panel").forEach(p=>p.classList.toggle("active",p.id===(tab==="resolutions"?"commPaneResolutions":tab==="alliances"?"commPaneAlliances":"commPaneMessages")));
+ document.querySelectorAll(".comm-panel").forEach(p=>p.classList.toggle("active",p.id===(tab==="resolutions"?"commPaneResolutions":tab==="alliances"?"commPaneAlliances":tab==="news"?"commPaneNews":"commPaneMessages")));
 }
 const resolutionBackgrounds={
  assembly:"https://ultrairaq.ultrasawt.com/sites/ultrairaq.ultrasawt.com/files/2022-10/%D8%B9%D8%B5%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D9%85.jpeg",
