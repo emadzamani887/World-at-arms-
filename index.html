@@ -4413,67 +4413,47 @@ function renderBuildings(category){
 state.currentInfraCategory=category;
 const economyNotice=$(state.currentView==="economyPage"?"economyIncomeNotice":"infraEconomyIncome");
 if(economyNotice){
-const country=state.infraData?.country||getCountryData();
-economyNotice.style.display=category==="economy"?"block":"none";
-economyNotice.textContent="درآمد روزانه ساختمان‌های اقتصادی: +"+money(country.economy_daily_income||0);
+ const country=state.infraData?.country||getCountryData();
+ economyNotice.style.display=category==="economy"?"block":"none";
+ economyNotice.textContent="درآمد روزانه ساختمان‌های اقتصادی: +"+money(country.economy_daily_income||0);
 }
-document.querySelectorAll("[data-infra-category]").forEach(t=>{
-t.classList.toggle("active",t.dataset.infraCategory===category);
-});
+document.querySelectorAll("[data-infra-category]").forEach(t=>t.classList.toggle("active",t.dataset.infraCategory===category));
 const list=buildingCatalog[category]||[];
 const box=$(state.currentView==="economyPage"?"economyBuildingList":"buildingList");
 if(!box)return;
-
-/* ساختمان‌های تکمیل‌شده و سفارش‌های در حال ساخت فقط در صف ساخت/وضعیت منابع مدیریت می‌شوند؛
-   این فهرست فقط گزینه‌های واقعاً قابل سفارش را نشان می‌دهد. */
-const available=list.filter(b=>!hasBuilding(b.key)&&!hasActiveBuildingOrder(b.key));
-if(!available.length){
-box.className="empty-queue";
-box.textContent="در این دسته ساختمان جدیدی برای ساخت وجود ندارد.";
-return;
-}
+if(!list.length){box.className="empty-queue";box.textContent="ساختمانی در این دسته تعریف نشده است.";return;}
 box.className="building-grid";
-box.innerHTML=available.map(b=>{
-const active=false;
-const built=false;
-const level=1;
-const multiplier=level===1?1:level===2?1.5:2;
-const nextLevel=level+1;
-const nextMultiplier=nextLevel===2?1.5:nextLevel===3?2:0;
-const powerNow=(Number(b.power)||0)+(level===1?0:level===2?3:6);
-const nextPrice=b.price*nextMultiplier;
-const nextPower=(Number(b.power)||0)+(nextLevel===2?3:6);
-let details=`هزینه ساخت: <b>${money(b.price)}</b><br>برق موردنیاز سطح ۱: <b>${fa(b.power||0)}</b><br>زمان ساخت: <b>${formatDuration(b.time)}</b>`;
-if(b.effect){
-const label=["agriculture","greenhouse"].includes(b.key)?"تولید روزانه غذا":b.key==="oil_platform"?"تولید روزانه نفت":b.key==="iron_mine"?"تولید روزانه آهن":b.category==="economy"?"افزایش درآمد روزانه خزانه":b.category==="manpower"?"تولید روزانه نیروی انسانی":b.key==="nuclear_reactor"?"افزایش ظرفیت برق":"افزایش ظرفیت برق";
-details+=`<br>${label} در سطح ۱: <b>${fa(b.effect)}</b>`;
-if(b.category==="manpower")details+=`<br>مصرف روزانه غذا در سطح ۱: <b>${fa(b.foodConsumption)}</b>`;
-}
-let button="";
-let stateText="ساخته نشده";
-if(!built){
-button=`<button class="btn btn-primary" data-build="${b.key}" ${active?"disabled":""}>${active?"در صف ساخت":"ساخت ساختمان"}</button>`;
-}else if(level<3 && !b.noUpgrade){
-stateText=`سطح فعلی: ${fa(level)} • برق مصرفی ثبت‌شده: ${fa(powerNow)}`;
-button=`<button class="btn btn-primary" data-upgrade="${b.key}" ${active?"disabled":""}>${active?"در حال ارتقا":"ارتقا به سطح "+fa(nextLevel)}</button>`;
-details+=`<br>هزینه ارتقای بعدی: <b>${money(nextPrice)}</b><br>برق اضافه موردنیاز: <b>${fa(3)}</b><br>زمان ارتقا: <b>${formatDuration(b.time*nextMultiplier)}</b>`;
-if(b.effect)details+=`<br>اثر در سطح فعلی: <b>${fa(b.effect*multiplier)}</b> • پس از ارتقا: <b>${fa(b.effect*nextMultiplier)}</b>`;
-if(b.category==="manpower")details+=`<br>مصرف غذای فعلی: <b>${fa(b.foodConsumption*multiplier)}</b> • پس از ارتقا: <b>${fa(b.foodConsumption*nextMultiplier)}</b>`;
-}else{
-stateText=b.noUpgrade?"ساختمان تک‌مرحله‌ای؛ ارتقا ندارد":"به حداکثر سطح ۳ رسیده است";
-button=b.noUpgrade?`<button class="btn btn-quiet" disabled>بدون ارتقا</button>`:`<button class="btn btn-quiet" disabled>حداکثر سطح</button>`;
-}
-return `<article class="building-card">
-<div class="building-name">${escapeHTML(b.name)} ${built?`<span class="building-level">سطح ${fa(level)}</span>`:""}</div>
-<span class="building-tag">${built?"ساخته‌شده":"قابل ساخت"}</span>
-<div class="building-state">${escapeHTML(stateText)}</div>
-<div class="building-info">${escapeHTML(b.desc)}<br>${details}</div>
-${button}
-</article>`;
+box.innerHTML=list.map(b=>{
+ const built=hasBuilding(b.key),active=hasActiveBuildingOrder(b.key);
+ const level=built?getBuildingLevel(b.key):0;
+ const multiplier=level===1?1:level===2?1.5:2;
+ const nextLevel=level+1,nextMultiplier=nextLevel===2?1.5:nextLevel===3?2:0;
+ const powerNow=built?(Number(b.power)||0)+Math.max(0,level-1)*3:0;
+ let details="";
+ if(!built){
+  details=`هزینه ساخت: <b>${money(b.price)}</b><br>برق موردنیاز: <b>${fa(b.power||0)}</b><br>زمان ساخت: <b>${formatDuration(b.time)}</b>`;
+  if(b.effect)details+=`<br>اثر در سطح ۱: <b>${fa(b.effect)}</b>`;
+  if(b.category==="manpower")details+=`<br>مصرف روزانه غذا: <b>${fa(b.foodConsumption||0)}</b>`;
+ }else{
+  details=`برق مصرفی فعلی: <b>${fa(powerNow)}</b>`;
+  if(b.effect)details+=`<br>اثر فعلی (ضریب ×${fa(multiplier)}): <b>${fa(Number(b.effect)*multiplier)}</b>`;
+  if(b.category==="manpower")details+=`<br>مصرف روزانه غذا: <b>${fa((b.foodConsumption||0)*multiplier)}</b>`;
+  if(level<3&&!b.noUpgrade){
+   details+=`<br>هزینه ارتقای سطح ${fa(nextLevel)}: <b>${money(Math.round(b.price*nextMultiplier))}</b><br>برق مصرفی پس از ارتقا: <b>${fa((Number(b.power)||0)+(nextLevel-1)*3)}</b><br>زمان ارتقا: <b>${formatDuration(Math.round(b.time*nextMultiplier))}</b>`;
+   if(b.effect)details+=`<br>اثر پس از ارتقا (ضریب ×${fa(nextMultiplier)}): <b>${fa(Number(b.effect)*nextMultiplier)}</b>`;
+  }
+ }
+ const stateText=!built?(active?"در صف ساخت":"ساخته نشده"):(active?"عملیات ساخت یا ارتقا در جریان است":`سطح فعلی: ${fa(level)} از ۳`);
+ let button="";
+ if(!built)button=`<button class="btn btn-primary" data-build="${b.key}" ${active?"disabled":""}>${active?"در صف ساخت":"ساخت ساختمان"}</button>`;
+ else if(b.noUpgrade)button=`<button class="btn btn-quiet" disabled>ساختمان تک‌مرحله‌ای</button>`;
+ else if(level<3)button=`<button class="btn btn-primary" data-upgrade="${b.key}" ${active?"disabled":""}>${active?"در حال عملیات":"ارتقا به سطح "+fa(nextLevel)}</button>`;
+ else button=`<button class="btn btn-quiet" disabled>حداکثر سطح ۳</button>`;
+ return `<article class="building-card"><div class="building-name">${escapeHTML(b.name)} ${built?`<span class="building-level">سطح ${fa(level)}</span>`:""}</div><span class="building-tag">${built?"ساخته‌شده":active?"در صف ساخت":"قابل ساخت"}</span><div class="building-state">${escapeHTML(stateText)}</div><div class="building-info">${escapeHTML(b.desc)}<br>${details}</div>${button}</article>`;
 }).join("");
 box.querySelectorAll("[data-build]").forEach(btn=>btn.addEventListener("click",()=>buildInfrastructure(btn.dataset.build)));
+box.querySelectorAll("[data-upgrade]").forEach(btn=>btn.addEventListener("click",()=>upgradeInfrastructure(btn.dataset.upgrade)));
 }
-
 async function buildInfrastructure(key){
 const item=Object.values(buildingCatalog).flat().find(b=>b.key===key);
 if(!item||state.infraBusy)return;
