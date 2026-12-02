@@ -3145,19 +3145,18 @@ box.querySelectorAll("[data-station-save]").forEach(b=>b.addEventListener("click
 }
 let waaBattleCategory="air",waaBattleTarget="",waaBattleData=null;
 async function loadBattleTargets(){
- const select=$("battleTargetSelect"),box=$("battleComparison");if(!select||!state.myCountry?.world_id||!state.myCountry?.id)return;
- select.innerHTML='<option value="">در حال دریافت جنگ‌های فعال...</option>';box.innerHTML='<div class="warroom-empty">در حال دریافت فهرست جنگ‌ها...</div>';
+ const select=$("battleTargetSelect");if(!select||!state.myCountry?.world_id||!state.myCountry?.id)return;
+ select.innerHTML='<option value="">در حال دریافت جنگ‌های فعال...</option>';
  try{
   const wars=await dbGet("war_declarations?select=attacker_country_id,target_country_id&world_id=eq."+encodeURIComponent(state.myCountry.world_id)+"&status=eq.active");
   const opponents=new Set();(wars||[]).forEach(w=>{if(w.attacker_country_id===state.myCountry.id)opponents.add(w.target_country_id);if(w.target_country_id===state.myCountry.id)opponents.add(w.attacker_country_id);});
   const ids=[...opponents].filter(Boolean);
-  if(!ids.length){select.innerHTML='<option value="">جنگ فعالی ندارید</option>';box.innerHTML='<div class="warroom-empty">برای نمایش کشورها باید جنگی فعال باشد.</div>';waaBattleTarget="";waaBattleData=null;return;}
+  if(!ids.length){select.innerHTML='<option value="">جنگ فعالی ندارید</option>';waaBattleTarget="";return;}
   const rows=await dbGet("countries?select=id,name&world_id=eq."+encodeURIComponent(state.myCountry.world_id)+"&id=in.("+ids.join(",")+")&order=name.asc");
-  select.innerHTML='<option value="">انتخاب کشور مقابل</option>'+rows.map(c=>'<option value="'+escapeHTML(c.id)+'">'+escapeHTML(c.name||"کشور بدون نام")+'</option>').join("");
+  select.innerHTML='<option value="">انتخاب کشور هدف</option>'+rows.map(c=>'<option value="'+escapeHTML(c.id)+'">'+escapeHTML(c.name||"کشور بدون نام")+'</option>').join("");
   select.onchange=()=>{waaBattleTarget=select.value;const result=$("dispatchMissionResult");if(result)result.textContent="";};
-  if(waaBattleTarget&&ids.includes(waaBattleTarget)){select.value=waaBattleTarget;}else{waaBattleTarget="";waaBattleData=null;}
- }catch(e){select.innerHTML='<option value="">خطا در دریافت جنگ‌ها</option>';box.innerHTML='<div class="warroom-empty">'+escapeHTML(errorMessage(e))+'</div>';}
- document.querySelectorAll("[data-battle-category]").forEach(b=>b.onclick=()=>{waaBattleCategory=b.dataset.battleCategory;document.querySelectorAll("[data-battle-category]").forEach(x=>x.classList.toggle("active",x===b));renderBattleComparison();});
+  if(waaBattleTarget&&ids.includes(waaBattleTarget))select.value=waaBattleTarget;else{waaBattleTarget="";select.value="";}
+ }catch(e){select.innerHTML='<option value="">خطا در دریافت جنگ‌ها</option>';const result=$("dispatchMissionResult");if(result)result.textContent=errorMessage(e);}
 }
 async function loadBattleState(){
  const box=$("battleComparison");if(!box||!waaBattleTarget)return;box.innerHTML='<div class="warroom-empty">در حال محاسبه امتیاز نیروها...</div>';
