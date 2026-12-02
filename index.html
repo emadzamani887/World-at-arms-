@@ -5157,17 +5157,19 @@ async function refreshGlobeForceMarkers(){
  const ownNames=[ownName,mapped,canonical,ownFeature?.__englishName,ownFeature?.properties?.NAME].filter(Boolean);
  globeRuntime.ownCountryNames=ownNames;
  const loc=globeMarkerLocations[canonical]||globeMarkerLocations[mapped];
- const point=ownFeature?.__labelPoint;
- if(!ownFeature||!loc||!Array.isArray(point)||!Number.isFinite(Number(point[0]))||!Number.isFinite(Number(point[1]))){
+ if(!ownFeature||!loc){
   globe.htmlElementsData([]);globeRuntime.markerData=[];globeRuntime.ownCountryFeature=null;globeRuntime.unitRows=[];globeRuntime.stationRows=[];
   globeStatus("موقعیت کشور شما روی نقشه پیدا نشد؛ نشانگرها نمایش داده نشدند.");
   return;
  }
- // Show three clickable military icons anchored to the player's own country only.
- const lat=Number(point[1]),lng=Number(point[0]),markers=[];
- if(loc.capital)markers.push({kind:"capital",country:canonical,city:loc.capital[0],lat,lng,countryId:null});
- if(loc.airfield)markers.push({kind:"airfield",country:canonical,city:loc.airfield[0],lat,lng,countryId:null});
- if(loc.port)markers.push({kind:"port",country:canonical,city:loc.port[0],lat,lng,countryId:null});
+ // Each icon has its own real geographic coordinates, so it stays attached to the globe while rotating.
+ const markers=[];
+ for(const [kind,place] of [["capital",loc.capital],["airfield",loc.airfield],["port",loc.port]]){
+  if(!Array.isArray(place)||place.length<3)continue;
+  const lat=Number(place[1]),lng=Number(place[2]);
+  if(!Number.isFinite(lat)||!Number.isFinite(lng))continue;
+  markers.push({kind,country:canonical,city:place[0],lat,lng,countryId:null});
+ }
  globe.htmlElementsData(markers)
   .htmlLat(d=>d.lat).htmlLng(d=>d.lng)
   .htmlAltitude(d=>0.045)
