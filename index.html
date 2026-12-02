@@ -5147,7 +5147,7 @@ alert("ثبت درخواست انجام نشد:\n"+errorMessage(e));
 }finally{
 state.purchasing=false;
 $("sendPurchase").disabled=false;
-$("sendPurchase").textContent="ارسال درخواست";
+$("sendPurchase").textContent="نهایی‌کردن خرید و ارسال درخواست";
 }
 }
 
@@ -5270,7 +5270,7 @@ async function sendShopPurchase(){
   alert("ثبت درخواست انجام نشد:\n"+errorMessage(e));
  }finally{
   state.purchasing=false;
-  $("sendShopPurchase").disabled=false;$("sendShopPurchase").textContent="ثبت درخواست";
+  $("sendShopPurchase").disabled=false;$("sendShopPurchase").textContent="نهایی‌کردن خرید و ارسال درخواست";
  }
 }
 
