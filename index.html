@@ -2122,6 +2122,7 @@ body:has(#loadingPage.active) .world-label{
 #atlasZoomValue{min-width:48px;text-align:center;color:#e8d6ae;font-size:12px;font-variant-numeric:tabular-nums}
 .globe-panel .globe-legend,.globe-panel .globe-legend span{color:#c3b28e}
 .globe-my-country-color{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:11px 13px;border:1px solid #c9dced;border-radius:12px;background:linear-gradient(110deg,#e7f5ff,#fff0f6);color:#536b87;font-size:13px;font-weight:800;text-align:center}
+.globe-country-label{direction:rtl;unicode-bidi:plaintext;white-space:nowrap;color:#fff;font-family:Tahoma,"Noto Naskh Arabic",sans-serif;font-weight:700;line-height:1.35;text-shadow:0 1px 3px #061421,0 0 5px #061421;pointer-events:auto;user-select:none;cursor:pointer;transform:translate(-50%,-50%);}
 .globe-my-country-color strong{color:#765b89}
 .my-country-color-dot{display:inline-block;width:17px;height:17px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #647b91;vertical-align:middle}
 </style>
@@ -5233,7 +5234,8 @@ async function initializeWorldGlobe(){
   globeProgress(62,"ترسیم کره زمین","مرزهای کشورها و برچسب‌های داخل محدوده");
   host.innerHTML="";
   /* رنگ هر کشور از شاخص ثابت خودش ساخته می‌شود تا رنگ‌ها بین کشورها تکراری نباشند. */
-  const colorFor=f=>{const hue=((Number(f.__atlasIndex)||0)*137.508+18)%360;return "hsl("+hue.toFixed(1)+",66%,52%)";};
+  /* رنگ‌های پاستیلی با اشباع کم؛ تفاوت رنگ کشورها حفظ می‌شود اما چشم را نمی‌زند. */
+  const colorFor=f=>{const hue=((Number(f.__atlasIndex)||0)*137.508+18)%360;return "hsl("+hue.toFixed(1)+",23%,68%)";};
   const normalizeCountryName=value=>String(value||"").trim().toLocaleLowerCase("fa").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
   const myCountryAliases={"شوروی":"USSR","اتحاد جماهیر شوروی":"USSR","بریتانیا":"United Kingdom","انگلستان":"United Kingdom","ایالات متحده":"United States","آمریکا":"United States","ایران":"Iran","آلمان":"Germany","فرانسه":"France","ایتالیا":"Italy","ژاپن":"Japan","چین":"China","لهستان":"Poland","اسپانیا":"Spain","ترکیه":"Turkey","عربستان سعودی":"Saudi Arabia","مصر":"Egypt"};
   const updateMyCountryColor=()=>{
@@ -5246,37 +5248,46 @@ async function initializeWorldGlobe(){
    row.innerHTML='کشور شما رنگش: <span class="my-country-color-dot" style="background:'+color+'"></span><strong>'+escapeHTML(mine.__faName)+'</strong>';
   };
   const labels=features.map(f=>({name:f.__faName,lat:f.__labelPoint[1],lng:f.__labelPoint[0],feature:f}));
-  const globe=window.Globe()(host)
+  const globe=window.Globe()(host,{rendererConfig:{antialias:false,alpha:true,powerPreference:"low-power"}})
    .width(host.clientWidth||900).height(host.clientHeight||560)
    .backgroundColor("rgba(0,0,0,0)")
    .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
-   .bumpImageUrl("https://unpkg.com/three-globe/example/img/earth-topology.png")
-   .showAtmosphere(true).atmosphereColor("#66bde8").atmosphereAltitude(0.16)
+   .showAtmosphere(true).atmosphereColor("#66bde8").atmosphereAltitude(0.12)
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
    .polygonCapColor(f=>colorFor(f))
-   .polygonSideColor(()=> "rgba(12,28,42,0.65)")
-   .polygonStrokeColor(()=> "rgba(245,231,195,0.82)")
-   .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
+   .polygonSideColor(()=> "rgba(35,48,60,0.42)")
+   .polygonStrokeColor(()=> "rgba(225,232,238,0.42)")
+   .polygonAltitude(f=>globeRuntime.selected===f.__country?0.014:0.004)
    .polygonLabel(f=>"<b>"+escapeHTML(f.__faName)+"</b><br>مرز تاریخی")
-   .polygonsTransitionDuration(250)
-   .labelsData(labels)
-   .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.name)
-   .labelSize(d=>Math.max(0.095,Math.min(0.56,Math.sqrt(Math.max(0.01,d.feature.__labelArea))/11.5,6.2/Math.max(4,d.name.length))))
-   .labelDotRadius(0.12).labelColor(()=>"rgba(255,248,225,0.96)")
-   .labelResolution(3).labelAltitude(0.012).labelIncludeDot(false)
+   .polygonsTransitionDuration(0)
+   /* نوشته‌ها به‌جای فونت سه‌بعدیِ فاقد حروف فارسی، با HTML و فونت خود دستگاه نمایش داده می‌شوند. */
+   .labelsData([])
+   .htmlElementsData(labels)
+   .htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(0.012)
+   .htmlTransitionDuration(0)
+   .htmlElement(d=>{
+    const el=document.createElement("div");
+    el.className="globe-country-label";
+    el.dir="rtl";
+    el.lang="fa";
+    el.textContent=d.name;
+    const size=Math.max(9,Math.min(14,8+Math.sqrt(Math.max(0.01,d.feature.__labelArea))*0.55));
+    el.style.fontSize=size.toFixed(1)+"px";
+    el.addEventListener("click",event=>{
+     event.stopPropagation();
+     globeRuntime.selected=d.feature.__country;
+     globe.polygonAltitude(f=>f===d.feature?0.016:0.004);
+     showGlobeCountry(d.feature.__country);
+     globe.pointOfView({lat:d.lat,lng:d.lng,altitude:1.55},500);
+    });
+    return el;
+   })
    .onPolygonClick(f=>{
     if(!f)return;
     globeRuntime.selected=f.__country;
-    globe.polygonAltitude(d=>d===f?0.02:0.006);
+    globe.polygonAltitude(d=>d===f?0.016:0.004);
     showGlobeCountry(f.__country);
-   })
-   .onLabelClick(d=>{
-    if(!d?.feature)return;
-    globeRuntime.selected=d.feature.__country;
-    globe.polygonAltitude(f=>f===d.feature?0.02:0.006);
-    showGlobeCountry(d.feature.__country);
-    globe.pointOfView({lat:d.lat,lng:d.lng,altitude:1.55},700);
    });
   globe.controls().autoRotate=false;
   globe.controls().enableDamping=true;
