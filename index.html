@@ -5161,7 +5161,7 @@ async function initializeWorldGlobe(){
    f.__faName=translated;return f;
   });
   globeProgress(70,"ترسیم نقشه مستطیلی","مرزبندی کشورها و جای‌گذاری پایتخت‌ها");
-  const palette=["#d9b77d","#b8c58f","#d98e86","#d8c28c","#9eb8a1","#d6a1a0","#c6ad83","#a9b9a2","#d7b18b","#b9a9a0","#c8bd8e","#c98e91"];
+  const palette=["#d86f78","#6d9fc8","#73b28a","#d9a64d","#a78cc6","#d58f62","#68b8b2","#c878a1","#9fae65","#d5c06f","#7d9bb8","#c47e6f"];
   const pathMarkup=features.map((f,index)=>{
    const key=String(f.properties?.ADM0_A3||f.properties?.ISO_A3||f.__faName);
    let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
