@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070b18">
-<title>WORLD AT ARMS | Supreme Command</title>
+<title>WorldInWar | Supreme Command</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -312,7 +312,7 @@ tbody tr:hover{background:#edf8f8!important}
 <div id="loginView" class="login-wrap">
  <form id="loginForm" class="login">
   <div class="logo">W</div>
-  <h1>فرماندهی کل WORLD AT ARMS</h1>
+  <h1>فرماندهی کل WorldInWar</h1>
   <p class="muted">SUPREME ADMINISTRATION CENTER</p>
   <div class="field"><label>ایمیل مدیر</label><input id="email" type="email" required autocomplete="username"></div>
   <div class="field"><label>رمز عبور</label><input id="password" type="password" required autocomplete="current-password"></div>
@@ -324,7 +324,7 @@ tbody tr:hover{background:#edf8f8!important}
 
 <div id="app" class="shell hidden">
  <aside class="side" id="sidebar">
-  <div class="brand"><div class="logo">W</div><div><strong>WORLD AT ARMS</strong><small>SUPREME COMMAND</small></div></div>
+  <div class="brand"><div class="logo">W</div><div><strong>WorldInWar</strong><small>SUPREME COMMAND</small></div></div>
   <nav class="nav" id="nav">
    <button class="active" data-page="dashboard"><span>◈</span>داشبورد مرکزی</button>
    <button data-page="worlds"><span>🌐</span>جهان‌ها</button>
@@ -993,7 +993,7 @@ async function createWarning(){
  };
  const warningDetails={
   level_1:'این اخطار به دلیل استفاده از الفاظ نامناسب، فحاشی یا توهین به دیگر فرماندهان صادر شده است. رعایت احترام متقابل و حفظ فضای سالم گفت‌وگو برای همه بازیکنان الزامی است.',
-  level_2:'این اخطار به دلیل رعایت نکردن قوانین و مقررات رسمی WORLD AT ARMS صادر شده است. همه فرماندهان موظف‌اند قوانین بازی و تصمیمات رسمی مدیریت را رعایت کنند.',
+  level_2:'این اخطار به دلیل رعایت نکردن قوانین و مقررات رسمی WorldInWar صادر شده است. همه فرماندهان موظف‌اند قوانین بازی و تصمیمات رسمی مدیریت را رعایت کنند.',
   level_3:'این اخطار به دلیل تلاش برای سوءاستفاده از باگ‌ها یا ایجاد اختلال در عملکرد بازی صادر شده است. حفظ سلامت رقابت و عملکرد درست سامانه برای همه بازیکنان ضروری است.'
  };
  const subject=warningSubjects[level],details=warningDetails[level];
