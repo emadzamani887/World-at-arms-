@@ -2163,6 +2163,152 @@ body:has(#loadingPage.active) .world-label{
 #communicationsPage .comm-news-empty strong{font-size:18px;color:#fff}
 #communicationsPage .comm-news-empty p{font-size:12px;line-height:1.9}
 @media(max-width:390px){#communicationsPage .comm-tabs button{font-size:10px;min-height:80px}}
+
+
+/* GLOBAL ROYAL PURPLE & GOLD THEME */
+:root{
+ --bg:#100b1c!important;
+ --panel:#1b142b!important;
+ --panel2:#261b39!important;
+ --gold:#d8b66a!important;
+ --gold2:#f0d58f!important;
+ --text:#f2ecfa!important;
+ --muted:#b7a9c9!important;
+ --border:#49365f!important;
+ --green:#72c6a0!important;
+ --red:#e58b9b!important;
+ --blue:#9b8bdb!important;
+ --pink:#c49ae8!important;
+ --soft-blue:#2b2140!important;
+ --soft-pink:#35213d!important;
+}
+html,body{
+ background-color:#100b1c!important;
+ color:#f2ecfa!important;
+}
+body{
+ background:
+  radial-gradient(ellipse at 8% 0%,#39204f 0%,transparent 42%),
+  radial-gradient(ellipse at 100% 18%,#302044 0%,transparent 40%),
+  linear-gradient(145deg,#0c0815 0%,#171025 52%,#100b1c 100%)!important;
+ color:#f2ecfa!important;
+}
+.topbar,.management-head{
+ background:
+  radial-gradient(circle at 8% 0%,#684a7d55,transparent 48%),
+  linear-gradient(115deg,#251936,#382347 58%,#21172f)!important;
+ border:1px solid #6b527c!important;
+ box-shadow:0 9px 26px #0006,inset 0 1px #ffffff12!important;
+}
+.logo,.world-label,.management-head h1,.management-head h2,
+.management-head h3{color:#f0d58f!important}
+.world-label{background:#21172f!important;border-color:#725b83!important}
+.panel,.world-card,.country-card,.resource-card,.building-card,
+.unit-card,.ammo-card,.construction-card,.order-card,.queue-card,
+.management-card,.stat-card,.info-card,.shop-card,.operation-card,
+.globe-panel,.modal-content,.modal-card{
+ background:linear-gradient(145deg,#21172f,#191225)!important;
+ color:#f2ecfa!important;
+ border-color:#4b385f!important;
+ box-shadow:0 8px 22px #0005,inset 0 1px #ffffff0a!important;
+}
+.panel h1,.panel h2,.panel h3,.panel h4,
+.section-title h2,.section-title h3,
+.country-name,.world-info h4,.building-card strong,
+.unit-card strong,.ammo-card strong{
+ color:#f0d58f!important;
+}
+.section-title small,.world-info p,.world-count,
+.country-owner,.muted,.panel small{color:#b7a9c9!important}
+.notice,.state-box,.receipt,.resource-summary,.empty-state{
+ background:linear-gradient(120deg,#281d3a,#21172f)!important;
+ border-color:#57436b!important;
+ color:#d5c9e2!important;
+}
+.btn,.tab,.back-button,.toolbar button,
+#bottomNav button,.nav-button{
+ background:linear-gradient(135deg,#30213f,#24182f)!important;
+ border:1px solid #665078!important;
+ color:#e8dff2!important;
+}
+.btn-primary,.btn-gold,.primary-button,.management-action,
+#communicationsPage .resolution-create-trigger,
+#communicationsPage .comm-submit,
+#communicationsPage .resolution-vote-btn.vote-abstain{
+ background:linear-gradient(115deg,#b18a4b,#e5c779)!important;
+ border:1px solid #f0d58f!important;
+ color:#21172b!important;
+ font-weight:900!important;
+ box-shadow:0 5px 16px #c59c4b35!important;
+}
+.btn-danger,.danger-button{
+ background:linear-gradient(120deg,#5b263b,#3d1c30)!important;
+ border-color:#98536c!important;color:#ffdce5!important;
+}
+.tab.active,.btn:hover,.back-button:hover,
+#bottomNav button.active,.nav-button.active{
+ background:linear-gradient(120deg,#5b3b70,#392448)!important;
+ border-color:#d8b66a!important;
+ color:#f5dfaa!important;
+}
+input,textarea,select,.field,.search,.quantity-input,
+.receipt,.comm-field,.operation-field input,
+.operation-field select{
+ background:#120d1e!important;
+ color:#f2ecfa!important;
+ border-color:#57436b!important;
+}
+input::placeholder,textarea::placeholder{color:#9889aa!important}
+input:focus,textarea:focus,select:focus,.field:focus{
+ border-color:#d8b66a!important;
+ box-shadow:0 0 0 2px #d8b66a2c!important;
+}
+.divider{background:#49365f!important}
+.flag{background:#241a32!important;border-color:#725a83!important}
+.country-status{color:#80d2ad!important}
+.country-status.taken{color:#ef9aaa!important}
+.badge,.pill,.status-pill{
+ border-color:#735b88!important;
+}
+#communicationsPage{
+ background:
+  radial-gradient(ellipse at 50% 0%,#39204f 0%,transparent 48%),
+  linear-gradient(180deg,#0c0815 0%,#130d20 100%)!important;
+ color:#f2ecfa!important;
+}
+#communicationsPage .comm-tabs{background:#1b1429!important;border-color:#49365f!important}
+#communicationsPage .comm-tabs button.active{
+ background:linear-gradient(145deg,#49305d,#2b1d3d)!important;
+ border-color:#d8b66a!important;color:#f0d58f!important;
+ box-shadow:0 0 18px #b18a4b33!important;
+}
+#communicationsPage .comm-tab-icon,
+#communicationsPage .comm-tabs button.active .comm-tab-icon{color:#e1c17a!important}
+#communicationsPage .resolution-composer,
+#communicationsPage .comm-empty,
+#communicationsPage .comm-news-empty{
+ background:#21172f!important;border-color:#57436b!important;color:#e5d9ef!important;
+}
+#communicationsPage .comm-submit{
+ background:linear-gradient(115deg,#b18a4b,#e5c779)!important;color:#21172b!important;
+}
+#communicationsPage .resolution-status,
+#communicationsPage .comm-status{
+ background:#30213f!important;border-color:#80668f!important;color:#f0d58f!important;
+}
+#communicationsPage .resolution-vote-btn.vote-abstain{
+ background:#30213f!important;color:#f0d58f!important;border-color:#b18a4b!important;
+}
+.globe-toolbar button,.atlas-zoom-controls button{
+ background:#251936!important;color:#f0d58f!important;border-color:#80668f!important;
+}
+.globe-my-country-color{
+ background:linear-gradient(110deg,#2b2140,#35213d)!important;
+ border-color:#665078!important;color:#e5d9ef!important;
+}
+.globe-my-country-color strong{color:#f0d58f!important}
+#worldGlobe{border-color:#665078!important}
+
 </style>
 </head>
 
