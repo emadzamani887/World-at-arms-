@@ -5084,9 +5084,26 @@ function updateGlobeForceOverlay(){
  for(const marker of markers){
   let el=layer.querySelector('[data-kind="'+marker.kind+'"]');
   if(!el){el=globeMarkerHtml(marker);el.dataset.kind=marker.kind;layer.appendChild(el);}
+  const surface=globe.getCoords(marker.lat,marker.lng,0.02);
+  const camera=globe.camera?.();
+  const cameraPos=camera?.position;
+  // Hide markers on the far hemisphere, including the horizon.
+  if(!surface||!cameraPos||
+     surface.x*cameraPos.x+surface.y*cameraPos.y+surface.z*cameraPos.z<=0){
+   el.style.display="none";continue;
+  }
   const p=globe.getScreenCoords(marker.lat,marker.lng,0.02);
-  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)){el.style.display="none";continue;}
-  el.style.display="flex";el.style.left=p.x+"px";el.style.top=p.y+"px";
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||
+     p.x<0||p.y<0||p.x>host.clientWidth||p.y>host.clientHeight){
+   el.style.display="none";continue;
+  }
+  // Scale the 2D icon with camera distance: zooming out makes it smaller.
+  const view=globe.pointOfView();
+  const altitude=Math.max(0,Number(view?.altitude??2.5));
+  const scale=Math.max(0.32,Math.min(1.05,2/(1+altitude)));
+  el.style.display="flex";
+  el.style.left=p.x+"px";el.style.top=p.y+"px";
+  el.style.transform="translate(-50%,-50%) scale("+scale+")";
  }
 }
 function openGlobeUnitPopup(marker){
@@ -5199,9 +5216,11 @@ async function refreshGlobeForceMarkers(){
   const myRow=(countryRows||[]).find(c=>names.includes(normalize(c.name))||normalize(aliases[c.name]||c.name)===normalize(canonical));
   if(!myRow)throw new Error("شناسه کشور شما در جهان پیدا نشد.");
   for(const marker of markers)marker.countryId=myRow.id;
+  // Fetch only this country's records; active-world RLS policies still restrict visible rows.
+  const countryFilter="&country_id=eq."+encodeURIComponent(myRow.id);
   const [unitRows,stationRows]=await Promise.all([
-   dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity"),
-   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity")
+   dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity"+countryFilter),
+   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity"+countryFilter)
   ]);
   globeRuntime.unitRows=unitRows||[];
   globeRuntime.stationRows=stationRows||[];
@@ -5209,7 +5228,7 @@ async function refreshGlobeForceMarkers(){
  }catch(e){
   console.warn("WORLD GLOBE OWN COUNTRY UNIT DATA",e);
   globeRuntime.unitRows=[];globeRuntime.stationRows=[];
-  globeStatus("نشانگرهای کشور شما روی نقشه هستند؛ دریافت آمار نیروها ناموفق بود.");
+  globeStatus("دریافت آمار نیروها ناموفق بود: "+String(e?.message||e||"خطای نامشخص").slice(0,110));
  }
 }function persianCountryName(c){
  const faName=c?.translations?.fas?.common||c?.translations?.per?.common;
@@ -5524,6 +5543,8 @@ async function initializeWorldGlobe(){
   }
   globeRuntime.forceOverlayControl=globe.controls();
   globeRuntime.forceOverlayControl.addEventListener("change",updateGlobeForceOverlay);
+  // globe.gl emits onZoom while the user rotates or zooms.
+  globe.onZoom(()=>updateGlobeForceOverlay());
   updateGlobeForceOverlay();
   globe.pointOfView({lat:48,lng:17,altitude:2.05},0);
   updateMyCountryColor();
