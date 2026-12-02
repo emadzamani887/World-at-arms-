@@ -5107,12 +5107,14 @@ async function refreshGlobeForceMarkers(){
    if(st.location_type==="airfield"&&row.air===0)row.air+=q;
    if(st.location_type==="port"&&row.navy===0)row.navy+=q;
   }
-  const lookup=new Map([...byId.values()].map(v=>[String(v.name||"").replace(/ي/g,"ی").replace(/ك/g,"ک").trim(),v]));
+  const normalizeCountryName=value=>String(value||"").replace(/ي/g,"ی").replace(/ك/g,"ک").trim();
+  const lookup=new Map([...byId.values()].map(v=>[normalizeCountryName(v.name),v]));
+  /* Marker positions come from the atlas list, not GeoJSON feature-name matching.
+     This guarantees that all 25 country markers render even when historical labels differ. */
   const markers=[];
-  for(const feature of features){
-   const name=String(feature.__faName||"").replace(/ي/g,"ی").replace(/ك/g,"ک").trim();
-   const totals=lookup.get(name)||{ground:0,air:0,navy:0};
-   const loc=globeMarkerLocations[name];if(!loc)continue;
+  for(const [name,loc] of Object.entries(globeMarkerLocations)){
+   const aliases=name==="آمریکا"?["آمریکا","ایالات متحده","ایالات متحده آمریکا","United States"]:[name];
+   const totals=aliases.map(a=>lookup.get(normalizeCountryName(a))).find(Boolean)||{ground:0,air:0,navy:0};
    if(loc.capital)markers.push({kind:"capital",country:name,city:loc.capital[0],lat:loc.capital[1],lng:loc.capital[2],ground:fa(totals.ground),air:fa(totals.air)});
    if(loc.port)markers.push({kind:"port",country:name,city:loc.port[0],lat:loc.port[1],lng:loc.port[2],navy:fa(totals.navy)});
   }
@@ -5402,7 +5404,7 @@ async function initializeWorldGlobe(){
    .polygonsTransitionDuration(250)
    .labelsData(labels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.name)
-   .labelSize(d=>d.kind==="forceMarker"?0.34:Math.max(0.095,Math.min(0.56,Math.sqrt(Math.max(0.01,d.feature?.__labelArea||0.01))/11.5,6.2/Math.max(4,d.name.length))))
+   .labelSize(d=>d.kind==="forceMarker"?0.72:Math.max(0.095,Math.min(0.56,Math.sqrt(Math.max(0.01,d.feature?.__labelArea||0.01))/11.5,6.2/Math.max(4,d.name.length))))
    .labelDotRadius(0.12).labelColor(d=>d.kind==="forceMarker"?"rgba(255,220,145,0.99)":"rgba(255,248,225,0.96)")
    .labelResolution(3).labelAltitude(d=>d.kind==="forceMarker"?0.025:0.012).labelIncludeDot(false)
    .onPolygonClick(f=>{
@@ -5443,6 +5445,7 @@ async function initializeWorldGlobe(){
   globeRuntime.started=true;globeRuntime.paused=false;
   globeProgress(100,"کره سه‌بعدی آماده است","فقط ۲۵ کشور اصلی این جهان نمایش داده می‌شوند.");
   globeStatus("۲۵ کشور اصلی جهان • مرزهای تاریخی سال ۱۹۳۸");
+  refreshGlobeForceMarkers().catch(e=>console.warn("POST-INIT FORCE MARKERS",e));
   if(progress)setTimeout(()=>{progress.hidden=true;},700);
  }catch(e){
   console.warn("WORLD 3D GLOBE",e);globeStatus("بارگذاری کره سه‌بعدی ناموفق بود");
