@@ -2382,6 +2382,25 @@ body:has(#loadingPage.active) .world-label{
 <button class="warroom-tab active" data-battle-category="air">✈️ هوایی</button><button class="warroom-tab" data-battle-category="ground">🪖 زمینی</button><button class="warroom-tab" data-battle-category="navy">⚓ دریایی</button>
 </div>
 <div id="battleComparison" class="warroom-list"><div class="warroom-empty">یک کشورِ در حال جنگ انتخاب کن.</div></div>
+<div class="warroom-location" id="dispatchMissionPanel">
+<div class="warroom-section-title">🧭 ثبت مأموریت جدید</div>
+<p class="warroom-help">مبدأ از نیروهای مستقر خودت انتخاب می‌شود. مأموریت‌ها با امتیاز محموله انتزاعی بازی ثبت می‌شوند.</p>
+<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">کشور مقصد</label>
+<select id="dispatchTarget" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><option value="">ابتدا کشور مقابل را انتخاب کن</option></select>
+<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">مبدأ و واحد مستقر</label>
+<select id="dispatchOrigin" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><option value="">در حال دریافت استقرارها...</option></select>
+<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">مقصد مأموریت</label>
+<select id="dispatchDestination" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e">
+<option value="capital">پایتخت</option><option value="garrison">پادگان</option><option value="airfield">فرودگاه</option><option value="port">بندر</option>
+</select>
+<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">تعداد واحد اعزامی</label>
+<input id="dispatchUnitCount" type="number" min="1" step="1" value="1" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e">
+<label style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">امتیاز محموله بازی (اختیاری)</label>
+<input id="dispatchCargoPoints" type="number" min="0" step="1" value="0" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e">
+<button id="dispatchMissionButton" type="button" style="margin-top:10px;width:100%;padding:11px;border:0;border-radius:9px;background:#168b78;color:white;font-weight:900" onclick="createDispatchMission()">ثبت مأموریت</button>
+<div id="dispatchMissionResult" class="warroom-note"></div>
+</div>
+<div class="warroom-location"><div class="warroom-section-title">📋 تاریخچه مأموریت‌ها</div><div id="dispatchMissionHistory" class="warroom-list"><div class="warroom-empty">هنوز مأموریتی ثبت نشده است.</div></div></div>
 <div class="warroom-location" id="missionControls"><div class="warroom-section-title">ثبت نتیجه مأموریت</div><p class="warroom-help">امتیاز مأموریت را وارد کن و واحد مقابل را انتخاب کن؛ نتیجه با امتیاز دفاعی همان واحد محاسبه و از موجودی آن کم می‌شود.</p><label for="missionTargetUnit" style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">واحد کشور مقابل</label><select id="missionTargetUnit" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><option value="">ابتدا کشور مقابل را انتخاب کن</option></select><label for="missionScore" style="display:block;color:#ffdf91;font-size:12px;font-weight:900;margin:8px 0">امتیاز مأموریت</label><input id="missionScore" type="number" min="0" max="1000000000" step="1" value="0" style="width:100%;padding:11px;border-radius:9px;background:#081e2d;color:#fff;border:1px solid #607c8e"><button id="applyMissionResult" type="button" style="margin-top:10px;width:100%;padding:11px;border:0;border-radius:9px;background:#168b78;color:white;font-weight:900" onclick="applyMissionResult()">ثبت نتیجه و به‌روزرسانی موجودی حریف</button><div id="missionResult" class="warroom-note"></div></div>
 <div class="warroom-note">قدرت تهاجمی و دفاعی در این بخش فقط امتیازهای عددی داخل بازی هستند؛ این مقایسه به‌تنهایی نتیجه یا تخریب خودکار ایجاد نمی‌کند.</div>
 </div>
@@ -3098,6 +3117,7 @@ Object.values(ids).forEach(id=>{if($(id))$(id).innerHTML='<div class="warroom-em
 try{
 const result=await stationApi("state");if(result?.success!==true)throw new Error(result?.error||"دریافت نیروها ناموفق بود.");
 const unitsList=result.units||[],stations=result.stations||[];
+renderDispatchMissionOptions(unitsList,stations,result.missions||[]);
 const groups={port:unitsList.filter(u=>u.category==="navy"),airfield:unitsList.filter(u=>u.category==="air"),capital:unitsList.filter(u=>["armor","support"].includes(u.category))};
 for(const [location,id] of Object.entries(ids)){
 const box=$(id),list=groups[location]||[];
@@ -3161,6 +3181,41 @@ async function applyMissionResult(){
   if(resultBox)resultBox.textContent="نتیجه مأموریت: "+fa(r.losses)+" عدد "+r.unit_name+" نابود شد. موجودی باقی‌مانده: "+fa(r.remaining_quantity);
  }catch(e){if(resultBox)resultBox.textContent=errorMessage(e);alert("ثبت نتیجه ناموفق بود: "+errorMessage(e));}
  finally{if(button){button.disabled=false;button.textContent="ثبت نتیجه و به‌روزرسانی موجودی حریف";}}
+}
+function renderDispatchMissionOptions(units,stations,missions){
+ const origin=$("dispatchOrigin"),target=$("dispatchTarget"),history=$("dispatchMissionHistory");
+ if(origin){
+  const opts=[];
+  for(const st of stations||[]){const u=(units||[]).find(x=>x.unit_key===st.unit_key);if(!u||Number(st.quantity||0)<1)continue;
+   opts.push('<option value="'+escapeHTML(st.location_type+'|'+u.unit_key)+'" data-max="'+Number(st.quantity)+'">'+escapeHTML(({port:"بندر",airfield:"فرودگاه",capital:"پایتخت"}[st.location_type]||st.location_type)+" • "+(u.unit_name||u.unit_key)+" • مستقر: "+fa(st.quantity))+'</option>');
+  }
+  origin.innerHTML=opts.length?opts.join(''):'<option value="">هیچ واحد مستقر و آماده‌ای وجود ندارد</option>';
+  origin.onchange=()=>{const o=origin.selectedOptions[0];$("dispatchUnitCount").max=o?.dataset.max||"0";if(o)$("dispatchUnitCount").value="1";};
+  origin.onchange();
+ }
+ if(target&&waaBattleTarget){target.innerHTML='<option value="'+escapeHTML(waaBattleTarget)+'">'+escapeHTML($("battleTargetSelect")?.selectedOptions[0]?.textContent||"کشور مقابل")+'</option>';}
+ else if(target)target.innerHTML='<option value="">ابتدا کشور مقابل را در بالای صفحه انتخاب کن</option>';
+ if(history){
+  const labels={capital:"پایتخت",garrison:"پادگان",airfield:"فرودگاه",port:"بندر"};
+  history.innerHTML=missions?.length?missions.map(m=>'<article class="warroom-item"><strong>'+escapeHTML(labels[m.destination_type]||m.destination_type)+' • '+fa(m.unit_count)+' واحد</strong><small>مبدأ: '+escapeHTML(({port:"بندر",airfield:"فرودگاه",capital:"پایتخت"}[m.origin_type]||m.origin_type))+' • امتیاز محموله: '+fa(m.cargo_points)+' • وضعیت: '+escapeHTML(m.status)+'</small><small>'+escapeHTML(new Date(m.created_at).toLocaleString("fa-IR"))+'</small></article>').join(''):'<div class="warroom-empty">هنوز مأموریتی ثبت نشده است.</div>';
+ }
+}
+async function createDispatchMission(){
+ const origin=$("dispatchOrigin"),selected=origin?.value||"",parts=selected.split("|"),target=String($("dispatchTarget")?.value||waaBattleTarget||""),count=Number($("dispatchUnitCount")?.value),cargo=Number($("dispatchCargoPoints")?.value||0),destination=String($("dispatchDestination")?.value||""),box=$("dispatchMissionResult"),button=$("dispatchMissionButton");
+ if(parts.length!==2||!parts[0]||!parts[1]){if(box)box.textContent="ابتدا یک مبدأ دارای نیروی مستقر انتخاب کن.";return;}
+ const max=Number(origin.selectedOptions[0]?.dataset.max||0);
+ if(!target){if(box)box.textContent="ابتدا کشور مقابل را انتخاب کن.";return;}
+ if(!Number.isSafeInteger(count)||count<1||count>max){if(box)box.textContent="تعداد واحد باید بین ۱ و "+fa(max)+" باشد.";return;}
+ if(!Number.isSafeInteger(cargo)||cargo<0||cargo>100000000){if(box)box.textContent="امتیاز محموله معتبر نیست.";return;}
+ if(!confirm("مأموریت با "+fa(count)+" واحد ثبت شود؟ این تعداد از نیروهای مستقر در مبدأ کسر و در تاریخچه ذخیره می‌شود."))return;
+ if(button){button.disabled=true;button.textContent="در حال ثبت...";}
+ try{
+  const r=await stationApi("create_mission",{target_country_id:target,origin_type:parts[0],unit_key:parts[1],destination_type:destination,unit_count:count,cargo_points:cargo});
+  if(r?.success!==true)throw new Error(r?.error||"ثبت مأموریت ناموفق بود.");
+  if(box)box.textContent="مأموریت ثبت شد. تعداد باقی‌مانده در مبدأ: "+fa(r.remaining_stationed);
+  await loadUnitStations();
+ }catch(e){if(box)box.textContent="ثبت مأموریت ناموفق بود: "+errorMessage(e);}
+ finally{if(button){button.disabled=false;button.textContent="ثبت مأموریت";}}
 }
 async function saveUnitStation(unitKey,location){
 const input=$("station-"+location+"-"+unitKey),quantity=Number(input?.value);
