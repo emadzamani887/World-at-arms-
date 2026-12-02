@@ -5061,14 +5061,14 @@ const globeMarkerLocations={
 };
 function globeMarkerHtml(d){
  const shell=document.createElement("div");
- const shift=d.kind==="capital"?-38:d.kind==="airfield"?0:38;
- shell.style.cssText="transform:translate(calc(-50% + "+shift+"px),-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;font-family:Tahoma,Arial,sans-serif;";
+ shell.style.cssText="position:relative;width:132px;height:44px;pointer-events:none;display:block;overflow:visible;font-family:Tahoma,Arial,sans-serif;";
+ const shift=d.kind==="capital"?-44:d.kind==="airfield"?0:44;
  const btn=document.createElement("button");
  const icon=d.kind==="capital"?' <svg viewBox="0 0 32 24" width="23" height="19" aria-hidden="true"><path d="M2 14h28l-3 6H5z" fill="#b8c5d0" stroke="#fff" stroke-width="1"/><path d="M7 9h16l5 5H4z" fill="#79936d" stroke="#fff" stroke-width="1"/><path d="M12 5h8v5h-8zM19 6h10v2H19z" fill="#d2dccb"/><circle cx="9" cy="19" r="2" fill="#26313d"/><circle cx="16" cy="19" r="2" fill="#26313d"/><circle cx="23" cy="19" r="2" fill="#26313d"/></svg>':d.kind==="airfield"?"✈":"🚢";
  const title=d.kind==="capital"?"نیروهای زمینی":d.kind==="airfield"?"نیروی هوایی":"نیروی دریایی";
  btn.type="button";btn.innerHTML=icon;btn.title=d.country+" • "+d.city+" • "+title;
  btn.setAttribute("aria-label",btn.title);
- btn.style.cssText="width:32px;height:32px;border-radius:50%;border:2px solid #ffe2a0;background:rgba(12,28,43,.96);color:white;font-size:19px;line-height:26px;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.8);cursor:pointer;pointer-events:auto;";
+ btn.style.cssText="position:absolute;left:calc(50% + "+shift+"px);top:6px;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;border:2px solid #ffe2a0;background:#0c1c2b;color:white;font-size:20px;line-height:30px;padding:0;box-shadow:0 2px 12px rgba(0,0,0,.95);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:5;";
  btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();openGlobeUnitPopup(d);});
  shell.appendChild(btn);
  return shell;
