@@ -2574,6 +2574,50 @@ input:focus,textarea:focus,select:focus,.field:focus{
  border:1px solid #f0d58f!important;color:#21172b!important
 }
 
+
+/* MAP PAGE: minimal map-only layout */
+#mapPage > .banner,
+#mapPage .globe-toolbar,
+#mapPage .globe-progress,
+#mapPage .globe-legend,
+#mapPage #globeMyCountryColor,
+#mapPage .globe-info-panel{
+  display:none!important;
+}
+#mapPage{padding-top:8px!important}
+#mapPage .globe-panel{
+  margin:0!important;
+  padding:8px!important;
+  border:0!important;
+  border-radius:18px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+#mapPage #worldGlobe{
+  width:100%!important;
+  height:min(72vh,760px)!important;
+  min-height:420px!important;
+  margin:0 auto!important;
+  border-radius:16px!important;
+}
+#mapPage .globe-controls{
+  display:flex!important;
+  justify-content:center!important;
+  margin:8px auto 0!important;
+  padding:0!important;
+}
+#mapPage .atlas-zoom-controls{
+  justify-content:center!important;
+  gap:8px!important;
+}
+#mapPage #globeError:not([hidden]){
+  display:block!important;
+  margin:10px 0!important;
+}
+@media(max-width:600px){
+  #mapPage #worldGlobe{height:68vh!important;min-height:360px!important}
+}
 </style>
 </head>
 
