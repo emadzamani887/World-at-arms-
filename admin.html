@@ -490,6 +490,7 @@ async function navigate(page){
 }
 async function renderPage(page){
  $('#pageContent').innerHTML='<div class="loading">در حال دریافت اطلاعات...</div>';
+ try{
  await loadBase();let html='';
  if(page==='dashboard'){
   const [pr,wa,msg,logs,tx,res]=await Promise.all([
@@ -674,6 +675,12 @@ async function renderPage(page){
  }
  $('#pageContent').innerHTML=html;
  bindPageEvents(page);
+ }catch(error){
+  console.error('Admin page load failed:',page,error);
+  $('#pageContent').innerHTML='<div class="panel"><h2>بارگذاری این بخش ناموفق بود</h2><p class="muted">'+esc(error?.message||'خطای نامشخص')+'</p><button class="btn primary" id="retryPageLoad">تلاش دوباره</button></div>';
+  const retry=$('#retryPageLoad');if(retry)retry.onclick=()=>renderPage(page).catch(fail);
+  throw error;
+ }
 }
 async function logAction(type,description,worldId=null,countryId=null){
  const {error}=await db.from('activity_logs').insert({
