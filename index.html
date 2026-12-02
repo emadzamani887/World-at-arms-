@@ -5163,12 +5163,16 @@ async function refreshGlobeForceMarkers(){
   globeStatus("موقعیت کشور شما روی نقشه پیدا نشد؛ نشانگرها نمایش داده نشدند.");
   return;
  }
- // Military options are opened by clicking the country itself; no floating globe icons.
- const markers=[];
- if(loc.capital)markers.push({kind:"capital",country:canonical,city:loc.capital[0],countryId:null});
- if(loc.airfield)markers.push({kind:"airfield",country:canonical,city:loc.airfield[0],countryId:null});
- if(loc.port)markers.push({kind:"port",country:canonical,city:loc.port[0],countryId:null});
- globe.htmlElementsData([]);
+ // Show three clickable military icons anchored to the player's own country only.
+ const lat=Number(point[1]),lng=Number(point[0]),markers=[];
+ if(loc.capital)markers.push({kind:"capital",country:canonical,city:loc.capital[0],lat,lng,countryId:null});
+ if(loc.airfield)markers.push({kind:"airfield",country:canonical,city:loc.airfield[0],lat,lng,countryId:null});
+ if(loc.port)markers.push({kind:"port",country:canonical,city:loc.port[0],lat,lng,countryId:null});
+ globe.htmlElementsData(markers)
+  .htmlLat(d=>d.lat).htmlLng(d=>d.lng)
+  .htmlAltitude(d=>0.045)
+  .htmlElement(d=>globeMarkerHtml(d))
+  .htmlTransitionDuration(0);
  globeRuntime.markerData=markers;
  globeRuntime.ownCountryFeature=ownFeature;
  try{
@@ -5485,15 +5489,13 @@ async function initializeWorldGlobe(){
     if(!f)return;
     globeRuntime.selected=f.__country;
     globe.polygonAltitude(d=>d===f?0.02:0.006);
-    if(isGlobeOwnCountry(f))showGlobeForceOptions();
-    else showGlobeCountry(f.__country);
+    showGlobeCountry(f.__country);
    })
    .onLabelClick(d=>{
     if(!d?.feature)return;
     globeRuntime.selected=d.feature.__country;
     globe.polygonAltitude(f=>f===d.feature?0.02:0.006);
-    if(isGlobeOwnCountry(d.feature))showGlobeForceOptions();
-    else showGlobeCountry(d.feature.__country);
+    showGlobeCountry(d.feature.__country);
     globe.pointOfView({lat:d.lat,lng:d.lng,altitude:1.55},700);
    });
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
