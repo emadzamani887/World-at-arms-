@@ -5087,9 +5087,13 @@ function updateGlobeForceOverlay(){
   const surface=globe.getCoords(marker.lat,marker.lng,0.02);
   const camera=globe.camera?.();
   const cameraPos=camera?.position;
-  // Hide markers on the far hemisphere, including the horizon.
-  if(!surface||!cameraPos||
-     surface.x*cameraPos.x+surface.y*cameraPos.y+surface.z*cameraPos.z<=0){
+  // Use the normalized surface normal against the camera direction.
+  // A positive margin hides markers before they reach the globe's silhouette.
+  const surfaceLength=surface?Math.hypot(surface.x,surface.y,surface.z):0;
+  const cameraLength=cameraPos?Math.hypot(cameraPos.x,cameraPos.y,cameraPos.z):0;
+  const facing=surfaceLength>0&&cameraLength>0&&
+   (surface.x*cameraPos.x+surface.y*cameraPos.y+surface.z*cameraPos.z)/(surfaceLength*cameraLength);
+  if(!surface||!cameraPos||!Number.isFinite(facing)||facing<0.10){
    el.style.display="none";continue;
   }
   const p=globe.getScreenCoords(marker.lat,marker.lng,0.02);
@@ -5105,6 +5109,16 @@ function updateGlobeForceOverlay(){
   el.style.left=p.x+"px";el.style.top=p.y+"px";
   el.style.transform="translate(-50%,-50%) scale("+scale+")";
  }
+}
+function startGlobeForceOverlayLoop(){
+ if(globeRuntime.forceOverlayRaf)return;
+ const tick=()=>{
+  globeRuntime.forceOverlayRaf=requestAnimationFrame(tick);
+  const host=$("worldGlobe");
+  if(!globeRuntime.started||!host||document.hidden||host.clientWidth===0||host.clientHeight===0)return;
+  updateGlobeForceOverlay();
+ };
+ globeRuntime.forceOverlayRaf=requestAnimationFrame(tick);
 }
 function openGlobeUnitPopup(marker){
  const old=document.getElementById("globeUnitPopup");if(old)old.remove();
@@ -5564,6 +5578,8 @@ async function initializeWorldGlobe(){
   globeRuntime.resizeObserver=new ResizeObserver(()=>{if(host.clientWidth&&host.clientHeight)globe.width(host.clientWidth).height(host.clientHeight);});
   globeRuntime.resizeObserver.observe(host);
   globeRuntime.started=true;globeRuntime.paused=false;
+  startGlobeForceOverlayLoop();
+  updateGlobeForceOverlay();
   globeProgress(100,"کره سه‌بعدی آماده است","فقط ۲۵ کشور اصلی این جهان نمایش داده می‌شوند.");
   globeStatus("۲۵ کشور اصلی جهان • مرزهای تاریخی سال ۱۹۳۸");
   refreshGlobeForceMarkers().catch(e=>console.warn("POST-INIT FORCE MARKERS",e));
