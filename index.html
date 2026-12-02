@@ -575,16 +575,21 @@ background:linear-gradient(145deg,#e2f2ff,#f8eaf3);overflow:hidden;
 .shop-balance strong{color:#765b89;font-size:17px}
 .shop-category-grid,.shop-package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .shop-category-card{min-width:0;min-height:180px;padding:16px 10px;border-radius:18px;border:1px solid #d4dced;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#425b79;box-shadow:0 7px 18px #7995b522}
-.shop-money-category{background:linear-gradient(145deg,#fff1d7,#f8dcae 55%,#f3c985)}
-.shop-diamond-category{background:linear-gradient(145deg,#e5f7ff,#c7e9ff 55%,#a8d7f5);border-color:#a9d8f4}
+.shop-money-category{background:linear-gradient(145deg,#073b35 0%,#087e72 48%,#19b99b 100%);border:1px solid #65e5c7;color:#eafffa;box-shadow:0 9px 22px #087e7240,inset 0 1px #ffffff55}
+.shop-money-category small,.shop-money-category .shop-category-arrow{color:#d2fff4}
+.shop-diamond-category{background:linear-gradient(145deg,#f8fdff 0%,#bceaff 42%,#719fe4 100%);border:1px solid #d5f5ff;color:#214e79;box-shadow:0 9px 22px #66bce840,inset 0 1px #ffffffcc}
+.shop-diamond-category small{color:#315f87}
+.shop-money-category .shop-category-icon{filter:drop-shadow(0 3px 7px #00ffd080)}
+.shop-diamond-category .shop-category-icon{filter:drop-shadow(0 3px 8px #ffffff)}
+.shop-money-category strong,.shop-diamond-category strong{text-shadow:0 2px 5px #16324a35}
 .shop-category-icon{font-size:38px;filter:drop-shadow(0 3px 4px #627b9940)}
 .shop-category-card strong{font-size:19px;font-weight:900}
 .shop-category-card small{font-size:10px;line-height:1.8;text-align:center;color:#657b96}
 .shop-category-arrow{font-size:10px;font-weight:800;margin-top:4px}
 .shop-package-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 13px;color:#6b7896}
 .shop-package-heading strong{font-size:15px}
-.shop-package-card{min-width:0;padding:14px 9px;border-radius:15px;text-align:center;border:1px solid #a9d8f4;background:linear-gradient(150deg,#f0faff,#d9f0ff 58%,#c2e5fb);box-shadow:0 5px 14px #6aa9d522;color:#416a8d}
-.shop-package-card.money{border-color:#e4c995;background:linear-gradient(150deg,#fff9e9,#ffedc8 58%,#f8dfaa);color:#80653c}
+.shop-package-card{min-width:0;padding:14px 9px;border-radius:15px;text-align:center;border:1px solid #9edcf7;background:linear-gradient(150deg,#faffff 0%,#c9efff 48%,#8ab8ed 100%);box-shadow:0 6px 17px #4ba9e833,inset 0 1px #ffffff;color:#24527e}
+.shop-package-card.money{border:1px solid #47d9b4;background:linear-gradient(150deg,#e5fff7 0%,#8ae5ce 45%,#229f89 100%);color:#064e45;box-shadow:0 6px 17px #087e7240,inset 0 1px #ffffff}
 .shop-package-card strong{display:block;font-size:16px;font-weight:900;margin-bottom:8px}
 .shop-package-card span{display:block;font-size:11px;color:inherit;margin:5px 0}
 .shop-package-card em{display:block;font-style:normal;font-size:13px;font-weight:900;margin-top:9px;padding:7px 4px;border-radius:9px;background:#ffffffa8}
@@ -3988,7 +3993,7 @@ function clearPendingCheckout(){localStorage.removeItem(PENDING_CHECKOUT_KEY);re
 function updateCheckoutTimer(){const el=$("checkoutTimer");if(!el)return;let raw=null;try{raw=JSON.parse(localStorage.getItem(PENDING_CHECKOUT_KEY)||"null");}catch(e){}if(!raw){el.textContent="۰۰:۰۰";return;}const left=Math.max(0,Math.ceil((Number(raw.expiresAt)-Date.now())/1000));el.textContent=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,"0")).join(":");if(left===0){localStorage.removeItem(PENDING_CHECKOUT_KEY);refreshPendingCheckoutNotice();showPage(checkoutReturnPage);alert("مهلت ۳۰ دقیقه‌ای پرداخت تمام شد. برای شروع دوباره، خرید را از ابتدا انتخاب کن.");}}
 function refreshPendingCheckoutNotice(){const x=getPendingCheckout(),shop=$("pendingShopCheckout"),country=$("pendingCountryCheckout");if(shop){shop.classList.toggle("hidden",!x);shop.innerHTML=x?"⏳ پرداخت ناتمام: <b>"+escapeHTML(x.label||"خرید")+"</b> <button type='button' class='btn btn-primary btn-small' id='resumeShopCheckout'>ادامه پرداخت</button>":"";}if(country){country.classList.toggle("hidden",!x);country.innerHTML=x?"⏳ پرداخت ناتمام: <b>"+escapeHTML(x.label||"خرید")+"</b> <button type='button' class='btn btn-primary btn-small' id='resumeCountryCheckout'>ادامه پرداخت</button>":"";}const a=$("resumeShopCheckout"),b=$("resumeCountryCheckout");if(a)a.onclick=resumePendingCheckout;if(b)b.onclick=resumePendingCheckout;}
 function beginCheckout(type){const now=Date.now(),old=getPendingCheckout();const matches=old&&old.type===type&&(type==="shop"?(old.kind===state.shopKind&&old.packageCode===state.shopPackage?.code):String(old.countryId)===String(state.purchaseCountryId));const x=matches?old:{type:type,kind:state.shopKind||null,packageCode:state.shopPackage?.code||null,countryId:state.purchaseCountryId||null,worldId:state.myCountry?.world_id||state.activeWorld?.id||null,label:type==="shop"?(state.shopPackage?.name||"خرید فروشگاه"):"خرید کشور ویژه",expiresAt:now+1800000,receiptText:""};savePendingCheckout(x);checkoutReturnPage=type==="shop"?"shopPage":"countryPage";$("shopPurchaseModal").classList.remove("show");$("purchaseModal").classList.remove("show");$("shopCheckoutPanel").classList.toggle("hidden",type!=="shop");$("countryCheckoutPanel").classList.toggle("hidden",type!=="country");if(type==="shop"){setText("shopCheckoutTitle",(state.shopKind==="diamonds"?"💎":"💵")+" خرید "+(state.shopPackage?.name||"بسته")+" | "+fa(state.shopPackage?.price||0)+" تومان");$("shopReceiptText").value=x.receiptText||"";}else $("receiptText").value=x.receiptText||"";showPage("checkoutPage");updateCheckoutTimer();refreshPendingCheckoutNotice();}
-function exitCheckoutPage(){const x=getPendingCheckout();if(!x)return;if(x.type==="shop")x.receiptText=$("shopReceiptText").value||"";else x.receiptText=$("receiptText").value||"";savePendingCheckout(x);showPage(checkoutReturnPage);refreshPendingCheckoutNotice();}
+function exitCheckoutPage(){const x=getPendingCheckout();if(x){if(x.type==="shop")x.receiptText=$("shopReceiptText").value||"";else x.receiptText=$("receiptText").value||"";savePendingCheckout(x);}showPage(checkoutReturnPage||"shopPage");refreshPendingCheckoutNotice();}
 async function resumePendingCheckout(){const x=getPendingCheckout();if(!x)return refreshPendingCheckoutNotice();if(x.type==="shop"){const p=SHOP_PACKAGES[x.kind]?.find(v=>v.code===x.packageCode);if(!p)return alert("اطلاعات بسته پیدا نشد؛ خرید را دوباره انتخاب کن.");state.shopKind=x.kind;state.shopPackage=p;setText("shopPurchaseTitle",x.kind==="diamonds"?"💎 درخواست خرید الماس":"💵 درخواست خرید پول");setText("shopPurchaseInfo",p.name+" | مبلغ: "+fa(p.price)+" تومان");setText("shopCheckoutTitle",(x.kind==="diamonds"?"💎":"💵")+" خرید "+p.name+" | "+fa(p.price)+" تومان");$("shopReceiptText").value=x.receiptText||"";beginCheckout("shop");}else{if(!state.countries?.length)await loadCountries();const v=state.countries.find(v=>String(v.id)===String(x.countryId));if(!v)return alert("کشور انتخابی پیدا نشد؛ دوباره فهرست کشورها را باز کن.");state.purchaseCountryId=x.countryId;setText("purchaseCountryName","کشور انتخابی: "+v.name+" | مبلغ: "+fa(v.price||0)+" تومان");setText("countryCheckoutTitle","🏳️ خرید کشور "+v.name);$("receiptText").value=x.receiptText||"";beginCheckout("country");}}
 
 function showPage(id){
@@ -5161,6 +5166,8 @@ $("receiptImage").value="";
 $("receiptImagePreview").classList.add("hidden");
 state.purchaseCountryId=null;
 await loadCountries();
+showPage(checkoutReturnPage||"countryPage");
+refreshPendingCheckoutNotice();
 }catch(e){
 console.error(e);
 alert("ثبت درخواست انجام نشد:\n"+errorMessage(e));
@@ -5285,6 +5292,8 @@ async function sendShopPurchase(){
   $("shopReceiptText").value="";$("shopReceiptImage").value="";
   $("shopReceiptImagePreview").classList.add("hidden");
   state.shopPackage=null;
+  showPage(checkoutReturnPage||"shopPage");
+  refreshPendingCheckoutNotice();
  }catch(e){
   console.error("SHOP PURCHASE",e);
   alert("ثبت درخواست انجام نشد:\n"+errorMessage(e));
