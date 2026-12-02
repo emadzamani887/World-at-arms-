@@ -4055,6 +4055,26 @@ body:JSON.stringify(payload)
 return readResponse(r);
 }
 
+/* بررسی رضایت، یک درخواست خواندنی و بدون اثر جانبی است؛
+   خطاهای موقت شبکه/سرور را بی‌سروصدا با فاصله افزایشی دوباره امتحان می‌کنیم. */
+async function checkConsentWithRetry(initData){
+const delays=[450,1100,2200];
+let lastError=null;
+for(let attempt=0;attempt<=delays.length;attempt++){
+try{
+return await postFunction(CLAIM_URL,{initData,action:"check_consent"});
+}catch(error){
+lastError=error;
+const message=String(error?.message||error||"");
+const transient=error instanceof TypeError||
+/failed to fetch|fetch failed|networkerror|load failed|network request failed|پاسخ سرور بیش از|دریافت اطلاعات از سرور متوقف شد|ارتباط با سرور برقرار نشد|Consent status lookup failed|Internal server error|HTTP 408|HTTP 425|HTTP 429|HTTP 5\\d\\d|502 Bad Gateway|503 Service Unavailable|504 Gateway Timeout/i.test(message);
+if(!transient||attempt===delays.length)throw error;
+await new Promise(resolve=>setTimeout(resolve,delays[attempt]));
+}
+}
+throw lastError||new Error("بررسی تأیید قوانین ناموفق بود.");
+}
+
 async function countryCommand(action,extra={}){
 if(!getTelegramInitData())throw new Error("اطلاعات ورود تلگرام در دسترس نیست.");
 if(!state.myCountry?.id)throw new Error("کشور انتخاب‌شده مشخص نیست.");
@@ -7024,7 +7044,7 @@ throw new Error("اطلاعات ورود تلگرام دریافت نشد. با�
 state.player=telegramUser;
 stage="بررسی تأیید قوانین";
 setLoadingStatus(stage+"...");
-const consent=await postFunction(CLAIM_URL,{initData:telegramInitData,action:"check_consent"});
+const consent=await checkConsentWithRetry(telegramInitData);
 if(__waaStartupTimedOut)return;
 if(consent?.success!==true)throw new Error(consent?.error||"بررسی تأیید قوانین ناموفق بود.");
 if(consent.accepted!==true){
