@@ -5066,7 +5066,7 @@ function globeMarkerHtml(d){
  card.style.cssText="background:rgba(10,18,28,.91);border:1px solid rgba(220,230,245,.62);border-radius:8px;padding:4px 6px;color:#fff;font-size:10px;line-height:1.45;box-shadow:0 2px 9px rgba(0,0,0,.38);";
  const row=(icon,label,count)=>'<div style="display:flex;align-items:center;gap:4px"><span style="font-size:15px;line-height:1">'+icon+'</span><span style="color:#cbd5e1">'+label+'</span><b style="color:#fff;font-size:11px;margin-inline-start:2px">'+escapeHTML(count)+'</b></div>';
  if(d.kind==="capital"){
-  card.innerHTML='<div style="font-weight:700;color:#f5d58b;text-align:center;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:2px;padding-bottom:2px">'+escapeHTML(d.city)+'</div>'+row("▰","زمینی",d.ground)+row("✈","هوایی",d.air);
+  card.innerHTML='<div style="font-weight:700;color:#f5d58b;text-align:center;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:2px;padding-bottom:2px">'+escapeHTML(d.city)+'</div>'+row('<svg viewBox="0 0 32 22" width="18" height="14" aria-label="tank"><path d="M3 12h26l-2 6H5z" fill="#aeb9c4" stroke="#fff" stroke-width="1"/><path d="M7 8h17l4 4H4z" fill="#819a70" stroke="#fff" stroke-width="1"/><path d="M12 5h9v4h-9zM20 6h9v2h-9z" fill="#c6d2b8"/><circle cx="9" cy="17" r="2" fill="#26313d"/><circle cx="16" cy="17" r="2" fill="#26313d"/><circle cx="23" cy="17" r="2" fill="#26313d"/></svg>',"زمینی",d.ground)+row("✈","هوایی",d.air);
  }else{
   card.innerHTML='<div style="font-weight:700;color:#8fd6ff;text-align:center;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:2px;padding-bottom:2px">⚓ '+escapeHTML(d.city)+'</div>'+row("🚢","دریایی",d.navy);
  }
