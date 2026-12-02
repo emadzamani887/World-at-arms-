@@ -3099,6 +3099,69 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #warRoomPage .warroom-heading:before,
 #warRoomPage .warroom-heading:after{content:none!important;display:none!important}
 
+
+/* FINAL HOME CARDS: image-forward, no stickers or descriptions */
+.hq-grid .hq-card#openInfrastructure,
+.hq-grid .hq-card#openHQ,
+.hq-grid .hq-card#openEconomy,
+.hq-grid .hq-card#openWarRoom,
+.hq-grid .hq-card#openArsenal{
+  min-height:190px!important;
+  padding:0 12px 18px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  text-align:center!important;
+  overflow:hidden!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  border:1px solid rgba(226,194,126,.72)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.38)!important;
+}
+.hq-grid .hq-card#openInfrastructure .hq-icon,
+.hq-grid .hq-card#openHQ .hq-icon,
+.hq-grid .hq-card#openEconomy .hq-icon,
+.hq-grid .hq-card#openWarRoom .hq-icon,
+.hq-grid .hq-card#openArsenal .hq-icon,
+.hq-grid .hq-card#openInfrastructure p,
+.hq-grid .hq-card#openHQ p,
+.hq-grid .hq-card#openEconomy p,
+.hq-grid .hq-card#openWarRoom p,
+.hq-grid .hq-card#openArsenal p{
+  display:none!important;
+}
+.hq-grid .hq-card#openInfrastructure h3,
+.hq-grid .hq-card#openHQ h3,
+.hq-grid .hq-card#openEconomy h3,
+.hq-grid .hq-card#openWarRoom h3,
+.hq-grid .hq-card#openArsenal h3{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  padding:12px 8px 0!important;
+  color:#fff4d5!important;
+  font-size:18px!important;
+  line-height:1.45!important;
+  font-weight:800!important;
+  text-align:center!important;
+  text-shadow:0 2px 4px #000,0 0 12px #000!important;
+  background:linear-gradient(180deg,transparent,rgba(3,8,17,.76))!important;
+}
+.hq-grid .hq-card#openInfrastructure{background-image:linear-gradient(180deg,rgba(4,9,18,.04),rgba(4,9,18,.28)),url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2000&q=95")!important}
+.hq-grid .hq-card#openHQ{background-image:linear-gradient(180deg,rgba(4,9,18,.04),rgba(4,9,18,.30)),url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=95")!important}
+.hq-grid .hq-card#openEconomy{background-image:linear-gradient(180deg,rgba(4,9,18,.04),rgba(4,9,18,.30)),url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=95")!important}
+.hq-grid .hq-card#openWarRoom{background-image:linear-gradient(180deg,rgba(4,9,18,.03),rgba(4,9,18,.38)),url("https://commons.wikimedia.org/wiki/Special:FilePath/The_Operations_Room_at_Derby_House_in_Liverpool,_the_headquarters_of_the_Commander-in-Chief_Western_Approaches,_September_1944._A25746.jpg?width=2000")!important}
+.hq-grid .hq-card#openArsenal{background-image:linear-gradient(180deg,rgba(4,9,18,.04),rgba(4,9,18,.30)),url("https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=2000&q=95")!important}
+@media(max-width:520px){
+ .hq-grid .hq-card#openInfrastructure,
+ .hq-grid .hq-card#openHQ,
+ .hq-grid .hq-card#openEconomy,
+ .hq-grid .hq-card#openWarRoom,
+ .hq-grid .hq-card#openArsenal{min-height:180px!important}
+}
+
 </style>
 </head>
 
