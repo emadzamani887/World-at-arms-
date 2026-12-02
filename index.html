@@ -3329,6 +3329,34 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
  #managementPage .treasury-summary>.treasury-details .diamond-balance{gap:3px!important;font-size:9px!important}
 }
 
+
+/* Treasury: income and diamonds are plain inline details inside the single treasury card */
+#managementPage .treasury-main .treasury-details{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:flex-start!important;flex-wrap:wrap!important;gap:12px!important;
+ margin:7px 0 0!important;padding:0!important;min-height:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;position:relative!important;z-index:2!important;
+}
+#managementPage .treasury-main .treasury-details .daily-income,
+#managementPage .treasury-main .treasury-details .diamond-balance{
+ display:inline-flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:flex-start!important;flex-wrap:nowrap!important;gap:5px!important;
+ min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;color:#d5c6e2!important;font-size:10px!important;
+}
+#managementPage .treasury-main .treasury-details .daily-income span{
+ color:#cbbbd9!important;font-size:10px!important;
+}
+#managementPage .treasury-main .treasury-details .daily-income strong,
+#managementPage .treasury-main .treasury-details .diamond-balance strong{
+ color:#f5d98e!important;font-size:11px!important;font-weight:800!important;
+}
+#managementPage .treasury-main .treasury-details .diamond-icon{
+ display:inline!important;font-size:15px!important;line-height:1!important;
+ color:#75d8ff!important;filter:drop-shadow(0 1px 3px #4ba9e8aa)!important;
+}
 </style>
 </head>
 
