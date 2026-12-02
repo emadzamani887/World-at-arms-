@@ -4991,6 +4991,7 @@ const id=encodeURIComponent(state.activeWorld.id);
 state.countries=await dbGet(
 `countries?select=id,world_id,name,player_telegram_id,player_telegram_username,is_premium,price,is_locked,flag_emoji&world_id=eq.${id}&order=name.asc`
 );
+await refreshPremiumStatus();
 renderCountries();
 }catch(e){
 console.error(e);
