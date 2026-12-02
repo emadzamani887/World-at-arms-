@@ -2724,6 +2724,172 @@ body,button,input,textarea{font-family:Vazirmatn,Tahoma,sans-serif}
  .panel{padding:12px!important}
 }
 
+
+/* COLOR REVIVAL — vivid, welcoming strategy-game palette */
+:root{
+ --bg:#101b35!important;--panel:#1a2b4d!important;--panel2:#223960!important;
+ --gold:#ffc857!important;--gold2:#ffe08a!important;--text:#f1f5ff!important;
+ --muted:#a9bad8!important;--border:#3b5a85!important;
+ --green:#51d6a5!important;--red:#ff7185!important;--blue:#52c7ff!important;
+ --pink:#ff8db7!important;--soft-blue:#193e62!important;--soft-pink:#482d55!important;
+}
+html{background:#101b35!important}
+body{
+ color:#f1f5ff!important;
+ background:
+ radial-gradient(ellipse at 4% 0%,#176a8b88 0%,transparent 34%),
+ radial-gradient(ellipse at 100% 12%,#733c9a70 0%,transparent 35%),
+ radial-gradient(ellipse at 50% 100%,#1d6b6680 0%,transparent 42%),
+ linear-gradient(145deg,#101b35 0%,#17264a 48%,#101b35 100%)!important;
+ background-attachment:fixed!important;
+}
+.topbar{
+ background:linear-gradient(110deg,#164e70,#263c70 52%,#56376e)!important;
+ border:1px solid #53c7e9!important;border-radius:18px!important;
+ box-shadow:0 9px 28px #02081799,0 0 18px #25c6e833,inset 0 1px #ffffff25!important;
+}
+.logo{color:#fff!important;text-shadow:0 2px 12px #42c8ee88!important}
+.world-label{background:#102a4b!important;color:#9cecff!important;border:1px solid #55c5e7!important}
+.panel,.shop-panel,.modal-box,.comm-panel,.resolution-composer{
+ background:linear-gradient(145deg,#20375d 0%,#192b4d 58%,#25365b 100%)!important;
+ color:#f1f5ff!important;border:1px solid #456b9c!important;
+ box-shadow:0 8px 24px #02081766,inset 0 1px #ffffff12!important;
+}
+.section-title h2,.section-title h3,.queue-title,.world-player-heading,
+.warroom-section-title,.comm-tabs,.modal-title{color:#8feaff!important}
+.section-title small,.muted,.stat-label,.notice,.world-player-row span{color:#b4c5e2!important}
+.divider{background:linear-gradient(90deg,transparent,#4c83b6,transparent)!important}
+.state-box{background:linear-gradient(135deg,#203d60,#28335f)!important;color:#d4e5ff!important;border:1px dashed #55bde0!important}
+.state-box.error{color:#ffabb5!important;border-color:#ff7185!important}
+.btn,.back-button,.warroom-tab,.comm-tab,.tab{
+ background:linear-gradient(135deg,#294b75,#28345e)!important;
+ color:#e7f5ff!important;border:1px solid #5289b7!important;
+ box-shadow:0 3px 10px #02081755!important;
+}
+.btn:hover,.hq-card:hover,.country-card:hover,.world-card:hover{filter:brightness(1.13)!important}
+.btn-primary,.btn-gold,.order-button,.ammo-order,.confirm-button,.operation-submit,.comm-submit{
+ background:linear-gradient(115deg,#18b9c9,#3979e8)!important;
+ border:1px solid #8cecff!important;color:#fff!important;
+ box-shadow:0 5px 16px #138ed455,inset 0 1px #ffffff44!important;
+ font-weight:900!important;
+}
+.btn-danger,.peace-action-button,.war-immediate-button{
+ background:linear-gradient(120deg,#a93658,#e65368)!important;
+ border:1px solid #ff9aab!important;color:#fff!important;
+}
+.btn-quiet,.close-button{background:#273c62!important;color:#c5ddff!important;border-color:#5579a8!important}
+.world-card,.country-card,.unit-card,.ammo-card,.building-card,.hq-card,.stat,.mini-stat,
+.banner,.notice,.world-map-card,.shop-balance,.queue-card,.empty-queue,.order-pill,
+.construction-pill,.power-oval,.world-season-pill,.world-player-pill,.operation-card,
+.operation-history-card,.resolution-card,.alliance-card,.warroom-item,.world-oval-card,
+.shop-category-card,.shop-package-card,.secondary-card,.resource-secondary{
+ background:linear-gradient(145deg,#263f68,#1b3156 60%,#29375f)!important;
+ border:1px solid #4d78a9!important;color:#eff6ff!important;
+ box-shadow:0 6px 17px #02081755,inset 0 1px #ffffff12!important;
+}
+.world-info h4,.country-name,.unit-name,.ammo-name,.building-name,.hq-card h3,
+.stat-value,.mini-stat strong,.stock-line strong,.world-season-pill strong,
+.world-player-row strong,.order-pill-name,.construction-name,.war-country-title,
+.operation-card-head,.resolution-card strong{color:#ffe08a!important}
+.world-info p,.world-count,.country-owner,.stat-label,.mini-stat span,
+.hq-card p,.banner p,.unit-info,.ammo-info,.building-info,.world-season-pill small,
+.world-player-row span,.construction-meta,.order-pill-meta{color:#c0d2ee!important}
+.flag{background:#162b4c!important;border-color:#58c6e9!important;box-shadow:0 0 12px #31bde633!important}
+.search,.field,.receipt,.quantity-input,.comm-field,.operation-field input,.operation-field select,.operation-field textarea{
+ background:#142747!important;color:#f4f8ff!important;border:1px solid #5484b4!important;
+}
+.search:focus,.field:focus,.receipt:focus,.quantity-input:focus,.comm-field:focus{
+ border-color:#53d9ec!important;box-shadow:0 0 0 3px #39c9ed33!important;
+}
+.management-head{
+ background:linear-gradient(115deg,#145b75,#234c83 58%,#593c78)!important;
+ border:1px solid #64d9ed!important;box-shadow:0 10px 26px #02081777,inset 0 1px #ffffff25!important;
+}
+.management-head:after{background:linear-gradient(90deg,#081a35aa,#081a3522)!important}
+.management-name,.management-head .management-name{color:#ffe08a!important}
+.management-sub,.eyebrow{color:#c9e6f5!important}
+.management-flag{background:#17365a!important;border-color:#ffd36b!important}
+.treasury-main{
+ background:linear-gradient(120deg,#145c70,#244e7b 58%,#59406e)!important;
+ border:1px solid #65d8e9!important;color:#fff!important;
+ box-shadow:0 8px 24px #02081777,inset 0 1px #ffffff25!important;
+}
+.treasury-label{color:#d6f5ff!important}.treasury-balance{color:#ffe08a!important}
+.treasury-main .daily-income,.treasury-main .diamond-balance{
+ background:linear-gradient(120deg,#173e63,#27365e)!important;border:1px solid #5c9cc1!important;
+ color:#eaf8ff!important;border-radius:11px!important;padding:8px!important;
+}
+.treasury-main .daily-income span,.treasury-main .diamond-balance small{color:#c1def1!important}
+.treasury-main .daily-income strong,.treasury-main .diamond-balance strong,.treasury-main .diamond-icon{color:#ffe08a!important}
+.power-oval{background:linear-gradient(110deg,#164c66,#25436e 55%,#443765)!important;border-color:#56c5dc!important}
+.power-oval-item strong{color:#ffe08a!important}.power-oval-item span{color:#c5ddf0!important}
+.hq-grid .hq-card{background:linear-gradient(145deg,#244d76,#293663 60%,#493867)!important;border-color:#5f9ec4!important}
+.hq-grid .hq-card h3{color:#fff0a8!important}.hq-grid .hq-card p{color:#d1e4fa!important}
+.hq-grid .hq-icon{color:#6ee2ed!important}
+.construction-symbol{background:#1b4164!important;border-color:#64bdd8!important}
+.construction-name,.order-pill-name{color:#ffe08a!important}
+.construction-meta,.order-pill-meta{color:#c0d2ee!important}
+.construction-time,.order-pill-status{color:#bdeaff!important}
+.order-pill-status span{color:#c0d2ee!important}
+.order-pill-cost,.construction-cost{color:#ffe08a!important}
+.bottom-nav{
+ background:linear-gradient(110deg,#142c4cf5,#24325ff7 55%,#3b2d5af7)!important;
+ border-top:1px solid #59cbe5!important;box-shadow:0 -8px 24px #02081799!important;
+}
+.nav-item{color:#b9cce9!important}
+.nav-item span{background:linear-gradient(145deg,#1d5878,#34477a)!important;border:1px solid #5cc9e2!important;color:#b8f5ff!important}
+.nav-item.active{background:#29bcd126!important;border-color:#59d5e8!important;color:#fff!important}
+.nav-item.active span{background:linear-gradient(145deg,#16b6c8,#3c7ce7)!important;color:#fff!important}
+.tabs .tab{background:linear-gradient(145deg,#29466d,#29365e)!important;color:#d0e2fa!important;border-color:#527eae!important}
+.tabs .tab.active{background:linear-gradient(120deg,#14aebe,#3679e7)!important;color:#fff!important;border-color:#8cecff!important}
+.unit-info,.ammo-info,.building-info{background:#172d50!important;border-color:#4b719e!important;color:#d1e3fa!important}
+.unit-info b,.ammo-info b,.building-info b{color:#ffe08a!important}
+.banner h2{color:#fff0a8!important}
+.world-map-heading{color:#8feaff!important}.world-map-heading span,.map-caption{color:#c0d2ee!important}
+.shop-balance{background:linear-gradient(120deg,#244a72,#393663)!important;color:#d9ecff!important;border-color:#6abfd5!important}
+.shop-balance strong{color:#ffe08a!important}
+.modal{background:#07162dcc!important;backdrop-filter:blur(8px)!important}
+.modal-box{border-color:#62cbe2!important}
+.modal-title{color:#8feaff!important}
+.modal-info,.calculation{background:#193458!important;color:#dcecff!important;border-color:#4d80ae!important}
+.form-label,.quantity-label{color:#c8e2f5!important}
+.confirm-button{background:linear-gradient(120deg,#14b9c8,#3879e7)!important}
+.close-button{background:#344a70!important}
+.comm-hero{background:linear-gradient(120deg,#155b75,#30447c,#5a3b78)!important;border:1px solid #61d2e8!important}
+.comm-tab.active,.warroom-tab.active{background:linear-gradient(120deg,#13b7c8,#3c75e3)!important;color:white!important}
+.comm-unread-sticker{background:linear-gradient(135deg,#ff7185,#ff9b73)!important;color:#fff!important}
+.resolution-vote-btn.vote-positive{background:#167e68!important;color:#fff!important}
+.resolution-vote-btn.vote-abstain{background:#52668a!important;color:#fff!important}
+.resolution-vote-btn.vote-negative{background:#a83d5c!important;color:#fff!important}
+.peace-proposal-pill{background:linear-gradient(120deg,#145f68,#1e806d)!important;color:#e3fff5!important;border-color:#54d7b3!important}
+.war-negotiation-timer{color:#ffe08a!important}
+.world-season-pill{background:linear-gradient(110deg,#174e6b,#2a4778 55%,#493766)!important;border-color:#56bcd8!important}
+#mapPage .banner{background:linear-gradient(115deg,#15556d,#273d70 60%,#50366c)!important;border-color:#62cbe2!important}
+#mapPage .banner h2{color:#fff0a8!important}
+#mapPage .globe-panel{background:radial-gradient(ellipse at 50% 0%,#276a8255,transparent 58%),linear-gradient(145deg,#1b3154,#111d39)!important;border-color:#59bad4!important}
+#mapPage .globe-toolbar strong,#mapPage .globe-live,#mapPage #atlasZoomValue{color:#ffe08a!important}
+#mapPage .globe-live{background:#164a62!important;border-color:#5bcde3!important}
+#mapPage #worldGlobe{border-color:#5ac8df!important;box-shadow:0 0 0 4px #27c9df18,0 12px 26px #02081799!important}
+#mapPage .atlas-zoom-controls button{background:linear-gradient(145deg,#155a75,#344579)!important;border-color:#63cce4!important;color:#fff!important}
+#shopPage .shop-category-card{background:linear-gradient(145deg,#244f76,#344078)!important}
+#shopPage .shop-diamond-category{border-color:#e4b85e!important}
+#warRoomPage .warroom-heading,#warRoomPage .warroom-kicker{color:#ffb1a9!important}
+#warRoomPage .operation-card{background:linear-gradient(145deg,#4b304f,#302e5a)!important;border-color:#bd6d86!important}
+#infrastructurePage .building-card{background:linear-gradient(145deg,#28534f,#203d55)!important;border-color:#62bca2!important}
+#economyPage .building-card{background:linear-gradient(145deg,#28564d,#203d51)!important;border-color:#64c99b!important}
+#hqPage .unit-card{background:linear-gradient(145deg,#354273,#26365f)!important;border-color:#8b9cf0!important}
+#arsenalPage .ammo-card,#arsenalPage .unit-card{background:linear-gradient(145deg,#244f78,#283866)!important;border-color:#68bce8!important}
+#communicationsPage .comm-panel,#communicationsPage .resolution-card,#communicationsPage .alliance-card{background:linear-gradient(145deg,#28456d,#3d3567)!important;border-color:#8a85cf!important}
+#countryPage .country-card{background:linear-gradient(120deg,#224e70,#2b3968)!important}
+#worldPage .world-card{background:linear-gradient(120deg,#15566e,#2e3c70)!important}
+button:focus-visible{outline:2px solid #8feaff!important;outline-offset:2px}
+@media(max-width:520px){
+ body{padding-left:9px!important;padding-right:9px!important}
+ .topbar{padding:12px!important}
+ .panel{padding:12px!important}
+ .hq-grid .hq-card{border-radius:15px!important}
+}
+
 </style>
 </head>
 
