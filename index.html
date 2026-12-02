@@ -5251,21 +5251,21 @@ async function initializeWorldGlobe(){
   const countries=features.map(f=>f.__country);
   globeProgress(62,"ترسیم کره زمین","مرزهای کشورها و برچسب‌های داخل محدوده");
   host.innerHTML="";
-  /* رنگ‌های پاستلی و نیمه‌شفاف؛ بافت کره از زیر رنگ‌ها دیده می‌شود. */
+  /* رنگ‌های پررنگ‌تر با شفافیت متوسط؛ هر دو بخش اصلی آلمان، از جمله پروس شرقی، از MultiPolygon خود آلمان رسم می‌شوند. */
   const coreCountryColors={
-   "اتحاد جماهیر شوروی":"rgba(220,65,75,0.30)",
-   "آلمان":"rgba(145,151,160,0.30)",
-   "فرانسه":"rgba(75,145,225,0.30)",
-   "بریتانیا":"rgba(225,125,170,0.30)"
+   "اتحاد جماهیر شوروی":"rgba(220,45,55,0.56)",
+   "آلمان":"rgba(125,135,150,0.54)",
+   "فرانسه":"rgba(45,125,225,0.54)",
+   "بریتانیا":"rgba(225,95,155,0.54)"
   };
   const extraCountryPalette=[
-   "rgba(235,190,105,0.27)","rgba(105,190,165,0.27)","rgba(175,145,220,0.27)",
-   "rgba(225,145,115,0.27)","rgba(105,175,205,0.27)","rgba(190,190,115,0.27)",
-   "rgba(205,145,190,0.27)","rgba(125,185,135,0.27)","rgba(215,170,115,0.27)",
-   "rgba(130,155,210,0.27)","rgba(205,125,125,0.27)","rgba(115,190,185,0.27)",
-   "rgba(185,165,125,0.27)","rgba(160,145,205,0.27)","rgba(210,175,195,0.27)",
-   "rgba(145,180,125,0.27)","rgba(210,150,105,0.27)","rgba(120,165,190,0.27)",
-   "rgba(190,135,145,0.27)","rgba(160,185,155,0.27)","rgba(180,160,130,0.27)"
+   "rgba(235,190,105,0.48)","rgba(105,190,165,0.48)","rgba(175,145,220,0.48)",
+   "rgba(225,145,115,0.48)","rgba(105,175,205,0.48)","rgba(190,190,115,0.48)",
+   "rgba(205,145,190,0.48)","rgba(125,185,135,0.48)","rgba(215,170,115,0.48)",
+   "rgba(130,155,210,0.48)","rgba(205,125,125,0.48)","rgba(115,190,185,0.48)",
+   "rgba(185,165,125,0.48)","rgba(160,145,205,0.48)","rgba(210,175,195,0.48)",
+   "rgba(145,180,125,0.48)","rgba(210,150,105,0.48)","rgba(120,165,190,0.48)",
+   "rgba(190,135,145,0.48)","rgba(160,185,155,0.48)","rgba(180,160,130,0.48)"
   ];
   const colorFor=f=>{
    const name=canonicalCountryName(f?.__faName);
@@ -5293,8 +5293,8 @@ async function initializeWorldGlobe(){
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
    .polygonCapColor(f=>colorFor(f))
-   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.12)"))
-   .polygonStrokeColor(()=> "rgba(225,232,240,0.62)")
+   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.24)"))
+   .polygonStrokeColor(()=> "rgba(235,242,250,0.88)")
    .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
    .polygonLabel(f=>"<b>"+escapeHTML(f.__englishName)+"</b><br>Historical border")
    .polygonsTransitionDuration(250)
@@ -5319,7 +5319,7 @@ async function initializeWorldGlobe(){
   globe.controls().autoRotate=false;
   globe.controls().enableDamping=true;
   globe.controls().dampingFactor=0.08;
-  globe.pointOfView({lat:24,lng:35,altitude:2.15},0);
+  globe.pointOfView({lat:48,lng:17,altitude:2.05},0);
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;
   updateMyCountryColor();
   const searchInput=$("globeSearchInput"),searchButton=$("globeSearchButton");
@@ -5331,7 +5331,7 @@ async function initializeWorldGlobe(){
   if(zoomIn)zoomIn.onclick=()=>{altitude=Math.max(0.72,altitude-0.18);globe.pointOfView({altitude},350);updateZoom();};
   if(zoomOut)zoomOut.onclick=()=>{altitude=Math.min(4.5,altitude+0.18);globe.pointOfView({altitude},350);updateZoom();};
   const reset=$("globeReset");
-  if(reset)reset.onclick=()=>{altitude=2.15;globe.pointOfView({lat:24,lng:35,altitude},700);globeRuntime.selected=null;globe.polygonAltitude(()=>0.006);updateZoom();const info=$("globeCountryInfo");if(info)info.textContent="روی یک کشور بزنید یا نامش را جست‌وجو کنید.";};
+  if(reset)reset.onclick=()=>{altitude=2.15;globe.pointOfView({lat:48,lng:17,altitude},700);globeRuntime.selected=null;globe.polygonAltitude(()=>0.006);updateZoom();const info=$("globeCountryInfo");if(info)info.textContent="روی یک کشور بزنید یا نامش را جست‌وجو کنید.";};
   const rotate=$("globeRotate");
   if(rotate){rotate.hidden=false;rotate.onclick=()=>{const controls=globe.controls();controls.autoRotate=!controls.autoRotate;rotate.textContent=controls.autoRotate?"توقف چرخش":"چرخش خودکار";};}
   if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
