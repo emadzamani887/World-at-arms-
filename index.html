@@ -5111,7 +5111,8 @@ async function refreshGlobeForceMarkers(){
  const aliases={
   "شوروی":"اتحاد جماهیر شوروی","USSR":"اتحاد جماهیر شوروی",
   "ایالات متحده":"آمریکا","ایالات متحده آمریکا":"آمریکا","United States":"آمریکا","USA":"آمریکا",
-  "Persia":"ایران","Iran":"ایران","Germany":"آلمان","France":"فرانسه","United Kingdom":"بریتانیا"
+  "Persia":"ایران","Iran":"ایران","Germany":"آلمان","France":"فرانسه","United Kingdom":"بریتانیا",
+  "انگلستان":"بریتانیا"
  };
  const mapped=aliases[ownName]||ownName;
  const features=globeRuntime.features||[];
@@ -5121,25 +5122,26 @@ async function refreshGlobeForceMarkers(){
   normalize(f.properties?.NAME)===normalize(ownName)
  );
  const canonical=ownFeature?.__faName||mapped;
- const locationKey=aliases[canonical]||canonical;
- const loc=globeMarkerLocations[locationKey]||globeMarkerLocations[canonical]||globeMarkerLocations[mapped];
- if(!ownName||!loc){
+ const loc=globeMarkerLocations[canonical]||globeMarkerLocations[mapped];
+ const point=ownFeature?.__labelPoint;
+ if(!ownFeature||!loc||!Array.isArray(point)||!Number.isFinite(Number(point[0]))||!Number.isFinite(Number(point[1]))){
   globe.htmlElementsData([]);globeRuntime.markerData=[];globeRuntime.unitRows=[];globeRuntime.stationRows=[];
-  globeStatus("نام کشور شما یا موقعیت نشانگرهای آن در نقشه پیدا نشد.");
+  globeStatus("موقعیت کشور شما روی نقشه پیدا نشد؛ نشانگرها نمایش داده نشدند.");
   return;
  }
- // Each marker uses its own real city coordinates, not the same polygon label point.
- const markers=[];
- if(loc.capital)markers.push({kind:"capital",country:canonical,city:loc.capital[0],lat:loc.capital[1],lng:loc.capital[2],countryId:null});
- if(loc.airfield)markers.push({kind:"airfield",country:canonical,city:loc.airfield[0],lat:loc.airfield[1],lng:loc.airfield[2],countryId:null});
- if(loc.port)markers.push({kind:"port",country:canonical,city:loc.port[0],lat:loc.port[1],lng:loc.port[2],countryId:null});
+ // Anchor all icons to the representative point inside the player's own country polygon.
+ // Pixel offsets separate the icons visually without moving them to other countries.
+ const lat=Number(point[1]),lng=Number(point[0]),markers=[];
+ if(loc.capital)markers.push({kind:"capital",country:canonical,city:loc.capital[0],lat,lng,countryId:null});
+ if(loc.airfield)markers.push({kind:"airfield",country:canonical,city:loc.airfield[0],lat,lng,countryId:null});
+ if(loc.port)markers.push({kind:"port",country:canonical,city:loc.port[0],lat,lng,countryId:null});
  globe.htmlElementsData(markers).htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(d=>0.045).htmlElement(d=>globeMarkerHtml(d)).htmlTransitionDuration(0);
  globeRuntime.markerData=markers;
  try{
   const worldId=state.myCountry?.world_id||state.activeWorld?.id||getCountryData()?.world_id;
   if(!worldId)throw new Error("شناسه جهان پیدا نشد.");
   const countryRows=await dbGet("countries?select=id,name,world_id&world_id=eq."+encodeURIComponent(worldId));
-  const names=[ownName,canonical,locationKey,ownFeature?.__englishName,ownFeature?.properties?.NAME].filter(Boolean).map(normalize);
+  const names=[ownName,canonical,mapped,ownFeature.__englishName,ownFeature.properties?.NAME].filter(Boolean).map(normalize);
   const myRow=(countryRows||[]).find(c=>names.includes(normalize(c.name))||normalize(aliases[c.name]||c.name)===normalize(canonical));
   if(!myRow)throw new Error("شناسه کشور شما در جهان پیدا نشد.");
   for(const marker of markers)marker.countryId=myRow.id;
@@ -5149,32 +5151,13 @@ async function refreshGlobeForceMarkers(){
   ]);
   globeRuntime.unitRows=unitRows||[];
   globeRuntime.stationRows=stationRows||[];
-  globeStatus("تانک در پایتخت، هواپیما در پایگاه هوایی و کشتی در بندر کشور شما نمایش داده می‌شوند.");
+  globeStatus("نشانگرها فقط روی محدوده کشور شما قرار دارند؛ برای دیدن نیروها روی هرکدام بزن.");
  }catch(e){
   console.warn("WORLD GLOBE OWN COUNTRY UNIT DATA",e);
   globeRuntime.unitRows=[];globeRuntime.stationRows=[];
   globeStatus("نشانگرهای کشور شما روی نقشه هستند؛ دریافت آمار نیروها ناموفق بود.");
  }
-}async function loadAtlasScript(url){
- const candidates=[url,"https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js"];
- let lastError=null;
- for(const src of [...new Set(candidates)]){
-  try{
-   await new Promise((resolve,reject)=>{
-    const script=document.createElement("script");
-    script.src=src;script.async=true;script.crossOrigin="anonymous";
-    let settled=false;
-    const timer=setTimeout(()=>{if(!settled){settled=true;script.remove();reject(new Error("مهلت دریافت موتور سه‌بعدی تمام شد."));}},9000);
-    script.onload=()=>{if(settled)return;settled=true;clearTimeout(timer);resolve();};
-    script.onerror=()=>{if(settled)return;settled=true;clearTimeout(timer);script.remove();reject(new Error("دریافت موتور سه‌بعدی از این میزبان ناموفق بود."));};
-    document.head.appendChild(script);
-   });
-   if(typeof window.Globe==="function")return;
-  }catch(err){lastError=err;}
- }
- throw lastError||new Error("موتور سه‌بعدی در دسترس نیست.");
-}
-function persianCountryName(c){
+}function persianCountryName(c){
  const faName=c?.translations?.fas?.common||c?.translations?.per?.common;
  if(faName)return faName;
  try{const code=c?.cca2||c?.cca2?.toUpperCase();if(code){const localized=new Intl.DisplayNames(["fa"],{type:"region"}).of(code);if(localized&&localized!==code)return localized;}}catch(e){}
