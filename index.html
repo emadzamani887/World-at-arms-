@@ -5104,6 +5104,14 @@ function openGlobeUnitPopup(marker){
  overlay.appendChild(panel);overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove();});
  document.body.appendChild(overlay);
 }
+function isGlobeOwnCountry(feature){
+ if(!feature)return false;
+ if(feature===globeRuntime.ownCountryFeature)return true;
+ const norm=value=>String(value||"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ").trim().toLocaleLowerCase("fa");
+ const ownNames=globeRuntime.ownCountryNames||[];
+ const candidates=[feature.__faName,feature.__englishName,feature.properties?.NAME].filter(Boolean).map(norm);
+ return ownNames.some(name=>candidates.includes(norm(name)));
+}
 function showGlobeForceOptions(){
  const markers=globeRuntime.markerData||[];
  if(!markers.length){showGlobeCountry(globeRuntime.ownCountryFeature?.__country);return;}
@@ -5146,6 +5154,8 @@ async function refreshGlobeForceMarkers(){
   normalize(f.properties?.NAME)===normalize(ownName)
  );
  const canonical=ownFeature?.__faName||mapped;
+ const ownNames=[ownName,mapped,canonical,ownFeature?.__englishName,ownFeature?.properties?.NAME].filter(Boolean);
+ globeRuntime.ownCountryNames=ownNames;
  const loc=globeMarkerLocations[canonical]||globeMarkerLocations[mapped];
  const point=ownFeature?.__labelPoint;
  if(!ownFeature||!loc||!Array.isArray(point)||!Number.isFinite(Number(point[0]))||!Number.isFinite(Number(point[1]))){
@@ -5475,14 +5485,14 @@ async function initializeWorldGlobe(){
     if(!f)return;
     globeRuntime.selected=f.__country;
     globe.polygonAltitude(d=>d===f?0.02:0.006);
-    if(f===globeRuntime.ownCountryFeature)showGlobeForceOptions();
+    if(isGlobeOwnCountry(f))showGlobeForceOptions();
     else showGlobeCountry(f.__country);
    })
    .onLabelClick(d=>{
     if(!d?.feature)return;
     globeRuntime.selected=d.feature.__country;
     globe.polygonAltitude(f=>f===d.feature?0.02:0.006);
-    if(d.feature===globeRuntime.ownCountryFeature)showGlobeForceOptions();
+    if(isGlobeOwnCountry(d.feature))showGlobeForceOptions();
     else showGlobeCountry(d.feature.__country);
     globe.pointOfView({lat:d.lat,lng:d.lng,altitude:1.55},700);
    });
