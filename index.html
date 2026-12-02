@@ -5218,24 +5218,42 @@ async function initializeWorldGlobe(){
    }
    return ring[0];
   };
-  const features=geo.features.map((f,index)=>{
+  /* فقط ۲۵ کشور اصلی تعریف‌شده برای هر جهان روی نقشه نمایش داده می‌شوند. */
+  const coreWorldCountries=new Set([
+   "آلمان","آمریکا","اتحاد جماهیر شوروی","اتریش","اسپانیا","ایتالیا","ایران",
+   "بریتانیا","بلژیک","بلغارستان","ترکیه","چکسلواکی","چین","دانمارک","رومانی",
+   "ژاپن","فرانسه","فنلاند","کانادا","لهستان","مجارستان","نروژ","هلند","یوگسلاوی","یونان"
+  ]);
+  const canonicalCountryName=value=>{
+   const name=String(value||"").trim();
+   if(name==="ایالات متحده"||name==="ایالات متحده آمریکا"||name==="United States")return "آمریکا";
+   if(name==="Persia")return "ایران";
+   return name;
+  };
+  const normalizeCountryName=value=>canonicalCountryName(value).toLocaleLowerCase("fa").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
+  const features=geo.features.filter(f=>{
+   const rawName=String(f.properties?.NAME||"").trim();
+   const translated=historicFaNames[rawName]||(rawName&&!/^\?+$/.test(rawName)?rawName:"");
+   return coreWorldCountries.has(canonicalCountryName(translated));
+  }).map((f,index)=>{
    const rawName=String(f.properties?.NAME||"کشور").trim();
-   const translated=historicFaNames[rawName]||(rawName&& !/^\?+$/.test(rawName) ? rawName : "کشور "+(index+1));
+   const translated=historicFaNames[rawName]||(rawName&&!/^\?+$/.test(rawName)?rawName:"کشور");
    const pt=representativePoint(f),geom=f.geometry;
    const polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
    let mapArea=0;
    for(const poly of polys){const ring=poly?.[0];if(!ring)continue;let a=0;for(let i=0;i<ring.length-1;i++)a+=ring[i][0]*ring[i+1][1]-ring[i+1][0]*ring[i][1];mapArea+=Math.abs(a/2);}
    const englishName=(rawName&&!/^\?+$/.test(rawName))?rawName:String(f.properties?.NAME_EN||f.properties?.ADMIN||f.properties?.name||"Country "+(index+1)).trim();
-   f.__faName=translated;f.__englishName=englishName;f.__labelPoint=pt;f.__labelArea=mapArea;f.__atlasIndex=index;
-   f.__country={name:{common:englishName,official:englishName},translations:{fas:{common:translated}},capital:[],region:"Historical border",cca3:null,cca2:null,historicName:englishName};
+   f.__faName=canonicalCountryName(translated);f.__englishName=englishName;f.__labelPoint=pt;f.__labelArea=mapArea;f.__atlasIndex=index;
+   f.__country={name:{common:englishName,official:englishName},translations:{fas:{common:f.__faName}},capital:[],region:"Historical border",cca3:null,cca2:null,historicName:englishName};
    return f;
   });
+  if(features.length!==25)console.warn("WORLD MAP: expected 25 core countries, matched",features.length,features.map(f=>f.__faName));
   const countries=features.map(f=>f.__country);
   globeProgress(62,"ترسیم کره زمین","مرزهای کشورها و برچسب‌های داخل محدوده");
   host.innerHTML="";
   /* کشورها بدون رنگ‌بندی مجزا نمایش داده می‌شوند؛ فقط مرزها مشخص هستند. */
   const colorFor=()=> "rgba(0,0,0,0)";
-  const normalizeCountryName=value=>String(value||"").trim().toLocaleLowerCase("fa").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
+  
   const myCountryAliases={"شوروی":"USSR","اتحاد جماهیر شوروی":"USSR","بریتانیا":"United Kingdom","انگلستان":"United Kingdom","ایالات متحده":"United States","آمریکا":"United States","ایران":"Iran","آلمان":"Germany","فرانسه":"France","ایتالیا":"Italy","ژاپن":"Japan","چین":"China","لهستان":"Poland","اسپانیا":"Spain","ترکیه":"Turkey","عربستان سعودی":"Saudi Arabia","مصر":"Egypt"};
   const updateMyCountryColor=()=>{
    const row=$("globeMyCountryColor");if(!row)return;
@@ -5300,8 +5318,8 @@ async function initializeWorldGlobe(){
   globeRuntime.resizeObserver=new ResizeObserver(()=>{if(host.clientWidth&&host.clientHeight)globe.width(host.clientWidth).height(host.clientHeight);});
   globeRuntime.resizeObserver.observe(host);
   globeRuntime.started=true;globeRuntime.paused=false;
-  globeProgress(100,"کره سه‌بعدی آماده است","مرزهای سال ۱۹۳۸، رنگ‌بندی کشورها و نام کشورها بارگذاری شدند.");
-  globeStatus("کره سه‌بعدی جهان آماده است • مرزهای تاریخی سال ۱۹۳۸");
+  globeProgress(100,"کره سه‌بعدی آماده است","فقط ۲۵ کشور اصلی این جهان نمایش داده می‌شوند.");
+  globeStatus("۲۵ کشور اصلی جهان • مرزهای تاریخی سال ۱۹۳۸");
   if(progress)setTimeout(()=>{progress.hidden=true;},700);
  }catch(e){
   console.warn("WORLD 3D GLOBE",e);globeStatus("بارگذاری کره سه‌بعدی ناموفق بود");
