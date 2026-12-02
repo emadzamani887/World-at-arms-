@@ -3174,6 +3174,28 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
  background-position:center 48%!important;
  background-size:cover!important;
 }
+
+/* ACTUAL HOME HQ GRID: correct selectors + slightly smaller cards */
+.hq-grid{gap:12px!important}
+.hq-grid .hq-card{
+ min-height:146px!important;
+ height:146px!important;
+ padding:14px 13px!important;
+ border-radius:15px!important;
+}
+@media(max-width:520px){
+ .hq-grid{gap:10px!important}
+ .hq-grid .hq-card{min-height:140px!important;height:140px!important;padding:12px!important}
+}
+/* Correct photos: logistics warehouse for Arsenal, command office for HQ */
+.hq-grid .hq-card#openArsenal{
+ background-image:linear-gradient(180deg,rgba(5,12,22,.04),rgba(5,12,22,.72)),url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85&v=2")!important;
+ background-position:center 52%!important;background-size:cover!important;
+}
+.hq-grid .hq-card#openHQ{
+ background-image:linear-gradient(180deg,rgba(5,12,22,.06),rgba(5,12,22,.72)),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85&v=2")!important;
+ background-position:center 48%!important;background-size:cover!important;
+}
 </style>
 </head>
 
