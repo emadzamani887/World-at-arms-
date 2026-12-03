@@ -6987,7 +6987,7 @@ async function refreshGlobeForceMarkers(){
  }
  // Each icon has its own real geographic coordinates, so it stays attached to the globe while rotating.
  const markers=[];
- for(const [kind,place] of [["capital",loc.capital],["airfield",loc.airfield],["port",loc.port]]){
+ for(const [kind,place] of [["capital",loc.capital],["airfield",loc.airfield],["port",loc.port],["missile",loc.capital?["مرکز موشکی",Number(loc.capital[1])+0.55,Number(loc.capital[2])+0.55]:null]]){
   if(!Array.isArray(place)||place.length<3)continue;
   const lat=Number(place[1]),lng=Number(place[2]);
   if(!Number.isFinite(lat)||!Number.isFinite(lng))continue;
