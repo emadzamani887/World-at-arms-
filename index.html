@@ -4400,7 +4400,20 @@ if(state.currentView==="warRoomPage")renderWarRoom();
 if(state.currentView==="hqPage")renderUnits(state.currentUnitCategory);
 if(state.currentView==="arsenalPage")renderArsenal(state.currentAmmoCategory);
 if(state.currentView==="managementPage")renderQueue();
+/* اطلاعات اصلی کشور مستقل از زیرساخت بارگذاری می‌شود؛ خطای زیرساخت نباید
+   باعث نمایش خطای کلی و پنهان شدن اطلاعات سالم کشور شود. */
+try{
 await refreshInfrastructureState();
+}catch(infraError){
+console.error("INFRASTRUCTURE STATE LOAD FAILED",infraError);
+const infraNotice=$("infraLoadNotice");
+if(infraNotice){
+infraNotice.hidden=false;
+infraNotice.textContent="اطلاعات اصلی کشور بارگذاری شد؛ دریافت اطلاعات زیرساخت موقتاً ناموفق بود.";
+}
+/* داده‌های کشور را از snapshot اصلی دوباره نمایش بده. */
+if(state.currentView==="managementPage")renderManagement();
+}
 if(globeRuntime.started)refreshGlobeForceMarkers().catch(e=>console.warn("GLOBE MARKER REFRESH",e));
 
 }catch(e){
