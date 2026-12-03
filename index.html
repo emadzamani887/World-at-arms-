@@ -3555,6 +3555,13 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #communicationsPage .comm-news-open-resolution{width:100%;padding:10px;border:1px solid #b18a4b;border-radius:11px;background:linear-gradient(110deg,#3b2b4d,#72563d);color:#ffebba;font-size:12px;font-weight:900}
 @media(max-width:350px){#communicationsPage .resolution-vote-actions{gap:4px!important}#communicationsPage .resolution-vote-btn{font-size:10px!important}}
 
+
+/* پیش‌نمایش تصویری پس‌زمینه‌های پیش‌فرض قطعنامه؛ بدون عنوان */
+#communicationsPage .comm-bg-choice[data-resolution-bg="assembly"]{background-image:radial-gradient(ellipse at 18% 18%,#d7bd7a99 0,transparent 42%),linear-gradient(135deg,#203b4c 0%,#496b70 48%,#b49a66 100%)!important}
+#communicationsPage .comm-bg-choice[data-resolution-bg="montreux"]{background-image:radial-gradient(ellipse at 82% 18%,#e6d3ad88 0,transparent 40%),linear-gradient(135deg,#263a4d 0%,#687d86 48%,#9c785c 100%)!important}
+#communicationsPage .comm-bg-choice[data-resolution-bg="parchment"]{background-image:radial-gradient(ellipse at 50% 0%,#fff0c088 0,transparent 48%),linear-gradient(135deg,#756047 0%,#b59a6b 50%,#594b3b 100%)!important}
+#communicationsPage .comm-bg-choice[data-resolution-bg="council"]{background-image:radial-gradient(ellipse at 20% 85%,#d5bb7a88 0,transparent 42%),linear-gradient(135deg,#172b3b 0%,#36535c 52%,#92764e 100%)!important}
+#communicationsPage .comm-bg-choice[data-resolution-bg] span{display:none!important}
 </style>
 </head>
 
@@ -4838,24 +4845,18 @@ function getResolutionBackgroundUrl(key){
 function renderResolutionCountryBackgrounds(){
  const host=$("resolutionCountryBackgroundOptions");
  if(!host)return;
- const heading=$("resolutionCountryGalleryHead");
- if(heading)heading.textContent="";
- const options=[
-  ["assembly",resolutionBackgrounds.assembly],
-  ["montreux",resolutionBackgrounds.montreux],
-  ["parchment",resolutionBackgrounds.parchment],
-  ["council",resolutionBackgrounds.council]
- ];
- const selected=options.some(([key])=>key===state.resolutionBackground)?state.resolutionBackground:"assembly";
+ const options=["assembly","montreux","parchment","council"];
+ const selected=options.includes(state.resolutionBackground)?state.resolutionBackground:"assembly";
  state.resolutionBackground=selected;
- host.innerHTML=options.map(([key,url])=>
-  '<button type="button" class="comm-bg-choice '+(key===selected?"active":"")+'" data-resolution-bg="'+key+'" aria-label="انتخاب پس‌زمینه" title="انتخاب پس‌زمینه" style="background-image:url(\''+escapeHTML(url)+'\')"></button>'
+ host.innerHTML=options.map(key=>
+  '<button type="button" class="comm-bg-choice" data-resolution-bg="'+key+'" aria-label="انتخاب پس‌زمینه" title="انتخاب پس‌زمینه"></button>'
  ).join("");
  host.querySelectorAll("[data-resolution-bg]").forEach(button=>button.addEventListener("click",()=>{
   state.resolutionBackground=button.dataset.resolutionBg;
   host.querySelectorAll("[data-resolution-bg]").forEach(item=>item.classList.toggle("active",item===button));
   $("customResolutionBgChoice")?.classList.remove("active");
  }));
+ host.querySelector('[data-resolution-bg="'+selected+'"]')?.classList.add("active");
 }
 function communicationsFlagMarkup(country,cls){
  const name=String(country?.name||"کشور").trim();
