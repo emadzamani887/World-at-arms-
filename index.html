@@ -7086,8 +7086,17 @@ function updateGlobeForceOverlay(){
  for(const child of [...layer.children])if(child.id!=="globeMissileRouteSvg"&&!active.has(child.dataset.markerId))child.remove();
  let routeSvg=layer.querySelector("#globeMissileRouteSvg");
  const route=globeRuntime.missileRoute;
- if(route&&Date.now()>=route.expiresAt){globeRuntime.missileRoute=null;saveGlobeMissileRoute(null);}
- if(globeRuntime.missileRoute){
+ if(route&&Date.now()>=Number(route.expiresAt)){
+  globeRuntime.missileRoute=null;
+  saveGlobeMissileRoute(null);
+  if(routeSvg)routeSvg.remove();
+  routeSvg=null;
+ }
+ if(!globeRuntime.missileRoute){
+  /* پس از رسیدن موشک، کل لایه SVG حذف شود تا خط و آیکون پروازکرده باقی نمانند. */
+  if(routeSvg)routeSvg.remove();
+  routeSvg=null;
+ }else{
   const r=globeRuntime.missileRoute;
   const a=globe.getScreenCoords(r.from.lat,r.from.lng,0.025),b=globe.getScreenCoords(r.to.lat,r.to.lng,0.025);
   const facing=(lat,lng)=>{const q=globe.getCoords(lat,lng,0.025),cam=globe.camera?.()?.position;if(!q||!cam)return false;const ql=Math.hypot(q.x,q.y,q.z),cl=Math.hypot(cam.x,cam.y,cam.z);return ql>0&&cl>0&&(q.x*cam.x+q.y*cam.y+q.z*cam.z)/(ql*cl)>0.10;};
