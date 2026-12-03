@@ -1032,7 +1032,20 @@ input::placeholder,textarea::placeholder{color:#9aa68d!important}
 .warroom-item .peace-action-button.peace-wait-button{background:linear-gradient(110deg,#176b43,#2eaa68)!important;border-color:#65d997!important;color:#fff!important}
 .warroom-item .war-immediate-button{background:linear-gradient(110deg,#9f2632,#e34d59)!important;border:1px solid #ff8790!important;color:#fff!important;box-shadow:0 2px 8px #d9344555}
 .warroom-item button.immediate-wait-button{background:#4b505b!important;border-color:#8993a2!important;color:#e0e5ec!important}
-@media(max-width:380px){.warroom-item .war-action-buttons button{font-size:8px;padding:6px 8px;max-width:49%}}.warroom-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}.warroom-shortcuts button{padding:10px 4px;border-radius:9px;background:#15354b;border:1px solid #52758a;color:#d9e8f0;font-size:10px}.warroom-location{margin-top:13px;padding:11px;background:#0d293c;border:1px solid #456579;border-radius:12px}.warroom-location h3{margin:0;color:#ffdf91;font-size:14px}.warroom-location>p{margin:3px 0 9px;color:#abc1cf;font-size:10px}.warroom-station-row{display:grid;grid-template-columns:1fr 82px;gap:8px;align-items:center;background:#17384d;border-radius:9px;padding:9px;margin-top:7px}.warroom-station-row strong{font-size:11px;color:#f5e1b0}.warroom-station-row small{display:block;color:#b1c7d4;font-size:9px;margin-top:3px}.warroom-station-row input{width:100%;min-width:0;padding:8px;border-radius:8px;border:1px solid #607c8e;background:#081e2d;color:#fff;text-align:center}.warroom-station-row button{grid-column:1/-1;margin:0}.warroom-note{margin-top:12px;padding:10px;border:1px dashed #8a794e;border-radius:10px;color:#e2d4a9;font-size:10px;line-height:1.9}
+@media(max-width:380px){.warroom-item .war-action-buttons button{font-size:8px;padding:6px 8px;max-width:49%}}.warroom-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}.warroom-shortcuts button{padding:10px 4px;border-radius:9px;background:#15354b;border:1px solid #52758a;color:#d9e8f0;font-size:10px}.warroom-deploy-grid{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
+.warroom-deploy-card{display:grid;grid-template-columns:42px minmax(0,1fr) 92px;gap:7px 10px;align-items:center;padding:13px;border:1px solid #7d9bb0;border-radius:15px;background:linear-gradient(115deg,#183d56,#102b40);box-shadow:0 6px 18px #06152244}
+.warroom-deploy-icon{grid-row:1/3;grid-column:1;font-size:27px;text-align:center}
+.warroom-deploy-title{grid-column:2;font-weight:900;color:#f2dca6;font-size:14px}
+.warroom-deploy-card>small{grid-column:2;color:#bfd0dc;font-size:10px}
+.warroom-deploy-card select,.warroom-deploy-card input{grid-column:1/3;width:100%;min-width:0;padding:9px;border:1px solid #63849b;border-radius:9px;background:#092235;color:#fff;font:inherit;font-size:12px}
+.warroom-deploy-card input{grid-column:3;grid-row:1/3;text-align:center;font-weight:900}
+.warroom-deploy-info{grid-column:1/3;color:#bcd3e2;font-size:10px}
+.warroom-deploy-card button{grid-column:1/-1;margin:0;border:1px solid #8cc9e7;border-radius:10px;padding:11px;background:linear-gradient(120deg,#267aa9,#1d557e);color:#fff;font-weight:900}
+.warroom-deploy-card.ground{border-right:4px solid #c6a86a}.warroom-deploy-card.air{border-right:4px solid #72c4e7}.warroom-deploy-card.navy{border-right:4px solid #6cc4b4}
+.warroom-note{margin-top:12px;padding:10px;border:1px dashed #8aabc0;border-radius:10px;color:#d4e4ee;font-size:11px;line-height:1.9}
+.warroom-overview-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;margin-top:7px;border-radius:10px;background:#17384d;color:#e9f4fa;font-size:11px}
+.warroom-overview-row small{display:block;color:#b7cbd8;margin-top:3px}
+@media(min-width:650px){.warroom-deploy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.warroom-deploy-card{grid-template-columns:1fr 86px}.warroom-deploy-icon{grid-row:auto;grid-column:1}.warroom-deploy-title,.warroom-deploy-card>small{grid-column:1/-1}.warroom-deploy-card input{grid-column:2;grid-row:4}.warroom-deploy-card select{grid-column:1/-1}.warroom-deploy-info{grid-column:1/-1}.warroom-deploy-card button{grid-column:1/-1}}
 #warRoomPage .notice,#warRoomPage .panel,#warRoomPage .hq-card{background:#102c40!important;color:#e6f0f7!important}
 
 
@@ -3859,12 +3872,16 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 <div id="warTargetsList" class="warroom-list"><div class="warroom-empty">در حال دریافت کشورها...</div></div>
 </div>
 <div class="warroom-pane" id="forcesPane">
-<div class="warroom-section-title">اعزام و استقرار نیروها</div>
-<p class="warroom-help">تعداد نیروهای مستقر در هر محل را تعیین کن. مجموع استقرارها نمی‌تواند از موجودی واقعی کشور بیشتر شود.</p>
-<div class="warroom-location"><h3>⚓ بندر</h3><p>واحدهای نیروی دریایی</p><div id="portStations" class="warroom-list"></div></div>
-<div class="warroom-location"><h3>✈️ فرودگاه</h3><p>واحدهای نیروی هوایی</p><div id="airfieldStations" class="warroom-list"></div></div>
-<div class="warroom-location"><h3>🏛️ پایتخت</h3><p>واحدهای زمینی و پشتیبانی</p><div id="capitalStations" class="warroom-list"></div></div>
-<div class="warroom-note">ناو ترابری در این مرحله فقط به‌عنوان واحد دریایی در بندر ثبت می‌شود. قابلیت حمل نیرو و انتقال بین مناطق برای به‌روزرسانی بعدی در نظر گرفته شده است.</div>
+<div class="warroom-section-title">استقرار نیروها روی نقشه</div>
+<p class="warroom-help">نوع نیرو و تعداد را در یکی از کارت‌ها انتخاب کن؛ سپس محل استقرار را روی نقشه لمس کن. نشانگر هر محل، تعداد نیروهای مستقر را نمایش می‌دهد.</p>
+<div class="warroom-deploy-grid">
+ <article class="warroom-deploy-card ground"><div class="warroom-deploy-icon">🪖</div><div class="warroom-deploy-title">نیروی زمینی</div><small>استقرار در پایتخت</small><select id="station-unit-capital"><option value="">در حال دریافت نیروها...</option></select><input id="station-count-capital" type="number" min="1" step="1" value="1" aria-label="تعداد نیروی زمینی"><div class="warroom-deploy-info" id="station-info-capital">موجودی آزاد: —</div><button type="button" data-station-map="capital">📍 انتخاب محل روی نقشه</button></article>
+ <article class="warroom-deploy-card air"><div class="warroom-deploy-icon">✈️</div><div class="warroom-deploy-title">فرودگاه</div><small>استقرار نیروی هوایی</small><select id="station-unit-airfield"><option value="">در حال دریافت نیروها...</option></select><input id="station-count-airfield" type="number" min="1" step="1" value="1" aria-label="تعداد نیروی هوایی"><div class="warroom-deploy-info" id="station-info-airfield">موجودی آزاد: —</div><button type="button" data-station-map="airfield">📍 انتخاب محل روی نقشه</button></article>
+ <article class="warroom-deploy-card navy"><div class="warroom-deploy-icon">⚓</div><div class="warroom-deploy-title">بندر</div><small>استقرار نیروی دریایی</small><select id="station-unit-port"><option value="">در حال دریافت نیروها...</option></select><input id="station-count-port" type="number" min="1" step="1" value="1" aria-label="تعداد نیروی دریایی"><div class="warroom-deploy-info" id="station-info-port">موجودی آزاد: —</div><button type="button" data-station-map="port">📍 انتخاب محل روی نقشه</button></article>
+</div>
+<div id="stationDeployStatus" class="warroom-note" aria-live="polite">برای شروع، یکی از کارت‌ها را انتخاب کن.</div>
+<div class="warroom-section-title" style="margin-top:18px">وضعیت استقرارها</div>
+<div id="stationOverview" class="warroom-list"><div class="warroom-empty">در حال دریافت اطلاعات...</div></div>
 </div>
 <div class="warroom-pane" id="battlePane">
 <div class="operation-intro"><span class="operation-eyebrow">COMMAND CENTER</span><h3>⚔️ مرکز عملیات</h3><p>کشور هدف را انتخاب کن، نیرو و مبدأ را مشخص کن و عملیات را ثبت کن. اطلاعات نظامی کشور مقابل نمایش داده نمی‌شود.</p></div>
@@ -4710,28 +4727,74 @@ function selectGlobeMissileTarget(marker){
 async function stationApi(action,extra={}){
 return postFunction(STATION_URL,{initData:getTelegramInitData(),country_id:state.myCountry?.id,action,...extra});
 }
+let waaStationState={units:[],stations:[]};
+function stationCategoryForLocation(location){return location==="capital"?["armor","support"]:location==="airfield"?["air"]:["navy"];}
+function stationFreeCount(unit,location,stations){
+ const assigned=Number((stations||[]).find(x=>x.unit_key===unit.unit_key&&x.location_type===location)?.quantity||0);
+ const elsewhere=(stations||[]).filter(x=>x.unit_key===unit.unit_key&&x.location_type!==location).reduce((n,x)=>n+Number(x.quantity||0),0);
+ return Math.max(0,Number(unit.quantity||0)-elsewhere);
+}
+function renderStationCards(){
+ const cfg=[["capital","نیروی زمینی"],["airfield","نیروی هوایی"],["port","نیروی دریایی"]];
+ for(const [location,label] of cfg){
+  const select=$("station-unit-"+location),count=$("station-count-"+location),info=$("station-info-"+location);if(!select)continue;
+  const rows=waaStationState.units.filter(u=>stationCategoryForLocation(location).includes(u.category)&&Number(u.quantity||0)>0);
+  const previous=select.value;
+  select.innerHTML=rows.length?'<option value="">انتخاب واحد</option>'+rows.map(u=>'<option value="'+escapeHTML(u.unit_key)+'">'+escapeHTML(u.unit_name||u.unit_key)+' • موجودی '+fa(u.quantity)+'</option>').join(""):'<option value="">واحدی در موجودی نیست</option>';
+  if(rows.some(u=>u.unit_key===previous))select.value=previous;
+  const update=()=>{
+   const unit=rows.find(u=>u.unit_key===select.value),free=unit?stationFreeCount(unit,location,waaStationState.stations):0;
+   if(info)info.textContent=unit?"موجودی کل: "+fa(unit.quantity)+" • آزاد برای استقرار: "+fa(free):"ابتدا واحد را انتخاب کن";
+   if(count){count.max=String(free);if(Number(count.value)>free)count.value=String(Math.max(1,free));}
+  };
+  if(!select.dataset.stationBound){select.addEventListener("change",update);select.dataset.stationBound="1";}
+  update();
+ }
+ const overview=$("stationOverview");
+ if(overview){
+  const rows=waaStationState.stations.filter(x=>Number(x.quantity||0)>0);
+  overview.innerHTML=rows.length?rows.map(st=>{
+   const u=waaStationState.units.find(x=>x.unit_key===st.unit_key),loc=st.location_type==="capital"?"پایتخت":st.location_type==="airfield"?"فرودگاه":"بندر";
+   return '<div class="warroom-overview-row"><div><strong>'+escapeHTML(u?.unit_name||st.unit_key)+'</strong><small>'+loc+'</small></div><b>'+fa(st.quantity)+' واحد</b></div>';
+  }).join(""):'<div class="warroom-empty">هنوز نیرویی مستقر نشده است.</div>';
+ }
+}
 async function loadUnitStations(){
-const ids={port:"portStations",airfield:"airfieldStations",capital:"capitalStations"};
-Object.values(ids).forEach(id=>{if($(id))$(id).innerHTML='<div class="warroom-empty">در حال دریافت نیروها...</div>';});
-try{
-const result=await stationApi("state");if(result?.success!==true)throw new Error(result?.error||"دریافت نیروها ناموفق بود.");
-const unitsList=result.units||[],stations=result.stations||[];
-renderDispatchMissionOptions(unitsList,stations,result.missions||[]);
-const groups={port:unitsList.filter(u=>u.category==="navy"),airfield:unitsList.filter(u=>u.category==="air"),capital:unitsList.filter(u=>["armor","support"].includes(u.category))};
-for(const [location,id] of Object.entries(ids)){
-const box=$(id),list=groups[location]||[];
-if(!box)continue;
-if(!list.length){box.innerHTML='<div class="warroom-empty">هنوز واحدی از این گروه در موجودی نیست.</div>';continue;}
-box.innerHTML=list.map(u=>{
-const total=Number(u.quantity||0),assigned=Number(stations.find(x=>x.unit_key===u.unit_key&&x.location_type===location)?.quantity||0);
-const other=stations.filter(x=>x.unit_key===u.unit_key&&x.location_type!==location).reduce((n,x)=>n+Number(x.quantity||0),0);
-const free=Math.max(0,total-assigned-other);
-return '<div class="warroom-station-row"><div><strong>'+escapeHTML(u.unit_name||u.unit_key)+'</strong><small>کل: '+fa(total)+' • مستقر اینجا: '+fa(assigned)+' • آزاد: '+fa(free)+'</small></div><input type="number" min="0" max="'+(total-other)+'" value="'+assigned+'" id="station-'+location+'-'+escapeHTML(u.unit_key)+'"><button data-station-save="'+escapeHTML(u.unit_key)+'" data-station-location="'+location+'">ثبت استقرار</button></div>';
-}).join("");
-box.querySelectorAll("[data-station-save]").forEach(b=>b.addEventListener("click",()=>saveUnitStation(b.dataset.stationSave,b.dataset.stationLocation)));
+ const status=$("stationDeployStatus");if(status)status.textContent="در حال دریافت وضعیت نیروها...";
+ try{
+  const result=await stationApi("state");if(result?.success!==true)throw new Error(result?.error||"دریافت نیروها ناموفق بود.");
+  waaStationState={units:result.units||[],stations:result.stations||[]};
+  renderDispatchMissionOptions(waaStationState.units,waaStationState.stations,result.missions||[]);
+  renderStationCards();
+  if(status)status.textContent="برای استقرار، واحد و تعداد را انتخاب کن و سپس محل متناظر را روی نقشه لمس کن.";
+ }catch(e){if(status)status.textContent="دریافت نیروها ناموفق بود: "+errorMessage(e);}
 }
-}catch(e){Object.values(ids).forEach(id=>{if($(id))$(id).innerHTML='<div class="warroom-empty">'+escapeHTML(errorMessage(e))+'</div>';});}
+async function beginMapStationSelection(location){
+ const select=$("station-unit-"+location),count=Number($("station-count-"+location)?.value),unitKey=String(select?.value||"");
+ const unit=waaStationState.units.find(u=>u.unit_key===unitKey),free=unit?stationFreeCount(unit,location,waaStationState.stations):0;
+ if(!unit){alert("ابتدا یک واحد را انتخاب کن.");return;}
+ if(!Number.isSafeInteger(count)||count<1||count>free){alert("تعداد باید بین ۱ تا "+fa(free)+" باشد.");return;}
+ globeRuntime.stationTargetMode={location,unitKey,quantity:count,unitName:unit.unit_name||unit.unit_key};
+ showPage("mapPage");initializeWorldGlobe();setGlobeVisible(true);
+ const status=$("globeStatusText");
+ if(status)status.textContent="حالت استقرار فعال است؛ نشانگر "+(location==="capital"?"پایتخت":location==="airfield"?"فرودگاه":"بندر")+" کشور خودت را لمس کن.";
 }
+async function completeGlobeStationTarget(marker){
+ const mode=globeRuntime.stationTargetMode;if(!mode)return;
+ const expected=mode.location;
+ if(marker.countryId!==state.myCountry?.id){alert("فقط می‌توانی در قلمرو کشور خودت استقرار انجام بدهی.");return;}
+ if(marker.kind!==expected){alert("برای این کارت باید نشانگر "+(expected==="capital"?"پایتخت":expected==="airfield"?"فرودگاه":"بندر")+" را انتخاب کنی.");return;}
+ globeRuntime.stationTargetMode=null;
+ const status=$("globeStatusText");if(status)status.textContent="در حال ثبت استقرار نیرو...";
+ try{
+  const r=await stationApi("set_station",{unit_key:mode.unitKey,location_type:mode.location,quantity:mode.quantity});
+  if(r?.success!==true)throw new Error(r?.error||"ثبت استقرار ناموفق بود.");
+  await refreshGlobeForceMarkers();await loadUnitStations();
+  if(status)status.textContent="استقرار "+mode.unitName+" با موفقیت ثبت شد.";
+  alert("استقرار "+fa(mode.quantity)+" واحد "+mode.unitName+" در محل انتخاب‌شده ثبت شد.");
+ }catch(e){globeRuntime.stationTargetMode=mode;if(status)status.textContent="ثبت استقرار ناموفق بود: "+errorMessage(e);alert("ثبت استقرار ناموفق بود:\n"+errorMessage(e));}
+}
+document.querySelectorAll("[data-station-map]").forEach(button=>button.addEventListener("click",()=>beginMapStationSelection(button.dataset.stationMap)));
 let waaBattleCategory="air",waaBattleTarget="",waaBattleData=null;
 async function loadBattleTargets(){
  const select=$("battleTargetSelect");if(!select||!state.myCountry?.world_id||!state.myCountry?.id)return;
@@ -6786,7 +6849,7 @@ setText("gameDate",formatted);
 
 
 /* 3D atlas: loaded only when the map tab is opened; no background animation when hidden. */
-const globeRuntime={started:false,loading:false,globe:null,paused:false,countries:[],capitalRows:[],selected:null,resizeObserver:null,missileTargetMode:false,missileTarget:null,missilePanelCount:1,worldCountryRows:[]};
+const globeRuntime={started:false,loading:false,globe:null,paused:false,countries:[],capitalRows:[],selected:null,resizeObserver:null,missileTargetMode:false,missileTarget:null,stationTargetMode:null,missilePanelCount:1,worldCountryRows:[]};
 function globeProgress(value,label,detail){
  const bar=$("globeProgressBar"),val=$("globeProgressValue");
  if(bar)bar.style.width=Math.max(0,Math.min(100,value))+"%";
@@ -6829,7 +6892,9 @@ function globeMarkerHtml(d){
  btn.type="button";btn.innerHTML=icon;btn.title=d.country+" • "+d.city+" • "+title;
  btn.setAttribute("aria-label",btn.title);
  btn.style.cssText="position:absolute;width:"+(d.compact?"17px":"30px")+";height:"+(d.compact?"17px":"30px")+";transform:translate(-50%,-50%);border-radius:50%;border:"+(d.compact?"1px":"1.5px")+" solid "+(d.compact?"rgba(255,226,160,.72)":"#ffe2a0")+";background:rgba(12,28,43,"+(d.compact?".78":".96")+");color:white;font-size:"+(d.compact?"11px":"17px")+";line-height:1;padding:0;box-shadow:0 1px 5px rgba(0,0,0,.75);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;";
- btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(globeRuntime.missileTargetMode){if(d.kind==="missile")return;selectGlobeMissileTarget(d);return;}if(d.kind==="missile"&&d.countryId===state.myCountry?.id)openGlobeMissilePanel(d);else if(d.countryId===state.myCountry?.id&&["capital","garrison","airfield","port"].includes(d.kind))openGlobeUnitPopup({...d,kind:d.kind==="garrison"?"capital":d.kind});else if(d.countryId)showGlobeCountry(globeRuntime.features?.find(f=>f.__faName===d.country)?.__country);});
+ const stationed=(globeRuntime.stationRows||[]).filter(st=>st.country_id===d.countryId&&st.location_type===(d.kind==="capital"?"capital":d.kind)).reduce((n,st)=>n+Number(st.quantity||0),0);
+ if(d.countryId===state.myCountry?.id&&stationed>0)btn.innerHTML+='<span style="position:absolute;right:-7px;top:-7px;min-width:14px;height:14px;padding:0 3px;border-radius:8px;background:#ffcf66;color:#142536;font:bold 9px Tahoma;display:flex;align-items:center;justify-content:center">'+fa(stationed)+'</span>';
+ btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(globeRuntime.stationTargetMode){completeGlobeStationTarget(d);return;}if(globeRuntime.missileTargetMode){if(d.kind==="missile")return;selectGlobeMissileTarget(d);return;}if(d.kind==="missile"&&d.countryId===state.myCountry?.id)openGlobeMissilePanel(d);else if(d.countryId===state.myCountry?.id&&["capital","garrison","airfield","port"].includes(d.kind))openGlobeUnitPopup({...d,kind:d.kind==="garrison"?"capital":d.kind});else if(d.countryId)showGlobeCountry(globeRuntime.features?.find(f=>f.__faName===d.country)?.__country);});
  return btn;
 }
 function globeMissileRouteStorageKey(){return "waa_globe_missile_route_v1_"+String(state.myCountry?.id||"guest");}
