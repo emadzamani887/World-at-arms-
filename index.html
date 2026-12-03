@@ -7396,7 +7396,7 @@ function updateGlobeAirMissionOverlay(){
   const started=new Date(data.route_started_at||mission.starts_at||mission.created_at).getTime();
   const out=Math.max(5,Number(data.outbound_seconds)||90),back=Math.max(5,Number(data.return_seconds)||90);
   const elapsed=Math.max(0,(Date.now()-started)/1000),total=out+back;
-  if(elapsed>=total)continue;
+  if(elapsed>=total){const finished=layer.querySelector('[data-air-mission-id="'+String(mission.id)+'"]');if(finished)finished.remove();continue;}
   const returning=elapsed>=out,progress=returning?(elapsed-out)/back:elapsed/out;
   const a=vec(returning?to:from),b=vec(returning?from:to);
   const current=slerp(a,b,Math.max(0,Math.min(1,progress))),ahead=slerp(a,b,Math.min(1,progress+.004));
@@ -7405,11 +7405,12 @@ function updateGlobeAirMissionOverlay(){
    svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
    svg.dataset.airMissionId=String(mission.id);
    svg.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:10001;";
-   svg.innerHTML='<path data-air-route fill="none" stroke="#8eeaff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 7" opacity=".9"/><g data-air-plane visibility="hidden" style="filter:drop-shadow(0 0 5px #54dfff)"><path d="M50 3 L59 39 L94 56 L94 66 L59 58 L59 87 L72 96 L72 102 L50 96 L28 102 L28 96 L41 87 L41 58 L6 66 L6 56 L41 39Z" fill="#d9f7ff" stroke="#287f9e" stroke-width="3" stroke-linejoin="round"/></g>';
+   svg.innerHTML='<path data-air-route fill="none" stroke="#8eeaff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 7" opacity=".9"/><g data-air-plane visibility="hidden" style="filter:drop-shadow(0 0 5px #54dfff)"><path d="M50 3 L59 39 L94 56 L94 66 L59 58 L59 87 L72 96 L72 102 L50 96 L28 102 L28 96 L41 87 L41 58 L6 66 L6 56 L41 39Z" fill="#d9f7ff" stroke="#287f9e" stroke-width="3" stroke-linejoin="round"/></g><text data-air-count visibility="hidden" font-size="12" font-weight="bold" fill="#ffffff" stroke="#09263b" stroke-width="3" paint-order="stroke" text-anchor="start"></text>';
    layer.appendChild(svg);
   }
   svg.setAttribute("viewBox","0 0 "+Math.max(1,host.clientWidth)+" "+Math.max(1,host.clientHeight));
-  const path=svg.querySelector("[data-air-route]"),plane=svg.querySelector("[data-air-plane]");
+  const path=svg.querySelector("[data-air-route]"),plane=svg.querySelector("[data-air-plane]"),countLabel=svg.querySelector("[data-air-count]");
+  if(countLabel){countLabel.textContent="×"+String(mission.unit_count||0);countLabel.setAttribute("visibility","visible");}
   let d="",open=false;
   for(let i=0;i<=70;i++){
    const point=slerp(vec(from),vec(to),i/70),p=project(point);
@@ -7424,7 +7425,8 @@ function updateGlobeAirMissionOverlay(){
    const angle=q?Math.atan2(q.x-p.x,-(q.y-p.y))*180/Math.PI:0;
    plane.setAttribute("transform","translate("+p.x+" "+p.y+") rotate("+angle+")");
    plane.setAttribute("visibility","visible");
-  }else plane.setAttribute("visibility","hidden");
+   if(countLabel){countLabel.setAttribute("x",String(p.x+15));countLabel.setAttribute("y",String(p.y-10));countLabel.setAttribute("visibility","visible");}
+  }else{plane.setAttribute("visibility","hidden");if(countLabel)countLabel.setAttribute("visibility","hidden");}
  }
 }
 async function refreshGlobeAirMissionRoutes(){
