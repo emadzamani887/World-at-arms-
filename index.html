@@ -6863,7 +6863,6 @@ function updateGlobeForceOverlay(){
   layer=document.createElement("div");layer.id="globeForceOverlay";
   layer.style.cssText="position:absolute;inset:0;z-index:10000;pointer-events:none;overflow:visible;";
   layer.addEventListener("click",event=>{const button=event.target?.closest?.("button[data-marker-id]");if(!button||!globeRuntime.missileTargetMode)return;const marker=(globeRuntime.markerData||[]).find(item=>String(item.id)===String(button.dataset.markerId));if(!marker||marker.kind==="missile")return;event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();selectGlobeMissileTarget(marker);},true);
-  layer.addEventListener("pointerup",event=>{const button=event.target?.closest?.("button[data-marker-id]");if(!button||!globeRuntime.missileTargetMode)return;const marker=(globeRuntime.markerData||[]).find(item=>String(item.id)===String(button.dataset.markerId));if(!marker||marker.kind==="missile")return;event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();selectGlobeMissileTarget(marker);},true);
   host.appendChild(layer);
  }
  const markers=globeRuntime.markerData||[];
