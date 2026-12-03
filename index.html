@@ -4968,6 +4968,16 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 @media(max-width:420px){.world-leaderboard{padding:14px 10px!important}.leaderboard-podium{gap:5px;min-height:215px}.leaderboard-podium-card{padding-left:3px!important;padding-right:3px!important}.leaderboard-podium-card.first{min-height:202px}.leaderboard-podium-card.second{min-height:162px}.leaderboard-podium-card.third{min-height:140px}.leaderboard-podium-flag{width:53px;height:53px}.first .leaderboard-podium-flag{width:68px;height:68px}.leaderboard-podium-name{font-size:10px}.leaderboard-category-strip{gap:4px;padding:7px!important}.leaderboard-category-strip button{min-height:68px}.leaderboard-category-strip button span{font-size:8px}.leaderboard-row{gap:7px;padding:9px}.leaderboard-row-score{font-size:15px}}
 
 </style>
+<style>
+
+/* Ranking is a dedicated page, opened from the champion flag in the top bar */
+.world-ranking-page{padding:14px 12px 110px!important;min-height:calc(100vh - 90px)!important}
+.world-ranking-back{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 12px!important;padding:10px 14px;border:1px solid #634b7c;border-radius:15px;background:linear-gradient(110deg,#352443,#25213c);color:#e9d8fa;font-size:12px;font-weight:900}
+.world-ranking-page .world-leaderboard{margin:0!important}
+.topbar .world-label{appearance:none;-webkit-appearance:none;cursor:pointer}
+.topbar .world-label:active{transform:scale(.94)}
+
+</style>
 </head>
 
 <body>
@@ -4976,7 +4986,7 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 <header class="topbar">
 <div class="logo">WorldInWar</div>
 <div class="game-year-center" aria-label="سال جاری بازی"><span id="gameYearHeader">1939</span></div>
-<div class="world-label" id="worldLeaderFlag" aria-label="پرچم کشور رتبه اول جهان"><span>🏆</span></div>
+<button type="button" class="world-label" id="worldLeaderFlag" aria-label="نمایش رتبه‌بندی جهان" title="رتبه‌بندی جهان"><span>🏆</span></button>
 </header>
 
 <section id="loadingPage" class="page active">
@@ -5151,20 +5161,7 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 </div>
 </div>
 </div>
-<section id="worldLeaderboard" class="world-leaderboard">
- <div class="leaderboard-head"><div><span class="leaderboard-kicker">WORLD RANKING</span><h2>رده‌بندی قدرت‌های جهان</h2><small id="leaderboardWorldName">جهان شما</small></div><span class="leaderboard-live"><i></i> زنده</span></div>
- <div id="leaderboardPodium" class="leaderboard-podium"><div class="leaderboard-loading">در حال محاسبه رتبه کشورها...</div></div>
- <div class="leaderboard-category-strip" id="leaderboardCategoryStrip">
-  <button type="button" class="active" data-ranking-category="all"><strong>—</strong><span>کلی</span></button>
-  <button type="button" data-ranking-category="economy"><strong>—</strong><span>اقتصادی</span></button>
-  <button type="button" data-ranking-category="military"><strong>—</strong><span>قدرت نظامی</span></button>
-  <button type="button" data-ranking-category="territory"><strong>—</strong><span>قلمرو</span></button>
-  <button type="button" data-ranking-category="development"><strong>—</strong><span>توسعه</span></button>
- </div>
- <div class="leaderboard-list-head"><strong>رتبه‌بندی کشورها</strong><small id="leaderboardActiveCount">۰ کشور فعال</small></div>
- <div id="leaderboardRows" class="leaderboard-rows"><div class="leaderboard-loading">در حال دریافت اطلاعات...</div></div>
- <div class="leaderboard-footnote">امتیازها بر اساس اقتصاد، منابع، نیروی نظامی و تولید/توسعه ثبت‌شده محاسبه می‌شوند؛ امتیاز قلمرو پس از اضافه‌شدن سیستم تصرف استان‌ها فعال خواهد شد.</div>
-</section>
+
 <div class="world-news-strip" id="worldNewsTicker" hidden data-open-world-news>
   <span class="world-news-live-dot"></span><span class="world-news-kicker">خبر تازه جهان</span>
   <strong id="worldNewsTickerText">هنوز خبری ثبت نشده است.</strong><span class="world-news-arrow">↗</span>
@@ -5346,6 +5343,24 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 
 </section>
 
+
+<section id="worldRankingPage" class="page world-ranking-page">
+ <button type="button" class="world-ranking-back" id="backWorldRanking">← بازگشت به خانه</button>
+ <section id="worldLeaderboard" class="world-leaderboard">
+ <div class="leaderboard-head"><div><span class="leaderboard-kicker">WORLD RANKING</span><h2>رده‌بندی قدرت‌های جهان</h2><small id="leaderboardWorldName">جهان شما</small></div><span class="leaderboard-live"><i></i> زنده</span></div>
+ <div id="leaderboardPodium" class="leaderboard-podium"><div class="leaderboard-loading">در حال محاسبه رتبه کشورها...</div></div>
+ <div class="leaderboard-category-strip" id="leaderboardCategoryStrip">
+  <button type="button" class="active" data-ranking-category="all"><strong>—</strong><span>کلی</span></button>
+  <button type="button" data-ranking-category="economy"><strong>—</strong><span>اقتصادی</span></button>
+  <button type="button" data-ranking-category="military"><strong>—</strong><span>قدرت نظامی</span></button>
+  <button type="button" data-ranking-category="territory"><strong>—</strong><span>قلمرو</span></button>
+  <button type="button" data-ranking-category="development"><strong>—</strong><span>توسعه</span></button>
+ </div>
+ <div class="leaderboard-list-head"><strong>رتبه‌بندی کشورها</strong><small id="leaderboardActiveCount">۰ کشور فعال</small></div>
+ <div id="leaderboardRows" class="leaderboard-rows"><div class="leaderboard-loading">در حال دریافت اطلاعات...</div></div>
+ <div class="leaderboard-footnote">امتیازها بر اساس اقتصاد، منابع، نیروی نظامی و تولید/توسعه ثبت‌شده محاسبه می‌شوند؛ امتیاز قلمرو پس از اضافه‌شدن سیستم تصرف استان‌ها فعال خواهد شد.</div>
+</section>
+</section>
 
 <section id="communicationsPage" class="page">
   <button class="comm-back" id="backCommunications">← بازگشت به خانه</button>
@@ -5764,8 +5779,6 @@ showPage("managementPage");
 setText("countryName",country.name||"کشور شما");
 refreshPremiumStatus().then(active=>{const badge=$("countryVipBadge");if(badge)badge.hidden=!active;});
 renderCountryHeritage(country);
-loadWorldLeaderboard();
-if(!window.worldRankingRefreshTimer)window.worldRankingRefreshTimer=setInterval(()=>{if(state.currentView==="managementPage")loadWorldLeaderboard();},30000);
 setText("countryWorld","در حال دریافت اطلاعات جهان...");
 setText("constructionOrders","در حال دریافت پروژه‌های زیرساختی...");
 setText("productionOrders","در حال دریافت سفارش‌های تولید...");
@@ -6570,7 +6583,13 @@ function renderPrivateChat(otherId){document.body.classList.add("private-chat-fu
 async function startPrivateMessage(id){const c=(privateMessagesData.active_countries||[]).find(x=>String(x.id)===String(id));if(!c)return;privateSelectedRecipientId=String(id);privateSelectedChatId=String(id);selectPrivateTab("chats");renderPrivateChats();renderPrivateChat(id);$("privateChatWindow")?.scrollIntoView({behavior:"smooth",block:"start"});}
 async function sendPrivateMessage(id,value){const message=String(value||"").trim();if(!message){alert("متن پیام را بنویس.");return;}const r=await communicationsApi("send_private_message",{recipient_country_id:id,message_text:message});if(r?.success!==true)throw new Error(r?.error||"ارسال پیام ناموفق بود.");privateSelectedChatId=String(id);privateSelectedRecipientId=null;await loadPrivateMessages();selectPrivateTab("chats");renderPrivateChat(id);}
 async function handlePrivateReport(b){const stateName=b.dataset.reportState;b.disabled=true;try{const r=await communicationsApi(stateName==="pending"?"confirm_private_report":"prepare_private_report",{message_id:b.dataset.privateReport});if(r?.success!==true)throw new Error(r?.error||"ثبت گزارش ناموفق بود.");await loadPrivateMessages();if(privateSelectedChatId)renderPrivateChat(privateSelectedChatId);if(stateName==="pending")alert("گزارش پیام برای بررسی مدیریت ثبت شد.");}catch(e){alert(errorMessage(e));b.disabled=false;}}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-ranking-category]");if(b){e.preventDefault();setWorldRankingCategory(b.dataset.rankingCategory);}});
+document.addEventListener("click",e=>{
+ const flag=e.target.closest("#worldLeaderFlag");
+ if(flag){e.preventDefault();showPage("worldRankingPage");loadWorldLeaderboard();return;}
+ if(e.target.closest("#backWorldRanking")){showPage("managementPage");return;}
+ const b=e.target.closest("[data-ranking-category]");
+ if(b){e.preventDefault();setWorldRankingCategory(b.dataset.rankingCategory);}
+});
 document.addEventListener("click",async e=>{const n=e.target.closest("[data-private-new]");if(n){await startPrivateMessage(n.dataset.privateNew);return;}const c=e.target.closest("[data-private-chat]");if(c){privateSelectedChatId=c.dataset.privateChat;renderPrivateChat(privateSelectedChatId);return;}if(e.target.closest("#privateChatBack")){document.body.classList.remove("private-chat-fullscreen");$("privateChatLayout")?.classList.remove("is-open");privateSelectedChatId=null;renderPrivateChats();return;}const sc=e.target.closest("[data-private-send-chat]");if(sc){sc.disabled=true;try{await sendPrivateMessage(sc.dataset.privateSendChat,$("privateChatText")?.value);}catch(x){alert(errorMessage(x));}finally{sc.disabled=false;}return;}const rp=e.target.closest("[data-private-report]");if(rp){await handlePrivateReport(rp);return;}const t=e.target.closest("[data-private-tab]");if(t){selectPrivateTab(t.dataset.privateTab);return;}});
 
 async function submitResolution(){
