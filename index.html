@@ -7432,6 +7432,8 @@ function updateGlobeAirMissionOverlay(){
    }else open=false;
   }
   path.setAttribute("d",d);
+  // Dash movement reverses with the aircraft so the return leg reads clearly.
+  path.style.strokeDashoffset=String(returning?progress*22:-progress*22);
   const pos=project(current),next=project(ahead),p=pos.screen,q=next.screen;
   const inside=p&&p.x>=0&&p.y>=0&&p.x<=host.clientWidth&&p.y<=host.clientHeight;
   if(pos.front&&inside){
@@ -7445,7 +7447,11 @@ function updateGlobeAirMissionOverlay(){
 async function refreshGlobeAirMissionRoutes(){
  const own=state.myCountry?.id;if(!own)return;
  try{
-  const rows=await dbGet("country_missions?select=id,origin_unit_key,starts_at,created_at,mission_data,status&country_id=eq."+encodeURIComponent(own)+"&origin_unit_key=eq.air_mission&status=eq.registered&order=created_at.asc");
+  const recentSince=encodeURIComponent(new Date(Date.now()-300000).toISOString());
+  // Keep recently completed missions in the visual timeline until the persisted
+  // outbound + return duration has elapsed. This prevents a status update from
+  // making the aircraft/route disappear early or restart when the map is reopened.
+  const rows=await dbGet("country_missions?select=id,origin_unit_key,starts_at,created_at,mission_data,status&country_id=eq."+encodeURIComponent(own)+"&origin_unit_key=eq.air_mission&starts_at=gte."+recentSince+"&status=in.(registered,completed)&order=created_at.asc");
   const previous=(globeRuntime.airMissionRoutes||[]).length;
   globeRuntime.airMissionRoutes=(rows||[]).filter(m=>m.mission_data?.kind==="air");
   if(previous>0&&globeRuntime.airMissionRoutes.length===0){
