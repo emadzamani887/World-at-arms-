@@ -7284,34 +7284,74 @@ async function openGlobeAirMissionPanel(marker){
  const ownCountry=String(state.myCountry?.id||"");
  const countryId=String(marker.countryId||"");
  const isOwn=countryId===ownCountry;
- // Refresh the read-only ammunition view when opening the airfield, rather than
- // relying on a possibly stale/empty map cache.
- if(isOwn){
-  try{
-   const freshAmmo=await dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(ownCountry));
-   if(Array.isArray(freshAmmo))globeRuntime.ammoRows=freshAmmo;
-  }catch(e){console.warn("AIRFIELD AMMUNITION REFRESH",e);}
- }
+ if(!isOwn){globeStatus("فقط فرودگاه کشور خودت مبدأ مأموریت است.");return;}
+ // Always refresh ammunition and stationed aircraft before showing editable counts.
+ try{
+  const freshAmmo=await dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(ownCountry));
+  if(Array.isArray(freshAmmo))globeRuntime.ammoRows=freshAmmo;
+ }catch(e){console.warn("AIRFIELD AMMUNITION REFRESH",e);}
+ try{
+  const [stations,units]=await Promise.all([
+   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(ownCountry)),
+   dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(ownCountry))
+  ]);
+  if(Array.isArray(stations))globeRuntime.stationRows=stations;
+  if(Array.isArray(units))globeRuntime.unitRows=units;
+ }catch(e){console.warn("AIRFIELD UNIT REFRESH",e);}
  const stations=globeRuntime.stationRows||[];
- const fighters=Math.max(0,Number(stations.filter(x=>String(x.country_id)===countryId&&x.unit_key==="fighter"&&x.location_type==="airfield").reduce((n,x)=>n+Number(x.quantity||0),0)));
- const bombers=Math.max(0,Number(stations.filter(x=>String(x.country_id)===countryId&&x.unit_key==="bomber"&&x.location_type==="airfield").reduce((n,x)=>n+Number(x.quantity||0),0)));
- const bombs=isOwn?airMissionStock("air_bomb"):0;
- const shells=isOwn?airMissionStock("air_shell"):0;
- const overlay=airMissionElement("div",undefined,"position:fixed;inset:0;z-index:100000;background:rgba(3,10,18,.76);display:flex;align-items:flex-end;justify-content:center;padding:10px;font-family:Tahoma,Arial,sans-serif;");
+ const stationed=(key)=>Math.max(0,stations.filter(x=>String(x.country_id)===countryId&&x.unit_key===key&&x.location_type==="airfield").reduce((n,x)=>n+Number(x.quantity||0),0));
+ const fighters=stationed("fighter"),bombers=stationed("bomber");
+ const bombs=airMissionStock("air_bomb"),shells=airMissionStock("air_shell");
+ const overlay=airMissionElement("div",undefined,"position:fixed;inset:0;z-index:100000;background:rgba(3,10,18,.78);display:flex;align-items:flex-end;justify-content:center;padding:10px;font-family:Tahoma,Arial,sans-serif;");
  overlay.id="globeUnitPopup";
- const panel=airMissionElement("section",undefined,"width:min(560px,100%);max-height:80vh;overflow:auto;padding:17px;border:1px solid rgba(126,236,255,.65);border-radius:20px;background:linear-gradient(145deg,#071e3a,#29204f);color:#f2fbff;box-shadow:0 16px 55px #0009;");
+ const panel=airMissionElement("section",undefined,"width:min(560px,100%);max-height:86vh;overflow:auto;padding:17px;border:1px solid rgba(126,236,255,.65);border-radius:20px;background:linear-gradient(145deg,#071e3a,#29204f);color:#f2fbff;box-shadow:0 16px 55px #0009;");
  const head=airMissionElement("div",undefined,"display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;");
- head.append(airMissionElement("strong","موجودی فرودگاه • "+String(marker.country||"کشور"),"font-size:17px;color:#a8f3ff;"));
+ head.append(airMissionElement("strong","مأموریت هوایی • "+String(marker.country||"کشور شما"),"font-size:17px;color:#a8f3ff;"));
  const close=airMissionElement("button","✕","border:0;border-radius:10px;background:#ffffff20;color:white;padding:7px 11px;font-size:17px;");
  close.type="button";close.onclick=()=>overlay.remove();head.appendChild(close);panel.appendChild(head);
  const grid=airMissionElement("div",undefined,"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;");
- const stockBox=(label,value)=>{const b=airMissionElement("div",undefined,"padding:13px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff0d;");b.append(airMissionElement("small",label,"display:block;color:#b9d7e8;font-size:11px;"),airMissionElement("strong",fa(value),"display:block;margin-top:7px;font-size:21px;color:#fff;"));return b;};
- grid.append(stockBox("جنگنده مستقر در فرودگاه",fighters),stockBox("بمب‌افکن مستقر در فرودگاه",bombers));
- if(isOwn){grid.append(stockBox("بمب در موجودی زرادخانه",bombs),stockBox("گلوله توپ در موجودی زرادخانه",shells));}
+ const stockBox=(label,value)=>{const b=airMissionElement("div",undefined,"padding:11px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff0d;");b.append(airMissionElement("small",label,"display:block;color:#b9d7e8;font-size:11px;"),airMissionElement("strong",fa(value),"display:block;margin-top:6px;font-size:20px;color:#fff;"));return b;};
+ grid.append(stockBox("جنگنده مستقر",fighters),stockBox("بمب‌افکن مستقر",bombers),stockBox("بمب زرادخانه",bombs),stockBox("مهمات پشتیبانی",shells));
  panel.appendChild(grid);
- const note=airMissionElement("div",isOwn?"موجودی مهمات همین لحظه از جدول زرادخانه خوانده شده است؛ تعداد هواپیماها از استقرار ستاد کل می‌آید.":"برای این کشور فقط تعداد هواپیماهای ثبت‌شده در فرودگاه نمایش داده می‌شود.","margin-top:12px;padding:11px;border-radius:12px;background:#ffffff0b;color:#bcd4e8;font-size:11px;line-height:1.9;");
+ const form=airMissionElement("div",undefined,"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;");
+ const makeCount=(id,label,max)=>{
+  const wrap=airMissionElement("label",undefined,"display:block;padding:10px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0a;color:#c5e8f4;font-size:11px;");
+  wrap.appendChild(airMissionElement("span",label,"display:block;margin-bottom:7px;"));
+  const input=airMissionElement("input");input.id=id;input.type="number";input.min="0";input.max=String(max);input.step="1";input.value="0";
+  input.inputMode="numeric";input.style.cssText="width:100%;padding:10px;border:1px solid #ffffff35;border-radius:9px;background:#06182c;color:#fff;font:bold 16px Tahoma;outline:none;";
+  wrap.appendChild(input);return {wrap,input};
+ };
+ const f=makeCount("waaAirFighterCount","تعداد جنگنده",fighters),b=makeCount("waaAirBomberCount","تعداد بمب‌افکن",bombers),bc=makeCount("waaAirBombCount","تعداد بمب",bombs),sc=makeCount("waaAirShellCount","مهمات پشتیبانی",shells);
+ [f,b,bc,sc].forEach(x=>form.appendChild(x.wrap));panel.appendChild(form);
+ const capacity=airMissionElement("div","سهمیه مهمات بازی: حداکثر ۲۰ واحد به‌ازای هر هواپیمای انتخاب‌شده.","margin-top:11px;padding:10px;border-radius:10px;background:#ffffff0b;color:#b9d7e8;font-size:11px;line-height:1.9;");
+ panel.appendChild(capacity);
+ const error=airMissionElement("div","","margin-top:8px;min-height:18px;color:#ffb6c7;font-size:11px;line-height:1.8;");
+ panel.appendChild(error);
+ const launch=airMissionElement("button","🎯 مأموریت هوایی","width:100%;padding:13px;margin-top:12px;border:0;border-radius:12px;background:linear-gradient(90deg,#0b9bb3,#6354c4);color:#fff;font:bold 14px Tahoma;");
+ launch.type="button";
+ launch.onclick=()=>{
+  const fighterCount=Number(f.input.value),bomberCount=Number(b.input.value),bombCount=Number(bc.input.value),shellCount=Number(sc.input.value);
+  const values=[fighterCount,bomberCount,bombCount,shellCount];
+  if(!values.every(Number.isSafeInteger)||values.some(n=>n<0)){error.textContent="همه تعدادها باید عدد صحیح و صفر یا بیشتر باشند.";return;}
+  if(fighterCount>fighters||bomberCount>bombers||bombCount>bombs||shellCount>shells){error.textContent="تعداد انتخابی از موجودی فعلی بیشتر است.";return;}
+  const aircraft=fighterCount+bomberCount,ammo=bombCount+shellCount;
+  if(aircraft<1){error.textContent="حداقل یک هواپیما انتخاب کن.";return;}
+  if(ammo<1){error.textContent="حداقل یک واحد مهمات انتخاب کن.";return;}
+  if(ammo>aircraft*20){error.textContent="مهمات از سهمیه بارگیری بازی بیشتر است.";return;}
+  const factor=bombCount>0&&shellCount>0?1.1:1;
+  globeRuntime.airMissionDraft={
+   fighter_count:fighterCount,bomber_count:bomberCount,bomb_count:bombCount,shell_count:shellCount,
+   ground_attack_score:Math.floor(bombCount*50*factor),air_attack_score:Math.floor(shellCount*5*factor)
+  };
+  globeRuntime.airMissionOriginMarker={lat:Number(marker.lat),lng:Number(marker.lng),countryId:ownCountry,city:marker.city||"فرودگاه"};
+  globeRuntime.airMissionTargetMode=true;
+  const host=$("worldGlobe");if(host){host.style.cursor="crosshair";host.dataset.airMissionTargetMode="1";}
+  overlay.remove();
+  globeStatus("مأموریت آماده است؛ کشورِ در حال جنگ را روی نقشه انتخاب کن.");
+ };
+ panel.appendChild(launch);
+ const note=airMissionElement("div","موجودی هواپیما از استقرار ستاد کل و مهمات از زرادخانه خوانده می‌شود. پس از پایان زمان مأموریت، هواپیماها به همین فرودگاه برمی‌گردند.","margin-top:10px;padding:11px;border-radius:12px;background:#ffffff0b;color:#bcd4e8;font-size:11px;line-height:1.9;");
  panel.appendChild(note);
- panel.appendChild(airMissionElement("div","این پنل فقط نمایش موجودی است و امکان اعزام یا تغییر نیرو ندارد.","margin-top:8px;color:#9ebbd0;font-size:10px;line-height:1.8;"));
  overlay.appendChild(panel);
  overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
  document.body.appendChild(overlay);
