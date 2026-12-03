@@ -7322,12 +7322,12 @@ function showMissileImpactToast(mission,ownId){
 async function pollMissileImpactNotifications(){
  const own=state.myCountry?.id;if(!own)return;
  try{
-  const since=new Date(Date.now()-120000).toISOString();
-  const rows=await dbGet("country_missions?select=id,country_id,target_country_id,result_data,completes_at&status=eq.completed&result_data=not.is.null&or=(country_id.eq."+encodeURIComponent(own)+",target_country_id.eq."+encodeURIComponent(own)+")&completes_at=gte."+encodeURIComponent(since)+"&order=completes_at.desc&limit=10");
+  const since=new Date(Date.now()-600000).toISOString();
+  const rows=await dbGet("country_missions?select=id,country_id,target_country_id,origin_unit_key,result_data,completes_at&status=eq.completed&result_data=not.is.null&or=(country_id.eq."+encodeURIComponent(own)+",target_country_id.eq."+encodeURIComponent(own)+")&completes_at=gte."+encodeURIComponent(since)+"&order=completes_at.desc&limit=20");
   if(!Array.isArray(rows)||!rows.length)return;
   const key="waa_seen_missile_results_"+String(own);
   let seen=[];try{seen=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(seen))seen=[];}catch(_){}
-  const fresh=rows.find(m=>m.id&&!seen.includes(String(m.id)));
+  const fresh=rows.find(m=>m.id&&m.origin_unit_key==="ballistic_missile"&&!seen.includes(String(m.id)));
   if(!fresh)return;
   seen.push(String(fresh.id));localStorage.setItem(key,JSON.stringify(seen.slice(-60)));
   showMissileImpactToast(fresh,own);
