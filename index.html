@@ -3532,6 +3532,29 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #communicationsPage .resolution-publish-button:disabled{opacity:.65;filter:saturate(.6)}
 @media(max-width:380px){#communicationsPage .resolution-composer-head{padding:19px 13px 15px}#communicationsPage .resolution-form-section{padding:14px 12px}#communicationsPage .comm-bg-choice{min-height:78px}}
 
+
+#communicationsPage .resolution-vote-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;align-items:stretch;margin:15px 0 9px!important;direction:rtl}
+#communicationsPage .resolution-vote-btn{grid-column:auto!important;min-width:0!important;width:100%!important;min-height:43px!important;padding:8px 2px!important;border-radius:999px!important;font-size:12px!important;font-weight:950!important;white-space:nowrap!important;display:flex;align-items:center;justify-content:center}
+#communicationsPage .resolution-vote-btn.vote-positive{background:#173c31!important;border:1px solid #4bb98a!important;color:#a8f0ce!important}
+#communicationsPage .resolution-vote-btn.vote-abstain{background:#3a2d18!important;border:1px solid #d5b35f!important;color:#ffe4a0!important}
+#communicationsPage .resolution-vote-btn.vote-negative{background:#421f2a!important;border:1px solid #d77b91!important;color:#ffbdca!important}
+#communicationsPage .resolution-vote-btn.selected{box-shadow:0 0 0 2px #ffffff20,inset 0 0 0 1px #ffffff22!important;filter:brightness(1.2)}
+#communicationsPage .resolution-country-gallery-head{margin:2px 2px 10px;color:#e8d39e;font-size:11px;font-weight:900}
+#communicationsPage .resolution-country-no-photos{grid-column:1/-1;padding:13px;border:1px dashed #80668f;border-radius:12px;color:#d4c6df;font-size:11px;text-align:center}
+#communicationsPage .resolution-custom-option-wrap{margin-top:8px}
+#communicationsPage .resolution-create-trigger{min-height:64px;border:1px solid #f0d48b!important;border-radius:18px!important;background:radial-gradient(ellipse at 15% 0%,#ffffff25,transparent 55%),linear-gradient(112deg,#302044 0%,#694b75 48%,#b18a4b 100%)!important;color:#fff4d5!important;font-size:17px!important;box-shadow:0 10px 24px #0007,inset 0 1px #ffffff45!important}
+#communicationsPage .resolution-create-trigger:before{content:"✦  🏛️";font-size:19px;color:#f6dfa2}
+#communicationsPage .resolution-create-trigger:after{inset:5px;border:1px solid #ffffff35;border-radius:13px}
+#communicationsPage .comm-news-item{margin:10px 0;padding:14px;border:1px solid #6b547e;border-right:3px solid #d4b36c;border-radius:15px;background:linear-gradient(145deg,#2b203b,#1b1529);box-shadow:0 7px 18px #0004}
+#communicationsPage .comm-news-item-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+#communicationsPage .comm-news-item-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#d7b86d22;border:1px solid #b18a4b;color:#f0d58f;font-size:17px}
+#communicationsPage .comm-news-item-label{color:#e5ca8a;font-size:10px;font-weight:900}
+#communicationsPage .comm-news-item-top small{margin-right:auto;color:#b9abc9;font-size:9px}
+#communicationsPage .comm-news-item>strong{display:block;color:#f3dda2;font-size:14px;line-height:1.8}
+#communicationsPage .comm-news-item p{margin:7px 0 12px;color:#ddd2e8;font-size:12px;line-height:1.9}
+#communicationsPage .comm-news-open-resolution{width:100%;padding:10px;border:1px solid #b18a4b;border-radius:11px;background:linear-gradient(110deg,#3b2b4d,#72563d);color:#ffebba;font-size:12px;font-weight:900}
+@media(max-width:350px){#communicationsPage .resolution-vote-actions{gap:4px!important}#communicationsPage .resolution-vote-btn{font-size:10px!important}}
+
 </style>
 </head>
 
@@ -3922,7 +3945,7 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
     <button class="active" data-comm-tab="resolutions"><span class="comm-tab-icon">◎</span><span>سازمان ملل</span><span class="comm-tab-count hidden" id="commUnreadResolutions">۰</span></button>
   </div>
   <div class="comm-panel" id="commPaneNews">
-    <div class="comm-news-empty"><span>▤</span><strong>اخبار جهان</strong><p>خبرهای رسمی و رویدادهای جهان در این بخش نمایش داده می‌شوند.</p></div>
+    <div id="communicationsNewsList"><div class="comm-news-empty"><span>▤</span><strong>اخبار جهان</strong><p>با ثبت هر قطعنامه در این جهان، خبر آن در این بخش منتشر می‌شود.</p></div></div>
   </div>
   <div class="comm-panel active" id="commPaneResolutions">
     <button type="button" class="resolution-create-trigger" id="openResolutionComposer">＋ ثبت قطعنامه</button>
@@ -3950,14 +3973,11 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
         </div>
         <input type="file" id="resolutionGalleryInput" accept="image/*" hidden>
         <div class="comm-gallery-note" id="resolutionGalleryNote">انتخاب تصویر دلخواه از گالری ویژه حساب‌های پرمیوم است.</div>
-        <div class="comm-bg-options">
-          <button type="button" class="comm-bg-choice active" data-resolution-bg="assembly" style="background-image:url('https://ultrairaq.ultrasawt.com/sites/ultrairaq.ultrasawt.com/files/2022-10/%D8%B9%D8%B5%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D9%85.jpeg')"><span>مجمع عمومی</span></button>
-          <button type="button" class="comm-bg-choice" data-resolution-bg="montreux" style="background-image:url('https://www.ekrembugraekinci.com/resimler/cover%2810%29.jpg')"><span>کنفرانس تاریخی</span></button>
-          <button type="button" class="comm-bg-choice" data-resolution-bg="parchment" style="background-image:url('https://content-historia.nationalgeographic.com.es/medio/2025/03/28/conferencia-ginebra-1932_2aaea0ba_250328135002_1200x630.webp')"><span>نشست ژنو</span></button>
-          <button type="button" class="comm-bg-choice" data-resolution-bg="council" style="background-image:url('https://wedge.ismcdn.jp/mwimgs/3/5/600mw/img_3523ab8aa52c650b2162ca84a802ba83833253.jpg')"><span>شورای جهانی</span></button>
+        <div class="resolution-country-gallery-head" id="resolutionCountryGalleryHead">تصاویر تاریخی اختصاصی کشور شما</div>
+        <div class="comm-bg-options" id="resolutionCountryBackgroundOptions"></div>
+        <div class="comm-bg-options resolution-custom-option-wrap">
           <button type="button" class="comm-bg-choice comm-bg-custom" id="customResolutionBgChoice" data-resolution-custom-choice hidden><span>تصویر گالری شما</span></button>
-        </div>
-      </div>
+        </div>     </div>
       <button class="comm-submit resolution-publish-button" id="submitResolution"><span>✦</span> ثبت و انتشار قطعنامه</button>
     </div>
     <div class="divider"></div>
@@ -4768,6 +4788,74 @@ const resolutionBackgrounds={
  parchment:"https://content-historia.nationalgeographic.com.es/medio/2025/03/28/conferencia-ginebra-1932_2aaea0ba_250328135002_1200x630.webp",
  council:"https://wedge.ismcdn.jp/mwimgs/3/5/600mw/img_3523ab8aa52c650b2162ca84a802ba83833253.jpg"
 };
+const resolutionCountryPhotoSets={
+ "ایران":[["تخت جمشید • دروازه ملل","Persepolis Gate of All Nations.jpg"],["تخت جمشید • آپادانا","Persepolis Apadana.jpg"],["آرامگاه کوروش بزرگ","Tomb of Cyrus the Great.jpg"]],
+ "آلمان":[["دروازه براندنبورگ","Brandenburger Tor Berlin.jpg"],["رایشستاگ","Reichstag building Berlin.jpg"],["قلعه نوی‌شوان‌اشتاین","Neuschwanstein Castle.jpg"]],
+ "آمریکا":[["کاپیتول","United States Capitol west front.jpg"],["مجسمه آزادی","Statue of Liberty 7.jpg"],["کوه راشمور","Mount Rushmore close.jpg"]],
+ "اتحاد جماهیر شوروی":[["میدان سرخ","Red Square Moscow.jpg"],["کاخ کرملین","Moscow Kremlin.jpg"],["کلیسای سنت باسیل","Saint Basil's Cathedral Moscow.jpg"]],
+ "اتریش":[["کاخ شون‌برون","Schonbrunn Palace Vienna.jpg"],["کلیسای سنت اشتفان","St. Stephen's Cathedral Vienna.jpg"],["کاخ هوفبورگ","Hofburg Vienna.jpg"]],
+ "اسپانیا":[["کاخ سلطنتی مادرید","Royal Palace of Madrid.jpg"],["کاخ الحمرا","Alhambra Granada Spain.jpg"],["ساگرادا فامیلیا","Sagrada Familia Barcelona.jpg"]],
+ "ایتالیا":[["کولوسئوم","Colosseum in Rome.jpg"],["میدان سن مارکو","Piazza San Marco Venice.jpg"],["کلیسای فلورانس","Florence Cathedral.jpg"]],
+ "بریتانیا":[["کاخ وست‌مینستر","Palace of Westminster London.jpg"],["برج لندن","Tower of London London.jpg"],["کاخ باکینگهام","Buckingham Palace London.jpg"]],
+ "بلژیک":[["میدان بزرگ بروکسل","Grand Place Brussels.jpg"],["اتمیوم","Atomium Brussels.jpg"],["قلعه گراون‌استین","Gravensteen Ghent.jpg"]],
+ "بلغارستان":[["کلیسای الکساندر نوسکی","Alexander Nevsky Cathedral Sofia.jpg"],["قلعه تساروتس","Tsarevets fortress.jpg"],["آمفی‌تئاتر پلوودیو","Roman theatre Plovdiv.jpg"]],
+ "ترکیه":[["ایاصوفیه","Hagia Sophia Istanbul.jpg"],["کاخ توپکاپی","Topkapi Palace Istanbul.jpg"],["مسجد آبی","Blue Mosque Istanbul.jpg"]],
+ "چکسلواکی":[["قلعه پراگ","Prague Castle.jpg"],["پل چارلز","Charles Bridge Prague.jpg"],["میدان شهر قدیم پراگ","Old Town Square Prague.jpg"]],
+ "چین":[["دیوار بزرگ چین","Great Wall of China.jpg"],["شهر ممنوعه","Forbidden City Beijing.jpg"],["معبد بهشت","Temple of Heaven Beijing.jpg"]],
+ "دانمارک":[["بندر نیهاون","Nyhavn Copenhagen.jpg"],["قلعه کرونبورگ","Kronborg Castle Denmark.jpg"],["کاخ آمالینبورگ","Amalienborg Palace Copenhagen.jpg"]],
+ "رومانی":[["قلعه بران","Bran Castle Romania.jpg"],["کاخ پارلمان","Palace of the Parliament Bucharest.jpg"],["قلعه پلش","Peles Castle Sinaia.jpg"]],
+ "ژاپن":[["کاخ امپراتوری توکیو","Tokyo Imperial Palace.jpg"],["قلعه هیمه‌جی","Himeji Castle Japan.jpg"],["کوه فوجی","Mount Fuji Japan.jpg"]],
+ "فرانسه":[["برج ایفل","Eiffel Tower Paris.jpg"],["کاخ ورسای","Palace of Versailles France.jpg"],["طاق پیروزی","Arc de Triomphe Paris.jpg"]],
+ "فنلاند":[["کلیسای جامع هلسینکی","Helsinki Cathedral.jpg"],["قلعه سوومنلینا","Suomenlinna Helsinki.jpg"],["کلیسای تمپلیاوکیو","Temppeliaukio Church Helsinki.jpg"]],
+ "کانادا":[["پارلمان اتاوا","Parliament Hill Ottawa.jpg"],["آبشار نیاگارا","Niagara Falls Canada.jpg"],["دریاچه مورین","Moraine Lake Banff.jpg"]],
+ "لهستان":[["قلعه واول","Wawel Castle Krakow.jpg"],["میدان بازار کراکوف","Krakow Main Square.jpg"],["قلعه سلطنتی ورشو","Royal Castle Warsaw.jpg"]],
+ "مجارستان":[["پارلمان بوداپست","Hungarian Parliament Building Budapest.jpg"],["قلعه بودا","Buda Castle Budapest.jpg"],["پل زنجیری","Chain Bridge Budapest.jpg"]],
+ "نروژ":[["قلعه آکرشوس","Akershus Fortress Oslo.jpg"],["بندر برگن","Bryggen Bergen Norway.jpg"],["کلیسای بورگوند","Borgund Stave Church.jpg"]],
+ "هلند":[["کانال‌های آمستردام","Amsterdam canals.jpg"],["کاخ سلطنتی","Royal Palace Amsterdam.jpg"],["آسیاب‌های کیندردایک","Kinderdijk windmills.jpg"]],
+ "یوگسلاوی":[["پل موستار","Stari Most Mostar.jpg"],["قلعه بلگراد","Belgrade Fortress.jpg"],["شهر قدیم دوبروونیک","Dubrovnik Old Town.jpg"]],
+ "یونان":[["آکروپولیس","Acropolis of Athens.jpg"],["پارتنون","Parthenon Athens.jpg"],["معبد پوزئیدون","Temple of Poseidon Sounion.jpg"]]
+};
+const resolutionCountryAliases={"شوروی":"اتحاد جماهیر شوروی","اتحاد شوروی":"اتحاد جماهیر شوروی","ایالات متحده":"آمریکا","ایالات متحده آمریکا":"آمریکا","United States":"آمریکا","Persia":"ایران","United Kingdom":"بریتانیا","USSR":"اتحاد جماهیر شوروی","Czechoslovakia":"چکسلواکی","Japan":"ژاپن","Iran":"ایران"};
+function normalizeResolutionCountry(name){
+ const raw=String(name||"").trim(),value=resolutionCountryAliases[raw]||raw;
+ return value.toLocaleLowerCase("fa").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
+}
+function resolutionCountrySlug(name){
+ const slugs={"ایران":"iran","آلمان":"germany","آمریکا":"usa","اتحاد جماهیر شوروی":"ussr","اتریش":"austria","اسپانیا":"spain","ایتالیا":"italy","بریتانیا":"uk","بلژیک":"belgium","بلغارستان":"bulgaria","ترکیه":"turkey","چکسلواکی":"czechoslovakia","چین":"china","دانمارک":"denmark","رومانی":"romania","ژاپن":"japan","فرانسه":"france","فنلاند":"finland","کانادا":"canada","لهستان":"poland","مجارستان":"hungary","نروژ":"norway","هلند":"netherlands","یوگسلاوی":"yugoslavia","یونان":"greece"};
+ const normalized=normalizeResolutionCountry(name);
+ const key=Object.keys(resolutionCountryPhotoSets).find(n=>normalizeResolutionCountry(n)===normalized);
+ return slugs[key]||"";
+}
+function historicalResolutionUrl(filename){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(filename);}
+function getResolutionBackgroundUrl(key){
+ if(resolutionBackgrounds[key])return resolutionBackgrounds[key];
+ const m=String(key||"").match(/^hist_([a-z0-9_]+)_([123])$/);
+ if(!m)return resolutionBackgrounds.assembly;
+ const country=Object.keys(resolutionCountryPhotoSets).find(n=>resolutionCountrySlug(n)===m[1]);
+ const photo=country&&resolutionCountryPhotoSets[country][Number(m[2])-1];
+ return photo?historicalResolutionUrl(photo[1]):resolutionBackgrounds.assembly;
+}
+function renderResolutionCountryBackgrounds(){
+ const host=$("resolutionCountryBackgroundOptions"),name=state.myCountry?.name||"";
+ if(!host)return;
+ const normalized=normalizeResolutionCountry(name);
+ const country=Object.keys(resolutionCountryPhotoSets).find(n=>normalizeResolutionCountry(n)===normalized);
+ const photos=country?resolutionCountryPhotoSets[country]:null;
+ const heading=$("resolutionCountryGalleryHead");
+ if(heading)heading.textContent=country?"تصاویر تاریخی اختصاصی "+country:"تصاویر تاریخی کشور شما";
+ if(!photos){host.innerHTML='<div class="resolution-country-no-photos">برای این کشور هنوز مجموعه تصویر اختصاصی تعریف نشده است.</div>';state.resolutionBackground="assembly";return;}
+ host.innerHTML=photos.map((photo,index)=>{
+  const key="hist_"+resolutionCountrySlug(country)+"_"+(index+1);
+  const imageUrl=historicalResolutionUrl(photo[1]);
+  return '<button type="button" class="comm-bg-choice '+(index===0?"active":"")+'" data-resolution-bg="'+key+'" style="background-image:url(\''+escapeHTML(imageUrl)+'\')"><span>'+escapeHTML(photo[0])+'</span></button>';
+ }).join("");
+ state.resolutionBackground="hist_"+resolutionCountrySlug(country)+"_1";
+ host.querySelectorAll("[data-resolution-bg]").forEach(button=>button.addEventListener("click",()=>{
+  state.resolutionBackground=button.dataset.resolutionBg;
+  host.querySelectorAll("[data-resolution-bg]").forEach(item=>item.classList.toggle("active",item===button));
+  $("customResolutionBgChoice")?.classList.remove("active");
+ }));
+}
 function communicationsFlagMarkup(country,cls){
  const name=String(country?.name||"کشور").trim();
  const url=historicalFlagUrl(country);
@@ -4781,9 +4869,9 @@ function renderCommunications(){
  const resolutions=data.resolutions||[];
  if(resolutionsBox)resolutionsBox.innerHTML=resolutions.length?resolutions.map(r=>{
   const customBg=typeof r.background_key==="string"&&r.background_key.startsWith("data:image/jpeg;base64,");
-  const bgKey=["assembly","montreux","parchment","council"].includes(r.background_key)?r.background_key:"assembly";
+  const bgKey=String(r.background_key||"assembly");
   const country=r.country||{},votes=r.votes||[];
-  const status=r.status==="approved"?"تأییدشده":r.status==="rejected"?"ردشده":r.status==="draft"?"پیش‌نویس":"در انتظار بررسی";
+
   const voteLabels={positive:"مثبت",abstain:"ممتنع",negative:"منفی"};
   const voterHTML=votes.slice(0,3).map(v=>{
    const voter=v.country||{},kind=v.vote||"";
@@ -4794,9 +4882,10 @@ function renderCommunications(){
    const voter=v.country||{},kind=v.vote||"";
    return '<span class="resolution-voter vote-'+kind+'"><span class="voter-flag">'+escapeHTML(voter.flag_emoji||"🏳️")+'</span><strong>'+escapeHTML(voter.name||"کشور ناشناس")+'</strong><small>'+voteLabels[kind]+'</small></span>';
   }).join(""):"";
-  return '<article class="resolution-card" data-background-key="'+bgKey+'" '+(customBg?'data-custom-background="true" data-resolution-id="'+escapeHTML(r.id)+'"':'')+'><div class="resolution-byline"><span class="flag">'+communicationsFlagMarkup(country,'flag')+'</span><strong>'+escapeHTML(country.name||"کشور ناشناس")+'</strong><span>•</span><small>'+escapeHTML(new Date(r.created_at).toLocaleString("fa-IR"))+'</small></div><strong>'+escapeHTML(r.title)+'</strong><p>'+escapeHTML(r.description)+'</p><span class="comm-status">'+status+'</span><div class="resolution-vote-actions"><button type="button" class="resolution-vote-btn vote-positive '+(r.my_vote==="positive"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="positive" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="positive"?"✓ رأی مثبت ثبت شد":"رأی مثبت")+'</button><button type="button" class="resolution-vote-btn vote-abstain '+(r.my_vote==="abstain"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="abstain" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="abstain"?"✓ رأی ممتنع ثبت شد":"رأی ممتنع")+'</button><button type="button" class="resolution-vote-btn vote-negative '+(r.my_vote==="negative"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="negative" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="negative"?"✓ رأی منفی ثبت شد":"رأی منفی")+'</button></div><div class="resolution-voters">'+(votes.length?voterHTML+extraHTML:'<span class="vote-empty">هنوز کشوری رأی نداده است.</span>')+'</div><div class="resolution-voters hidden" data-vote-extra="'+escapeHTML(r.id)+'">'+hiddenHTML+'</div></article>';
+  return '<article class="resolution-card" data-background-key="'+escapeHTML(bgKey)+'" '+(customBg?'data-custom-background="true" data-resolution-id="'+escapeHTML(r.id)+'"':'')+'><div class="resolution-byline"><span class="flag">'+communicationsFlagMarkup(country,'flag')+'</span><strong>'+escapeHTML(country.name||"کشور ناشناس")+'</strong><span>•</span><small>'+escapeHTML(new Date(r.created_at).toLocaleString("fa-IR"))+'</small></div><strong>'+escapeHTML(r.title)+'</strong><p>'+escapeHTML(r.description)+'</p><span class="comm-status">'+status+'</span><div class="resolution-vote-actions"><button type="button" class="resolution-vote-btn vote-positive '+(r.my_vote==="positive"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="positive" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="positive"?"✓ رأی مثبت ثبت شد":"رأی مثبت")+'</button><button type="button" class="resolution-vote-btn vote-abstain '+(r.my_vote==="abstain"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="abstain" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="abstain"?"✓ رأی ممتنع ثبت شد":"رأی ممتنع")+'</button><button type="button" class="resolution-vote-btn vote-negative '+(r.my_vote==="negative"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="negative" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="negative"?"✓ رأی منفی ثبت شد":"رأی منفی")+'</button></div><div class="resolution-voters">'+(votes.length?voterHTML+extraHTML:'<span class="vote-empty">هنوز کشوری رأی نداده است.</span>')+'</div><div class="resolution-voters hidden" data-vote-extra="'+escapeHTML(r.id)+'">'+hiddenHTML+'</div></article>';
  }).join(""):'<div class="comm-empty">هنوز قطعنامه‌ای در این جهان ثبت نشده است.</div>';
  if(resolutionsBox){
+  resolutionsBox.querySelectorAll(".resolution-card[data-background-key]").forEach(card=>{if(!card.hasAttribute("data-custom-background")){const key=card.dataset.backgroundKey;if(key&&!key.startsWith("data:image/"))card.style.setProperty("background-image",'url("'+getResolutionBackgroundUrl(key)+'")',"important");}});
   resolutionsBox.querySelectorAll(".resolution-card[data-custom-background]").forEach(card=>{
    const item=resolutions.find(x=>String(x.id)===card.dataset.resolutionId);
    if(item&&typeof item.background_key==="string"&&item.background_key.startsWith("data:image/jpeg;base64,"))card.style.setProperty("background-image",'url("'+item.background_key+'")',"important");
@@ -4807,6 +4896,19 @@ function renderCommunications(){
    if(!extra)return;
    const opening=extra.classList.contains("hidden");extra.classList.toggle("hidden",!opening);
    b.textContent=opening?"−":"+"+fa((data.resolutions||[]).find(x=>x.id===b.dataset.voteExpand)?.votes?.length-3||0);
+  }));
+ }
+ const newsBox=$("communicationsNewsList");
+ if(newsBox){
+  newsBox.innerHTML=resolutions.length?resolutions.map(r=>{
+   const country=r.country||{},date=r.created_at?new Date(r.created_at).toLocaleString("fa-IR"):"";
+   return '<article class="comm-news-item"><div class="comm-news-item-top"><span class="comm-news-item-icon">📜</span><span class="comm-news-item-label">خبر رسمی • سازمان ملل</span><small>'+escapeHTML(date)+'</small></div><strong>'+escapeHTML(country.name||"یک کشور")+' قطعنامه‌ای ثبت کرد</strong><p>کشور '+escapeHTML(country.name||"پیشنهاددهنده")+' قطعنامه‌ای با عنوان «'+escapeHTML(r.title||"بدون عنوان")+'» در این جهان به ثبت رساند. برای مشاهده متن کامل و ثبت رأی، به بخش قطعنامه‌ها مراجعه کنید.</p><button type="button" class="comm-news-open-resolution" data-news-resolution="'+escapeHTML(r.id)+'">مشاهده قطعنامه ←</button></article>';
+  }).join(""):'<div class="comm-news-empty"><span>▤</span><strong>هنوز خبر تازه‌ای نیست</strong><p>به‌محض ثبت قطعنامه توسط هر کشور، خبر آن در این بخش نمایش داده می‌شود.</p></div>';
+  newsBox.querySelectorAll("[data-news-resolution]").forEach(button=>button.addEventListener("click",()=>{
+   selectCommunicationTab("resolutions");
+   const cards=Array.from($("resolutionsList")?.querySelectorAll(".resolution-card")||[]);
+   const card=cards.find(item=>item.outerHTML.includes(button.dataset.newsResolution));
+   if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
   }));
  }
  const warningsBox=$("adminMessagesList"),warnings=data.warnings||[];
@@ -6296,11 +6398,7 @@ button.textContent="⚡ فوری";
 
 /* ثبت مستقل رویدادهای ارتباطات در زمان بارگذاری */
 document.querySelectorAll("[data-comm-tab]").forEach(b=>b.addEventListener("click",()=>{selectCommunicationTab(b.dataset.commTab);if(b.dataset.commTab==="messages"||b.dataset.commTab==="resolutions")markCommunicationsRead(b.dataset.commTab);}));
-document.querySelectorAll("[data-resolution-bg]").forEach(b=>b.addEventListener("click",()=>{
- state.resolutionBackground=b.dataset.resolutionBg;
- document.querySelectorAll("[data-resolution-bg]").forEach(x=>x.classList.toggle("active",x===b));
- $("customResolutionBgChoice")?.classList.remove("active");
-}));
+renderResolutionCountryBackgrounds();
 $("chooseResolutionGallery")?.addEventListener("click",async()=>{
  const active=await refreshPremiumStatus();
  if(!active){alert("این قابلیت مخصوص حساب پرمیوم است.");return;}
@@ -6426,6 +6524,7 @@ $("openResolutionComposer").addEventListener("click",async()=>{
  const note=$("resolutionGalleryNote");
  if(note)note.textContent=active?"حساب پرمیوم فعال است؛ می‌توانید تصویر دلخواهتان را از گالری انتخاب کنید.":"انتخاب تصویر دلخواه از گالری فقط برای حساب پرمیوم فعال است.";
  const box=$("resolutionComposer");
+ renderResolutionCountryBackgrounds();
  box.hidden=false;
  $("openResolutionComposer").hidden=true;
  $("resolutionTitle").focus();
