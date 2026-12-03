@@ -7562,11 +7562,8 @@ function updateGlobeAirMissionOverlay(){
 async function refreshGlobeAirMissionRoutes(){
  const own=state.myCountry?.id;if(!own)return;
  try{
-  const stateResult=await stationApi("state");
+  const stateResult=await stationApi("map_missions");
   if(stateResult?.success!==true)throw new Error(stateResult?.error||"دریافت وضعیت مأموریت‌های هوایی ناموفق بود.");
-  globeRuntime.unitRows=stateResult.units||[];
-  globeRuntime.stationRows=stateResult.stations||[];
-  globeRuntime.ammoRows=stateResult.ammunition||[];
   const rows=stateResult.missions||[];
   globeRuntime.airMissionRoutes=rows.filter(m=>{
    if(m.origin_unit_key!=="air_mission"||m.mission_data?.kind!=="air"||!["registered","completed"].includes(m.status))return false;
@@ -7693,7 +7690,7 @@ function showMissileImpactToast(mission,ownId){
 async function pollMissileImpactNotifications(){
  const own=state.myCountry?.id;if(!own)return;
  try{
-  const result=await stationApi("state");
+  const result=await stationApi("map_missions");
   if(result?.success!==true)return;
   const since=Date.now()-600000;
   const rows=[...(result.missions||[]),...(result.incoming_missions||[])].filter(m=>
