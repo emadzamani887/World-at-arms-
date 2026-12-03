@@ -4106,7 +4106,7 @@ function __waaFinishStartup(){__waaStartupResolved=true;clearTimeout(__waaStartu
 const __waaStartupWatchdog=setTimeout(()=>{
  if(__waaStartupResolved)return;
  __waaStartupTimedOut=true;
- __waaShowStartupError("ورود در ۱۰ ثانیه انجام نشد","مرحله: "+__waaStartupStage+" | پاسخ ورود دریافت نشد.");
+ __waaShowStartupError("ورود بیش از ۳۰ ثانیه طول کشید","مرحله: "+__waaStartupStage+" | سرور پاسخ نداد؛ دوباره تلاش کن.");
 },30000);
 window.addEventListener("error",event=>{if(!__waaStartupResolved&&!__waaStartupTimedOut)__waaShowStartupError("خطای اجرای بازی",String(event.message||"خطای جاوااسکریپت")+" | مرحله: "+__waaStartupStage);});
 window.addEventListener("unhandledrejection",event=>{if(!__waaStartupResolved&&!__waaStartupTimedOut)__waaShowStartupError("خطای پردازش ورود",String(event.reason?.message||event.reason||"وعده ناموفق")+" | مرحله: "+__waaStartupStage);});
@@ -4255,7 +4255,7 @@ async function readResponse(r){
 let bodyTimer;
 const raw=await Promise.race([
 r.text(),
-new Promise((_,reject)=>{bodyTimer=setTimeout(()=>reject(new Error("دریافت اطلاعات از سرور متوقف شد. اتصال را بررسی کن و دوباره تلاش کن.")),15000);})
+new Promise((_,reject)=>{bodyTimer=setTimeout(()=>reject(new Error("دریافت اطلاعات از سرور متوقف شد. اتصال را بررسی کن و دوباره تلاش کن.")),22000);})
 ]).finally(()=>clearTimeout(bodyTimer));
 let data=null;
 try{data=raw?JSON.parse(raw):null;}catch{}
