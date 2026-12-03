@@ -1068,6 +1068,14 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 .resolution-card p{font-size:14px;line-height:2;margin:14px 0}
 
 .comm-bg-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0 15px}
+.country-status-panel{position:relative;padding-top:38px}
+.vip-corner-badge{position:absolute;top:10px;left:12px;z-index:3;display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:5px 12px;border:1.5px solid #c9952e;border-radius:8px;background:linear-gradient(135deg,#fff3bf,#e7b94f 55%,#c88a25);color:#55380a;font-size:12px;font-weight:1000;letter-spacing:1px;box-shadow:0 2px 9px #b9852d55,inset 0 1px #fff8}
+.vip-corner-badge[hidden]{display:none!important}
+.comm-bg-picker-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}
+.comm-gallery-button{border:1px solid #b98b37;border-radius:9px;padding:8px 12px;background:linear-gradient(135deg,#fff2c4,#e8bd63);color:#573c0b;font-size:12px;font-weight:900;box-shadow:0 2px 7px #b98b3726}
+.comm-gallery-button[hidden]{display:none!important}
+.comm-bg-custom{background-size:cover;background-position:center}
+.comm-gallery-note{font-size:10px;color:#8a7958;margin-top:-5px;margin-bottom:8px}
 .comm-bg-choice{min-height:82px;border:2px solid transparent;border-radius:11px;background-size:cover;background-position:center;position:relative;overflow:hidden;color:white;font-weight:800;text-shadow:0 2px 4px #000;padding:8px;text-align:right}
 .comm-bg-choice:after{content:"";position:absolute;inset:0;background:#06131b55;pointer-events:none}
 .comm-bg-choice span{position:relative;z-index:1}
@@ -3651,7 +3659,8 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 </div>
 </div>
 
-<div class="panel">
+<div class="panel country-status-panel">
+<span id="countryVipBadge" class="vip-corner-badge" hidden>VIP</span>
 <div class="section-title"><h3>وضعیت کشور</h3><small id="politicalSystem">نظام سیاسی</small></div>
 <div class="treasury-summary">
 <div class="treasury-main">
@@ -3845,12 +3854,15 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
       <div class="muted" style="font-size:12px;line-height:1.8">قطعنامه با نام و پرچم کشور شما فوراً در فهرست عمومی همین جهان منتشر می‌شود و کشورهای دیگر می‌توانند به آن رأی بدهند.</div>
       <input class="comm-field" id="resolutionTitle" placeholder="عنوان قطعنامه">
       <textarea class="comm-field" id="resolutionDescription" rows="7" placeholder="متن کامل و قاطعانه قطعنامه را اینجا بنویسید..."></textarea>
-      <strong>تصویر پس‌زمینه قطعنامه را انتخاب کنید:</strong>
+      <div class="comm-bg-picker-row"><strong>تصویر پس‌زمینه قطعنامه را انتخاب کنید:</strong><button type="button" class="comm-gallery-button" id="chooseResolutionGallery" hidden>▧ انتخاب از گالری</button></div>
+      <input type="file" id="resolutionGalleryInput" accept="image/*" hidden>
+      <div class="comm-gallery-note" id="resolutionGalleryNote">انتخاب تصویر دلخواه از گالری فقط برای حساب پرمیوم فعال است.</div>
       <div class="comm-bg-options">
       <button type="button" class="comm-bg-choice active" data-resolution-bg="assembly" style="background-image:url('https://ultrairaq.ultrasawt.com/sites/ultrairaq.ultrasawt.com/files/2022-10/%D8%B9%D8%B5%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D9%85.jpeg')"><span>مجمع عمومی</span></button>
       <button type="button" class="comm-bg-choice" data-resolution-bg="montreux" style="background-image:url('https://www.ekrembugraekinci.com/resimler/cover%2810%29.jpg')"><span>کنفرانس تاریخی</span></button>
       <button type="button" class="comm-bg-choice" data-resolution-bg="parchment" style="background-image:url('https://content-historia.nationalgeographic.com.es/medio/2025/03/28/conferencia-ginebra-1932_2aaea0ba_250328135002_1200x630.webp')"><span>نشست ژنو</span></button>
       <button type="button" class="comm-bg-choice" data-resolution-bg="council" style="background-image:url('https://wedge.ismcdn.jp/mwimgs/3/5/600mw/img_3523ab8aa52c650b2162ca84a802ba83833253.jpg')"><span>شورای جهانی</span></button>
+      <button type="button" class="comm-bg-choice comm-bg-custom" id="customResolutionBgChoice" data-resolution-custom-choice hidden><span>تصویر گالری شما</span></button>
     </div>
       <button class="comm-submit" id="submitResolution">ثبت و انتشار قطعنامه</button>
     </div>
@@ -4240,7 +4252,7 @@ state.snapshot=null;
 state.infraData=null;
 showPage("managementPage");
 setText("countryName",country.name||"کشور شما");
-refreshPremiumStatus().then(active=>{const el=$("countryName");if(el&&active&&!el.querySelector(".vip-badge"))el.insertAdjacentHTML("beforeend",' <span class="vip-badge">VIP</span>');});
+refreshPremiumStatus().then(active=>{const badge=$("countryVipBadge");if(badge)badge.hidden=!active;});
 renderCountryHeritage(country);
 setText("countryWorld","در حال دریافت اطلاعات جهان...");
 setText("constructionOrders","در حال دریافت پروژه‌های زیرساختی...");
@@ -4296,7 +4308,7 @@ const d=getCountryData();
 if(!d||!Object.keys(d).length)return;
 
 setText("countryName",d.name||state.myCountry?.name||"کشور شما");
-if(state.premiumActiveUntil&&new Date(state.premiumActiveUntil).getTime()>Date.now()){const el=$("countryName");if(el&&!el.querySelector(".vip-badge"))el.insertAdjacentHTML("beforeend",' <span class="vip-badge">VIP</span>');}
+const countryVipBadge=$("countryVipBadge");if(countryVipBadge)countryVipBadge.hidden=!(state.premiumActiveUntil&&new Date(state.premiumActiveUntil).getTime()>Date.now());
 renderCountryHeritage({...state.myCountry,...d});
 setText("countryWorld",d.world_name||state.activeWorld?.name||"جهان شما");
 setText("politicalSystem",d.political_system||"نامشخص");
@@ -4674,7 +4686,8 @@ function renderCommunications(){
  const resolutionsBox=$("resolutionsList");
  const resolutions=data.resolutions||[];
  if(resolutionsBox)resolutionsBox.innerHTML=resolutions.length?resolutions.map(r=>{
-  const bg=resolutionBackgrounds[r.background_key]||resolutionBackgrounds.assembly;
+  const customBg=typeof r.background_key==="string"&&r.background_key.startsWith("data:image/jpeg;base64,");
+  const bg=customBg?r.background_key:(resolutionBackgrounds[r.background_key]||resolutionBackgrounds.assembly);
   const country=r.country||{},votes=r.votes||[];
   const status=r.status==="approved"?"تأییدشده":r.status==="rejected"?"ردشده":r.status==="draft"?"پیش‌نویس":"در انتظار بررسی";
   const voteLabels={positive:"مثبت",abstain:"ممتنع",negative:"منفی"};
@@ -4738,9 +4751,14 @@ async function submitResolution(){
  if(!description){alert("متن قطعنامه خالی است.");return;}
  const button=$("submitResolution");button.disabled=true;button.textContent="در حال ثبت...";
  try{
+  if(String(state.resolutionBackground).startsWith("data:image/")&&!state.premiumActiveUntil)throw new Error("انتخاب پس‌زمینه از گالری فقط برای حساب پرمیوم فعال است.");
   const result=await communicationsApi("submit_resolution",{title,description,background_key:state.resolutionBackground});
   if(result?.success!==true)throw new Error(result?.error||"ثبت قطعنامه ناموفق بود.");
   $("resolutionTitle").value="";$("resolutionDescription").value="";
+  state.resolutionBackground="assembly";
+  const customChoice=$("customResolutionBgChoice");if(customChoice){customChoice.hidden=true;customChoice.style.backgroundImage="";}
+  const galleryInput=$("resolutionGalleryInput");if(galleryInput)galleryInput.value="";
+  document.querySelectorAll("[data-resolution-bg]").forEach(x=>x.classList.toggle("active",x.dataset.resolutionBg==="assembly"));
   $("resolutionComposer").hidden=true;$("openResolutionComposer").hidden=false;
   alert("قطعنامه کشور شما با موفقیت ثبت و منتشر شد.");
   await loadCommunications();
@@ -6184,6 +6202,40 @@ document.querySelectorAll("[data-resolution-bg]").forEach(b=>b.addEventListener(
  state.resolutionBackground=b.dataset.resolutionBg;
  document.querySelectorAll("[data-resolution-bg]").forEach(x=>x.classList.toggle("active",x===b));
 }));
+$("chooseResolutionGallery")?.addEventListener("click",async()=>{
+ const active=await refreshPremiumStatus();
+ if(!active){alert("این قابلیت مخصوص حساب پرمیوم است.");return;}
+ $("resolutionGalleryInput")?.click();
+});
+$("resolutionGalleryInput")?.addEventListener("change",async()=>{
+ const file=$("resolutionGalleryInput").files?.[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){alert("لطفاً یک فایل تصویری انتخاب کن.");return;}
+ if(file.size>12*1024*1024){alert("حجم تصویر باید کمتر از ۱۲ مگابایت باشد.");$("resolutionGalleryInput").value="";return;}
+ const button=$("chooseResolutionGallery");
+ if(button){button.disabled=true;button.textContent="در حال آماده‌سازی تصویر...";}
+ try{
+  const active=await refreshPremiumStatus();
+  if(!active)throw new Error("این قابلیت مخصوص حساب پرمیوم است.");
+  const objectUrl=URL.createObjectURL(file);
+  const image=new Image();
+  await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error("خواندن تصویر ناموفق بود."));image.src=objectUrl;});
+  const scale=Math.min(1,1280/image.width,800/image.height);
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+  const context=canvas.getContext("2d");if(!context)throw new Error("پردازش تصویر در این دستگاه پشتیبانی نمی‌شود.");
+  context.drawImage(image,0,0,canvas.width,canvas.height);URL.revokeObjectURL(objectUrl);
+  let quality=.76,encoded=canvas.toDataURL("image/jpeg",quality);
+  while(encoded.length>400000&&quality>.42){quality-=.07;encoded=canvas.toDataURL("image/jpeg",quality);}
+  if(encoded.length>400000)throw new Error("حجم تصویر پس از فشرده‌سازی هنوز زیاد است؛ تصویر کوچک‌تری انتخاب کن.");
+  state.resolutionBackground=encoded;
+  const custom=$("customResolutionBgChoice");
+  if(custom){custom.hidden=false;custom.style.backgroundImage="url('"+encoded+"')";custom.classList.add("active");}
+  document.querySelectorAll("[data-resolution-bg]").forEach(x=>x.classList.remove("active"));
+  const note=$("resolutionGalleryNote");if(note)note.textContent="تصویر دلخواه انتخاب شد و پس از انتشار برای همه کشورهای همین جهان نمایش داده می‌شود.";
+ }catch(e){alert(errorMessage(e));}
+ finally{if(button){button.disabled=false;button.textContent="▧ انتخاب از گالری";}}
+});
 $("submitResolution").addEventListener("click",submitResolution);
 $("createAlliance").addEventListener("click",createAlliance);
 $("backCommunications").addEventListener("click",()=>{showPage("managementPage");renderManagement();});
@@ -6268,7 +6320,12 @@ t.addEventListener("click",()=>renderArsenal(t.dataset.ammoCategory));
 });
 
 /* باز و بسته کردن فرم ثبت قطعنامه */
-$("openResolutionComposer").addEventListener("click",()=>{
+$("openResolutionComposer").addEventListener("click",async()=>{
+ const active=await refreshPremiumStatus();
+ const galleryButton=$("chooseResolutionGallery");
+ if(galleryButton)galleryButton.hidden=!active;
+ const note=$("resolutionGalleryNote");
+ if(note)note.textContent=active?"حساب پرمیوم فعال است؛ می‌توانید تصویر دلخواهتان را از گالری انتخاب کنید.":"انتخاب تصویر دلخواه از گالری فقط برای حساب پرمیوم فعال است.";
  const box=$("resolutionComposer");
  box.hidden=false;
  $("openResolutionComposer").hidden=true;
