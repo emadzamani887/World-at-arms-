@@ -7285,19 +7285,8 @@ async function openGlobeAirMissionPanel(marker){
  const countryId=String(marker.countryId||"");
  const isOwn=countryId===ownCountry;
  if(!isOwn){globeStatus("فقط فرودگاه کشور خودت مبدأ مأموریت است.");return;}
- // Always refresh ammunition and stationed aircraft before showing editable counts.
- try{
-  const freshAmmo=await dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(ownCountry));
-  if(Array.isArray(freshAmmo))globeRuntime.ammoRows=freshAmmo;
- }catch(e){console.warn("AIRFIELD AMMUNITION REFRESH",e);}
- try{
-  const [stations,units]=await Promise.all([
-   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(ownCountry)),
-   dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(ownCountry))
-  ]);
-  if(Array.isArray(stations))globeRuntime.stationRows=stations;
-  if(Array.isArray(units))globeRuntime.unitRows=units;
- }catch(e){console.warn("AIRFIELD UNIT REFRESH",e);}
+ // Use the inventory already loaded with the map. Do not wait for network
+ // requests before opening the popup; this keeps marker taps immediate.
  const stations=globeRuntime.stationRows||[];
  const stationed=(key)=>Math.max(0,stations.filter(x=>String(x.country_id)===countryId&&x.unit_key===key&&x.location_type==="airfield").reduce((n,x)=>n+Number(x.quantity||0),0));
  const fighters=stationed("fighter"),bombers=stationed("bomber");
