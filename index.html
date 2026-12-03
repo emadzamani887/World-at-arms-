@@ -4070,6 +4070,7 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 <div class="operation-intro"><span class="operation-eyebrow">COMMAND CENTER</span><h3>⚔️ مرکز عملیات</h3><p>کشور هدف را انتخاب کن، نیرو و مبدأ را مشخص کن و عملیات را ثبت کن. اطلاعات نظامی کشور مقابل نمایش داده نمی‌شود.</p></div>
 <div class="operation-card">
 <div class="operation-card-head"><span class="operation-icon">🎯</span><div><strong>عملیات جدید</strong><small>ثبت و اعزام مأموریت</small></div></div>
+<div class="warroom-item" id="dispatchInventoryOverview"><strong>موجودی ستاد کل و زرادخانه</strong><small>در حال همگام‌سازی موجودی هواپیماها و مهمات...</small></div>
 <div class="operation-form-grid">
 <div class="operation-field full"><label for="battleTargetSelect">کشور هدف</label><select id="battleTargetSelect"><option value="">در حال دریافت فهرست جنگ‌ها...</option></select></div>
 <div class="operation-field"><label for="dispatchForceType">نوع نیرو</label><select id="dispatchForceType"><option value="air">✈️ نیروی هوایی</option><option value="navy">⚓ نیروی دریایی</option><option value="ground">🪖 نیروی زمینی</option></select></div>
@@ -4944,7 +4945,9 @@ async function loadUnitStations(){
  const status=$("stationDeployStatus");if(status)status.textContent="در حال دریافت وضعیت نیروها...";
  try{
   const result=await stationApi("state");if(result?.success!==true)throw new Error(result?.error||"دریافت نیروها ناموفق بود.");
-  waaStationState={units:result.units||[],stations:result.stations||[]};
+  waaStationState={units:result.units||[],stations:result.stations||[],ammoRows:[]};
+  try{waaStationState.ammoRows=await dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(state.myCountry.id))||[];}catch(ammoError){console.warn("DISPATCH AMMUNITION SYNC",ammoError);waaStationState.ammoRows=state.snapshot?.ammunition||[];}
+  renderDispatchInventory();
   renderDispatchMissionOptions(waaStationState.units,waaStationState.stations,result.missions||[]);
   renderStationCards();
   if(status)status.textContent="برای استقرار، واحد و تعداد را انتخاب کن و سپس محل متناظر را روی نقشه لمس کن.";
@@ -5024,6 +5027,16 @@ async function applyMissionResult(){
  }catch(e){if(resultBox)resultBox.textContent=errorMessage(e);alert("ثبت نتیجه ناموفق بود: "+errorMessage(e));}
  finally{if(button){button.disabled=false;button.textContent="ثبت نتیجه و به‌روزرسانی موجودی حریف";}}
 }
+function renderDispatchInventory(){
+ const box=$("dispatchInventoryOverview");if(!box)return;
+ const units=(waaStationState.units||[]).filter(u=>u.category==="air");
+ const ammo=waaStationState.ammoRows||[];
+ const stationed=(key)=>(waaStationState.stations||[]).filter(st=>st.unit_key===key&&st.location_type==="airfield").reduce((n,st)=>n+Number(st.quantity||0),0);
+ const aircraft=units.length?units.map(u=>"<small>✈️ "+escapeHTML(u.unit_name||u.unit_key)+": موجودی "+fa(u.quantity)+" • مستقر "+fa(stationed(u.unit_key))+"</small>").join(""):"<small>هواپیمایی در ستاد کل ثبت نشده است.</small>";
+ const ammunitionRows=ammo.filter(a=>a.category==="air");
+ const ammunitionText=ammunitionRows.length?ammunitionRows.map(a=>"<small>📦 "+escapeHTML(a.ammo_name||a.ammo_key)+": "+fa(a.quantity)+"</small>").join(""):"<small>مهمات هوایی در زرادخانه ثبت نشده است.</small>";
+ box.innerHTML="<strong>موجودی ستاد کل و زرادخانه</strong>"+aircraft+ammunitionText;
+}
 function updateDispatchPowerPreview(){
  const origin=$("dispatchOrigin"),countInput=$("dispatchUnitCount");
  const parts=String(origin?.value||"").split("|"),count=Number(countInput?.value||0);
@@ -5044,7 +5057,8 @@ function renderDispatchMissionOptions(units,stations,missions){
    if(!u||Number(st.quantity||0)<1)continue;
    const compatible=selectedType==="air"?u.category==="air"&&st.location_type==="airfield":selectedType==="navy"?u.category==="navy"&&st.location_type==="port":["armor","support"].includes(u.category)&&st.location_type==="capital";
    if(!compatible)continue;
-   opts.push('<option value="'+escapeHTML(st.location_type+'|'+u.unit_key)+'" data-max="'+Number(st.quantity)+'">'+escapeHTML(labels[st.location_type]+" • "+(u.unit_name||u.unit_key)+" • مستقر: "+fa(st.quantity))+'</option>');
+   const total=Number(u.quantity||0);
+   opts.push('<option value="'+escapeHTML(st.location_type+'|'+u.unit_key)+'" data-max="'+Number(st.quantity)+'">'+escapeHTML(labels[st.location_type]+" • "+(u.unit_name||u.unit_key)+" • کل: "+fa(total)+" • مستقر: "+fa(st.quantity))+'</option>');
   }
   const previous=origin.value;
   origin.innerHTML=opts.length?opts.map(x=>x).join(''):'<option value="">برای این نوع نیرو، واحد مستقر و آماده‌ای وجود ندارد</option>';
