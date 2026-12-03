@@ -7254,13 +7254,27 @@ function airMissionElement(tag,text,css){
 function airMissionStock(key){
  return Math.max(0,Number((globeRuntime.ammoRows||[]).find(x=>x.ammo_key===key)?.quantity||0));
 }
-function openGlobeAirMissionPanel(marker){
+async function openGlobeAirMissionPanel(marker){
  const old=document.getElementById("globeUnitPopup");if(old)old.remove();
  globeRuntime.airMissionOriginMarker=marker;
- const stations=globeRuntime.stationRows||[];
- const fighters=Math.max(0,Number(stations.find(x=>x.country_id===marker.countryId&&x.unit_key==="fighter"&&x.location_type==="airfield")?.quantity||0));
- const bombers=Math.max(0,Number(stations.find(x=>x.country_id===marker.countryId&&x.unit_key==="bomber"&&x.location_type==="airfield")?.quantity||0));
- const bombs=airMissionStock("air_bomb"),shells=airMissionStock("air_shell");
+ const countryId=String(marker.countryId||"");
+ if(!countryId||countryId!==String(state.myCountry?.id||""))return;
+ try{
+  /* تازه‌خوانی از موجودی ستاد کل، استقرار فرودگاه و زرادخانه */
+  const [unitRows,stationRows,ammoRows]=await Promise.all([
+   dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(countryId)),
+   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(countryId)),
+   dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(countryId)+"&category=eq.air")
+  ]);
+  globeRuntime.unitRows=unitRows||[];
+  globeRuntime.stationRows=stationRows||[];
+  globeRuntime.ammoRows=ammoRows||[];
+  const totalOf=key=>Math.max(0,Number((globeRuntime.unitRows||[]).find(x=>x.unit_key===key)?.quantity||0));
+  const stationedOf=key=>(globeRuntime.stationRows||[]).filter(x=>x.country_id===countryId&&x.unit_key===key&&x.location_type==="airfield").reduce((n,x)=>n+Math.max(0,Number(x.quantity||0)),0);
+  const fighterTotal=totalOf("fighter"),bomberTotal=totalOf("bomber");
+  const fighters=Math.min(fighterTotal,stationedOf("fighter"));
+  const bombers=Math.min(bomberTotal,stationedOf("bomber"));
+  const bombs=airMissionStock("air_bomb"),shells=airMissionStock("air_shell");
  const overlay=airMissionElement("div",undefined,"position:fixed;inset:0;z-index:100000;background:rgba(3,10,18,.76);display:flex;align-items:flex-end;justify-content:center;padding:10px;font-family:Tahoma,Arial,sans-serif;");
  overlay.id="globeUnitPopup";
  const panel=airMissionElement("section",undefined,"width:min(620px,100%);max-height:88vh;overflow:auto;padding:16px;border:1px solid rgba(126,236,255,.65);border-radius:20px;background:linear-gradient(145deg,#071e3a,#29204f);color:#f2fbff;box-shadow:0 16px 55px #0009;");
@@ -7270,7 +7284,7 @@ function openGlobeAirMissionPanel(marker){
  close.type="button";close.onclick=()=>overlay.remove();head.append(title,close);panel.appendChild(head);
  const stockCard=airMissionElement("div",undefined,"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;");
  const stockBox=(label,value)=>{const b=airMissionElement("div",undefined,"padding:11px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0d;");b.append(airMissionElement("small",label,"display:block;color:#b9d7e8;font-size:11px;"),airMissionElement("strong",fa(value),"display:block;margin-top:5px;font-size:18px;color:#fff;"));return b;};
- stockCard.append(stockBox("بمب در زرادخانه",bombs),stockBox("گلوله توپ در زرادخانه",shells));
+ stockCard.append(stockBox("جنگنده در ستاد کل",fighterTotal),stockBox("بمب‌افکن در ستاد کل",bomberTotal),stockBox("بمب در زرادخانه",bombs),stockBox("گلوله توپ در زرادخانه",shells));
  panel.appendChild(stockCard);
  const aircraftCard=airMissionElement("div",undefined,"padding:12px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff20;margin-bottom:10px;");
  aircraftCard.appendChild(airMissionElement("strong","هواپیماهای اعزامی","display:block;margin-bottom:10px;color:#d9f7ff;"));
@@ -7282,8 +7296,8 @@ function openGlobeAirMissionPanel(marker){
   input.style.cssText="width:100%;box-sizing:border-box;padding:10px;border:1px solid #70d8ec;border-radius:10px;background:#06182c;color:#fff;font:bold 16px Tahoma;text-align:center;";
   wrap.append(input,airMissionElement("small",sub,"font-size:10px;color:#9ebbd0;"));return input;
  };
- const fighterInput=makeInput("waaAirFighterCount","جنگنده",fighters,"تعداد جنگنده‌های اعزامی");
- const bomberInput=makeInput("waaAirBomberCount","بمب‌افکن",bombers,"تعداد بمب‌افکن‌های اعزامی");
+ const fighterInput=makeInput("waaAirFighterCount","جنگنده • آماده در فرودگاه",fighters,"کل موجودی ستاد کل: "+fa(fighterTotal));
+ const bomberInput=makeInput("waaAirBomberCount","بمب‌افکن • آماده در فرودگاه",bombers,"کل موجودی ستاد کل: "+fa(bomberTotal));
  grid.append(fighterInput.parentElement,bomberInput.parentElement);aircraftCard.appendChild(grid);panel.appendChild(aircraftCard);
  const ammoCard=airMissionElement("div",undefined,"padding:12px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff20;margin-bottom:10px;");
  ammoCard.appendChild(airMissionElement("strong","انتخاب مهمات زرادخانه","display:block;margin-bottom:10px;color:#d9f7ff;"));
@@ -7378,7 +7392,12 @@ function selectGlobeAirMissionTarget(marker){
  };
  back.onclick=()=>{panel.remove();globeRuntime.airMissionTargetMode=true;if(host){host.style.cursor="crosshair";host.dataset.airMissionTargetMode="1";}globeStatus("هدف دیگری را روی نقشه انتخاب کن.");};
  cancel.onclick=()=>{panel.remove();globeRuntime.airMissionDraft=null;globeRuntime.airMissionOriginMarker=null;};
- panel.append(launch,back,cancel);document.body.appendChild(panel);
+ panel.append(launch,back,cancel);document.body.appendChild(panel);update();
+ }catch(e){
+  console.error("AIR MISSION INVENTORY SYNC",e);
+  globeStatus("دریافت موجودی ستاد کل و زرادخانه ناموفق بود: "+errorMessage(e));
+  alert("دریافت موجودی هواپیماها و مهمات ناموفق بود. اتصال را بررسی کن و دوباره نشانگر فرودگاه را باز کن.\\n"+errorMessage(e));
+ }
 }
 function updateGlobeAirMissionOverlay(){
  const host=$("worldGlobe"),globe=globeRuntime.globe,layer=host?.querySelector("#globeForceOverlay");
