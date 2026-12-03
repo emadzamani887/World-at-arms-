@@ -3899,6 +3899,209 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #mapPage .globe-search-row button{border:1px solid #65d99b;background:linear-gradient(110deg,#17613f,#268253);color:#effff5}
 @media(prefers-reduced-motion:no-preference){#mapPage .globe-live i{animation:waaMapLivePulse 2.1s ease-in-out infinite}@keyframes waaMapLivePulse{50%{box-shadow:0 0 0 6px #83ffb710,0 0 17px #83ffb7}}}
 </style>
+
+<style id="waa-1936-premium-overhaul">
+:root{
+ --bg:#0b1115;--panel:#172127;--panel2:#202c31;--gold:#d8b46b;--gold2:#f0d99b;
+ --text:#edf0e8;--muted:#a8b2ad;--border:#53615b;--green:#76bd91;--red:#cf7d70;
+ --blue:#83b8c5;--pink:#c9a1a0;--soft-blue:#263941;--soft-pink:#3b3033;
+ color-scheme:dark;
+}
+html{background:#0b1115!important}
+body{
+ background:
+  radial-gradient(ellipse at 12% -8%,rgba(151,119,63,.20),transparent 35%),
+  radial-gradient(ellipse at 95% 16%,rgba(52,104,101,.18),transparent 32%),
+  radial-gradient(ellipse at 50% 100%,rgba(107,75,47,.13),transparent 42%),
+  linear-gradient(155deg,#0b1115 0%,#111b20 48%,#101619 100%)!important;
+ background-attachment:fixed!important;color:var(--text)!important;
+ padding:12px 12px calc(112px + env(safe-area-inset-bottom))!important;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(230,213,167,.045) 4px),radial-gradient(circle at 1px 1px,rgba(255,255,255,.13) .6px,transparent .8px);background-size:auto,7px 7px}
+.container{max-width:920px!important}
+.topbar{
+ background:linear-gradient(112deg,#18272b 0%,#263633 52%,#28251d 100%)!important;
+ border:1px solid #8a754d!important;border-radius:17px!important;
+ box-shadow:0 12px 30px #0008,inset 0 1px #ffffff18!important;
+ padding:13px 15px!important;
+}
+.logo{color:#f0d99b!important;letter-spacing:1px!important;text-shadow:0 2px 12px #d4ae5a44}
+.world-label{background:#0c1719!important;border:1px solid #8c7953!important;color:#d9c99f!important}
+.panel,.notice,.state-box,.world-player-pill,.world-season-pill,.shop-balance{
+ background:linear-gradient(145deg,rgba(31,45,49,.98),rgba(19,30,34,.98))!important;
+ border:1px solid #465b56!important;color:#e8eee8!important;
+ border-radius:17px!important;box-shadow:0 12px 28px #0005,inset 0 1px #ffffff0c!important;
+}
+.panel{padding:15px!important;margin-bottom:14px!important}
+.section-title{border-bottom:1px solid #8d774333;padding-bottom:10px;margin-bottom:13px!important}
+.section-title h2,.section-title h3,.panel h2,.panel h3{color:#ecd59a!important}
+.section-title small,.muted,.panel small{color:#aab8ae!important}
+.divider{background:linear-gradient(90deg,transparent,#9c8553aa,transparent)!important}
+.stock-line{border-color:#5a685f!important;color:#c5d0c8!important}
+.stock-line strong{color:#f1d99b!important}
+.btn,.back-button,.tab,.warroom-tab,.comm-back{
+ background:linear-gradient(145deg,#293b3d,#1b2b30)!important;
+ border:1px solid #65766a!important;color:#e5e9dd!important;
+ border-radius:12px!important;box-shadow:0 4px 12px #0004,inset 0 1px #ffffff10!important;
+ transition:transform .18s,border-color .18s,filter .18s!important;
+}
+.btn-primary,.btn-gold,.tab.active,.warroom-tab.active{
+ background:linear-gradient(120deg,#a17b3f,#dfbd70 58%,#b28b4d)!important;
+ border-color:#f0d99b!important;color:#1b211e!important;
+ box-shadow:0 6px 17px #b58b3e33,inset 0 1px #fff8!important;
+}
+.btn-danger{background:linear-gradient(120deg,#633b38,#402729)!important;border-color:#a96b60!important;color:#ffe0d6!important}
+button:active,.hq-card:active{transform:scale(.985)}
+input,textarea,select,.search,.quantity-input{
+ background:#101a1e!important;border:1px solid #52645d!important;color:#f0f1e9!important;
+ border-radius:11px!important;
+}
+input::placeholder,textarea::placeholder{color:#87978f!important}
+input:focus,textarea:focus,select:focus{outline:none!important;border-color:#d6b66f!important;box-shadow:0 0 0 3px #d6b66f22!important}
+.management-head{
+ min-height:170px!important;padding:23px 18px!important;margin-bottom:14px!important;
+ border:1px solid #a68a52!important;border-radius:20px!important;
+ background:
+  radial-gradient(ellipse at 88% 12%,#d4b36b30,transparent 36%),
+  linear-gradient(115deg,#182c30eF 0%,#263c3aeb 52%,#29271feF 100%)!important;
+ box-shadow:0 16px 34px #0008,inset 0 1px #ffffff1a!important;
+}
+.management-head:after{background:linear-gradient(90deg,#09141725,#0a1714a8 75%,#11191555)!important}
+.management-head:before{content:"";position:absolute;inset:9px;border:1px solid #d5bd8050;border-radius:14px;pointer-events:none;z-index:1}
+.management-head .management-top{gap:15px!important}
+.management-flag{border:2px solid #dfc27c!important;box-shadow:0 0 0 5px #d9b66b20,0 8px 20px #0008!important}
+.management-head .eyebrow{color:#d8bd7d!important;letter-spacing:2px!important;font-size:9px!important;text-shadow:none!important}
+.management-head .management-name{color:#fff1c8!important;font-size:24px!important;text-shadow:0 2px 12px #000!important}
+.management-head .management-sub{color:#d1ded4!important;text-shadow:none!important}
+.management-head .owner-status{display:inline-flex!important;margin-top:7px!important;padding:5px 9px!important;border:1px solid #76bd9166!important;border-radius:99px!important;background:#183c2c99!important;color:#a8e1b8!important;text-shadow:none!important;font-size:9px!important}
+#managementPage .country-status-panel{border-color:#9c804e!important;background:linear-gradient(145deg,#1d2b2e,#121e22)!important}
+#managementPage .treasury-main{
+ border:1px solid #b39155!important;border-radius:16px!important;
+ background:radial-gradient(ellipse at 85% 0%,#e9c77b24,transparent 48%),linear-gradient(120deg,#3b382b,#292d27 58%,#1d2928)!important;
+ color:#f4e8c5!important;box-shadow:inset 0 1px #fff2,0 8px 22px #0005!important;
+}
+#managementPage .treasury-label{color:#d7c79e!important}
+#managementPage .treasury-balance{color:#ffe2a0!important;font-size:32px!important;text-shadow:0 2px 15px #d5a74a35}
+#managementPage .treasury-details .daily-income span{color:#c4c9b9!important}
+#managementPage .treasury-details .daily-income strong,#managementPage .treasury-details .diamond-balance strong{color:#f0d99b!important}
+#managementPage .power-oval{
+ border:1px solid #8c784c!important;border-radius:15px!important;
+ background:linear-gradient(110deg,#172c2d,#263432 55%,#29291f)!important;
+ box-shadow:inset 0 1px #ffffff12,0 6px 16px #0004!important;
+}
+#managementPage .power-oval-item strong{color:#f0d99b!important;font-size:19px!important}
+#managementPage .power-oval-item span{color:#b7c4b8!important}
+#managementPage .world-news-strip{border:1px solid #6fae83!important;background:linear-gradient(110deg,#173b2d,#1b4a39 58%,#263d2e)!important;box-shadow:0 8px 22px #0006!important}
+#managementPage .world-news-strip strong{color:#eff9e9!important}
+#managementPage #constructionQueue .empty-queue{background:#17262a!important;border:1px dashed #6d806e!important;color:#c0cabe!important;border-radius:12px!important;padding:12px!important}
+.hq-grid{gap:12px!important;margin-top:5px!important}
+.hq-grid .hq-card{
+ min-height:154px!important;padding:16px 14px!important;border-radius:17px!important;
+ border:1px solid #8e794f!important;box-shadow:0 12px 25px #0008!important;
+ background-color:#172327!important;background-size:cover!important;background-position:center!important;
+}
+.hq-grid .hq-card:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#07101405 0%,#07101445 34%,#071014ed 100%),linear-gradient(120deg,#c59d4b18,#1a3b3822)}
+.hq-grid .hq-card>*{position:relative;z-index:1}
+.hq-grid .hq-card h3{font-size:15px!important;color:#fff0c8!important;text-shadow:0 2px 8px #000!important;margin:0 0 5px!important}
+.hq-grid .hq-card p{font-size:10px!important;line-height:1.75!important;color:#e1e6d9!important;text-shadow:0 2px 6px #000!important;max-width:95%}
+.hq-grid .hq-card .hq-icon{
+ float:none!important;position:absolute!important;top:11px!important;left:11px!important;
+ width:34px!important;height:34px!important;border-radius:11px!important;
+ display:grid!important;place-items:center!important;
+ background:#111c1dbb!important;border:1px solid #dfc27c88!important;
+ color:#f4d995!important;font-size:0!important;box-shadow:0 3px 12px #0008!important;
+}
+.hq-grid #openInfrastructure .hq-icon:before{content:"⌂";font-size:22px}
+.hq-grid #openEconomy .hq-icon:before{content:"◈";font-size:21px}
+.hq-grid #openHQ .hq-icon:before{content:"✈";font-size:19px}
+.hq-grid #openArsenal .hq-icon:before{content:"▣";font-size:21px}
+.hq-grid #openWarRoom .hq-icon:before{content:"⚔";font-size:19px}
+#infrastructurePage .resource-card,#infrastructurePage .secondary-card,
+.unit-card,.ammo-card,.building-card,.operation-card,.shop-category-card,.shop-package-card{
+ border:1px solid #566b60!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#243638,#17262a)!important;
+ color:#e7eee5!important;box-shadow:0 8px 19px #0005,inset 0 1px #ffffff0d!important;
+}
+.resource-card strong,.secondary-card strong,.unit-card strong,.ammo-card strong,.building-card strong{color:#f0d99b!important}
+.resource-card span,.secondary-card span,.resource-card small,.secondary-card small{color:#c1cec3!important}
+.unit-name,.ammo-name,.building-name{color:#f0d99b!important}
+.unit-info,.ammo-info,.building-info{background:#101d21!important;border:1px solid #52645b!important;color:#cbd6ce!important}
+.unit-info b,.ammo-info b,.building-info b{color:#f0d99b!important}
+#infrastructurePage .resource-secondary .secondary-card{background:linear-gradient(145deg,#253739,#172529)!important}
+#infrastructurePage #infraResourceIncome,#infrastructurePage #infraFoodConsumption{background:#17282a!important;border:1px solid #566b60!important;color:#dce7dc!important}
+.banner{
+ background:radial-gradient(ellipse at 88% 0%,#d4b36b28,transparent 45%),linear-gradient(110deg,#1d3437,#263532 60%,#28261f)!important;
+ border:1px solid #8e794f!important;border-radius:17px!important;
+ box-shadow:0 10px 24px #0006,inset 0 1px #ffffff13!important;
+ padding:18px!important;
+}
+.banner h2{color:#f1d99a!important;font-size:19px!important}
+.banner p{color:#c1d0c4!important;letter-spacing:.02em!important}
+.tabs .tab{background:linear-gradient(145deg,#263a3c,#192a2e)!important;color:#cbd8ce!important;border-color:#5b7063!important}
+.tabs .tab.active{background:linear-gradient(120deg,#9d7a43,#dfbd70)!important;color:#1d2521!important;border-color:#f0d99b!important}
+.warroom-content,.warroom-stats>div,.warroom-list,.warroom-deploy-card{
+ background:linear-gradient(145deg,#1d3035,#132328)!important;border-color:#5c7168!important;color:#e6eee6!important
+}
+.warroom-heading h2,.warroom-section-title{color:#f0d99b!important}
+.warroom-kicker{color:#c9ae71!important}
+.warroom-heading p,.warroom-help{color:#b9c9c0!important}
+.warroom-tab{background:#1b3035!important;border-color:#63776a!important;color:#d9e3da!important}
+.warroom-tab.active{background:linear-gradient(120deg,#9d7a43,#dfbd70)!important;color:#1d2521!important}
+#bottomNav{
+ background:linear-gradient(110deg,#101d21f7,#1c2d2ef7 55%,#25271ff7)!important;
+ border-top:1px solid #9a804f!important;box-shadow:0 -9px 28px #000b!important;
+ backdrop-filter:blur(18px)!important;
+ padding-bottom:calc(8px + env(safe-area-inset-bottom))!important;
+}
+#bottomNav .nav-item{color:#b7c5bc!important;border:1px solid transparent!important;border-radius:13px!important}
+#bottomNav .nav-item span{
+ background:linear-gradient(145deg,#2c4140,#1a2c30)!important;
+ border:1px solid #667968!important;color:#e5d09a!important;
+}
+#bottomNav .nav-item.active{background:#c9a65a1b!important;border-color:#b39256!important;color:#ffe7ad!important}
+#bottomNav .nav-item.active span{background:linear-gradient(145deg,#b38a4a,#e2c47b)!important;border-color:#f0d99b!important;color:#1b2520!important;box-shadow:0 0 15px #d7b76b33!important}
+#bottomNav .nav-item:first-child span:empty:before{content:"◎";font-size:19px}
+.modal{background:#050d10d9!important;backdrop-filter:blur(12px)!important}
+.modal-box{background:linear-gradient(145deg,#233638,#142326)!important;border:1px solid #b18f55!important;border-radius:18px!important;color:#e8eee5!important;box-shadow:0 22px 65px #000b!important}
+.modal-title{color:#f0d99b!important}
+.modal-info,.calculation{background:#132326!important;border:1px solid #53675c!important;color:#dce6dd!important}
+.confirm-button{background:linear-gradient(120deg,#98733d,#dfbd70)!important;color:#1a241f!important;border-color:#e9d39b!important}
+.close-button{background:#293a3c!important;color:#e6e9df!important;border-color:#63746a!important}
+#communicationsPage .comm-hero{border-color:#8f794f!important}
+#communicationsPage .comm-tabs button.active{background:linear-gradient(120deg,#9d7a43,#dfbd70)!important;color:#1d2521!important}
+#communicationsPage .comm-unread-sticker{border-color:#8f794f!important}
+#shopPage .shop-category-card.shop-diamond-category,#shopPage .shop-package-card:not(.money){background:linear-gradient(135deg,#244f56,#276f77 52%,#4b7f75)!important;border-color:#8ac8ba!important}
+#shopPage .shop-category-card.shop-money-category,#shopPage .shop-package-card.money{background:linear-gradient(135deg,#35563e,#47774c 52%,#71864a)!important;border-color:#b1c88a!important}
+#shopPage .shop-category-card.shop-premium-category{background:linear-gradient(120deg,#6e4a28,#b27c3e 55%,#70402c)!important;border-color:#e0bb70!important}
+.world-card,.country-card{background:linear-gradient(145deg,#1e3034,#182529)!important;border-color:#5a6c62!important;color:#edf0e8!important}
+.world-card strong,.country-card strong{color:#f0d99b!important}
+#mapPage{border-radius:18px}
+#mapPage>.banner{background:linear-gradient(110deg,#1c3439,#29344b 55%,#3b2e3e)!important;border-color:#8e9b77!important}
+#mapPage>.banner h2{color:#f0d99b!important}
+#mapPage .globe-panel,#mapPage .globe-info-panel{border-color:#8b9b7a!important}
+#mapPage #worldGlobe{border-color:#9aa77e!important}
+#mapPage .globe-toolbar strong{color:#f1d99b!important}
+#mapPage .globe-live{background:#244a3b!important;border-color:#7bb48a!important;color:#c5f1cf!important}
+#mapPage .globe-search-row input{background:#101c20!important;border-color:#687c6d!important;color:#f0f1e8!important}
+#mapPage .globe-search-row button{background:linear-gradient(120deg,#476d57,#8c7949)!important;border-color:#b6a16c!important}
+#mapPage .globe-country-info{background:#17292b!important;border-color:#718579!important;color:#e6eee6!important}
+@media(max-width:520px){
+ body{padding-left:9px!important;padding-right:9px!important}
+ .management-head{min-height:155px!important;padding:20px 14px!important}
+ .management-head .management-name{font-size:21px!important}
+ .management-flag{width:56px!important;height:56px!important;flex-basis:56px!important}
+ .hq-grid .hq-card{min-height:145px!important;padding:13px 11px!important}
+ .hq-grid .hq-card h3{font-size:13px!important}
+ .hq-grid .hq-card p{font-size:9px!important}
+ .panel{padding:12px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hq-grid .hq-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
+ .hq-grid .hq-card:hover{transform:translateY(-3px)!important;border-color:#e1c47d!important;box-shadow:0 16px 30px #000a,0 0 16px #d8b46b22!important}
+ .page.active{animation:waaPageEnter .28s ease both}
+ @keyframes waaPageEnter{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
 </head>
 
 <body>
