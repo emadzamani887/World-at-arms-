@@ -399,8 +399,9 @@ tbody tr:hover{background:#82cfff0d}
 
 /* ===== SOLID NEON BLUE SURFACES THROUGHOUT THE PANEL ===== */
 :root{--bg:#03172b;--panel:#064477;--panel2:#07558a;--line:#20cfff;--text:#f1fbff;--muted:#b3eaff;--blue:#16c8ff;--cyan:#73eaff}
-html,body{background:#03172b!important;color:#f1fbff!important}
-body:before{background:radial-gradient(ellipse at 18% 12%,#087fc8 0,transparent 48%),radial-gradient(ellipse at 85% 85%,#075da8 0,transparent 48%),linear-gradient(135deg,#03172b,#052d50 55%,#03172b)!important}
+html,body{background:#07518a!important;background-color:#07518a!important;color:#f1fbff!important}
+body:before{background:linear-gradient(135deg,#087fc2 0%,#075b9d 48%,#064477 100%)!important;opacity:1!important}
+#space,.orb{opacity:0!important}
 #app,#app .main,#app #pageContent{background:transparent!important;color:#f1fbff!important}
 #app .side{background:linear-gradient(180deg,#064477,#032c50)!important;border-color:#16c8ff!important}
 #app .top{background:linear-gradient(100deg,#064477,#07558a)!important;border:1px solid #20cfff!important;border-radius:16px;padding:12px 16px}
@@ -456,6 +457,15 @@ body:before{background:radial-gradient(ellipse at 18% 12%,#087fc8 0,transparent 
 #pageContent .empty,#pageContent .loading{background:#064477!important;color:#d9f6ff!important;border:1px solid #20cfff!important;border-radius:14px}
 #app .connection{background:#07558a!important;color:#c9f5ff!important;border:1px solid #20cfff!important}
 *{scrollbar-color:#14bfff #03233d!important}
+
+
+/* Blue neon background behind every card and section */
+body,.shell,.main,#pageContent,.content,.page-content{
+ background-color:#07518a!important;
+}
+.main,#pageContent{
+ background-image:linear-gradient(135deg,#087fc2 0%,#075b9d 48%,#064477 100%)!important;
+}
 
 </style>
 </head>
