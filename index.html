@@ -6987,7 +6987,7 @@ async function refreshGlobeForceMarkers(){
  }
  // Each icon has its own real geographic coordinates, so it stays attached to the globe while rotating.
  const markers=[];
- for(const [kind,place] of [["capital",loc.capital],["airfield",loc.airfield],["port",loc.port],["missile",loc.capital?["مرکز موشکی",Number(loc.capital[1])+0.55,Number(loc.capital[2])+0.55]:null]]){
+ for(const [kind,place] of [["capital",loc.capital],["airfield",loc.airfield],["port",loc.port]]){
   if(!Array.isArray(place)||place.length<3)continue;
   const lat=Number(place[1]),lng=Number(place[2]);
   if(!Number.isFinite(lat)||!Number.isFinite(lng))continue;
@@ -7353,8 +7353,13 @@ async function initializeWorldGlobe(){
   const rotate=$("globeRotate");
   if(rotate){rotate.hidden=false;rotate.onclick=()=>{const controls=globe.controls();controls.autoRotate=!controls.autoRotate;rotate.textContent=controls.autoRotate?"توقف چرخش":"چرخش خودکار";};}
   if(globeRuntime.resizeObserver)globeRuntime.resizeObserver.disconnect();
-  globeRuntime.resizeObserver=new ResizeObserver(()=>{if(host.clientWidth&&host.clientHeight)globe.width(host.clientWidth).height(host.clientHeight);});
+  globeRuntime.resizeObserver=new ResizeObserver(()=>{if(host.clientWidth>80&&host.clientHeight>180){globe.width(host.clientWidth).height(host.clientHeight);requestAnimationFrame(()=>{globe.width(host.clientWidth).height(host.clientHeight);updateGlobeForceOverlay();});}});
   globeRuntime.resizeObserver.observe(host);
+  // The map tab can initialize while hidden inside the mobile app. Re-measure and
+  // rebind the polygon layers after it becomes visible to avoid a blank WebGL canvas.
+  const repairGlobeRender=()=>{if(!host.isConnected||!host.clientWidth||!host.clientHeight)return;globe.width(host.clientWidth).height(host.clientHeight);globe.polygonsData(features);globe.labelsData(labels);globe.pointOfView({lat:48,lng:17,altitude:2.05},0);updateGlobeForceOverlay();};
+  requestAnimationFrame(()=>requestAnimationFrame(repairGlobeRender));
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestAnimationFrame(repairGlobeRender);},{passive:true});
   globeRuntime.started=true;globeRuntime.paused=false;
   startGlobeForceOverlayLoop();
   updateGlobeForceOverlay();
