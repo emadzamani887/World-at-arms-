@@ -3856,6 +3856,26 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #bottomNav .nav-item.active span{background:linear-gradient(145deg,#65d995,#a3ffc6)!important;border-color:#b5ffd0!important;color:#07351f!important}
 
 </style>
+<style id="waa-immersive-upgrade">
+#managementPage .management-head{position:relative;overflow:hidden}
+#managementPage .management-head:after{content:"";position:absolute;inset:-35% -15% auto auto;width:230px;height:230px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#7dffb52b 0,transparent 70%);filter:blur(8px)}
+#managementPage .country-status-panel{border-color:#6ce7a74d;box-shadow:0 12px 30px #001c1438,inset 0 1px #ffffff12}
+#managementPage .hq-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;will-change:transform}
+#managementPage .hq-card:active{transform:scale(.985)}
+#managementPage .world-news-strip{display:flex;align-items:center;gap:9px;margin:12px 0 16px;padding:13px 14px;border:1px solid #6be6a766;border-radius:17px;background:linear-gradient(115deg,#0d3027f2,#164b38ed 58%,#183b31f2);box-shadow:0 8px 22px #001b123d,inset 0 1px #d5ffe51f;cursor:pointer;min-height:54px}
+#managementPage .world-news-strip[hidden]{display:none!important}
+#managementPage .world-news-live-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#83ffb7;box-shadow:0 0 0 4px #83ffb71c,0 0 13px #83ffb7}
+#managementPage .world-news-kicker{font-size:10px;font-weight:900;color:#9bffc6;white-space:nowrap}
+#managementPage .world-news-strip strong{min-width:0;flex:1;font-size:11px;line-height:1.8;color:#effff5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#managementPage .world-news-arrow{color:#a7ffd0;font-size:18px}
+#communicationsPage .comm-news-item{border-color:#54c98b88;border-right-color:#83f5b0;background:linear-gradient(145deg,#123b30,#0c2924);box-shadow:0 8px 22px #001b143d}
+#communicationsPage .comm-news-item-icon{background:#75efaa18;border-color:#65d99b;color:#a6ffd0}
+#communicationsPage .comm-news-item-label{color:#9fffc5}
+#communicationsPage .comm-news-item-top small{color:#b4d7c4}
+#communicationsPage .comm-news-item>strong{color:#effff5;font-size:13px}
+#communicationsPage .comm-news-open-resolution{border-color:#65d99b;background:linear-gradient(110deg,#174d39,#26704e);color:#eafff2}
+@media(prefers-reduced-motion:no-preference){#managementPage .world-news-live-dot{animation:waaNewsPulse 2.4s ease-in-out infinite}@keyframes waaNewsPulse{50%{box-shadow:0 0 0 7px #83ffb70b,0 0 17px #83ffb7}}}
+</style>
 </head>
 
 <body>
@@ -4038,6 +4058,10 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 <div class="owner-status">● مالکیت کشور تأیید شده</div>
 </div>
 </div>
+</div>
+<div class="world-news-strip" id="worldNewsTicker" hidden data-open-world-news>
+  <span class="world-news-live-dot"></span><span class="world-news-kicker">خبر تازه جهان</span>
+  <strong id="worldNewsTickerText">هنوز خبری ثبت نشده است.</strong><span class="world-news-arrow">↗</span>
 </div>
 
 <div class="panel country-status-panel">
@@ -4227,12 +4251,12 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
   <div class="comm-unread-wrap"><div class="comm-unread-sticker is-empty" id="commUnreadSticker"><span>🔔 پیام‌های خوانده‌نشده</span><span class="comm-unread-count" id="commUnreadCount">۰</span></div></div>
   <div class="comm-tabs">
     <button data-comm-tab="messages"><span class="comm-tab-icon">✉</span><span>پیام خصوصی</span><span class="comm-tab-count hidden" id="commUnreadMessages">۰</span></button>
-    <button data-comm-tab="news"><span class="comm-tab-icon">▤</span><span>اخبار</span></button>
+    <button data-comm-tab="news"><span class="comm-tab-icon">▤</span><span>اخبار</span><span class="comm-tab-count hidden" id="commNewsCount">۰</span></button>
     <button data-comm-tab="alliances"><span class="comm-tab-icon">♧</span><span>اتحادیه</span></button>
     <button class="active" data-comm-tab="resolutions"><span class="comm-tab-icon">◎</span><span>سازمان ملل</span><span class="comm-tab-count hidden" id="commUnreadResolutions">۰</span></button>
   </div>
   <div class="comm-panel" id="commPaneNews">
-    <div id="communicationsNewsList"><div class="comm-news-empty"><span>▤</span><strong>اخبار جهان</strong><p>با ثبت هر قطعنامه در این جهان، خبر آن در این بخش منتشر می‌شود.</p></div></div>
+    <div id="communicationsNewsList"><div class="comm-news-empty"><span>▤</span><strong>اخبار جهان</strong><p>رویدادهای رسمی و مهم این جهان در اینجا منتشر می‌شوند.</p></div></div>
   </div>
   <div class="comm-panel active" id="commPaneResolutions">
     <button type="button" class="resolution-create-trigger" id="openResolutionComposer">＋ ثبت قطعنامه</button>
@@ -4686,6 +4710,7 @@ infraNotice.textContent="اطلاعات اصلی کشور بارگذاری شد�
 if(state.currentView==="managementPage")renderManagement();
 }
 if(globeRuntime.started)refreshGlobeForceMarkers().catch(e=>console.warn("GLOBE MARKER REFRESH",e));
+loadHomeNewsTicker();
 
 }catch(e){
 throw e;
@@ -5196,12 +5221,24 @@ function markCommunicationsRead(kind){
  try{localStorage.setItem(commReadStorageKey(kind),JSON.stringify([...new Set([...commReadIds(kind),...ids])].slice(-500)));}catch{}
  updateCommunicationsUnread();
 }
+function renderWorldNewsTicker(news){
+ const box=$("worldNewsTicker"),label=$("worldNewsTickerText"),latest=Array.isArray(news)?news[0]:null;
+ if(!box||!label)return;
+ if(!latest){box.hidden=true;return;}
+ label.textContent=String(latest.description||"خبر تازه‌ای در جهان ثبت شد.");box.hidden=false;
+}
+async function loadHomeNewsTicker(){
+ if(!state.myCountry?.id)return;
+ try{const result=await communicationsApi("news");if(result?.success===true)renderWorldNewsTicker(result.news||[]);}
+ catch(e){console.warn("HOME NEWS TICKER",e);}
+}
 function updateCommunicationsUnread(){
  const data=state.communicationsData||{};
  const resolutions=data.resolutions||[],warnings=data.warnings||[];
  const unreadRes=resolutions.filter(x=>!commReadIds("resolutions").has(String(x.id))).length;
  const unreadMsg=warnings.filter(x=>!commReadIds("messages").has(String(x.id))).length;
- const total=unreadRes+unreadMsg;
+ const total=unreadRes+unreadMsg,newsCount=(data.news||[]).length,newsBadge=$("commNewsCount");
+ if(newsBadge){newsBadge.textContent=fa(newsCount);newsBadge.classList.toggle("hidden",newsCount===0);}
  const sticker=$("commUnreadSticker"),count=$("commUnreadCount");
  if(sticker){sticker.classList.toggle("is-empty",total===0);sticker.querySelector("span:first-child").textContent=total?"🔔 پیام جدید برای کشور شما":"✓ همه پیام‌ها خوانده شده‌اند";}
  if(count)count.textContent=fa(total);
@@ -5351,12 +5388,15 @@ function renderCommunications(){
    b.textContent=opening?"−":"+"+fa((data.resolutions||[]).find(x=>x.id===b.dataset.voteExpand)?.votes?.length-3||0);
   }));
  }
- const newsBox=$("communicationsNewsList");
+ const newsBox=$("communicationsNewsList"),news=data.news||[];
  if(newsBox){
-  newsBox.innerHTML=resolutions.length?resolutions.map(r=>{
-   const country=r.country||{},date=r.created_at?new Date(r.created_at).toLocaleString("fa-IR"):"";
-   return '<article class="comm-news-item"><div class="comm-news-item-top"><span class="comm-news-item-icon">📜</span><span class="comm-news-item-label">خبر رسمی • سازمان ملل</span><small>'+escapeHTML(date)+'</small></div><strong>'+escapeHTML(country.name||"یک کشور")+' قطعنامه‌ای ثبت کرد</strong><p>کشور '+escapeHTML(country.name||"پیشنهاددهنده")+' قطعنامه‌ای با عنوان «'+escapeHTML(r.title||"بدون عنوان")+'» در این جهان به ثبت رساند. برای مشاهده متن کامل و ثبت رأی، به بخش قطعنامه‌ها مراجعه کنید.</p><button type="button" class="comm-news-open-resolution" data-news-resolution="'+escapeHTML(r.id)+'">مشاهده قطعنامه ←</button></article>';
-  }).join(""):'<div class="comm-news-empty"><span>▤</span><strong>هنوز خبر تازه‌ای نیست</strong><p>به‌محض ثبت قطعنامه توسط هر کشور، خبر آن در این بخش نمایش داده می‌شود.</p></div>';
+  newsBox.innerHTML=news.length?news.map(item=>{
+   const type=String(item.event_type||""),isResolution=type==="world_news_resolution",isWar=type==="world_news_war";
+   const date=item.created_at?new Date(item.created_at).toLocaleString("fa-IR"):"";
+   const icon=isResolution?"📜":isWar?"🕊":"📰",label=isResolution?"خبر رسمی • شورای جهانی":isWar?"خبر دیپلماسی • جهان":"خبر فوری • رویداد جهانی";
+   const action=isResolution?'<button type="button" class="comm-news-open-resolution" data-news-resolution="'+escapeHTML(item.id)+'">مشاهده قطعنامه ←</button>':"";
+   return '<article class="comm-news-item"><div class="comm-news-item-top"><span class="comm-news-item-icon">'+icon+'</span><span class="comm-news-item-label">'+label+'</span><small>'+escapeHTML(date)+'</small></div><strong>'+escapeHTML(item.description||"رویداد تازه‌ای در جهان ثبت شد.")+'</strong>'+action+'</article>';
+  }).join(""):'<div class="comm-news-empty"><span>▤</span><strong>هنوز خبر تازه‌ای نیست</strong><p>با ثبت رویدادهای مهم جهان، خبر آن در این بخش و ربات تلگرام منتشر می‌شود.</p></div>';
   newsBox.querySelectorAll("[data-news-resolution]").forEach(button=>button.addEventListener("click",()=>{
    selectCommunicationTab("resolutions");
    const cards=Array.from($("resolutionsList")?.querySelectorAll(".resolution-card")||[]);
@@ -5364,6 +5404,7 @@ function renderCommunications(){
    if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
   }));
  }
+ renderWorldNewsTicker(news);
  const warningsBox=$("adminMessagesList"),warnings=data.warnings||[];
  if(warningsBox)warningsBox.innerHTML=warnings.length?warnings.map(w=>{
   const level=w.level==="critical"?"critical":w.level==="important"?"important":"";
@@ -5387,6 +5428,9 @@ function renderCommunications(){
 }
 async function loadCommunications(){
  if(!state.myCountry?.id)return;
+ if(!window.__waaNewsAutoRefresh)window.__waaNewsAutoRefresh=setInterval(()=>{
+  if(state.currentView==="communicationsPage"&&state.commTab==="news")loadCommunications().catch(e=>console.warn("NEWS AUTO REFRESH",e));
+ },45000);
  ["resolutionsList","alliancesList","adminMessagesList"].forEach(id=>{if($(id))$(id).innerHTML='<div class="comm-empty">در حال دریافت اطلاعات...</div>';});
  try{
   const result=await communicationsApi("state");
@@ -6909,6 +6953,8 @@ $("refreshCountries").addEventListener("click",loadCountries);
 
 /* مسیریابی یکپارچه برای منوی پایین و کارت‌های خانه؛ کلیک روی متن و آیکون هم کار می‌کند. */
 document.addEventListener("click",async event=>{
+ const newsShortcut=event.target.closest("[data-open-world-news]");
+ if(newsShortcut){event.preventDefault();event.stopImmediatePropagation();showPage("communicationsPage");selectCommunicationTab("news");await loadCommunications();return;}
  const navButton=event.target.closest("[data-nav]");
  if(navButton){
   event.preventDefault();event.stopImmediatePropagation();
