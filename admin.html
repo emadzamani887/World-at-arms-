@@ -769,7 +769,7 @@ async function renderPage(page){
    '<div class="grid2">'+
    '<div class="field"><label>جهان مقصد</label>'+worldSelect('armyWorld',defaultWorld)+'</div>'+
    '<div class="field"><label>کشور دریافت‌کننده</label>'+countrySelect('armyCountry',defaultWorld)+'</div>'+
-   '<div class="field"><label>تعداد موشک برای هدیه</label><input id="armyMissileAmount" type="number" min="1" max="100000000" step="1" placeholder="مثلاً ۱۰"></div>'+
+   '<div class="field"><label>تعداد موشک برای هدیه</label><input id="armyMissileAmount" type="number" min="1" max="9007199254740991" step="1" placeholder="مثلاً ۱۰"></div>'+
    '<div class="field"><label>دلیل هدیه</label><input id="armyMissileReason" maxlength="250" value="هدیه موشک از مدیریت" placeholder="دلیل هدیه"></div></div>'+
    '<div class="gift-selected-country" id="armyMissileBalance">ابتدا کشور مقصد را انتخاب کن.</div>'+
    '<p class="muted">موشک‌ها مستقیماً به موجودی کشور اضافه می‌شوند. هدیه در گزارش فعالیت مدیریتی ثبت خواهد شد.</p>'+
@@ -1178,7 +1178,7 @@ async function submitArmyMissileGift(){
  const reason=$('#armyMissileReason')?.value.trim();
  const country=countries.find(c=>c.id===countryId);
  if(!countryId||!country)return toast('ابتدا کشور مقصد را انتخاب کن.');
- if(!Number.isSafeInteger(amount)||amount<=0||amount>100000000)return toast('تعداد موشک باید عدد صحیح مثبت باشد.');
+ if(!Number.isSafeInteger(amount)||amount<=0||amount>Number.MAX_SAFE_INTEGER)return toast('تعداد موشک باید عدد صحیح مثبت باشد.');
  if(!reason)return toast('دلیل هدیه را وارد کن.');
  if(!ask('تعداد '+fa(amount)+' موشک به کشور «'+country.name+'» هدیه داده شود؟'))return;
  const button=$('#armyMissileGiftBtn');
