@@ -5064,8 +5064,10 @@ async function loadUnitStations(){
  const status=$("stationDeployStatus");if(status)status.textContent="در حال دریافت وضعیت نیروها...";
  try{
   const result=await stationApi("state");if(result?.success!==true)throw new Error(result?.error||"دریافت نیروها ناموفق بود.");
-  waaStationState={units:result.units||[],stations:result.stations||[],ammoRows:[]};
-  try{waaStationState.ammoRows=await dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(state.myCountry.id))||[];}catch(ammoError){console.warn("DISPATCH AMMUNITION SYNC",ammoError);waaStationState.ammoRows=state.snapshot?.ammunition||[];}
+  waaStationState={units:result.units||[],stations:result.stations||[],ammoRows:result.ammunition||[]};
+  globeRuntime.unitRows=waaStationState.units.map(x=>({...x,country_id:state.myCountry.id}));
+  globeRuntime.stationRows=waaStationState.stations.map(x=>({...x,country_id:state.myCountry.id}));
+  globeRuntime.ammoRows=waaStationState.ammoRows.map(x=>({...x,country_id:state.myCountry.id}));
   renderDispatchInventory();
   renderDispatchMissionOptions(waaStationState.units,waaStationState.stations,result.missions||[]);
   renderStationCards();
@@ -7560,25 +7562,18 @@ function updateGlobeAirMissionOverlay(){
 async function refreshGlobeAirMissionRoutes(){
  const own=state.myCountry?.id;if(!own)return;
  try{
-  // Read latest air missions without relying on starts_at timing filters.
-  const rows=await dbGet("country_missions?select=id,origin_unit_key,starts_at,created_at,mission_data,status&country_id=eq."+encodeURIComponent(own)+"&origin_unit_key=eq.air_mission&status=in.(registered,completed)&order=created_at.desc&limit=100");
-  const previous=(globeRuntime.airMissionRoutes||[]).length;
-  globeRuntime.airMissionRoutes=(rows||[]).filter(m=>{
-   if(m.mission_data?.kind!=="air")return false;
+  const stateResult=await stationApi("state");
+  if(stateResult?.success!==true)throw new Error(stateResult?.error||"دریافت وضعیت مأموریت‌های هوایی ناموفق بود.");
+  globeRuntime.unitRows=stateResult.units||[];
+  globeRuntime.stationRows=stateResult.stations||[];
+  globeRuntime.ammoRows=stateResult.ammunition||[];
+  const rows=stateResult.missions||[];
+  globeRuntime.airMissionRoutes=rows.filter(m=>{
+   if(m.origin_unit_key!=="air_mission"||m.mission_data?.kind!=="air"||!["registered","completed"].includes(m.status))return false;
    const data=m.mission_data||{},started=new Date(data.route_started_at||m.starts_at||m.created_at).getTime();
    const total=(Math.max(5,Number(data.outbound_seconds)||90)+Math.max(5,Number(data.return_seconds)||90))*1000;
    return Number.isFinite(started)&&Date.now()-started<total;
   }).reverse();
-  if(previous>0&&globeRuntime.airMissionRoutes.length===0){
-   const [units,stations,ammo]=await Promise.allSettled([
-    dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(own)),
-    dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(own)),
-    dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(own))
-   ]);
-   if(units.status==="fulfilled")globeRuntime.unitRows=units.value||[];
-   if(stations.status==="fulfilled")globeRuntime.stationRows=stations.value||[];
-   if(ammo.status==="fulfilled")globeRuntime.ammoRows=ammo.value||[];
-  }
   updateGlobeAirMissionOverlay();
  }catch(e){console.warn("AIR MISSION ROUTES",e);}
 }
@@ -7673,15 +7668,12 @@ async function refreshGlobeForceMarkers(){
    else add("capitalLabel",loc.capital);
   }
   globeRuntime.markerData=markers;globeRuntime.warOpponentIds=[...enemies];updateGlobeForceOverlay();
-  const results=await Promise.allSettled([
-   dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(own)),
-   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(own)),
-   dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(own))
-  ]);
-  globeRuntime.unitRows=results[0].status==="fulfilled"?(results[0].value||[]):[];
-  globeRuntime.stationRows=results[1].status==="fulfilled"?(results[1].value||[]):[];
-  globeRuntime.ammoRows=results[2].status==="fulfilled"?(results[2].value||[]):[];
-  await refreshGlobeAirMissionRoutes();
+  const forceState=await stationApi("state");
+  if(forceState?.success!==true)throw new Error(forceState?.error||"دریافت نیروها و مأموریت‌ها ناموفق بود.");
+  globeRuntime.unitRows=forceState.units||[];
+  globeRuntime.stationRows=forceState.stations||[];
+  globeRuntime.ammoRows=forceState.ammunition||[];
+  globeRuntime.airMissionRoutes=(forceState.missions||[]).filter(m=>m.origin_unit_key==="air_mission"&&m.mission_data?.kind==="air"&&["registered","completed"].includes(m.status));
   updateGlobeForceOverlay();
   globeStatus(enemies.size?"نشانگرهای نظامی برای دشمنان در حال جنگ نمایش داده می‌شوند.":"کشورهای دیگر فقط با ستاره و نام پایتخت مشخص شده‌اند.");
  }catch(e){console.warn("WORLD GLOBE FORCE MARKERS",e);globeStatus("دریافت اطلاعات نشانگرهای نقشه ناموفق بود: "+String(e?.message||e).slice(0,100));}
@@ -7701,9 +7693,13 @@ function showMissileImpactToast(mission,ownId){
 async function pollMissileImpactNotifications(){
  const own=state.myCountry?.id;if(!own)return;
  try{
-  const since=new Date(Date.now()-600000).toISOString();
-  const rows=await dbGet("country_missions?select=id,country_id,target_country_id,origin_unit_key,result_data,completes_at&status=eq.completed&result_data=not.is.null&or=(country_id.eq."+encodeURIComponent(own)+",target_country_id.eq."+encodeURIComponent(own)+")&completes_at=gte."+encodeURIComponent(since)+"&order=completes_at.desc&limit=20");
-  if(!Array.isArray(rows)||!rows.length)return;
+  const result=await stationApi("state");
+  if(result?.success!==true)return;
+  const since=Date.now()-600000;
+  const rows=[...(result.missions||[]),...(result.incoming_missions||[])].filter(m=>
+   m.status==="completed"&&m.result_data&&m.completes_at&&new Date(m.completes_at).getTime()>=since
+  );
+  if(!rows.length)return;
   const key="waa_seen_missile_results_"+String(own);
   let seen=[];try{seen=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(seen))seen=[];}catch(_){}
   const fresh=rows.find(m=>m.id&&m.origin_unit_key==="ballistic_missile"&&!seen.includes(String(m.id)));
