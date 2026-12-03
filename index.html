@@ -4688,8 +4688,8 @@ function openGlobeMissilePanel(marker){
  choose.addEventListener("click",()=>{
   if(stationed<1){hint.textContent="ابتدا موشک بالستیک را در پایتخت مستقر کن.";return;}
   globeRuntime.missileTargetMode=true;globeRuntime.missileTarget=null;
-  target.textContent="حالت انتخاب مقصد فعال شد؛ روی کشور مقصد در کره بزن.";
-  hint.textContent="فقط کشورهایی که با آن‌ها جنگ فعال داری، مقصد معتبر هستند.";
+  target.textContent="حالت انتخاب مقصد فعال شد؛ روی نشانگر ★ پایتخت، 🪖 پادگان، ✈ فرودگاه یا ⚓ بندر کشور مقصد بزن.";
+  hint.textContent="برای انتخاب دقیق، خود نشانگر کوچک یکی از چهار نقطه کشور مقصد را لمس کن.";
   update();
  });
  launch.addEventListener("click",async()=>{
@@ -4697,7 +4697,7 @@ function openGlobeMissilePanel(marker){
   launch.disabled=true;launch.textContent="در حال ثبت مأموریت...";
   try{
    const n=globeRuntime.missilePanelCount;
-   const result=await stationApi("create_mission",{target_country_id:globeRuntime.missileTarget.id,unit_key:"ballistic_missile",origin_type:"capital",destination_type:"capital",unit_count:n,cargo_points:n*4});
+   const result=await stationApi("create_mission",{target_country_id:globeRuntime.missileTarget.id,unit_key:"ballistic_missile",origin_type:"capital",destination_type:globeRuntime.missileTarget.destinationType||"capital",unit_count:n,cargo_points:n*4});
    if(result?.success!==true)throw new Error(result?.error||"ثبت مأموریت موشکی ناموفق بود.");
    hint.textContent="مأموریت موشکی با موفقیت در بازی ثبت شد.";
    alert("مأموریت موشکی ثبت شد. قدرت حمله: "+fa(n*200));
@@ -4712,19 +4712,18 @@ function openGlobeMissilePanel(marker){
  document.body.appendChild(panel);update();
  if(stationed<1)hint.textContent="برای ثبت مأموریت، موشک‌ها باید در پایتخت مستقر شده باشند.";
 }
-function selectGlobeMissileTarget(feature){
+function selectGlobeMissileTarget(marker){
  const panel=document.getElementById("globeMissilePanel");if(!panel)return;
- const names=[feature?.__faName,feature?.__englishName,feature?.properties?.NAME].filter(Boolean).map(v=>String(v).trim().toLocaleLowerCase("fa"));
- const row=(globeRuntime.worldCountryRows||[]).find(c=>names.includes(String(c.name||"").trim().toLocaleLowerCase("fa")));
- const target=panel.querySelector("#globeMissileTarget");
- const launch=panel.querySelector("#globeMissileLaunch");
- if(!row){if(target)target.textContent="شناسه این کشور در جهان پیدا نشد.";return;}
- if(row.id===state.myCountry?.id){if(target)target.textContent="کشور خودت را نمی‌توانی به‌عنوان مقصد انتخاب کنی.";return;}
- globeRuntime.missileTarget={id:row.id,name:row.name};
+ const target=panel.querySelector("#globeMissileTarget"),launch=panel.querySelector("#globeMissileLaunch");
+ const row=(globeRuntime.worldCountryRows||[]).find(c=>c.id===marker.countryId);
+ if(!row){if(target)target.textContent="شناسه این کشور در جهان پیدا نشد؛ دوباره نشانگر را انتخاب کن.";return;}
+ if(row.id===state.myCountry?.id){if(target)target.textContent="نمی‌توانی کشور خودت را مقصد انتخاب کنی.";return;}
+ const destinationType=marker.kind==="garrison"?"garrison":marker.kind==="airfield"?"airfield":marker.kind==="port"?"port":"capital";
+ const labels={capital:"پایتخت",garrison:"پادگان",airfield:"فرودگاه",port:"بندر"};
+ globeRuntime.missileTarget={id:row.id,name:row.name,destinationType,locationLabel:labels[destinationType]};
  globeRuntime.missileTargetMode=false;
- if(target)target.textContent="مقصد انتخاب‌شده: "+row.name;
+ if(target)target.textContent="مقصد: "+row.name+" • "+labels[destinationType];
  if(launch){launch.disabled=false;launch.style.opacity="1";}
- showGlobeCountry(feature.__country);
 }
 async function stationApi(action,extra={}){
 return postFunction(STATION_URL,{initData:getTelegramInitData(),country_id:state.myCountry?.id,action,...extra});
@@ -6837,12 +6836,12 @@ const globeMarkerLocations={
 };
 function globeMarkerHtml(d){
  const btn=document.createElement("button");
- const icon=d.kind==="capital"?' <svg viewBox="0 0 32 24" width="23" height="19" aria-hidden="true"><path d="M2 14h28l-3 6H5z" fill="#b8c5d0" stroke="#fff" stroke-width="1"/><path d="M7 9h16l5 5H4z" fill="#79936d" stroke="#fff" stroke-width="1"/><path d="M12 5h8v5h-8zM19 6h10v2H19z" fill="#d2dccb"/><circle cx="9" cy="19" r="2" fill="#26313d"/><circle cx="16" cy="19" r="2" fill="#26313d"/><circle cx="23" cy="19" r="2" fill="#26313d"/></svg>':d.kind==="airfield"?"✈":d.kind==="missile"?"🚀":"🚢";
- const title=d.kind==="capital"?"نیروهای زمینی":d.kind==="airfield"?"نیروی هوایی":d.kind==="missile"?"موشک‌ها":"نیروی دریایی";
+ const icon=d.kind==="capital"?"★":d.kind==="garrison"?'<svg viewBox="0 0 32 22" width="14" height="11" aria-hidden="true"><path d="M3 13h24l-2 6H6z" fill="#b9c8d2" stroke="#fff" stroke-width="1"/><path d="M9 8h12l4 5H6z" fill="#8298a5" stroke="#fff" stroke-width="1"/><path d="M14 5h9v3h-9zM21 5h8v2h-8z" fill="#dce6eb"/><circle cx="10" cy="19" r="2" fill="#172b3b"/><circle cx="22" cy="19" r="2" fill="#172b3b"/></svg>':d.kind==="airfield"?"✈":d.kind==="missile"?"🚀":"⚓";
+ const title=d.kind==="capital"?"پایتخت":d.kind==="garrison"?"پادگان و نیروهای زمینی":d.kind==="airfield"?"فرودگاه":d.kind==="missile"?"موشک‌ها":"بندر";
  btn.type="button";btn.innerHTML=icon;btn.title=d.country+" • "+d.city+" • "+title;
  btn.setAttribute("aria-label",btn.title);
- btn.style.cssText="position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #ffe2a0;background:#0c1c2b;color:white;font-size:19px;line-height:28px;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.9);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;";
- btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(d.kind==="missile")openGlobeMissilePanel(d);else openGlobeUnitPopup(d);});
+ btn.style.cssText="position:absolute;width:"+(d.compact?"17px":"30px")+";height:"+(d.compact?"17px":"30px")+";transform:translate(-50%,-50%);border-radius:50%;border:"+(d.compact?"1px":"1.5px")+" solid "+(d.compact?"rgba(255,226,160,.72)":"#ffe2a0")+";background:rgba(12,28,43,"+(d.compact?".78":".96")+");color:white;font-size:"+(d.compact?"11px":"17px")+";line-height:1;padding:0;box-shadow:0 1px 5px rgba(0,0,0,.75);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;";
+ btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(globeRuntime.missileTargetMode){if(d.kind==="missile")return;selectGlobeMissileTarget(d);return;}if(d.kind==="missile"&&d.countryId===state.myCountry?.id)openGlobeMissilePanel(d);else if(d.countryId===state.myCountry?.id&&["capital","garrison","airfield","port"].includes(d.kind))openGlobeUnitPopup({...d,kind:d.kind==="garrison"?"capital":d.kind});else if(d.countryId)showGlobeCountry(globeRuntime.features?.find(f=>f.__faName===d.country)?.__country);});
  return btn;
 }
 function updateGlobeForceOverlay(){
@@ -6855,11 +6854,11 @@ function updateGlobeForceOverlay(){
   host.appendChild(layer);
  }
  const markers=globeRuntime.markerData||[];
- const active=new Set(markers.map(m=>m.kind));
- for(const child of [...layer.children])if(!active.has(child.dataset.kind))child.remove();
+ const active=new Set(markers.map(m=>m.id));
+ for(const child of [...layer.children])if(!active.has(child.dataset.markerId))child.remove();
  for(const marker of markers){
-  let el=layer.querySelector('[data-kind="'+marker.kind+'"]');
-  if(!el){el=globeMarkerHtml(marker);el.dataset.kind=marker.kind;layer.appendChild(el);}
+  let el=layer.querySelector('[data-marker-id="'+marker.id+'"]');
+  if(!el){el=globeMarkerHtml(marker);el.dataset.markerId=marker.id;layer.appendChild(el);}
   const surface=globe.getCoords(marker.lat,marker.lng,0.02);
   const camera=globe.camera?.();
   const cameraPos=camera?.position;
@@ -6962,66 +6961,60 @@ function showGlobeForceOptions(){
 async function refreshGlobeForceMarkers(){
  const globe=globeRuntime.globe;if(!globe)return;
  const normalize=value=>String(value||"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ").trim().toLocaleLowerCase("fa");
- const ownName=String(state.myCountry?.name||getCountryData()?.name||"").trim();
  const aliases={
-  "شوروی":"اتحاد جماهیر شوروی","USSR":"اتحاد جماهیر شوروی",
-  "ایالات متحده":"آمریکا","ایالات متحده آمریکا":"آمریکا","United States":"آمریکا","USA":"آمریکا",
-  "Persia":"ایران","Iran":"ایران","Germany":"آلمان","France":"فرانسه","United Kingdom":"بریتانیا",
-  "انگلستان":"بریتانیا"
+  "شوروی":"اتحاد جماهیر شوروی","USSR":"اتحاد جماهیر شوروی","ایالات متحده":"آمریکا","ایالات متحده آمریکا":"آمریکا","United States":"آمریکا","USA":"آمریکا",
+  "Persia":"ایران","Iran":"ایران","Germany":"آلمان","France":"فرانسه","United Kingdom":"بریتانیا","انگلستان":"بریتانیا"
  };
- const mapped=aliases[ownName]||ownName;
  const features=globeRuntime.features||[];
- const ownFeature=features.find(f=>
-  normalize(f.__faName)===normalize(mapped)||
-  normalize(f.__englishName)===normalize(ownName)||
-  normalize(f.properties?.NAME)===normalize(ownName)
- );
- const canonical=ownFeature?.__faName||mapped;
- const ownNames=[ownName,mapped,canonical,ownFeature?.__englishName,ownFeature?.properties?.NAME].filter(Boolean);
- globeRuntime.ownCountryNames=ownNames;
- const loc=globeMarkerLocations[canonical]||globeMarkerLocations[mapped];
- if(!ownFeature||!loc){
-  globe.htmlElementsData([]);globeRuntime.markerData=[];globeRuntime.ownCountryFeature=null;globeRuntime.unitRows=[];globeRuntime.stationRows=[];
-  globeStatus("موقعیت کشور شما روی نقشه پیدا نشد؛ نشانگرها نمایش داده نشدند.");
-  return;
- }
- // Each icon has its own real geographic coordinates, so it stays attached to the globe while rotating.
- const markers=[];
- for(const [kind,place] of [["capital",loc.capital],["airfield",loc.airfield],["port",loc.port],["missile",loc.capital?["مرکز موشکی",Number(loc.capital[1])+0.55,Number(loc.capital[2])+0.55]:null]]){
-  if(!Array.isArray(place)||place.length<3)continue;
-  const lat=Number(place[1]),lng=Number(place[2]);
-  if(!Number.isFinite(lat)||!Number.isFinite(lng))continue;
-  markers.push({kind,country:canonical,city:place[0],lat,lng,countryId:null});
- }
- // The icons are ordinary 2D buttons projected onto the globe surface, not 3D objects.
- globe.htmlElementsData([]);
- globeRuntime.markerData=markers;
- updateGlobeForceOverlay();
- globeRuntime.ownCountryFeature=ownFeature;
+ const ownName=String(state.myCountry?.name||getCountryData()?.name||"").trim();
+ const mapped=aliases[ownName]||ownName;
+ const ownFeature=features.find(f=>[f.__faName,f.__englishName,f.properties?.NAME].some(v=>normalize(v)===normalize(mapped)||normalize(v)===normalize(ownName)));
+ globeRuntime.ownCountryFeature=ownFeature||null;
+ globeRuntime.ownCountryNames=[ownName,mapped,ownFeature?.__faName,ownFeature?.__englishName,ownFeature?.properties?.NAME].filter(Boolean);
+ const worldId=state.myCountry?.world_id||state.activeWorld?.id||getCountryData()?.world_id;
+ if(!worldId){globeRuntime.markerData=[];updateGlobeForceOverlay();globeStatus("شناسه جهان پیدا نشد.");return;}
  try{
-  const worldId=state.myCountry?.world_id||state.activeWorld?.id||getCountryData()?.world_id;
-  if(!worldId)throw new Error("شناسه جهان پیدا نشد.");
   const countryRows=await dbGet("countries?select=id,name,world_id&world_id=eq."+encodeURIComponent(worldId));
   globeRuntime.worldCountryRows=countryRows||[];
-  const names=[ownName,canonical,mapped,ownFeature.__englishName,ownFeature.properties?.NAME].filter(Boolean).map(normalize);
-  const myRow=(countryRows||[]).find(c=>names.includes(normalize(c.name))||normalize(aliases[c.name]||c.name)===normalize(canonical));
+  const resolveRow=(feature,key)=>{
+   const candidates=[key,feature?.__faName,feature?.__englishName,feature?.properties?.NAME,aliases[key],aliases[feature?.__englishName],aliases[feature?.properties?.NAME]].filter(Boolean).map(normalize);
+   return (countryRows||[]).find(c=>candidates.includes(normalize(c.name))||candidates.includes(normalize(aliases[c.name])));
+  };
+  const markers=[];
+  for(const [countryKey,loc] of Object.entries(globeMarkerLocations)){
+   const feature=features.find(f=>normalize(f.__faName)===normalize(countryKey)||normalize(aliases[f.__englishName])===normalize(countryKey)||normalize(f.__englishName)===normalize(countryKey));
+   const row=resolveRow(feature,countryKey);
+   if(!feature||!row)continue;
+   const add=(kind,place,extra={})=>{
+    if(!Array.isArray(place)||place.length<3)return;
+    const lat=Number(place[1]),lng=Number(place[2]);if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
+    markers.push({id:row.id+"-"+kind,kind,country:countryKey,city:place[0],lat,lng,countryId:row.id,compact:row.id!==state.myCountry?.id,...extra});
+   };
+   add("capital",loc.capital);
+   if(loc.capital)add("garrison",[ "پادگان",Number(loc.capital[1])+0.42,Number(loc.capital[2])+0.42 ]);
+   add("airfield",loc.airfield);
+   add("port",loc.port);
+   if(row.id===state.myCountry?.id&&loc.capital)add("missile",["مرکز موشکی",Number(loc.capital[1])+0.72,Number(loc.capital[2])+0.72]);
+  }
+  globeRuntime.markerData=markers;
+  updateGlobeForceOverlay();
+  if(!ownFeature){globeRuntime.unitRows=[];globeRuntime.stationRows=[];globeStatus("کشور شما در نقشه تاریخی پیدا نشد.");return;}
+  const myRow=(countryRows||[]).find(c=>c.id===state.myCountry?.id)||resolveRow(ownFeature,mapped);
   if(!myRow)throw new Error("شناسه کشور شما در جهان پیدا نشد.");
-  for(const marker of markers)marker.countryId=myRow.id;
-  // Fetch only this country's records; active-world RLS policies still restrict visible rows.
   const countryFilter="&country_id=eq."+encodeURIComponent(myRow.id);
   const [unitRows,stationRows]=await Promise.all([
    dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity"+countryFilter),
    dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity"+countryFilter)
   ]);
-  globeRuntime.unitRows=unitRows||[];
-  globeRuntime.stationRows=stationRows||[];
-  globeStatus("نشانگرها فقط روی محدوده کشور شما قرار دارند؛ برای دیدن نیروها روی هرکدام بزن.");
+  globeRuntime.unitRows=unitRows||[];globeRuntime.stationRows=stationRows||[];
+  globeStatus("نشانگرهای کوچک پایتخت، پادگان، فرودگاه و بندر برای کشورهای جهان نمایش داده می‌شوند.");
  }catch(e){
-  console.warn("WORLD GLOBE OWN COUNTRY UNIT DATA",e);
+  console.warn("WORLD GLOBE FORCE MARKERS",e);
   globeRuntime.unitRows=[];globeRuntime.stationRows=[];
-  globeStatus("دریافت آمار نیروها ناموفق بود: "+String(e?.message||e||"خطای نامشخص").slice(0,110));
+  globeStatus("دریافت اطلاعات نشانگرهای نقشه ناموفق بود: "+String(e?.message||e||"خطای نامشخص").slice(0,110));
  }
-}function persianCountryName(c){
+}
+function persianCountryName(c){
  const faName=c?.translations?.fas?.common||c?.translations?.per?.common;
  if(faName)return faName;
  try{const code=c?.cca2||c?.cca2?.toUpperCase();if(code){const localized=new Intl.DisplayNames(["fa"],{type:"region"}).of(code);if(localized&&localized!==code)return localized;}}catch(e){}
