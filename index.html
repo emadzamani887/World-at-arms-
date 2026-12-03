@@ -7296,7 +7296,7 @@ function openGlobeAirMissionPanel(marker){
  const scoreBox=(label,id)=>{const b=airMissionElement("div",undefined,"padding:10px;border-radius:11px;background:#06182c;text-align:center;");b.append(airMissionElement("small",label,"display:block;color:#a8c8de;font-size:10px;"),airMissionElement("strong","۰","display:block;margin-top:4px;color:#a8f3ff;font-size:20px;"));b.lastChild.id=id;return b;};
  scores.append(scoreBox("قدرت حمله زمینی • امتیاز بازی","waaAirGroundScore"),scoreBox("قدرت درگیری هوایی • امتیاز بازی","waaAirCombatScore"));
  capacity.append(airMissionElement("div","ظرفیت بمب: — • ظرفیت گلوله: —"),scores);panel.appendChild(capacity);
- const note=airMissionElement("div","بمب بدون گلوله: فقط امتیاز حمله زمینی. گلوله بدون بمب: فقط امتیاز درگیری هوایی. بارگیری هر دو نوع مهمات، امتیاز هر دو بخش را ۲۰٪ کاهش می‌دهد.","margin:10px 0;padding:10px;border-radius:11px;background:#ffffff0b;color:#bcd4e8;font-size:11px;line-height:1.9;");
+ const note=airMissionElement("div","بمب بدون گلوله: فقط امتیاز حمله زمینی و ناتوانی در درگیری هوایی؛ در برابر نیروی هوایی دشمن آسیب‌پذیر است. گلوله بدون بمب: فقط امتیاز درگیری هوایی و بدون حمله زمینی. بارگیری هر دو نوع مهمات، امتیاز هر دو بخش را ۲۰٪ کاهش می‌دهد.","margin:10px 0;padding:10px;border-radius:11px;background:#ffffff0b;color:#bcd4e8;font-size:11px;line-height:1.9;");
  panel.appendChild(note);
  const choose=airMissionElement("button","🗺️ انتخاب هدف روی نقشه","width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#087eae,#6851bd);color:white;font:bold 14px Tahoma;margin-top:5px;");
  choose.type="button";
