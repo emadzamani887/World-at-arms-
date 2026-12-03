@@ -7687,6 +7687,45 @@ function showMissileImpactToast(mission,ownId){
  requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translateY(0)";});
  setTimeout(()=>{toast.style.opacity="0";toast.style.transform="translateY(-12px)";setTimeout(()=>toast.remove(),250);},5000);
 }
+function showAirMissionReturnToast(mission){
+ const data=mission?.mission_data||{},result=mission?.result_data||{},returned=result.aircraft_returned||{},losses=result.aircraft_losses||{};
+ const old=document.getElementById("waaAirMissionReturnToast");if(old)old.remove();
+ const toast=document.createElement("div");toast.id="waaAirMissionReturnToast";
+ toast.style.cssText="position:fixed;top:14px;left:12px;right:12px;z-index:2147483001;max-width:570px;margin:0 auto;padding:16px 17px;border:1px solid rgba(115,235,208,.85);border-radius:18px;background:linear-gradient(135deg,rgba(7,38,57,.98),rgba(29,43,83,.98) 58%,rgba(55,38,82,.98));box-shadow:0 12px 38px #000b;color:#f5fbff;text-align:right;font-family:Tahoma,sans-serif;direction:rtl;pointer-events:none;opacity:0;transform:translateY(-14px);transition:opacity .28s ease,transform .28s ease;";
+ const title=document.createElement("div");title.textContent="✈️ بازگشت موفقیت‌آمیز نیروی هوایی";title.style.cssText="font-size:16px;font-weight:900;color:#9cf4df;text-align:center;";
+ const subtitle=document.createElement("div");subtitle.textContent="هواپیماهای باقی‌مانده به فرودگاه مبدأ برگشتند.";subtitle.style.cssText="margin-top:7px;font-size:12px;color:#e3efff;text-align:center;line-height:1.9;";
+ const stats=document.createElement("div");stats.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;";
+ const stat=(label,value)=>{const box=document.createElement("div");box.style.cssText="padding:10px;border:1px solid #ffffff22;border-radius:12px;background:#ffffff0d;text-align:center;";const small=document.createElement("div");small.textContent=label;small.style.cssText="font-size:10px;color:#bad7e9;";const strong=document.createElement("strong");strong.textContent=fa(Math.max(0,Number(value)||0));strong.style.cssText="display:block;margin-top:5px;font-size:19px;color:#fff;";box.append(small,strong);return box;};
+ stats.append(stat("جنگنده برگشته",returned.fighter??Math.max(0,Number(data.fighter_count||0)-Number(losses.fighter||0))),stat("بمب‌افکن برگشته",returned.bomber??Math.max(0,Number(data.bomber_count||0)-Number(losses.bomber||0))),stat("تلفات جنگنده",losses.fighter||0),stat("تلفات بمب‌افکن",losses.bomber||0));
+ const footer=document.createElement("div");footer.textContent="عملیات به پایان رسید • گزارش در سوابق مأموریت ثبت شد";footer.style.cssText="margin-top:11px;padding-top:9px;border-top:1px solid #ffffff20;text-align:center;font-size:10px;color:#a8c9dc;";
+ toast.append(title,subtitle,stats,footer);document.body.appendChild(toast);
+ requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translateY(0)";});
+ setTimeout(()=>{toast.style.opacity="0";toast.style.transform="translateY(-14px)";setTimeout(()=>toast.remove(),300);},8500);
+}
+async function pollAirMissionReturnNotifications(){
+ const own=state.myCountry?.id;if(!own)return;
+ try{
+  const result=await stationApi("map_missions");
+  if(result?.success!==true)return;
+  const now=Date.now(),key="waa_seen_air_returns_"+String(own);
+  let seen=[];try{seen=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(seen))seen=[];}catch(_){}
+  const rows=(result.missions||[]).filter(m=>{
+   if(!m?.id||m.origin_unit_key!=="air_mission"||m.status!=="completed"||!m.result_data)return false;
+   const data=m.mission_data||{},started=new Date(data.route_started_at||m.starts_at||m.created_at).getTime();
+   const outbound=Math.max(5,Number(data.outbound_seconds)||90),back=Math.max(5,Number(data.return_seconds)||90);
+   const returnedAt=started+(outbound+back)*1000;
+   return Number.isFinite(returnedAt)&&now>=returnedAt&&now-returnedAt<86400000&&!seen.includes(String(m.id));
+  }).sort((a,b)=>new Date(a.completes_at||a.created_at)-new Date(b.completes_at||b.created_at));
+  if(!rows.length)return;
+  const fresh=rows[0];seen.push(String(fresh.id));localStorage.setItem(key,JSON.stringify(seen.slice(-100)));
+  showAirMissionReturnToast(fresh);
+  await refreshGlobeAirMissionRoutes();
+ }catch(e){console.warn("AIR MISSION RETURN NOTIFICATION",e);}
+}
+if(!window.__waaAirMissionReturnPoll){
+ window.__waaAirMissionReturnPoll=setInterval(pollAirMissionReturnNotifications,4500);
+ setTimeout(pollAirMissionReturnNotifications,2400);
+}
 async function pollMissileImpactNotifications(){
  const own=state.myCountry?.id;if(!own)return;
  try{
