@@ -7279,12 +7279,20 @@ function airMissionStock(key){
  const quantity=Number(row?.quantity??row?.amount??row?.count??row?.value??0);
  return Number.isFinite(quantity)?Math.max(0,quantity):0;
 }
-function openGlobeAirMissionPanel(marker){
+async function openGlobeAirMissionPanel(marker){
  const old=document.getElementById("globeUnitPopup");if(old)old.remove();
- const stations=globeRuntime.stationRows||[];
  const ownCountry=String(state.myCountry?.id||"");
  const countryId=String(marker.countryId||"");
  const isOwn=countryId===ownCountry;
+ // Refresh the read-only ammunition view when opening the airfield, rather than
+ // relying on a possibly stale/empty map cache.
+ if(isOwn){
+  try{
+   const freshAmmo=await dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(ownCountry));
+   if(Array.isArray(freshAmmo))globeRuntime.ammoRows=freshAmmo;
+  }catch(e){console.warn("AIRFIELD AMMUNITION REFRESH",e);}
+ }
+ const stations=globeRuntime.stationRows||[];
  const fighters=Math.max(0,Number(stations.filter(x=>String(x.country_id)===countryId&&x.unit_key==="fighter"&&x.location_type==="airfield").reduce((n,x)=>n+Number(x.quantity||0),0)));
  const bombers=Math.max(0,Number(stations.filter(x=>String(x.country_id)===countryId&&x.unit_key==="bomber"&&x.location_type==="airfield").reduce((n,x)=>n+Number(x.quantity||0),0)));
  const bombs=isOwn?airMissionStock("air_bomb"):0;
@@ -7301,9 +7309,9 @@ function openGlobeAirMissionPanel(marker){
  grid.append(stockBox("جنگنده مستقر در فرودگاه",fighters),stockBox("بمب‌افکن مستقر در فرودگاه",bombers));
  if(isOwn){grid.append(stockBox("بمب در موجودی زرادخانه",bombs),stockBox("گلوله توپ در موجودی زرادخانه",shells));}
  panel.appendChild(grid);
- const note=airMissionElement("div",isOwn?"این پنل فقط نمایش موجودی است؛ اعداد از وضعیت استقرار ستاد کل و موجودی زرادخانه خوانده شده‌اند.":"برای این کشور فقط تعداد هواپیماهای ثبت‌شده در فرودگاه نمایش داده می‌شود.","margin-top:12px;padding:11px;border-radius:12px;background:#ffffff0b;color:#bcd4e8;font-size:11px;line-height:1.9;");
+ const note=airMissionElement("div",isOwn?"موجودی مهمات همین لحظه از جدول زرادخانه خوانده شده است؛ تعداد هواپیماها از استقرار ستاد کل می‌آید.":"برای این کشور فقط تعداد هواپیماهای ثبت‌شده در فرودگاه نمایش داده می‌شود.","margin-top:12px;padding:11px;border-radius:12px;background:#ffffff0b;color:#bcd4e8;font-size:11px;line-height:1.9;");
  panel.appendChild(note);
- panel.appendChild(airMissionElement("div","موجودی به‌صورت خودکار از اطلاعات ثبت‌شده خوانده می‌شود و در این پنل امکان تغییر یا اعزام وجود ندارد.","margin-top:8px;color:#9ebbd0;font-size:10px;line-height:1.8;"));
+ panel.appendChild(airMissionElement("div","این پنل فقط نمایش موجودی است و امکان اعزام یا تغییر نیرو ندارد.","margin-top:8px;color:#9ebbd0;font-size:10px;line-height:1.8;"));
  overlay.appendChild(panel);
  overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
  document.body.appendChild(overlay);
