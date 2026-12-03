@@ -7211,6 +7211,9 @@ async function refreshGlobeForceMarkers(){
  const globe=globeRuntime.globe;if(!globe)return;
  const norm=v=>String(v||"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ").trim().toLowerCase();
  const features=globeRuntime.features||[],own=state.myCountry?.id,world=state.myCountry?.world_id||state.activeWorld?.id||getCountryData()?.world_id;
+ const ownName=String(state.myCountry?.name||getCountryData()?.name||"").trim();
+ const ownFeature=features.find(f=>[f.__markerKey,f.__faName,f.__englishName,f.properties?.NAME].some(v=>norm(v)===norm(ownName)));
+ globeRuntime.ownCountryFeature=ownFeature||null;globeRuntime.ownCountryNames=[ownName,ownFeature?.__markerKey,ownFeature?.__faName,ownFeature?.__englishName].filter(Boolean);
  if(!own||!world){globeRuntime.markerData=[];updateGlobeForceOverlay();return;}
  try{
   const [rows,wars]=await Promise.all([
