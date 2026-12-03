@@ -4307,6 +4307,258 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 }
 
 </style>
+
+<style id="waa-full-campaign-experience">
+
+/* WAA 1936 — FULL CAMPAIGN EXPERIENCE / VISUAL PASS */
+:root{
+ --waa-night:#081216;--waa-deep:#101d21;--waa-card:#18292d;--waa-card2:#213638;
+ --waa-gold:#dfbd76;--waa-gold-hi:#f5e4b7;--waa-green:#83b994;
+ --waa-ice:#a5c9ca;--waa-muted:#aabbb2;--waa-stroke:rgba(218,190,126,.28);
+}
+body{background-color:var(--waa-night)!important}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.16;
+ background-image:linear-gradient(rgba(196,180,132,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(196,180,132,.045) 1px,transparent 1px);
+ background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 75%)
+}
+.page>.panel,.page>.globe-info-panel,.page>.globe-panel{
+ box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.035)!important
+}
+.page>.banner{
+ min-height:104px;display:flex;flex-direction:column;justify-content:center;
+ padding:20px 18px!important;border-radius:19px!important;
+ background:
+  radial-gradient(ellipse at 88% 0%,rgba(224,190,112,.25),transparent 36%),
+  radial-gradient(ellipse at 0% 100%,rgba(93,145,119,.18),transparent 44%),
+  linear-gradient(115deg,#142a30,#203b38 57%,#302b20)!important;
+ border:1px solid rgba(218,190,126,.5)!important;
+ box-shadow:0 14px 32px #0007,inset 0 1px #fff2!important;
+}
+.page>.banner h2{font-size:clamp(19px,4vw,25px)!important;letter-spacing:-.3px;text-shadow:0 2px 12px #0008}
+.page>.banner p{font-size:11px!important;letter-spacing:.35px}
+.page>.banner:before{
+ content:"";position:absolute;inset:8px;border:1px solid rgba(225,201,146,.18);
+ border-radius:13px;pointer-events:none
+}
+.section-title h2,.section-title h3{letter-spacing:-.2px}
+.section-title small{letter-spacing:1px!important;font-weight:800!important;opacity:.8}
+.panel{backdrop-filter:blur(8px)}
+.notice,.state-box{
+ position:relative;overflow:hidden;
+ background:linear-gradient(135deg,rgba(34,53,53,.96),rgba(18,33,37,.98))!important;
+ border-color:rgba(164,181,151,.32)!important;
+}
+.notice:empty,.state-box:empty{display:none}
+.toolbar{gap:9px!important}
+.toolbar .search{min-height:43px!important}
+.btn,.back-button,.comm-back,.operation-submit,.checkout-finalize{
+ min-height:42px;touch-action:manipulation
+}
+.btn-primary,.btn-gold,.operation-submit,.checkout-finalize,.comm-submit{
+ background:linear-gradient(115deg,#8c6b37,#e0bd72 54%,#b58b4d)!important;
+ color:#17211d!important;border:1px solid #f1d99d!important;
+ box-shadow:0 7px 18px rgba(174,132,59,.23),inset 0 1px #fff9!important;
+ font-weight:900!important
+}
+/* World selection / country selection */
+.selection-cosmos{
+ min-height:235px!important;border:1px solid rgba(137,175,153,.35)!important;
+ border-radius:20px!important;overflow:hidden!important;
+ background:radial-gradient(ellipse at 50% 55%,#254b4b 0%,#142b35 42%,#08151d 78%)!important;
+ box-shadow:0 18px 42px #0008,inset 0 0 45px #061015!important;
+}
+.selection-cosmos:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent 45%,rgba(5,13,17,.75)),radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(3,10,14,.5))
+}
+.earth-planet{
+ box-shadow:0 0 0 1px #a5d6c355,0 0 25px #65c5bd55,0 0 75px #3d9baf30!important;
+}
+.earth-atmosphere{filter:drop-shadow(0 0 13px #7bc8d6aa)}
+.earth-orbit{border-color:rgba(226,207,153,.32)!important}
+.satellite-orbit{filter:drop-shadow(0 0 8px #f4d18c)}
+.cosmos-caption{z-index:3!important}
+.cosmos-caption span{color:#dfc98f!important;letter-spacing:2px!important;font-size:9px!important}
+.cosmos-caption strong{font-size:clamp(21px,5vw,29px)!important;color:#fff0c8!important;text-shadow:0 3px 20px #000!important}
+#worldPage>.panel,#countryPage>.panel{margin-top:13px!important}
+#worldList,#countryList{display:grid;gap:10px}
+.world-card,.country-card{
+ position:relative!important;overflow:hidden!important;isolation:isolate;
+ min-height:78px;padding:14px!important;border-radius:15px!important;
+ border:1px solid rgba(192,180,136,.34)!important;
+ background:linear-gradient(110deg,#20363a,#17272c 68%,#24291f)!important;
+ box-shadow:0 9px 20px #0005,inset 0 1px #ffffff0c!important;
+ transition:transform .18s,border-color .18s,filter .18s!important
+}
+.world-card:before,.country-card:before{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 100% 0%,rgba(221,185,104,.16),transparent 42%)
+}
+.world-card:active,.country-card:active{transform:scale(.99)!important}
+.world-card strong,.country-card strong{font-size:15px!important;color:#f3dfae!important}
+#countryPage .toolbar{margin:12px 0!important}
+#countrySearch{border-radius:13px!important}
+/* Info / overview */
+#worldInfoPage .world-season-pill{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important;
+ padding:10px!important;border:1px solid var(--waa-stroke)!important;
+ border-radius:15px!important;background:linear-gradient(130deg,#203b39,#17292e)!important
+}
+#worldInfoPage .world-season-pill>div{
+ padding:10px 6px;border-radius:11px;background:#0d1b20a8;border:1px solid #d5bd7820;min-width:0
+}
+#worldInfoPage .world-season-pill strong{color:var(--waa-gold-hi)!important;overflow-wrap:anywhere}
+#worldInfoPage .world-player-pill{
+ margin-top:12px!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#203337,#142328)!important;border:1px solid var(--waa-stroke)!important
+}
+#worldInfoPage .world-player-heading{color:var(--waa-gold-hi)!important;font-weight:900}
+#worldInfoPage .world-player-row{border-color:#d6c28a24!important}
+/* Development and military inventories */
+.tabs{
+ display:flex!important;gap:7px!important;overflow-x:auto!important;
+ padding:5px 2px 10px!important;scrollbar-width:none
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab{flex:0 0 auto!important;min-height:39px!important;padding:8px 13px!important}
+#infrastructurePage .resource-grid{gap:9px!important}
+#infrastructurePage .resource-card{
+ min-height:102px;padding:13px 10px!important;
+ background:linear-gradient(145deg,#263d3b,#17282c)!important;
+}
+#infrastructurePage .resource-card span{font-size:11px!important;font-weight:800}
+#infrastructurePage .resource-card strong{font-size:clamp(18px,4vw,24px)!important}
+#infrastructurePage .resource-secondary{gap:8px!important}
+#infrastructurePage .secondary-card{min-height:78px;padding:11px!important}
+#infrastructurePage .secondary-card strong{font-size:17px!important}
+.building-grid,.unit-grid,.ammo-grid{gap:11px!important}
+.building-card,.unit-card,.ammo-card{
+ border-radius:16px!important;overflow:hidden!important;
+ background:linear-gradient(150deg,#263c3a 0%,#1b2d31 58%,#142329 100%)!important;
+ border:1px solid rgba(191,177,128,.34)!important;
+ box-shadow:0 11px 24px #0006,inset 0 1px #ffffff0b!important;
+ padding:13px!important
+}
+.building-card h3,.unit-card h3,.ammo-card h3,
+.building-name,.unit-name,.ammo-name{color:#f0d9a1!important;font-weight:900!important}
+.building-card p,.unit-card p,.ammo-card p{color:#bdcbc1!important;line-height:1.8!important}
+.building-card button,.unit-card button,.ammo-card button{min-height:38px!important}
+.building-card img,.unit-card img,.ammo-card img{border-radius:11px!important}
+#hqPage .tabs,#arsenalPage .tabs{margin:7px 0 12px}
+#hqPage #unitList,#arsenalPage #arsenalList{padding-bottom:12px}
+#economyPage #economyBuildingList{gap:11px!important}
+#economyIncomeNotice{border-right:3px solid #d6b66e!important}
+/* Diplomacy / communications */
+#communicationsPage .comm-hero{
+ position:relative;overflow:hidden;border:1px solid rgba(221,190,119,.52)!important;
+ border-radius:19px!important;padding:22px 17px!important;margin:10px 0 13px!important;
+ background:
+  radial-gradient(circle at 88% 8%,rgba(221,190,119,.24),transparent 35%),
+  linear-gradient(120deg,#142c32,#24423c 57%,#30291f)!important;
+ box-shadow:0 15px 32px #0007,inset 0 1px #fff2!important
+}
+#communicationsPage .comm-hero:after{
+ content:"";position:absolute;inset:8px;border:1px solid #e0c47b3b;border-radius:13px;pointer-events:none
+}
+#communicationsPage .comm-hero h2{position:relative;z-index:1;color:#fff0c7!important;font-size:clamp(18px,4vw,24px)!important}
+#communicationsPage .comm-hero p{position:relative;z-index:1;color:#d0ddd1!important}
+#communicationsPage .comm-unread-sticker{
+ border-radius:13px!important;background:linear-gradient(100deg,#233b37,#1b2e31)!important;
+ border:1px solid rgba(215,187,120,.35)!important;color:#f1dfb0!important
+}
+#communicationsPage .comm-tabs{
+ display:flex!important;gap:7px!important;overflow-x:auto!important;
+ padding:5px 2px 10px!important;scrollbar-width:none
+}
+#communicationsPage .comm-tabs button{
+ flex:0 0 auto!important;border-radius:12px!important;min-height:42px!important;
+ background:linear-gradient(145deg,#263b3b,#17282d)!important;
+ border:1px solid #63776a!important;color:#d8e2d8!important
+}
+#communicationsPage .comm-tabs button.active{
+ background:linear-gradient(115deg,#9b7840,#dfbd72)!important;color:#1b241f!important;border-color:#f0d99b!important
+}
+#communicationsPage .comm-panel{
+ border-radius:16px!important;border:1px solid rgba(202,183,128,.3)!important;
+ background:linear-gradient(145deg,#1b3033,#132328)!important;
+ box-shadow:0 12px 27px #0005!important;padding:14px!important
+}
+#communicationsPage .comm-panel h3{color:#f0d9a0!important}
+#communicationsPage .resolution-composer,#communicationsPage .alliance-create-panel{
+ border-radius:15px!important;border:1px solid rgba(211,185,120,.34)!important;
+ background:linear-gradient(145deg,#263b37,#17292d)!important
+}
+#communicationsPage .resolution-form-section{border-color:#d9bd7a2c!important}
+#communicationsPage .comm-field{background:#0d1b20!important;border-color:#60756a!important;color:#f0eee3!important}
+#communicationsPage .resolution-create-trigger{border-radius:12px!important;min-height:43px!important}
+/* Store and checkout */
+#shopPage .shop-panel{background:linear-gradient(145deg,#1c3032,#132328)!important}
+#shopPage .shop-balance{
+ border:1px solid rgba(221,190,119,.48)!important;border-radius:14px!important;
+ background:linear-gradient(110deg,#3b3828,#27372f)!important;
+ color:#f0e2bd!important;padding:14px!important
+}
+#shopPage .shop-balance strong{color:#ffe3a0!important;font-size:20px}
+#shopPage .shop-category-grid{gap:11px!important}
+#shopPage .shop-category-card{
+ min-height:155px!important;border-radius:17px!important;padding:16px!important;
+ text-align:right!important;box-shadow:0 13px 26px #0006,inset 0 1px #fff2!important;
+ transition:transform .18s,filter .18s!important
+}
+#shopPage .shop-category-card:active{transform:scale(.985)}
+#shopPage .shop-category-icon{font-size:29px!important;filter:drop-shadow(0 3px 7px #0006)}
+#shopPage .shop-category-card strong{font-size:17px!important}
+#shopPage .shop-package-heading{display:flex;align-items:center;gap:10px;margin:12px 0}
+#shopPage .shop-package-card{border-radius:15px!important;padding:14px!important}
+#checkoutPage .checkout-shell{max-width:620px;margin:0 auto}
+#checkoutPage .checkout-heading{
+ border-radius:17px!important;padding:15px!important;
+ background:linear-gradient(120deg,#1c3437,#263b34 58%,#302a20)!important;
+ border:1px solid rgba(218,190,126,.42)!important
+}
+#checkoutPage .checkout-heading h2{color:#f2dca6!important}
+#checkoutPage .checkout-timer-card{
+ border:1px solid rgba(220,190,120,.5)!important;border-radius:15px!important;
+ background:linear-gradient(110deg,#333529,#1c302c)!important;
+ box-shadow:0 10px 22px #0005!important
+}
+#checkoutPage .checkout-timer-card strong{color:#ffe2a0!important;font-variant-numeric:tabular-nums}
+#checkoutPage .checkout-panel{
+ border-radius:17px!important;border:1px solid rgba(213,185,120,.38)!important;
+ background:linear-gradient(145deg,#203639,#14262a)!important;
+ box-shadow:0 15px 30px #0006!important;padding:15px!important
+}
+#checkoutPage .checkout-payment-card{
+ border-radius:13px!important;border:1px solid #d6bd7a4a!important;
+ background:linear-gradient(145deg,#2b3c37,#192a2e)!important
+}
+#checkoutPage .checkout-payment-card strong{color:#f2dca7!important}
+#checkoutPage .receipt{min-height:90px!important}
+/* Shared finishing touches */
+input,textarea,select{accent-color:#d9b86f}
+hr,.divider{opacity:.75}
+#bottomNav .nav-item.active small{font-weight:900!important}
+@media(max-width:600px){
+ .selection-cosmos{min-height:205px!important}
+ #worldInfoPage .world-season-pill{gap:5px!important;padding:7px!important}
+ #worldInfoPage .world-season-pill>div{padding:8px 4px!important}
+ #worldInfoPage .world-season-pill small{font-size:9px!important}
+ #worldInfoPage .world-season-pill strong{font-size:12px!important}
+ #communicationsPage .comm-panel{padding:11px!important}
+ #communicationsPage .comm-hero{padding:19px 14px!important}
+ #shopPage .shop-category-card{min-height:140px!important;padding:13px!important}
+ #checkoutPage .checkout-payment-grid{gap:8px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .world-card:hover,.country-card:hover,.building-card:hover,.unit-card:hover,.ammo-card:hover{
+  transform:translateY(-2px);border-color:#e0c27b!important;filter:brightness(1.06)
+ }
+ .page>.banner{animation:waaBannerRise .35s ease both}
+ @keyframes waaBannerRise{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}
+
+</style>
 </head>
 
 <body>
