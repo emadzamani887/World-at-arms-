@@ -4107,7 +4107,7 @@ const __waaStartupWatchdog=setTimeout(()=>{
  if(__waaStartupResolved)return;
  __waaStartupTimedOut=true;
  __waaShowStartupError("ورود در ۱۰ ثانیه انجام نشد","مرحله: "+__waaStartupStage+" | پاسخ ورود دریافت نشد.");
-},10000);
+},30000);
 window.addEventListener("error",event=>{if(!__waaStartupResolved&&!__waaStartupTimedOut)__waaShowStartupError("خطای اجرای بازی",String(event.message||"خطای جاوااسکریپت")+" | مرحله: "+__waaStartupStage);});
 window.addEventListener("unhandledrejection",event=>{if(!__waaStartupResolved&&!__waaStartupTimedOut)__waaShowStartupError("خطای پردازش ورود",String(event.reason?.message||event.reason||"وعده ناموفق")+" | مرحله: "+__waaStartupStage);});
 
@@ -4279,7 +4279,7 @@ async function dbGet(path){
 const r=await fetchWithTimeout(SUPABASE_URL+"/rest/v1/"+path,{
 headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,Accept:"application/json"},
 cache:"no-store"
-},15000);
+},22000);
 return readResponse(r);
 }
 
@@ -7054,9 +7054,15 @@ async function refreshGlobeForceMarkers(){
  globeRuntime.ownCountryFeature=ownFeature||null;
  globeRuntime.ownCountryNames=[ownName,mapped,ownFeature?.__faName,ownFeature?.__englishName,ownFeature?.properties?.NAME].filter(Boolean);
  const worldId=state.myCountry?.world_id||state.activeWorld?.id||getCountryData()?.world_id;
- if(!worldId){globeRuntime.markerData=[];updateGlobeForceOverlay();globeStatus("شناسه جهان پیدا نشد.");return;}
+ const ownId=state.myCountry?.id;
+ if(!worldId||!ownId){globeRuntime.markerData=[];updateGlobeForceOverlay();globeStatus("اطلاعات کشور یا جهان برای نشانگرها کامل نیست.");return;}
  try{
-  const countryRows=await dbGet("countries?select=id,name,world_id&world_id=eq."+encodeURIComponent(worldId));
+  /* سه خواندن مستقل را هم‌زمان اجرا می‌کنیم؛ دیگر درخواست نیروها پشت
+     دریافت فهرست کشورهای جهان منتظر نمی‌ماند. */
+  const countryPromise=dbGet("countries?select=id,name,world_id&world_id=eq."+encodeURIComponent(worldId));
+  const unitPromise=dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(ownId));
+  const stationPromise=dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(ownId));
+  const countryRows=await countryPromise;
   globeRuntime.worldCountryRows=countryRows||[];
   const resolveRow=(feature,key)=>{
    const candidates=[key,feature?.__faName,feature?.__englishName,feature?.properties?.NAME,aliases[key],aliases[feature?.__englishName],aliases[feature?.properties?.NAME]].filter(Boolean).map(normalize);
@@ -7070,26 +7076,30 @@ async function refreshGlobeForceMarkers(){
    const add=(kind,place,extra={})=>{
     if(!Array.isArray(place)||place.length<3)return;
     const lat=Number(place[1]),lng=Number(place[2]);if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
-    markers.push({id:row.id+"-"+kind,kind,country:countryKey,city:place[0],lat,lng,countryId:row.id,compact:row.id!==state.myCountry?.id,...extra});
+    markers.push({id:row.id+"-"+kind,kind,country:countryKey,city:place[0],lat,lng,countryId:row.id,compact:row.id!==ownId,...extra});
    };
    add("capital",loc.capital);
-   if(loc.capital)add("garrison",[ "پادگان",Number(loc.capital[1])+0.42,Number(loc.capital[2])+0.42 ]);
+   if(loc.capital)add("garrison",["پادگان",Number(loc.capital[1])+0.42,Number(loc.capital[2])+0.42]);
    add("airfield",loc.airfield);
    add("port",loc.port);
-   if(row.id===state.myCountry?.id&&loc.capital)add("missile",["مرکز موشکی",Number(loc.capital[1])+0.72,Number(loc.capital[2])+0.72]);
+   if(row.id===ownId&&loc.capital)add("missile",["مرکز موشکی",Number(loc.capital[1])+0.72,Number(loc.capital[2])+0.72]);
   }
   globeRuntime.markerData=markers;
   updateGlobeForceOverlay();
   if(!ownFeature){globeRuntime.unitRows=[];globeRuntime.stationRows=[];globeStatus("کشور شما در نقشه تاریخی پیدا نشد.");return;}
-  const myRow=(countryRows||[]).find(c=>c.id===state.myCountry?.id)||resolveRow(ownFeature,mapped);
+  const myRow=countryRows.find(c=>c.id===ownId)||resolveRow(ownFeature,mapped);
   if(!myRow)throw new Error("شناسه کشور شما در جهان پیدا نشد.");
-  const countryFilter="&country_id=eq."+encodeURIComponent(myRow.id);
-  const [unitRows,stationRows]=await Promise.all([
-   dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity"+countryFilter),
-   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity"+countryFilter)
-  ]);
-  globeRuntime.unitRows=unitRows||[];globeRuntime.stationRows=stationRows||[];updateGlobeForceOverlay();
-  globeStatus("نشانگرهای کوچک پایتخت، پادگان، فرودگاه و بندر برای کشورهای جهان نمایش داده می‌شوند.");
+  const [unitResult,stationResult]=await Promise.allSettled([unitPromise,stationPromise]);
+  globeRuntime.unitRows=unitResult.status==="fulfilled"?(unitResult.value||[]):[];
+  globeRuntime.stationRows=stationResult.status==="fulfilled"?(stationResult.value||[]):[];
+  updateGlobeForceOverlay();
+  if(unitResult.status==="rejected"||stationResult.status==="rejected"){
+   const issue=unitResult.status==="rejected"?unitResult.reason:stationResult.reason;
+   console.warn("GLOBE UNIT DATA PARTIAL",issue);
+   globeStatus("نشانگرهای کشورها بارگذاری شدند؛ اطلاعات نیروهای مستقر موقتاً در دسترس نیست.");
+  }else{
+   globeStatus("نشانگرهای پایتخت، پادگان، فرودگاه و بندر نمایش داده می‌شوند.");
+  }
  }catch(e){
   console.warn("WORLD GLOBE FORCE MARKERS",e);
   globeRuntime.unitRows=[];globeRuntime.stationRows=[];
@@ -7592,7 +7602,7 @@ __waaStartupStage=String(message||"در حال ورود");
 const main=$("loadingPage")?.querySelector(".loading-message");
 const sub=$("loadingPage")?.querySelector(".loading-subtitle");
 if(main)main.textContent=message;
-if(sub)sub.textContent="اگر ورود بیش از ۱۰ ثانیه طول بکشد، علت توقف همین‌جا نمایش داده می‌شود.";
+if(sub)sub.textContent="اگر ورود بیش از ۳۰ ثانیه طول بکشد، علت توقف همین‌جا نمایش داده می‌شود.";
 }
 async function continueAfterRules(){
 setLoadingStatus("دریافت اطلاعات فرمانده...");
