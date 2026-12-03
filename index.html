@@ -6765,20 +6765,36 @@ let worldRankingCache=[];
 let worldRankingCategory="all";
 let worldRankingLoading=false;
 function worldRankingNumber(v){const n=Number(v||0);return Number.isFinite(n)&&n>0?n:0;}
-function worldRankingScore(country,units=[]){
- const balance=worldRankingNumber(country.balance),daily=worldRankingNumber(country.daily_income)+worldRankingNumber(country.economy_daily_income);
- const resources=worldRankingNumber(country.iron)+worldRankingNumber(country.oil)+worldRankingNumber(country.uranium)+worldRankingNumber(country.food)+worldRankingNumber(country.special_material);
- const resourceIncome=worldRankingNumber(country.daily_iron_income)+worldRankingNumber(country.daily_oil_income)+worldRankingNumber(country.daily_uranium_income)+worldRankingNumber(country.daily_food_income);
- const economy=Math.round(Math.log10(balance+1)*120+Math.log10(daily+1)*100+Math.log10(worldRankingNumber(country.diamonds)+1)*35);
- const militaryRaw=(units||[]).filter(x=>String(x.country_id)===String(country.id)).reduce((n,x)=>n+worldRankingNumber(x.quantity)*(worldRankingNumber(x.attack)+worldRankingNumber(x.defense)),0);
- const military=Math.round(Math.log10(militaryRaw+1)*220+worldRankingNumber(country.manpower)*0.02);
- const developmentRaw=worldRankingNumber(country.economy_daily_income)+worldRankingNumber(country.daily_manpower_income)+worldRankingNumber(country.daily_iron_income)+worldRankingNumber(country.daily_oil_income)+worldRankingNumber(country.daily_uranium_income)+worldRankingNumber(country.daily_food_income);
- const development=Math.round(Math.log10(developmentRaw+1)*180+Math.log10(worldRankingNumber(country.electricity)+1)*80+(country.nuclear_infrastructure?250:0));
- const resourcePoints=Math.round(Math.log10(resources+1)*70+Math.log10(resourceIncome+1)*55);
- // در نسخه فعلی بازی مالکیت استان/زمین مستقل ثبت نمی‌شود؛ قلمرو تا زمان اضافه‌شدن آن صفر می‌ماند.
- const territory=0;
- const total=economy+military+development+resourcePoints+territory;
- return {total,economy,military,territory,development,resourcePoints};
+function worldRankingScore(country,units=[],buildings=[]){
+ const n=worldRankingNumber;
+ const economyRaw=Math.log10(n(country.balance)+1)*1.2+Math.log10(n(country.daily_income)+n(country.economy_daily_income)+1)*1.5+Math.log10(n(country.diamonds)+1)*0.35;
+ const resourceStock=n(country.iron)+n(country.oil)+n(country.uranium)+n(country.food)+n(country.special_material);
+ const resourceFlow=n(country.daily_iron_income)+n(country.daily_oil_income)+n(country.daily_uranium_income)+n(country.daily_food_income);
+ const resourceRaw=Math.log10(resourceStock+1)*0.8+Math.log10(resourceFlow+1)*0.7;
+ const militaryRows=(units||[]).filter(x=>String(x.country_id)===String(country.id));
+ const militaryQuantity=militaryRows.reduce((sum,x)=>sum+n(x.quantity),0);
+ const militaryRaw=Math.log10(militaryQuantity+1)*1.4+Math.log10(n(country.manpower)+1)*0.6;
+ const infraRows=(buildings||[]).filter(x=>String(x.country_id)===String(country.id));
+ const infraLevel=infraRows.reduce((sum,x)=>sum+n(x.quantity)*Math.max(1,n(x.level)),0);
+ const developmentRaw=Math.log10(infraLevel+1)*1.3+Math.log10(n(country.electricity)+1)*0.7+(country.nuclear_infrastructure?0.15:0);
+ // مالکیت قلمرو در دیتابیس فعلی جدول/فیلد ثبت‌شده‌ای ندارد؛ امتیاز جعلی برای آن ساخته نمی‌شود.
+ const territoryRaw=null;
+ const overallRaw=economyRaw*0.30+militaryRaw*0.30+developmentRaw*0.25+resourceRaw*0.15;
+ return {raw:overallRaw,economyRaw,militaryRaw,developmentRaw,resourceRaw,territoryRaw,total:0,economy:0,military:0,territory:0,development:0,resourcePoints:0};
+}
+function worldRankingScale(values){
+ const nums=values.map(v=>Number.isFinite(v)?v:0),min=Math.min(...nums),max=Math.max(...nums);
+ if(!nums.length)return [];
+ if(max-min<1e-9)return nums.map(()=>1000);
+ return nums.map(v=>Math.max(200,Math.min(1000,Math.round(200+(v-min)/(max-min)*800))));
+}
+function worldRankingApplyScores(list){
+ const fields=[["raw","total"],["economyRaw","economy"],["militaryRaw","military"],["developmentRaw","development"],["resourceRaw","resourcePoints"]];
+ for(const [raw,score] of fields){
+  const scaled=worldRankingScale(list.map(c=>c.scores[raw]));
+  list.forEach((c,i)=>c.scores[score]=scaled[i]);
+ }
+ list.forEach(c=>{c.scores.territory=0;});
 }
 function worldRankingFlag(country,cls="leaderboard-row-flag"){
  const url=historicalFlagUrl(country)||fallbackFlagUrl(country);
@@ -6792,7 +6808,7 @@ function renderWorldLeaderboard(){
  const pod=$("leaderboardPodium"),rows=$("leaderboardRows"),strip=$("leaderboardCategoryStrip");
  if(!pod||!rows)return;
  const key=worldRankingCategory;
- const labels={all:"امتیاز کل",economy:"اقتصادی",military:"قدرت نظامی",territory:"قلمرو",development:"توسعه"};
+ const labels={all:"امتیاز کل",economy:"اقتصادی",military:"ظرفیت نیروها",territory:"قلمرو (ثبت‌نشده)",development:"توسعه و زیرساخت"};
  const scoreKey={all:"total",economy:"economy",military:"military",territory:"territory",development:"development"}[key];
  const sorted=[...worldRankingCache].sort((a,b)=>(b.scores[scoreKey]-a.scores[scoreKey])||a.name.localeCompare(b.name,"fa"));
   if(strip){strip.querySelectorAll("[data-ranking-category]").forEach(b=>{const k=b.dataset.rankingCategory,field={all:"total",economy:"economy",military:"military",territory:"territory",development:"development"}[k];b.classList.toggle("active",k===key);const ranked=[...worldRankingCache].sort((a,z)=>(z.scores[field]-a.scores[field])||a.name.localeCompare(z.name,"fa"));const mine=ranked.findIndex(x=>String(x.id)===String(state.myCountry?.id));const strong=b.querySelector("strong");if(strong)strong.textContent=mine>=0?fa(mine+1):"—";b.title=mine>=0?"رتبه کشور شما: "+fa(mine+1):"رتبه کشور شما";});}
@@ -6801,6 +6817,7 @@ function renderWorldLeaderboard(){
  const remaining=sorted.slice(3);
  rows.innerHTML=remaining.length?remaining.map((c,i)=>'<article class="leaderboard-row '+(String(c.id)===String(state.myCountry?.id)?"is-me":"")+'"><span class="leaderboard-rank">'+fa(i+4)+'</span>'+worldRankingFlag(c)+'<div class="leaderboard-row-info"><strong>'+escapeHTML(c.name)+(String(c.id)===String(state.myCountry?.id)?' <small>کشور شما</small>':"")+'</strong><small>'+labels[key]+' • '+fa(c.scores[scoreKey])+' پوینت</small></div><b class="leaderboard-row-score">'+fa(c.scores[scoreKey])+'</b></article>').join(""):'<div class="leaderboard-empty">'+(sorted.length>0?"کشور دیگری برای نمایش وجود ندارد.":"کشور فعالی برای رتبه‌بندی پیدا نشد.")+'</div>';
  setText("leaderboardActiveCount",fa(sorted.length)+" کشور فعال");
+ const territoryButton=strip?.querySelector('[data-ranking-category="territory"]');if(territoryButton){const v=territoryButton.querySelector("strong");if(v)v.textContent="—";territoryButton.title="اطلاعات مالکیت قلمرو در دیتابیس بازی ثبت نمی‌شود.";}
 }
 async function loadWorldLeaderboard(){
  const worldId=state.myCountry?.world_id||state.activeWorld?.id;
@@ -6813,8 +6830,12 @@ async function loadWorldLeaderboard(){
   const active=(countries||[]).filter(c=>String(c.player_telegram_id||"").trim()!=="");
   if(!active.length){worldRankingCache=[];renderWorldLeaderboard();return;}
   const ids=active.map(c=>String(c.id)).join(",");
-  const unitRows=await dbGet("country_units?select=country_id,quantity,attack,defense&country_id=in.("+ids+")").catch(()=>[]);
-  worldRankingCache=active.map(c=>({id:c.id,name:c.name||"کشور",flag_emoji:c.flag_emoji,scores:worldRankingScore(c,unitRows||[])}));
+  const [unitRows,buildingRows]=await Promise.all([
+   dbGet("country_units?select=country_id,quantity,category&country_id=in.("+ids+")").catch(()=>[]),
+   dbGet("country_infrastructure?select=country_id,quantity,level,category&country_id=in.("+ids+")").catch(()=>[])
+  ]);
+  worldRankingCache=active.map(c=>({id:c.id,name:c.name||"کشور",flag_emoji:c.flag_emoji,scores:worldRankingScore(c,unitRows||[],buildingRows||[])}));
+  worldRankingApplyScores(worldRankingCache);
   setText("leaderboardWorldName",state.activeWorld?.name||"رتبه‌بندی جهان شما");
   const leader=[...worldRankingCache].sort((a,b)=>b.scores.total-a.scores.total)[0];
   const leaderRow=active.find(c=>String(c.id)===String(leader?.id));
@@ -6827,7 +6848,6 @@ async function loadWorldLeaderboard(){
   if(rows)rows.innerHTML='<div class="leaderboard-empty">اطلاعات رتبه‌بندی موقتاً در دسترس نیست.</div>';
  }finally{worldRankingLoading=false;}
 }
-
 function fallbackFlagUrl(country){
 const file=HISTORICAL_FLAG_FILES[String(country?.name||"").trim()];
 return file?"https://commons.wikimedia.org/wiki/Special:Redirect/file/"+encodeURIComponent(file):"";
