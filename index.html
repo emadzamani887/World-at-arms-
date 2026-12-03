@@ -7144,7 +7144,7 @@ function updateGlobeForceOverlay(){
   const stationCount=marker.countryId===state.myCountry?.id?(globeRuntime.stationRows||[]).filter(st=>st.country_id===marker.countryId&&st.location_type===(marker.kind==="capital"?"capital":marker.kind)).reduce((n,st)=>n+Number(st.quantity||0),0):0;
   if(el.dataset.stationCount!==String(stationCount)){
    el.dataset.stationCount=String(stationCount);
-   const markerIcon=marker.kind==="capitalLabel"?'<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg><span style="font:9px Tahoma;color:#f5e8c7;white-space:nowrap;margin-left:3px;text-shadow:0 1px 3px #000">'+escapeHTML(marker.city)+'</span>':marker.kind==="capital"?'<svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg>':marker.kind==="garrison"?globeGroundTankIcon():marker.kind==="airfield"?"✈":marker.kind==="missile"?globeMissileIcon():"⚓";
+   const markerIcon=marker.kind==="capitalLabel"?'<svg viewBox="0 0 24 24" width="7" height="7"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg><span style="font:6px Tahoma;color:#f5e8c7;white-space:nowrap;margin-left:2px;text-shadow:0 1px 3px #000">'+escapeHTML(marker.city)+'</span>':marker.kind==="capital"?'<svg viewBox="0 0 24 24" width="9" height="9"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg>':marker.kind==="garrison"?globeGroundTankIcon():marker.kind==="airfield"?"✈":marker.kind==="missile"?globeMissileIcon():"⚓";
    el.innerHTML=markerIcon+(stationCount>0?'<span style="position:absolute;right:-7px;top:-7px;min-width:14px;height:14px;padding:0 3px;border-radius:8px;background:#ffcf66;color:#142536;font:bold 9px Tahoma;display:flex;align-items:center;justify-content:center">'+fa(stationCount)+'</span>':"");
   }
   const surface=globe.getCoords(marker.lat,marker.lng,0.02);
@@ -7599,8 +7599,6 @@ async function initializeWorldGlobe(){
   const globe=window.Globe()(host)
    .width(host.clientWidth||900).height(host.clientHeight||560)
    .backgroundColor("rgba(0,0,0,0)")
-   /* remote earth texture removed to reduce globe startup time */
-   /* نقشه برای موبایل سبک‌تر: حذف بافت برجستگی پرهزینه */
    .showAtmosphere(true).atmosphereColor("#9b8cff").atmosphereAltitude(0.13)
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
@@ -7629,6 +7627,14 @@ async function initializeWorldGlobe(){
     showGlobeCountry(d.feature.__country);
     globe.pointOfView({lat:d.lat,lng:d.lng,altitude:1.55},700);
    });
+  /* جلوگیری از سیاه‌شدن سطح کره: متریال آبیِ روشن با بافت طبیعی در صورت نبود THREE */
+  try{
+   if(window.THREE?.MeshPhongMaterial){
+    globe.globeMaterial(new window.THREE.MeshPhongMaterial({color:0x4b91ad,emissive:0x102c3b,shininess:10,specular:0x34566a}));
+   }else{
+    globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
+   }
+  }catch(materialError){console.warn("GLOBE MATERIAL FALLBACK",materialError);try{globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");}catch(_){}}
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
   globeRuntime.missileRoute=restoreGlobeMissileRoute();
   /* محدودکردن فشار GPU روی گوشی‌های میان‌رده و جلوگیری از رندر بیش‌ازحد پیکسلی */
