@@ -7521,7 +7521,7 @@ async function initializeWorldGlobe(){
   const atlasEnglishName=f=>{
    const props=f?.properties||{};
    const candidates=[props.NAME_EN,props.ADMIN,props.name,props.NAME,props.NAME_1,props.SOVEREIGNT];
-   return String(candidates.find(value=>value&& !/^\\?+$/.test(String(value).trim()))||"").trim();
+   return String(candidates.find(value=>value&& !/^\?+$/.test(String(value).trim()))||"").trim();
   };
   const atlasPersianName=f=>{
    const props=f?.properties||{},english=atlasEnglishName(f),raw=String(props.NAME||"").trim();
