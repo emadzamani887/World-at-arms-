@@ -6978,7 +6978,7 @@ const globeMarkerLocations={
  "آلمان":{capital:["Berlin",52.5200,13.4050],airfield:["Dresden",51.0504,13.7373],port:["Hamburg",53.5511,9.9937]},
  "آمریکا":{capital:["Washington",38.9072,-77.0369],airfield:["Chicago",41.8781,-87.6298],port:["New York",40.7128,-74.0060]},
  "اتحاد جماهیر شوروی":{capital:["Moscow",55.7558,37.6173],airfield:["Kazan",55.7961,49.1064],port:["Leningrad",59.9311,30.3609]},
- "اتریش":{capital:["Vienna",48.2082,16.3738],airfield:["Graz",47.0707,15.4395]},
+ "اتریش":{capital:["Vienna",48.2082,16.3738],airfield:["Graz",47.0707,15.4395],port:["Vienna River Port",48.2082,16.3738]},
  "اسپانیا":{capital:["Madrid",40.4168,-3.7038],airfield:["Seville",37.3891,-5.9845],port:["Barcelona",41.3874,2.1686]},
  "ایتالیا":{capital:["Rome",41.9028,12.4964],airfield:["Florence",43.7696,11.2558],port:["Naples",40.8518,14.2681]},
  "ایران":{capital:["Tehran",35.6892,51.3890],airfield:["Isfahan",32.6546,51.6680],port:["Bandar Abbas",27.1832,56.2666]},
@@ -6986,7 +6986,7 @@ const globeMarkerLocations={
  "بلژیک":{capital:["Brussels",50.8503,4.3517],airfield:["Liege",50.6326,5.5797],port:["Antwerp",51.2194,4.4025]},
  "بلغارستان":{capital:["Sofia",42.6977,23.3219],airfield:["Plovdiv",42.1354,24.7453],port:["Varna",43.2141,27.9147]},
  "ترکیه":{capital:["Ankara",39.9334,32.8597],airfield:["Konya",37.8746,32.4932],port:["Istanbul",41.0082,28.9784]},
- "چکسلواکی":{capital:["Prague",50.0755,14.4378],airfield:["Brno",49.1951,16.6068]},
+ "چکسلواکی":{capital:["Prague",50.0755,14.4378],airfield:["Brno",49.1951,16.6068],port:["Prague River Port",50.0755,14.4378]},
  "چین":{capital:["Nanjing",32.0603,118.7969],airfield:["Wuhan",30.5928,114.3055],port:["Shanghai",31.2304,121.4737]},
  "دانمارک":{capital:["Copenhagen",55.6761,12.5683],airfield:["Aarhus",56.1629,10.2039],port:["Copenhagen",55.6761,12.5683]},
  "رومانی":{capital:["Bucharest",44.4268,26.1025],airfield:["Brasov",45.6579,25.6012],port:["Constanta",44.1598,28.6348]},
@@ -6995,7 +6995,7 @@ const globeMarkerLocations={
  "فنلاند":{capital:["Helsinki",60.1699,24.9384],airfield:["Tampere",61.4978,23.7610],port:["Turku",60.4518,22.2666]},
  "کانادا":{capital:["Ottawa",45.4215,-75.6972],airfield:["Toronto",43.6532,-79.3832],port:["Halifax",44.6488,-63.5752]},
  "لهستان":{capital:["Warsaw",52.2297,21.0122],airfield:["Krakow",50.0647,19.9450],port:["Gdynia",54.5189,18.5305]},
- "مجارستان":{capital:["Budapest",47.4979,19.0402],airfield:["Debrecen",47.5316,21.6273]},
+ "مجارستان":{capital:["Budapest",47.4979,19.0402],airfield:["Debrecen",47.5316,21.6273],port:["Budapest River Port",47.4979,19.0402]},
  "نروژ":{capital:["Oslo",59.9139,10.7522],airfield:["Trondheim",63.4305,10.3951],port:["Bergen",60.3913,5.3221]},
  "هلند":{capital:["Amsterdam",52.3676,4.9041],airfield:["Eindhoven",51.4416,5.4697],port:["Rotterdam",51.9244,4.4777]},
  "یوگسلاوی":{capital:["Belgrade",44.7866,20.4489],airfield:["Nis",43.3209,21.8958],port:["Split",43.5081,16.4402]},
@@ -7237,7 +7237,7 @@ async function refreshGlobeForceMarkers(){
   };
   const markers=[];
   for(const [countryKey,loc] of Object.entries(globeMarkerLocations)){
-   const feature=features.find(f=>normalize(f.__faName)===normalize(countryKey)||normalize(aliases[f.__englishName])===normalize(countryKey)||normalize(f.__englishName)===normalize(countryKey));
+   const feature=features.find(f=>normalize(f.__markerKey)===normalize(countryKey)||normalize(f.__faName)===normalize(countryKey)||normalize(aliases[f.__englishName])===normalize(countryKey)||normalize(f.__englishName)===normalize(countryKey));
    const row=resolveRow(feature,countryKey);
    if(!feature||!row)continue;
    const add=(kind,place,extra={})=>{
@@ -7545,7 +7545,7 @@ async function initializeWorldGlobe(){
    const polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
    let mapArea=0;
    for(const poly of polys){const ring=poly?.[0];if(!ring)continue;let a=0;for(let i=0;i<ring.length-1;i++)a+=ring[i][0]*ring[i+1][1]-ring[i+1][0]*ring[i][1];mapArea+=Math.abs(a/2);}
-   f.__faName=englishName;f.__englishName=englishName;f.__labelPoint=pt;f.__labelArea=mapArea;f.__atlasIndex=index;
+   f.__faName=englishName;f.__englishName=englishName;f.__markerKey=translated;f.__labelPoint=pt;f.__labelArea=mapArea;f.__atlasIndex=index;
    f.__country={name:{common:f.__faName,official:f.__faName},translations:{fas:{common:f.__faName}},capital:[],region:"مرز تاریخی",cca3:null,cca2:null,historicName:englishName};
    return f;
   });
