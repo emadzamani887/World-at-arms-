@@ -7307,6 +7307,37 @@ async function refreshGlobeForceMarkers(){
   globeStatus(enemies.size?"نشانگرهای نظامی برای دشمنان در حال جنگ نمایش داده می‌شوند.":"کشورهای دیگر فقط با ستاره و نام پایتخت مشخص شده‌اند.");
  }catch(e){console.warn("WORLD GLOBE FORCE MARKERS",e);globeStatus("دریافت اطلاعات نشانگرهای نقشه ناموفق بود: "+String(e?.message||e).slice(0,100));}
 }
+
+function showMissileImpactToast(mission,ownId){
+ const result=mission?.result_data||{},losses=Math.max(0,Number(result.total_losses||0));
+ const old=document.getElementById("waaMissileImpactToast");if(old)old.remove();
+ const toast=document.createElement("div");toast.id="waaMissileImpactToast";
+ toast.style.cssText="position:fixed;top:12px;left:12px;right:12px;z-index:2147483000;max-width:560px;margin:0 auto;padding:13px 16px;border:1px solid rgba(255,211,125,.85);border-radius:15px;background:linear-gradient(115deg,rgba(18,35,65,.97),rgba(83,42,94,.97));box-shadow:0 8px 30px #0009;color:#fff;text-align:center;font-family:Tahoma,sans-serif;direction:rtl;pointer-events:none;opacity:0;transform:translateY(-12px);transition:opacity .2s ease,transform .2s ease;";
+ const title=document.createElement("div");title.textContent=mission.target_country_id===ownId?"🚨 موشک به کشور شما برخورد کرد":"💥 موشک به هدف برخورد کرد";title.style.cssText="font-weight:900;font-size:15px;color:#ffe0a0;";
+ const detail=document.createElement("div");detail.textContent=losses>0?"مجموع تلفات نیروها: "+fa(losses):"در این برخورد تلفاتی ثبت نشد.";detail.style.cssText="margin-top:7px;font-size:13px;color:#e8f4ff;";
+ toast.append(title,detail);document.body.appendChild(toast);
+ requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translateY(0)";});
+ setTimeout(()=>{toast.style.opacity="0";toast.style.transform="translateY(-12px)";setTimeout(()=>toast.remove(),250);},5000);
+}
+async function pollMissileImpactNotifications(){
+ const own=state.myCountry?.id;if(!own)return;
+ try{
+  const since=new Date(Date.now()-120000).toISOString();
+  const rows=await dbGet("country_missions?select=id,country_id,target_country_id,result_data,completes_at&status=eq.completed&result_data=not.is.null&or=(country_id.eq."+encodeURIComponent(own)+",target_country_id.eq."+encodeURIComponent(own)+")&completes_at=gte."+encodeURIComponent(since)+"&order=completes_at.desc&limit=10");
+  if(!Array.isArray(rows)||!rows.length)return;
+  const key="waa_seen_missile_results_"+String(own);
+  let seen=[];try{seen=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(seen))seen=[];}catch(_){}
+  const fresh=rows.find(m=>m.id&&!seen.includes(String(m.id)));
+  if(!fresh)return;
+  seen.push(String(fresh.id));localStorage.setItem(key,JSON.stringify(seen.slice(-60)));
+  showMissileImpactToast(fresh,own);
+ }catch(e){console.warn("MISSILE IMPACT NOTIFICATION",e);}
+}
+if(!window.__waaMissileImpactPoll){
+ window.__waaMissileImpactPoll=setInterval(pollMissileImpactNotifications,4500);
+ setTimeout(pollMissileImpactNotifications,1800);
+}
+
 function persianCountryName(c){
  const faName=c?.translations?.fas?.common||c?.translations?.per?.common;
  if(faName)return faName;
