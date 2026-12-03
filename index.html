@@ -4663,7 +4663,7 @@ function openGlobeMissilePanel(marker){
  const head=document.createElement("div");head.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;";
  const title=document.createElement("strong");title.textContent="🚀 مرکز موشک‌ها";title.style.cssText="font-size:17px;color:#9ef2ff;";
  const close=document.createElement("button");close.type="button";close.textContent="✕";close.style.cssText="border:0;border-radius:10px;background:rgba(255,255,255,.13);color:white;padding:7px 11px;font-size:17px;";
- close.addEventListener("click",()=>{globeRuntime.missileTargetMode=false;panel.remove();});
+ close.addEventListener("click",()=>{globeRuntime.missileTargetMode=false;const host=$("worldGlobe");if(host){host.style.cursor="";delete host.dataset.missileTargetMode;}panel.remove();});
  head.append(title,close);panel.appendChild(head);
  const card=document.createElement("div");card.style.cssText="padding:13px;border:1px solid rgba(154,225,255,.24);border-radius:15px;background:rgba(255,255,255,.08);";
  const stock=document.createElement("div");stock.style.cssText="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;";
@@ -4688,8 +4688,13 @@ function openGlobeMissilePanel(marker){
  choose.addEventListener("click",()=>{
   if(available<1){hint.textContent="موجودی موشک بالستیک نداری.";return;}
   globeRuntime.missileTargetMode=true;globeRuntime.missileTarget=null;
-  target.textContent="حالت انتخاب مقصد فعال شد؛ روی نشانگر ★ پایتخت، 🪖 پادگان، ✈ فرودگاه یا ⚓ بندر کشور مقصد بزن.";
-  hint.textContent="برای انتخاب دقیق، خود نشانگر کوچک یکی از چهار نقطه کشور مقصد را لمس کن.";
+  target.textContent="حالت انتخاب مقصد فعال است؛ کشور یا نشانگر مقصد را روی کره لمس کن.";
+  hint.textContent="کشور مقصد را لمس کن؛ برای هدف دقیق، ★ پایتخت، 🪖 پادگان، ✈ فرودگاه یا ⚓ بندر را بزن.";
+  choose.textContent="🎯 حالت انتخاب مقصد فعال است";
+  choose.style.background="linear-gradient(90deg,#b66b12,#a52f78)";
+  const host=$("worldGlobe");if(host){host.style.cursor="crosshair";host.dataset.missileTargetMode="1";}
+  const layer=host?.querySelector("#globeForceOverlay");if(layer){layer.style.zIndex="1000";layer.querySelectorAll("button").forEach(b=>b.style.pointerEvents="auto");}
+  if(!globeRuntime.markerData?.length)hint.textContent="نشانگرهای نقشه هنوز بارگذاری نشده‌اند؛ نقشه را یک‌بار ببند و دوباره باز کن.";
   update();
  });
  launch.addEventListener("click",async()=>{
@@ -4723,6 +4728,8 @@ function selectGlobeMissileTarget(marker){
  globeRuntime.missileTarget={id:row.id,name:row.name,destinationType,locationLabel:labels[destinationType]};
  globeRuntime.missileTargetMode=false;
  if(target)target.textContent="مقصد: "+row.name+" • "+labels[destinationType];
+ const host=$("worldGlobe");if(host){host.style.cursor="";delete host.dataset.missileTargetMode;}
+ const choose=panel.querySelector("button");if(choose){choose.textContent="🗺️ تغییر مقصد روی نقشه";choose.style.background="linear-gradient(90deg,#087eae,#6351b9)";}
  if(launch){launch.disabled=false;launch.style.opacity="1";}
 }
 async function stationApi(action,extra={}){
@@ -6850,7 +6857,7 @@ function updateGlobeForceOverlay(){
  let layer=host.querySelector("#globeForceOverlay");
  if(!layer){
   layer=document.createElement("div");layer.id="globeForceOverlay";
-  layer.style.cssText="position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;";
+  layer.style.cssText="position:absolute;inset:0;z-index:1000;pointer-events:none;overflow:visible;";
   host.appendChild(layer);
  }
  const markers=globeRuntime.markerData||[];
@@ -7306,7 +7313,7 @@ async function initializeWorldGlobe(){
    .labelResolution(3).labelAltitude(d=>d.kind==="forceMarker"?0.025:0.012).labelIncludeDot(false)
    .onPolygonClick(f=>{
     if(!f)return;
-    if(globeRuntime.missileTargetMode){const box=document.getElementById("globeMissileTarget");if(box)box.textContent="کشور انتخاب شد؛ حالا نشانگر کوچک ★ پایتخت، 🪖 پادگان، ✈ فرودگاه یا ⚓ بندر همان کشور را بزن.";globeRuntime.selected=f.__country;globe.pointOfView({lat:f.__labelPoint?.[1]||48,lng:f.__labelPoint?.[0]||17,altitude:1.55},650);return;}
+    if(globeRuntime.missileTargetMode){const box=document.getElementById("globeMissileTarget");if(box)box.textContent="کشور "+(f.__faName||f.__englishName||"انتخاب‌شده")+" انتخاب شد؛ حالا یکی از نشانگرهای کوچک همان کشور را لمس کن.";globeRuntime.selected=f.__country;globe.pointOfView({lat:f.__labelPoint?.[1]||48,lng:f.__labelPoint?.[0]||17,altitude:1.45},650);updateGlobeForceOverlay();return;}
     globeRuntime.selected=f.__country;
     globe.polygonAltitude(d=>d===f?0.02:0.006);
     showGlobeCountry(f.__country);
