@@ -3482,6 +3482,56 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
  background-repeat:no-repeat!important;
  background-color:#172333!important;
 }
+
+/* Resolution composer visual refresh */
+#communicationsPage .resolution-create-trigger{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:58px;margin:4px 0 18px;padding:15px 18px;border:1px solid #e6ca83;
+  border-radius:16px;background:linear-gradient(115deg,#183d50 0%,#246276 52%,#9b7845 100%);
+  color:#fff5d8;font-size:16px;letter-spacing:.1px;
+  box-shadow:0 9px 22px #06152166,inset 0 1px #ffffff35;transition:transform .18s,filter .18s
+}
+#communicationsPage .resolution-create-trigger:before{content:"✦";font-size:20px;color:#f5d58b}
+#communicationsPage .resolution-create-trigger:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff24;border-radius:11px;pointer-events:none}
+#communicationsPage .resolution-create-trigger:active{transform:scale(.985);filter:brightness(1.12)}
+#communicationsPage .resolution-composer{
+  position:relative;overflow:hidden;padding:0;margin:0 0 20px;border:1px solid #c5a96e;
+  border-radius:20px;background:linear-gradient(155deg,#f9f5e9 0%,#eee7d5 100%);
+  box-shadow:0 14px 34px #06152150,inset 0 1px #fff
+}
+#communicationsPage .resolution-composer:before{content:"";position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#7c5c2c,#e8ca80,#8e6d39)}
+#communicationsPage .resolution-composer-head{padding:22px 17px 17px;margin:0;align-items:flex-start;background:radial-gradient(ellipse at 85% 0%,#d7c18b66,transparent 58%),linear-gradient(125deg,#203e4a,#34545a);color:#fff}
+#communicationsPage .resolution-composer-heading{min-width:0}
+#communicationsPage .resolution-composer-kicker{display:block;color:#e8ce91;font-size:9px;font-weight:900;letter-spacing:1.5px;margin-bottom:7px}
+#communicationsPage .resolution-composer-head h3{color:#fff2cf;font-size:19px;font-weight:950;margin:0 0 5px}
+#communicationsPage .resolution-composer-head p{color:#d7e0d9;font-size:11px;margin:0;line-height:1.7}
+#communicationsPage .resolution-composer-close{flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid #ffffff45;border-radius:11px;background:#ffffff14;color:#fff;font-size:17px}
+#communicationsPage .resolution-form-section{padding:17px 15px 15px;border-bottom:1px solid #c8b98f66}
+#communicationsPage .resolution-section-title{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+#communicationsPage .resolution-section-icon{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border:1px solid #c4a35e;border-radius:10px;background:linear-gradient(145deg,#fff3c9,#e4c47d);color:#654a1e;font-size:11px;font-weight:1000}
+#communicationsPage .resolution-section-title strong{display:block;color:#30464b;font-size:13px;font-weight:950}
+#communicationsPage .resolution-section-title small{display:block;margin-top:2px;color:#8a806a;font-size:10px}
+#communicationsPage .resolution-input-label{display:block;margin:11px 2px 5px;color:#59645b;font-size:11px;font-weight:900}
+#communicationsPage .resolution-composer .comm-field{border:1px solid #d2c7ad;border-radius:12px;background:#fffdf8;color:#27383b;padding:12px 13px;margin:0 0 8px;box-shadow:inset 0 1px 3px #3a30200b;transition:border-color .18s,box-shadow .18s}
+#communicationsPage .resolution-composer .comm-field:focus{outline:0;border-color:#b18a45;box-shadow:0 0 0 3px #c7a65b2b}
+#communicationsPage .resolution-title-input{font-size:14px;font-weight:800}
+#communicationsPage .resolution-description-input{min-height:145px;line-height:1.95;resize:vertical;font-size:13px}
+#communicationsPage .resolution-field-hint{margin:0 2px;color:#8c826d;font-size:10px;line-height:1.8}
+#communicationsPage .resolution-background-section{padding-top:16px}
+#communicationsPage .resolution-background-section .comm-bg-picker-row{align-items:center;margin:0 0 9px}
+#communicationsPage .resolution-background-section .resolution-section-title{margin:0}
+#communicationsPage .comm-gallery-button{padding:9px 12px;border-radius:11px;white-space:nowrap}
+#communicationsPage .comm-gallery-note{margin:0 2px 10px;color:#897c60;font-size:10px}
+#communicationsPage .comm-bg-options{gap:9px;margin:0}
+#communicationsPage .comm-bg-choice{min-height:88px;border:2px solid #ffffffaa;border-radius:13px;box-shadow:0 3px 9px #1c2b3020;transition:border-color .18s,transform .18s,box-shadow .18s}
+#communicationsPage .comm-bg-choice:after{background:linear-gradient(180deg,#07131b12,#07131b9c)}
+#communicationsPage .comm-bg-choice span{font-size:12px;font-weight:900;text-shadow:0 2px 5px #000}
+#communicationsPage .comm-bg-choice.active{border-color:#d4a849;box-shadow:0 0 0 2px #d4a84955,0 5px 13px #1c2b3030;transform:translateY(-1px)}
+#communicationsPage .resolution-publish-button{display:flex;align-items:center;justify-content:center;gap:9px;width:calc(100% - 30px);margin:15px;padding:14px;border:1px solid #d9c080;border-radius:13px;background:linear-gradient(110deg,#173b4b,#2e6870 55%,#a27a3e);color:#fff5d8;font-size:14px;font-weight:950;box-shadow:0 7px 15px #1b3c4530}
+#communicationsPage .resolution-publish-button span{color:#f3d48c;font-size:17px}
+#communicationsPage .resolution-publish-button:disabled{opacity:.65;filter:saturate(.6)}
+@media(max-width:380px){#communicationsPage .resolution-composer-head{padding:19px 13px 15px}#communicationsPage .resolution-form-section{padding:14px 12px}#communicationsPage .comm-bg-choice{min-height:78px}}
+
 </style>
 </head>
 
@@ -3877,21 +3927,38 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
   <div class="comm-panel active" id="commPaneResolutions">
     <button type="button" class="resolution-create-trigger" id="openResolutionComposer">＋ ثبت قطعنامه</button>
     <div class="resolution-composer" id="resolutionComposer" hidden>
-      <div class="resolution-composer-head"><h3>تنظیم و ثبت قطعنامه جدید</h3><button type="button" id="closeResolutionComposer" class="resolution-composer-close">✕ بستن</button></div>
-      <div class="muted" style="font-size:12px;line-height:1.8">قطعنامه با نام و پرچم کشور شما فوراً در فهرست عمومی همین جهان منتشر می‌شود و کشورهای دیگر می‌توانند به آن رأی بدهند.</div>
-      <input class="comm-field" id="resolutionTitle" placeholder="عنوان قطعنامه">
-      <textarea class="comm-field" id="resolutionDescription" rows="7" placeholder="متن کامل و قاطعانه قطعنامه را اینجا بنویسید..."></textarea>
-      <div class="comm-bg-picker-row"><strong>تصویر پس‌زمینه قطعنامه را انتخاب کنید:</strong><button type="button" class="comm-gallery-button" id="chooseResolutionGallery" hidden>▧ انتخاب از گالری</button></div>
-      <input type="file" id="resolutionGalleryInput" accept="image/*" hidden>
-      <div class="comm-gallery-note" id="resolutionGalleryNote">انتخاب تصویر دلخواه از گالری فقط برای حساب پرمیوم فعال است.</div>
-      <div class="comm-bg-options">
-      <button type="button" class="comm-bg-choice active" data-resolution-bg="assembly" style="background-image:url('https://ultrairaq.ultrasawt.com/sites/ultrairaq.ultrasawt.com/files/2022-10/%D8%B9%D8%B5%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D9%85.jpeg')"><span>مجمع عمومی</span></button>
-      <button type="button" class="comm-bg-choice" data-resolution-bg="montreux" style="background-image:url('https://www.ekrembugraekinci.com/resimler/cover%2810%29.jpg')"><span>کنفرانس تاریخی</span></button>
-      <button type="button" class="comm-bg-choice" data-resolution-bg="parchment" style="background-image:url('https://content-historia.nationalgeographic.com.es/medio/2025/03/28/conferencia-ginebra-1932_2aaea0ba_250328135002_1200x630.webp')"><span>نشست ژنو</span></button>
-      <button type="button" class="comm-bg-choice" data-resolution-bg="council" style="background-image:url('https://wedge.ismcdn.jp/mwimgs/3/5/600mw/img_3523ab8aa52c650b2162ca84a802ba83833253.jpg')"><span>شورای جهانی</span></button>
-      <button type="button" class="comm-bg-choice comm-bg-custom" id="customResolutionBgChoice" data-resolution-custom-choice hidden><span>تصویر گالری شما</span></button>
-    </div>
-      <button class="comm-submit" id="submitResolution">ثبت و انتشار قطعنامه</button>
+      <div class="resolution-composer-head">
+        <div class="resolution-composer-heading">
+          <span class="resolution-composer-kicker">WORLDINWAR • UNITED NATIONS</span>
+          <h3>تنظیم قطعنامه جدید</h3>
+          <p>موضع رسمی کشورت را برای تمام جهان منتشر کن.</p>
+        </div>
+        <button type="button" id="closeResolutionComposer" class="resolution-composer-close" aria-label="بستن فرم">✕</button>
+      </div>
+      <div class="resolution-form-section">
+        <div class="resolution-section-title"><span class="resolution-section-icon">01</span><div><strong>مشخصات قطعنامه</strong><small>عنوان و متن بیانیه رسمی</small></div></div>
+        <label class="resolution-input-label" for="resolutionTitle">عنوان قطعنامه</label>
+        <input class="comm-field resolution-title-input" id="resolutionTitle" maxlength="100" placeholder="مثلاً: پیمان همکاری و امنیت منطقه‌ای">
+        <label class="resolution-input-label" for="resolutionDescription">متن قطعنامه</label>
+        <textarea class="comm-field resolution-description-input" id="resolutionDescription" rows="6" maxlength="5000" placeholder="متن کامل قطعنامه و مفاد پیشنهادی خود را بنویسید..."></textarea>
+        <div class="resolution-field-hint">متن شما با نام و پرچم کشورت در فهرست عمومی این جهان منتشر می‌شود.</div>
+      </div>
+      <div class="resolution-form-section resolution-background-section">
+        <div class="comm-bg-picker-row">
+          <div class="resolution-section-title"><span class="resolution-section-icon">02</span><div><strong>سند و پس‌زمینه</strong><small>ظاهر رسمی قطعنامه را انتخاب کن</small></div></div>
+          <button type="button" class="comm-gallery-button" id="chooseResolutionGallery" hidden>▧ گالری</button>
+        </div>
+        <input type="file" id="resolutionGalleryInput" accept="image/*" hidden>
+        <div class="comm-gallery-note" id="resolutionGalleryNote">انتخاب تصویر دلخواه از گالری ویژه حساب‌های پرمیوم است.</div>
+        <div class="comm-bg-options">
+          <button type="button" class="comm-bg-choice active" data-resolution-bg="assembly" style="background-image:url('https://ultrairaq.ultrasawt.com/sites/ultrairaq.ultrasawt.com/files/2022-10/%D8%B9%D8%B5%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D9%85.jpeg')"><span>مجمع عمومی</span></button>
+          <button type="button" class="comm-bg-choice" data-resolution-bg="montreux" style="background-image:url('https://www.ekrembugraekinci.com/resimler/cover%2810%29.jpg')"><span>کنفرانس تاریخی</span></button>
+          <button type="button" class="comm-bg-choice" data-resolution-bg="parchment" style="background-image:url('https://content-historia.nationalgeographic.com.es/medio/2025/03/28/conferencia-ginebra-1932_2aaea0ba_250328135002_1200x630.webp')"><span>نشست ژنو</span></button>
+          <button type="button" class="comm-bg-choice" data-resolution-bg="council" style="background-image:url('https://wedge.ismcdn.jp/mwimgs/3/5/600mw/img_3523ab8aa52c650b2162ca84a802ba83833253.jpg')"><span>شورای جهانی</span></button>
+          <button type="button" class="comm-bg-choice comm-bg-custom" id="customResolutionBgChoice" data-resolution-custom-choice hidden><span>تصویر گالری شما</span></button>
+        </div>
+      </div>
+      <button class="comm-submit resolution-publish-button" id="submitResolution"><span>✦</span> ثبت و انتشار قطعنامه</button>
     </div>
     <div class="divider"></div>
     <h3>قطعنامه‌های ثبت‌شده در این جهان</h3>
