@@ -7004,15 +7004,15 @@ const globeMarkerLocations={
 function globeGroundTankIcon(){return '<svg viewBox="0 0 36 24" width="17" height="12" aria-hidden="true"><path d="M4 15h28l-2.5 6H6.5z" fill="#d5e0d0" stroke="#fff" stroke-width="1.1"/><path d="M8 10h17l5 5H5z" fill="#8fb18b" stroke="#fff" stroke-width="1.1"/><path d="M13 7h10v4H13z" fill="#c4d5bd" stroke="#fff" stroke-width=".8"/><path d="M19 8h13" stroke="#e8f0df" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="18" r="2" fill="#263d35"/><circle cx="25" cy="18" r="2" fill="#263d35"/></svg>';}
 function globeMissileIcon(){return '<svg viewBox="0 0 36 36" width="16" height="16" aria-hidden="true"><path d="M18 3C12 9 10 16 11 23l7 7 7-7c1-7-1-14-7-20z" fill="#e7edf4" stroke="#fff" stroke-width="1.1"/><path d="M18 7v17" stroke="#71879b" stroke-width="1.4"/><path d="M11 19 5 24l1 7 8-5M25 19l6 5-1 7-8-5" fill="#8aa7bb" stroke="#fff" stroke-width="1"/><path d="M15 29 18 35l3-6" fill="#ffb24c" stroke="#ffe0a2" stroke-width=".8"/><circle cx="18" cy="14" r="2.2" fill="#d18b42"/></svg>';}
 function globeMarkerHtml(d){
- const btn=document.createElement("button");
- const icon=d.kind==="capital"?"★":d.kind==="garrison"?globeGroundTankIcon():d.kind==="airfield"?"✈":d.kind==="missile"?globeMissileIcon():"⚓";
- const title=d.kind==="capital"?"پایتخت":d.kind==="garrison"?"پادگان و نیروهای زمینی":d.kind==="airfield"?"فرودگاه":d.kind==="missile"?"موشک‌ها":"بندر";
- btn.type="button";btn.innerHTML=icon;btn.title=d.country+" • "+d.city+" • "+title;
- btn.setAttribute("aria-label",btn.title);
- btn.style.cssText="position:absolute;width:"+(d.compact?"17px":"30px")+";height:"+(d.compact?"17px":"30px")+";transform:translate(-50%,-50%);border-radius:50%;border:"+(d.compact?"1px":"1.5px")+" solid "+(d.compact?"rgba(255,226,160,.72)":"#ffe2a0")+";background:rgba(12,28,43,"+(d.compact?".78":".96")+");color:white;font-size:"+(d.compact?"11px":"17px")+";line-height:1;padding:0;box-shadow:0 1px 5px rgba(0,0,0,.75);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;";
- const stationed=(globeRuntime.stationRows||[]).filter(st=>st.country_id===d.countryId&&st.location_type===(d.kind==="capital"?"capital":d.kind)).reduce((n,st)=>n+Number(st.quantity||0),0);
+ const btn=document.createElement("button"),star='<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg>';
+ const icon=d.kind==="capital"||d.kind==="capitalLabel"?star:d.kind==="garrison"?globeGroundTankIcon():d.kind==="airfield"?"✈":d.kind==="missile"?globeMissileIcon():"⚓";
+ const title=d.kind==="capitalLabel"?"پایتخت":d.kind==="garrison"?"پادگان و نیروهای زمینی":d.kind==="airfield"?"فرودگاه":d.kind==="missile"?"موشک‌ها":d.kind==="capital"?"پایتخت":"بندر";
+ btn.type="button";btn.innerHTML=icon+(d.kind==="capitalLabel"?'<span style="font:9px Tahoma;color:#f5e8c7;white-space:nowrap;margin-left:3px;text-shadow:0 1px 3px #000">'+escapeHTML(d.city)+'</span>':"");
+ btn.title=d.country+" • "+d.city+" • "+title;btn.setAttribute("aria-label",btn.title);
+ btn.style.cssText=d.kind==="capitalLabel"?"position:absolute;transform:translate(-50%,-50%);border:0;background:rgba(8,18,32,.48);border-radius:8px;padding:2px 4px;box-shadow:0 1px 4px #0008;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;white-space:nowrap;":"position:absolute;width:"+(d.compact?"17px":"30px")+";height:"+(d.compact?"17px":"30px")+";transform:translate(-50%,-50%);border-radius:50%;border:"+(d.compact?"1px":"1.5px")+" solid "+(d.compact?"rgba(255,226,160,.72)":"#ffe2a0")+";background:rgba(12,28,43,"+(d.compact?".78":".96")+");color:white;font-size:"+(d.compact?"11px":"17px")+";line-height:1;padding:0;box-shadow:0 1px 5px rgba(0,0,0,.75);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;";
+ const stationed=d.kind==="capitalLabel"?0:(globeRuntime.stationRows||[]).filter(st=>st.country_id===d.countryId&&st.location_type===(d.kind==="capital"?"capital":d.kind)).reduce((n,st)=>n+Number(st.quantity||0),0);
  if(d.countryId===state.myCountry?.id&&stationed>0)btn.innerHTML+='<span style="position:absolute;right:-7px;top:-7px;min-width:14px;height:14px;padding:0 3px;border-radius:8px;background:#ffcf66;color:#142536;font:bold 9px Tahoma;display:flex;align-items:center;justify-content:center">'+fa(stationed)+'</span>';
- btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(globeRuntime.stationTargetMode){completeGlobeStationTarget(d);return;}if(globeRuntime.missileTargetMode){if(d.kind==="missile")return;selectGlobeMissileTarget(d);return;}if(d.kind==="missile"&&d.countryId===state.myCountry?.id)openGlobeMissilePanel(d);else if(d.countryId===state.myCountry?.id&&["capital","garrison","airfield","port"].includes(d.kind))openGlobeUnitPopup({...d,kind:d.kind==="garrison"?"capital":d.kind});else if(d.countryId)showGlobeCountry(globeRuntime.features?.find(f=>f.__faName===d.country)?.__country);});
+ btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(globeRuntime.stationTargetMode){completeGlobeStationTarget(d);return;}if(globeRuntime.missileTargetMode){if(d.kind==="missile"||d.kind==="capitalLabel")return;selectGlobeMissileTarget(d);return;}if(d.kind==="missile"&&d.countryId===state.myCountry?.id)openGlobeMissilePanel(d);else if(d.countryId===state.myCountry?.id&&["capital","garrison","airfield","port"].includes(d.kind))openGlobeUnitPopup({...d,kind:d.kind==="garrison"?"capital":d.kind});else if(d.countryId)showGlobeCountry(globeRuntime.features?.find(f=>f.__markerKey===d.country||f.__faName===d.country)?.__country);});
  return btn;
 }
 function globeMissileRouteStorageKey(){return "waa_globe_missile_route_v1_"+String(state.myCountry?.id||"guest");}
@@ -7105,7 +7105,7 @@ function updateGlobeForceOverlay(){
   const stationCount=marker.countryId===state.myCountry?.id?(globeRuntime.stationRows||[]).filter(st=>st.country_id===marker.countryId&&st.location_type===(marker.kind==="capital"?"capital":marker.kind)).reduce((n,st)=>n+Number(st.quantity||0),0):0;
   if(el.dataset.stationCount!==String(stationCount)){
    el.dataset.stationCount=String(stationCount);
-   const markerIcon=marker.kind==="capital"?"★":marker.kind==="garrison"?globeGroundTankIcon():marker.kind==="airfield"?"✈":marker.kind==="missile"?globeMissileIcon():"⚓";
+   const markerIcon=marker.kind==="capitalLabel"?'<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg><span style="font:9px Tahoma;color:#f5e8c7;white-space:nowrap;margin-left:3px;text-shadow:0 1px 3px #000">'+escapeHTML(marker.city)+'</span>':marker.kind==="capital"?'<svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg>':marker.kind==="garrison"?globeGroundTankIcon():marker.kind==="airfield"?"✈":marker.kind==="missile"?globeMissileIcon():"⚓";
    el.innerHTML=markerIcon+(stationCount>0?'<span style="position:absolute;right:-7px;top:-7px;min-width:14px;height:14px;padding:0 3px;border-radius:8px;background:#ffcf66;color:#142536;font:bold 9px Tahoma;display:flex;align-items:center;justify-content:center">'+fa(stationCount)+'</span>':"");
   }
   const surface=globe.getCoords(marker.lat,marker.lng,0.02);
@@ -7209,69 +7209,37 @@ function showGlobeForceOptions(){
 }
 async function refreshGlobeForceMarkers(){
  const globe=globeRuntime.globe;if(!globe)return;
- const normalize=value=>String(value||"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ").trim().toLocaleLowerCase("fa");
- const aliases={
-  "شوروی":"اتحاد جماهیر شوروی","USSR":"اتحاد جماهیر شوروی","ایالات متحده":"آمریکا","ایالات متحده آمریکا":"آمریکا","United States":"آمریکا","USA":"آمریکا",
-  "Persia":"ایران","Iran":"ایران","Germany":"آلمان","France":"فرانسه","United Kingdom":"بریتانیا","انگلستان":"بریتانیا"
- };
- const features=globeRuntime.features||[];
- const ownName=String(state.myCountry?.name||getCountryData()?.name||"").trim();
- const mapped=aliases[ownName]||ownName;
- const ownFeature=features.find(f=>[f.__faName,f.__englishName,f.properties?.NAME].some(v=>normalize(v)===normalize(mapped)||normalize(v)===normalize(ownName)));
- globeRuntime.ownCountryFeature=ownFeature||null;
- globeRuntime.ownCountryNames=[ownName,mapped,ownFeature?.__faName,ownFeature?.__englishName,ownFeature?.properties?.NAME].filter(Boolean);
- const worldId=state.myCountry?.world_id||state.activeWorld?.id||getCountryData()?.world_id;
- const ownId=state.myCountry?.id;
- if(!worldId||!ownId){globeRuntime.markerData=[];updateGlobeForceOverlay();globeStatus("اطلاعات کشور یا جهان برای نشانگرها کامل نیست.");return;}
+ const norm=v=>String(v||"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ").trim().toLowerCase();
+ const features=globeRuntime.features||[],own=state.myCountry?.id,world=state.myCountry?.world_id||state.activeWorld?.id||getCountryData()?.world_id;
+ if(!own||!world){globeRuntime.markerData=[];updateGlobeForceOverlay();return;}
  try{
-  /* سه خواندن مستقل را هم‌زمان اجرا می‌کنیم؛ دیگر درخواست نیروها پشت
-     دریافت فهرست کشورهای جهان منتظر نمی‌ماند. */
-  const countryPromise=dbGet("countries?select=id,name,world_id&world_id=eq."+encodeURIComponent(worldId));
-  const unitPromise=dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(ownId));
-  const stationPromise=dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(ownId));
-  const countryRows=await countryPromise;
-  globeRuntime.worldCountryRows=countryRows||[];
-  const resolveRow=(feature,key)=>{
-   const candidates=[key,feature?.__faName,feature?.__englishName,feature?.properties?.NAME,aliases[key],aliases[feature?.__englishName],aliases[feature?.properties?.NAME]].filter(Boolean).map(normalize);
-   return (countryRows||[]).find(c=>candidates.includes(normalize(c.name))||candidates.includes(normalize(aliases[c.name])));
-  };
+  const [rows,wars]=await Promise.all([
+   dbGet("countries?select=id,name,world_id&world_id=eq."+encodeURIComponent(world)),
+   dbGet("war_declarations?select=attacker_country_id,target_country_id&world_id=eq."+encodeURIComponent(world)+"&status=eq.active")
+  ]);
+  globeRuntime.worldCountryRows=rows||[];
+  const enemies=new Set();(wars||[]).forEach(w=>{if(w.attacker_country_id===own)enemies.add(w.target_country_id);else if(w.target_country_id===own)enemies.add(w.attacker_country_id);});
+  const aliases={"شوروی":"اتحاد جماهیر شوروی","USSR":"اتحاد جماهیر شوروی","ایالات متحده":"آمریکا","United States":"آمریکا","USA":"آمریکا","Iran":"ایران","Persia":"ایران","Germany":"آلمان","France":"فرانسه","United Kingdom":"بریتانیا"};
+  const resolve=(f,k)=>{const names=[k,f?.__markerKey,f?.__faName,f?.__englishName,aliases[k],aliases[f?.__englishName]].filter(Boolean).map(norm);return rows.find(r=>names.includes(norm(r.name))||names.includes(norm(aliases[r.name])));};
   const markers=[];
-  for(const [countryKey,loc] of Object.entries(globeMarkerLocations)){
-   const feature=features.find(f=>normalize(f.__markerKey)===normalize(countryKey)||normalize(f.__faName)===normalize(countryKey)||normalize(aliases[f.__englishName])===normalize(countryKey)||normalize(f.__englishName)===normalize(countryKey));
-   const row=resolveRow(feature,countryKey);
-   if(!feature||!row)continue;
-   const add=(kind,place,extra={})=>{
-    if(!Array.isArray(place)||place.length<3)return;
-    const lat=Number(place[1]),lng=Number(place[2]);if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
-    markers.push({id:row.id+"-"+kind,kind,country:countryKey,city:place[0],lat,lng,countryId:row.id,compact:row.id!==ownId,...extra});
-   };
-   add("capital",loc.capital);
-   if(loc.capital)add("garrison",["پادگان",Number(loc.capital[1])+0.42,Number(loc.capital[2])+0.42]);
-   add("airfield",loc.airfield);
-   add("port",loc.port);
-   if(row.id===ownId&&loc.capital)add("missile",["مرکز موشکی",Number(loc.capital[1])+0.72,Number(loc.capital[2])+0.72]);
+  for(const [key,loc] of Object.entries(globeMarkerLocations)){
+   const f=features.find(x=>norm(x.__markerKey)===norm(key)||norm(x.__faName)===norm(key)||norm(aliases[x.__englishName])===norm(key)||norm(x.__englishName)===norm(key));
+   const row=resolve(f,key);if(!f||!row)continue;
+   const mine=row.id===own,enemy=enemies.has(row.id);
+   const add=(kind,p)=>{if(!p||p.length<3)return;markers.push({id:row.id+"-"+kind,kind,country:key,city:p[0],lat:Number(p[1]),lng:Number(p[2]),countryId:row.id,compact:!mine});};
+   if(mine||enemy){add("capital",loc.capital);if(mine&&loc.capital)add("garrison",["پادگان",Number(loc.capital[1])+.42,Number(loc.capital[2])+.42]);add("airfield",loc.airfield);add("port",loc.port);if(mine&&loc.capital)add("missile",["مرکز موشکی",Number(loc.capital[1])+.72,Number(loc.capital[2])+.72]);}
+   else add("capitalLabel",loc.capital);
   }
-  globeRuntime.markerData=markers;
+  globeRuntime.markerData=markers;globeRuntime.warOpponentIds=[...enemies];updateGlobeForceOverlay();
+  const results=await Promise.allSettled([
+   dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(own)),
+   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(own))
+  ]);
+  globeRuntime.unitRows=results[0].status==="fulfilled"?(results[0].value||[]):[];
+  globeRuntime.stationRows=results[1].status==="fulfilled"?(results[1].value||[]):[];
   updateGlobeForceOverlay();
-  if(!ownFeature){globeRuntime.unitRows=[];globeRuntime.stationRows=[];globeStatus("کشور شما در نقشه تاریخی پیدا نشد.");return;}
-  const myRow=countryRows.find(c=>c.id===ownId)||resolveRow(ownFeature,mapped);
-  if(!myRow)throw new Error("شناسه کشور شما در جهان پیدا نشد.");
-  const [unitResult,stationResult]=await Promise.allSettled([unitPromise,stationPromise]);
-  globeRuntime.unitRows=unitResult.status==="fulfilled"?(unitResult.value||[]):[];
-  globeRuntime.stationRows=stationResult.status==="fulfilled"?(stationResult.value||[]):[];
-  updateGlobeForceOverlay();
-  if(unitResult.status==="rejected"||stationResult.status==="rejected"){
-   const issue=unitResult.status==="rejected"?unitResult.reason:stationResult.reason;
-   console.warn("GLOBE UNIT DATA PARTIAL",issue);
-   globeStatus("نشانگرهای کشورها بارگذاری شدند؛ اطلاعات نیروهای مستقر موقتاً در دسترس نیست.");
-  }else{
-   globeStatus("نشانگرهای پایتخت، پادگان، فرودگاه و بندر نمایش داده می‌شوند.");
-  }
- }catch(e){
-  console.warn("WORLD GLOBE FORCE MARKERS",e);
-  globeRuntime.unitRows=[];globeRuntime.stationRows=[];
-  globeStatus("دریافت اطلاعات نشانگرهای نقشه ناموفق بود: "+String(e?.message||e||"خطای نامشخص").slice(0,110));
- }
+  globeStatus(enemies.size?"نشانگرهای نظامی برای دشمنان در حال جنگ نمایش داده می‌شوند.":"کشورهای دیگر فقط با ستاره و نام پایتخت مشخص شده‌اند.");
+ }catch(e){console.warn("WORLD GLOBE FORCE MARKERS",e);globeStatus("دریافت اطلاعات نشانگرهای نقشه ناموفق بود: "+String(e?.message||e).slice(0,100));}
 }
 function persianCountryName(c){
  const faName=c?.translations?.fas?.common||c?.translations?.per?.common;
@@ -7589,7 +7557,7 @@ async function initializeWorldGlobe(){
   const globe=window.Globe()(host)
    .width(host.clientWidth||900).height(host.clientHeight||560)
    .backgroundColor("rgba(0,0,0,0)")
-   .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
+   /* remote earth texture removed to reduce globe startup time */
    /* نقشه برای موبایل سبک‌تر: حذف بافت برجستگی پرهزینه */
    .showAtmosphere(true).atmosphereColor("#9b8cff").atmosphereAltitude(0.13)
    .polygonsData(features)
