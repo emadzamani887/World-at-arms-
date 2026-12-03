@@ -7430,19 +7430,33 @@ async function initializeWorldGlobe(){
    else if(geometry.type==="MultiPolygon")geometry.coordinates=geometry.coordinates.map(poly=>poly.map(r=>simplifyAtlasRing(r)));
    return geometry;
   };
-  const features=geo.features.filter(f=>{
-   const rawName=String(f.properties?.NAME||"").trim();
-   const translated=historicFaNames[rawName]||(rawName&&!/^\?+$/.test(rawName)?rawName:"");
-   return coreWorldCountries.has(canonicalCountryName(translated));
-  }).map((f,index)=>{
-   const rawName=String(f.properties?.NAME||"کشور").trim();
-   const translated=historicFaNames[rawName]||(rawName&&!/^\?+$/.test(rawName)?rawName:"کشور");
+  const atlasEnglishName=f=>{
+   const props=f?.properties||{};
+   const candidates=[props.NAME_EN,props.ADMIN,props.name,props.NAME,props.NAME_1,props.SOVEREIGNT];
+   return String(candidates.find(value=>value&& !/^\\?+$/.test(String(value).trim()))||"").trim();
+  };
+  const atlasPersianName=f=>{
+   const props=f?.properties||{},english=atlasEnglishName(f),raw=String(props.NAME||"").trim();
+   const direct=historicFaNames[english]||historicFaNames[raw];
+   if(direct)return canonicalCountryName(direct);
+   const normalized=String(english||raw).toLowerCase().replace(/[_-]+/g," ").replace(/\\s+/g," ").trim();
+   const aliases={
+    "soviet union":"اتحاد جماهیر شوروی","union of soviet socialist republics":"اتحاد جماهیر شوروی",
+    "united states of america":"آمریکا","usa":"آمریکا","czechoslovakia":"چکسلواکی",
+    "united kingdom":"بریتانیا","great britain":"بریتانیا","republic of china":"چین",
+    "kingdom of italy":"ایتالیا","french republic":"فرانسه","german reich":"آلمان",
+    "kingdom of yugoslavia":"یوگسلاوی","kingdom of romania":"رومانی"
+   };
+   return aliases[normalized]||"";
+  };
+  const features=geo.features.filter(f=>coreWorldCountries.has(atlasPersianName(f))).map((f,index)=>{
+   const englishName=atlasEnglishName(f)||"Country "+(index+1);
+   const translated=atlasPersianName(f)||"نامشخص";
    f.geometry=simplifyAtlasGeometry(f.geometry);
    const pt=representativePoint(f),geom=f.geometry;
    const polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
    let mapArea=0;
    for(const poly of polys){const ring=poly?.[0];if(!ring)continue;let a=0;for(let i=0;i<ring.length-1;i++)a+=ring[i][0]*ring[i+1][1]-ring[i+1][0]*ring[i][1];mapArea+=Math.abs(a/2);}
-   const englishName=(rawName&&!/^\?+$/.test(rawName))?rawName:String(f.properties?.NAME_EN||f.properties?.ADMIN||f.properties?.name||"Country "+(index+1)).trim();
    f.__faName=canonicalCountryName(translated);f.__englishName=englishName;f.__labelPoint=pt;f.__labelArea=mapArea;f.__atlasIndex=index;
    f.__country={name:{common:f.__faName,official:f.__faName},translations:{fas:{common:f.__faName}},capital:[],region:"مرز تاریخی",cca3:null,cca2:null,historicName:englishName};
    return f;
@@ -7479,7 +7493,7 @@ async function initializeWorldGlobe(){
    const row=$("globeMyCountryColor");if(!row)return;
    const myName=String(state.myCountry?.name||"").trim();
    const searchName=myCountryAliases[myName]||myName;
-   const mine=features.find(f=>normalizeCountryName(f.properties?.NAME)===normalizeCountryName(searchName)||normalizeCountryName(f.__faName)===normalizeCountryName(myName));
+   const mine=features.find(f=>normalizeCountryName(f.__englishName)===normalizeCountryName(searchName)||normalizeCountryName(f.__faName)===normalizeCountryName(myName));
    if(!mine){row.innerHTML="کشور شما رنگش: <strong>در نقشه پیدا نشد</strong>";return;}
    row.textContent="کشور شما: "+(mine.__faName||"نامشخص");
   };
