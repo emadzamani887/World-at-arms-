@@ -3459,6 +3459,12 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
  #shopPage .shop-premium-copy small{font-size:8px}
  #shopPage .shop-premium-price{font-size:9px;padding:6px 8px}
 }
+
+/* Resolution artwork must outrank the global card theme's background shorthand. */
+#communicationsPage .resolution-card[data-background-key="assembly"]{background-image:radial-gradient(ellipse at 18% 18%,#d7bd7a99 0,transparent 42%),linear-gradient(135deg,#203b4c 0%,#496b70 48%,#b49a66 100%)!important}
+#communicationsPage .resolution-card[data-background-key="montreux"]{background-image:radial-gradient(ellipse at 82% 18%,#e6d3ad88 0,transparent 40%),linear-gradient(135deg,#263a4d 0%,#687d86 48%,#9c785c 100%)!important}
+#communicationsPage .resolution-card[data-background-key="parchment"]{background-image:radial-gradient(ellipse at 50% 0%,#fff0c088 0,transparent 48%),linear-gradient(135deg,#756047 0%,#b59a6b 50%,#594b3b 100%)!important}
+#communicationsPage .resolution-card[data-background-key="council"]{background-image:radial-gradient(ellipse at 20% 85%,#d5bb7a88 0,transparent 42%),linear-gradient(135deg,#172b3b 0%,#36535c 52%,#92764e 100%)!important}
 </style>
 </head>
 
@@ -4709,7 +4715,7 @@ function renderCommunications(){
  if(resolutionsBox){
   resolutionsBox.querySelectorAll(".resolution-card[data-custom-background]").forEach(card=>{
    const item=resolutions.find(x=>String(x.id)===card.dataset.resolutionId);
-   if(item&&typeof item.background_key==="string"&&item.background_key.startsWith("data:image/jpeg;base64,"))card.style.backgroundImage='url("'+item.background_key+'")';
+   if(item&&typeof item.background_key==="string"&&item.background_key.startsWith("data:image/jpeg;base64,"))card.style.setProperty("background-image",'url("'+item.background_key+'")',"important");
   });
   resolutionsBox.querySelectorAll("[data-resolution-vote]").forEach(b=>b.addEventListener("click",()=>castResolutionVote(b.dataset.resolutionVote,b.dataset.vote,b)));
   resolutionsBox.querySelectorAll("[data-vote-expand]").forEach(b=>b.addEventListener("click",()=>{
