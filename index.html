@@ -7028,7 +7028,10 @@ function updateGlobeForceOverlay(){
   layer.addEventListener("click",event=>{const button=event.target?.closest?.("button[data-marker-id]");if(!button||!globeRuntime.missileTargetMode)return;const marker=(globeRuntime.markerData||[]).find(item=>String(item.id)===String(button.dataset.markerId));if(!marker||marker.kind==="missile")return;event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();selectGlobeMissileTarget(marker);},true);
   host.appendChild(layer);
  }
- const markers=globeRuntime.markerData||[];
+ const ownId=String(state.myCountry?.id||"");
+ const warIds=new Set((globeRuntime.warOpponentIds||[]).map(String));
+ const sourceMarkers=globeRuntime.markerData||[];
+ const markers=sourceMarkers.filter(m=>{const military=["capital","airfield","port"].includes(m.kind);return !military||String(m.countryId)===ownId||warIds.has(String(m.countryId));});
  const view=globe.pointOfView();
  const altitude=Math.max(0,Number(view?.altitude??2.5));
  const scale=Math.max(0.32,Math.min(1.05,2/(1+altitude)));
@@ -7218,7 +7221,7 @@ async function refreshGlobeForceMarkers(){
  try{
   const [rows,wars]=await Promise.all([
    dbGet("countries?select=id,name,world_id&world_id=eq."+encodeURIComponent(world)),
-   dbGet("war_declarations?select=attacker_country_id,target_country_id&world_id=eq."+encodeURIComponent(world)+"&status=eq.active")
+   dbGet("war_declarations?select=attacker_country_id,target_country_id&world_id=eq."+encodeURIComponent(world)+"&status=eq.active&or=(attacker_country_id.eq."+encodeURIComponent(own)+",target_country_id.eq."+encodeURIComponent(own)+")")
   ]);
   globeRuntime.worldCountryRows=rows||[];
   const enemies=new Set();(wars||[]).forEach(w=>{if(w.attacker_country_id===own)enemies.add(w.target_country_id);else if(w.target_country_id===own)enemies.add(w.attacker_country_id);});
