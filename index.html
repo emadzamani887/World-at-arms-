@@ -3672,6 +3672,42 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
  background:linear-gradient(120deg,#1e8b8b,#5861a8)!important;border-color:#8adbd1!important;color:#fff!important;
 }
 
+
+/* Private messaging */
+#communicationsPage .private-messages-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;margin:0 0 12px;border:1px solid #6b527d;border-radius:20px;background:radial-gradient(circle at 90% 0%,#a56bd333,transparent 42%),linear-gradient(130deg,#281a3b,#1a1328);box-shadow:0 10px 24px #0005}
+#communicationsPage .private-kicker{font-size:9px;letter-spacing:1.5px;color:#b99bd5;font-weight:900}#communicationsPage .private-messages-heading h3{margin:5px 0;color:#f2d89b;font-size:19px}#communicationsPage .private-messages-heading p{margin:0;color:#bbaecb;font-size:11px}
+#communicationsPage .private-heading-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#7954a0,#493164);color:#fff;font-size:24px}
+#communicationsPage .private-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;margin:10px 0 15px;border:1px solid #473456;border-radius:16px;background:#191122}
+#communicationsPage .private-tabs button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid transparent;border-radius:12px;background:transparent;color:#b9a9ca;font-size:13px;font-weight:900}
+#communicationsPage .private-tabs button.active{background:linear-gradient(120deg,#76529a,#4c3568);border-color:#a27bc0;color:#fff}
+#communicationsPage .private-tabs small{min-width:21px;padding:2px 6px;border-radius:20px;background:#ffffff20;color:#f4dfaa;font-size:10px}
+#communicationsPage .private-pane{display:none}#communicationsPage .private-pane.active{display:block}
+#communicationsPage .private-list-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 2px 11px;color:#f2e8fa}#communicationsPage .private-list-caption strong{font-size:14px}#communicationsPage .private-list-caption span{font-size:10px;color:#b8a9c8}
+#communicationsPage .private-country-card,#communicationsPage .private-chat-item{display:flex;align-items:center;gap:11px;padding:13px;margin:9px 0;border:1px solid #49365f;border-radius:16px;background:linear-gradient(125deg,#241a34,#191222);box-shadow:0 6px 16px #0003}
+#communicationsPage .private-country-flag{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:14px;background:#30213f;border:1px solid #6a527f;font-size:23px}
+#communicationsPage .private-country-meta,#communicationsPage .private-chat-meta{flex:1;min-width:0}#communicationsPage .private-country-meta strong,#communicationsPage .private-chat-meta strong{display:block;color:#f3e7fb;font-size:13px}#communicationsPage .private-country-meta small,#communicationsPage .private-chat-meta small{display:block;margin-top:4px;color:#aa9ab9;font-size:10px}
+#communicationsPage .private-open-button{padding:9px 12px;border:1px solid #9272ac;border-radius:11px;background:linear-gradient(120deg,#76539a,#50366c);color:#fff;font-size:11px;font-weight:900}
+#communicationsPage .private-composer{margin:14px 0;padding:14px;border:1px solid #80619a;border-radius:18px;background:linear-gradient(145deg,#2b1d3d,#1b1429)}
+#communicationsPage .private-compose-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}#communicationsPage .private-compose-head small{display:block;color:#b9a9ca;font-size:10px}#communicationsPage .private-compose-head strong{display:block;color:#f2d89b;font-size:14px;margin-top:3px}#communicationsPage .private-compose-head button{width:32px;height:32px;border:1px solid #5b456f;border-radius:10px;background:#241832;color:#e8dff1}
+#communicationsPage .private-composer textarea,#communicationsPage .private-chat-compose textarea{width:100%;resize:vertical;min-height:85px;padding:12px;border:1px solid #59436d;border-radius:12px;background:#110c1b;color:#fff;font:inherit;font-size:12px;outline:none}
+#communicationsPage .private-compose-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}#communicationsPage .private-compose-foot small{color:#aa9ab9;font-size:10px}
+#communicationsPage .private-send-button{padding:10px 15px;border:0;border-radius:11px;background:linear-gradient(110deg,#dfc27e,#b38a50);color:#251b2d;font-weight:900;font-size:12px}
+#communicationsPage .private-chat-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:10px;align-items:start}#communicationsPage .private-chat-list{min-width:0}
+#communicationsPage .private-chat-item{width:100%;cursor:pointer;text-align:right;padding:10px}#communicationsPage .private-chat-item.active{border-color:#b28bd0;background:linear-gradient(120deg,#38244e,#241833)}
+#communicationsPage .private-chat-item .private-country-flag{width:37px;height:37px;flex-basis:37px;font-size:20px}#communicationsPage .private-last-message{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#communicationsPage .private-chat-window{min-width:0;min-height:280px;padding:12px;border:1px solid #49365f;border-radius:17px;background:linear-gradient(160deg,#1d152b,#130e1e)}
+#communicationsPage .private-chat-placeholder{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#b8a9c8}#communicationsPage .private-chat-placeholder span{font-size:34px;color:#a984c7}#communicationsPage .private-chat-placeholder strong{color:#f2e7fb;font-size:14px}#communicationsPage .private-chat-placeholder small{font-size:10px}
+#communicationsPage .private-chat-title{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #453352;color:#f3dfaa;font-weight:900;font-size:13px}
+#communicationsPage .private-chat-messages{display:flex;flex-direction:column;gap:9px;max-height:430px;overflow:auto;padding:12px 2px}
+#communicationsPage .private-message-bubble{max-width:90%;padding:10px 12px;border:1px solid #514064;border-radius:14px 14px 4px 14px;background:#2b203b;color:#f3edf9;font-size:12px;line-height:1.9;overflow-wrap:anywhere}
+#communicationsPage .private-message-bubble.outgoing{align-self:flex-start;border-color:#796044;border-radius:14px 14px 14px 4px;background:linear-gradient(135deg,#493a2b,#302438)}#communicationsPage .private-message-bubble.incoming{align-self:flex-end}
+#communicationsPage .private-message-time{display:block;margin-top:5px;color:#b7a9c9;font-size:9px}
+#communicationsPage .private-report-button{margin-top:7px;padding:5px 9px;border:1px solid #80556a;border-radius:9px;background:#3a1e2d;color:#f1b3c2;font-size:10px}
+#communicationsPage .private-report-button.pending{border-color:#b28d50;background:#46351f;color:#f6dfa0}#communicationsPage .private-report-button.done{border-color:#4b856c;background:#18392d;color:#9be0bc}
+#communicationsPage .private-chat-compose{display:flex;gap:7px;align-items:flex-end;padding-top:10px;border-top:1px solid #453352}#communicationsPage .private-chat-compose textarea{min-height:48px;max-height:110px;flex:1}#communicationsPage .private-chat-compose .private-send-button{min-height:46px}
+@media(max-width:620px){#communicationsPage .private-chat-layout{grid-template-columns:1fr}#communicationsPage .private-chat-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#communicationsPage .private-chat-item{margin:0;padding:8px;gap:7px}#communicationsPage .private-chat-item .private-country-flag{width:32px;height:32px;flex-basis:32px;font-size:17px}#communicationsPage .private-chat-meta strong{font-size:11px}#communicationsPage .private-chat-meta small{font-size:9px}}
+@media(max-width:380px){#communicationsPage .private-chat-list{grid-template-columns:1fr}#communicationsPage .private-country-card{gap:7px;padding:10px}#communicationsPage .private-open-button{padding:8px;font-size:10px}}
+
 </style>
 <style>
 #communicationsPage .comm-bg-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
@@ -4987,11 +5023,12 @@ hr,.divider{opacity:.75}
     <div id="alliancesList"><div class="comm-empty">در حال دریافت اتحادیه‌ها...</div></div>
   </div>
   <div class="comm-panel" id="commPaneMessages">
-    <h3>پیام‌ها و اخطارهای مدیریت</h3>
-    <p style="font-size:12px;line-height:1.8;color:#667276">تمام اخطارهایی که مدیریت برای کشور شما ثبت کند، در این قسمت نمایش داده می‌شود.</p>
-    <div id="adminMessagesList"><div class="comm-empty">در حال دریافت پیام‌های مدیریت...</div></div>
-  </div>
-</section>
+<div class="private-messages-heading"><div><span class="private-kicker">WORLDINWAR • PRIVATE CHANNEL</span><h3>پیام خصوصی کشورها</h3><p>مکاتبه مستقیم میان فرماندهان فعال همین جهان</p></div><span class="private-heading-icon">✉</span></div>
+<div class="private-tabs"><button type="button" class="active" data-private-tab="messages">✉ پیام <small id="privateNewCount">۰</small></button><button type="button" data-private-tab="chats">◷ چت <small id="privateChatCount">۰</small></button></div>
+<div id="privatePaneMessages" class="private-pane active"><div class="private-list-caption"><strong>کشورهای فعال</strong><span>برای شروع مکاتبه انتخاب کن</span></div><div id="privateCountryList"><div class="comm-empty">در حال دریافت کشورهای فعال...</div></div>
+<div class="private-composer" id="privateNewComposer" hidden><div class="private-compose-head"><div><small>پیام جدید برای</small><strong id="privateNewRecipient">کشور مقصد</strong></div><button type="button" id="privateCancelNew">✕</button></div><textarea id="privateNewText" maxlength="2000" rows="4" placeholder="پیام خود را بنویس..."></textarea><div class="private-compose-foot"><small>حداکثر ۲۰۰۰ نویسه</small><button type="button" id="privateSendNew" class="private-send-button">ارسال پیام ↗</button></div></div></div>
+<div id="privatePaneChats" class="private-pane"><div class="private-chat-layout"><div id="privateChatList" class="private-chat-list"><div class="comm-empty">هنوز گفت‌وگویی ندارید.</div></div><div id="privateChatWindow" class="private-chat-window"><div class="private-chat-placeholder"><span>✉</span><strong>گفت‌وگو را انتخاب کن</strong><small>پیام‌های ردوبدل‌شده اینجا نمایش داده می‌شوند.</small></div></div></div></div>
+</div></section>
 
 <section id="arsenalPage" class="page">
 <div class="banner"><h2>زرادخانه کشور</h2><p id="arsenalSubtitle">مرکز ذخایر و سفارش تولید</p></div>
@@ -5922,12 +5959,12 @@ function updateCommunicationsUnread(){
  const resolutions=data.resolutions||[],warnings=data.warnings||[];
  const unreadRes=resolutions.filter(x=>!commReadIds("resolutions").has(String(x.id))).length;
  const unreadMsg=warnings.filter(x=>!commReadIds("messages").has(String(x.id))).length;
- const total=unreadRes+unreadMsg,newsCount=(data.news||[]).length,newsBadge=$("commNewsCount");
+ const total=unreadRes,newsCount=(data.news||[]).length,newsBadge=$("commNewsCount");
  if(newsBadge){newsBadge.textContent=fa(newsCount);newsBadge.classList.toggle("hidden",newsCount===0);}
  const sticker=$("commUnreadSticker"),count=$("commUnreadCount");
  if(sticker){sticker.classList.toggle("is-empty",total===0);sticker.querySelector("span:first-child").textContent=total?"🔔 پیام جدید برای کشور شما":"✓ همه پیام‌ها خوانده شده‌اند";}
  if(count)count.textContent=fa(total);
- [["commUnreadResolutions",unreadRes],["commUnreadMessages",unreadMsg]].forEach(([id,n])=>{const el=$(id);if(el){el.textContent=fa(n);el.classList.toggle("hidden",n===0);}});
+ [["commUnreadResolutions",unreadRes],["commUnreadMessages",0]].forEach(([id,n])=>{const el=$(id);if(el){el.textContent=fa(n);el.classList.toggle("hidden",n===0);}});
 }
 function selectCommunicationTab(tab){
  state.commTab=tab;
@@ -6121,14 +6158,30 @@ async function loadCommunications(){
   const result=await communicationsApi("state");
   if(result?.success!==true)throw new Error(result?.error||"دریافت اطلاعات ارتباطات ناموفق بود.");
   state.communicationsData=result;
-  renderCommunications();
-  updateCommunicationsUnread();
-  if(state.commTab==="messages"||state.commTab==="resolutions")markCommunicationsRead(state.commTab);
+   renderCommunications();
+   updateCommunicationsUnread();
+   await loadPrivateMessages();
+  if(state.commTab==="resolutions")markCommunicationsRead("resolutions");
  }catch(e){
   const msg='<div class="comm-empty">'+escapeHTML(errorMessage(e))+'</div>';
   ["resolutionsList","alliancesList","adminMessagesList"].forEach(id=>{if($(id))$(id).innerHTML=msg;});
  }
 }
+
+let privateMessagesData={active_countries:[],sent_country_ids:[],private_messages:[]};
+let privateSelectedRecipientId=null,privateSelectedChatId=null;
+function selectPrivateTab(tab){state.privateTab=tab;document.querySelectorAll("[data-private-tab]").forEach(b=>b.classList.toggle("active",b.dataset.privateTab===tab));$("privatePaneMessages")?.classList.toggle("active",tab==="messages");$("privatePaneChats")?.classList.toggle("active",tab==="chats");if(tab==="chats")renderPrivateChats();}
+function privateOtherCountry(m){return String(m.sender_country_id)===String(state.myCountry?.id)?m.recipient:m.sender;}
+function privateDate(v){try{return new Date(v).toLocaleString("fa-IR",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});}catch{return "";}}
+async function loadPrivateMessages(){if(!state.myCountry?.id)return;const box=$("privateCountryList");if(box)box.innerHTML='<div class="comm-empty">در حال دریافت کشورهای فعال...</div>';const r=await communicationsApi("private_state");if(r?.success!==true)throw new Error(r?.error||"دریافت پیام‌های خصوصی ناموفق بود.");privateMessagesData=r;renderPrivateMessages();}
+function renderPrivateMessages(){const d=privateMessagesData||{},sent=new Set((d.sent_country_ids||[]).map(String)),countries=(d.active_countries||[]).filter(c=>!sent.has(String(c.id))),box=$("privateCountryList");if(box)box.innerHTML=countries.length?countries.map(c=>'<article class="private-country-card"><span class="private-country-flag">'+escapeHTML(c.flag_emoji||"🏳️")+'</span><div class="private-country-meta"><strong>'+escapeHTML(c.name||"کشور")+'</strong><small>'+escapeHTML(c.ruler||"فرمانده فعال")+'</small></div><button type="button" class="private-open-button" data-private-new="'+escapeHTML(c.id)+'">ارسال پیام</button></article>').join(""):'<div class="comm-empty">کشور فعال دیگری برای شروع مکاتبه وجود ندارد.</div>';const n=$("privateNewCount");if(n)n.textContent=fa(countries.length);if($("privateNewComposer"))$("privateNewComposer").hidden=!privateSelectedRecipientId;renderPrivateChats();}
+function renderPrivateChats(){const ms=privateMessagesData.private_messages||[],mine=String(state.myCountry?.id||""),map=new Map();for(const m of ms){const c=privateOtherCountry(m);if(!c?.id)continue;const id=String(c.id),x=map.get(id)||{country:c,last:m};x.last=m;map.set(id,x);}const chats=[...map.entries()].sort((a,b)=>new Date(b[1].last.created_at)-new Date(a[1].last.created_at)),list=$("privateChatList");if(list)list.innerHTML=chats.length?chats.map(([id,x])=>'<button type="button" class="private-chat-item '+(privateSelectedChatId===id?"active":"")+'" data-private-chat="'+escapeHTML(id)+'"><span class="private-country-flag">'+escapeHTML(x.country.flag_emoji||"🏳️")+'</span><span class="private-chat-meta"><strong>'+escapeHTML(x.country.name||"کشور")+'</strong><small class="private-last-message">'+(String(x.last.sender_country_id)===mine?"شما: ":"")+escapeHTML(x.last.message_text||"")+'</small></span></button>').join(""):'<div class="comm-empty">هنوز گفت‌وگویی ندارید. از تب پیام شروع کن.</div>';const count=$("privateChatCount");if(count)count.textContent=fa(chats.length);if(privateSelectedChatId)renderPrivateChat(privateSelectedChatId);}
+function renderPrivateChat(otherId){privateSelectedChatId=String(otherId);const mine=String(state.myCountry.id),ms=(privateMessagesData.private_messages||[]).filter(m=>(String(m.sender_country_id)===mine&&String(m.recipient_country_id)===privateSelectedChatId)||(String(m.recipient_country_id)===mine&&String(m.sender_country_id)===privateSelectedChatId)),c=ms.length?privateOtherCountry(ms[ms.length-1]):null,w=$("privateChatWindow");if(!w)return;if(!c){w.innerHTML='<div class="private-chat-placeholder">گفت‌وگو پیدا نشد.</div>';return;}w.innerHTML='<div class="private-chat-title"><span>'+escapeHTML(c.flag_emoji||"🏳️")+'</span>'+escapeHTML(c.name||"گفت‌وگو")+'</div><div class="private-chat-messages" id="privateChatMessages">'+ms.map(m=>{const out=String(m.sender_country_id)===mine,done=!!m.reported_at,pending=!!m.report_pending_at,report=out?"":'<button type="button" class="private-report-button '+(done?"done":pending?"pending":"")+'" data-private-report="'+escapeHTML(m.id)+'" data-report-state="'+(done?"done":pending?"pending":"new")+'" '+(done?"disabled":"")+'>'+(done?"✓ گزارش ثبت شد":pending?"تأیید گزارش":"گزارش")+'</button>';return '<div class="private-message-bubble '+(out?"outgoing":"incoming")+'">'+escapeHTML(m.message_text)+'<small class="private-message-time">'+(out?"ارسالی":"دریافتی")+' • '+privateDate(m.created_at)+'</small>'+report+'</div>';}).join("")+'</div><div class="private-chat-compose"><textarea id="privateChatText" rows="2" maxlength="2000" placeholder="پاسخ خود را بنویس..."></textarea><button type="button" class="private-send-button" data-private-send-chat="'+escapeHTML(privateSelectedChatId)+'">ارسال</button></div>';const el=$("privateChatMessages");if(el)el.scrollTop=el.scrollHeight;document.querySelectorAll("[data-private-chat]").forEach(b=>b.classList.toggle("active",b.dataset.privateChat===privateSelectedChatId));}
+async function startPrivateMessage(id){const c=(privateMessagesData.active_countries||[]).find(x=>String(x.id)===String(id));if(!c)return;privateSelectedRecipientId=String(id);$("privateNewRecipient").textContent=c.name||"کشور مقصد";$("privateNewText").value="";$("privateNewComposer").hidden=false;$("privateNewComposer").scrollIntoView({behavior:"smooth",block:"center"});}
+async function sendPrivateMessage(id,value){const message=String(value||"").trim();if(!message){alert("متن پیام را بنویس.");return;}const r=await communicationsApi("send_private_message",{recipient_country_id:id,message_text:message});if(r?.success!==true)throw new Error(r?.error||"ارسال پیام ناموفق بود.");privateSelectedChatId=String(id);privateSelectedRecipientId=null;$("privateNewComposer").hidden=true;$("privateNewText").value="";await loadPrivateMessages();selectPrivateTab("chats");}
+async function handlePrivateReport(b){const stateName=b.dataset.reportState;b.disabled=true;try{const r=await communicationsApi(stateName==="pending"?"confirm_private_report":"prepare_private_report",{message_id:b.dataset.privateReport});if(r?.success!==true)throw new Error(r?.error||"ثبت گزارش ناموفق بود.");await loadPrivateMessages();if(privateSelectedChatId)renderPrivateChat(privateSelectedChatId);if(stateName==="pending")alert("گزارش پیام برای بررسی مدیریت ثبت شد.");}catch(e){alert(errorMessage(e));b.disabled=false;}}
+document.addEventListener("click",async e=>{const n=e.target.closest("[data-private-new]");if(n){await startPrivateMessage(n.dataset.privateNew);return;}const c=e.target.closest("[data-private-chat]");if(c){privateSelectedChatId=c.dataset.privateChat;renderPrivateChat(privateSelectedChatId);return;}if(e.target.closest("#privateCancelNew")){privateSelectedRecipientId=null;$("privateNewComposer").hidden=true;return;}const sn=e.target.closest("#privateSendNew");if(sn){sn.disabled=true;try{await sendPrivateMessage(privateSelectedRecipientId,$("privateNewText")?.value);}catch(x){alert(errorMessage(x));}finally{sn.disabled=false;}return;}const sc=e.target.closest("[data-private-send-chat]");if(sc){sc.disabled=true;try{await sendPrivateMessage(sc.dataset.privateSendChat,$("privateChatText")?.value);}catch(x){alert(errorMessage(x));}finally{sc.disabled=false;}return;}const rp=e.target.closest("[data-private-report]");if(rp){await handlePrivateReport(rp);return;}const t=e.target.closest("[data-private-tab]");if(t){selectPrivateTab(t.dataset.privateTab);return;}});
+
 async function submitResolution(){
  const title=String(document.getElementById("resolutionTitle")?.value??"").trim();
  const description=String(document.getElementById("resolutionDescription")?.value??"").trim();
