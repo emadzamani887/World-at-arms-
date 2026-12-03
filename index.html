@@ -3709,28 +3709,6 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 @media(max-width:380px){#communicationsPage .private-chat-list{grid-template-columns:1fr}#communicationsPage .private-country-card{gap:7px;padding:10px}#communicationsPage .private-open-button{padding:8px;font-size:10px}}
 
 
-/* Diplomacy hub — standalone home feature */
-.diplomacy-home-card{background:linear-gradient(125deg,#d9f4f1,#dceaff 52%,#f8e3f0)!important;border-color:#a9d8d5!important;position:relative;overflow:hidden}
-.diplomacy-home-card:after{content:"";position:absolute;left:-18px;top:-28px;width:110px;height:110px;border-radius:50%;background:#ffffff55;pointer-events:none}
-.diplomacy-home-card .hq-icon{font-size:27px;color:#397f83!important}
-#diplomacyPage{padding-bottom:25px}
-.diplomacy-hero{position:relative;overflow:hidden;padding:20px;border:1px solid #b5d8e6;border-radius:22px;background:radial-gradient(circle at 5% 0%,#ffffffa8,transparent 38%),linear-gradient(125deg,#153f59,#286b78 55%,#6b547e);box-shadow:0 12px 28px #315a7830;color:#fff;margin-bottom:14px}
-.diplomacy-kicker{font-size:9px;letter-spacing:2px;color:#bce9e7;font-weight:900}
-.diplomacy-hero-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
-.diplomacy-hero h2{margin:0;color:#fff;font-size:23px}.diplomacy-hero p{margin:7px 0 0;color:#e0f2f4;font-size:11px;line-height:1.9;max-width:330px}
-.diplomacy-seal{flex:0 0 62px;width:62px;height:62px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#f7e7b6,#d5b66f);color:#365565;font-size:34px;box-shadow:0 6px 20px #061e3544}
-.diplomacy-quick-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:17px}
-.diplomacy-quick-stats>div{padding:10px 6px;text-align:center;border:1px solid #ffffff30;border-radius:13px;background:#ffffff16;min-width:0}
-.diplomacy-quick-stats strong{display:block;color:#fff;font-size:14px;overflow-wrap:anywhere}.diplomacy-quick-stats small{display:block;color:#d4e9ec;font-size:9px;margin-top:4px}
-.diplomacy-back{width:100%;margin-bottom:13px}
-#diplomacyAllianceHost #commPaneAlliances{display:block!important;background:transparent!important;color:var(--text)!important}
-#diplomacyAllianceHost #commPaneAlliances .alliance-page-head h3{color:#526b91}
-#diplomacyAllianceHost #commPaneAlliances .alliance-page-head p{color:#75849e}
-.diplomacy-note{display:flex;flex-direction:column;gap:5px;padding:13px 15px;border:1px solid #cfe0e8;border-radius:15px;background:linear-gradient(120deg,#e8f6ff,#f8edf5);color:#667b91;font-size:11px;line-height:1.9;margin-top:14px}
-.diplomacy-note strong{color:#557b87;font-size:12px}
-
-#diplomacyAllianceHost .alliance-join-button{display:block;width:100%;margin-top:12px;padding:11px 14px;border:1px solid #a9d8d5;border-radius:12px;background:linear-gradient(110deg,#c9f0e9,#dceaff);color:#365f71;font:inherit;font-size:12px;font-weight:900;box-shadow:0 4px 12px #80b8c522}
-#diplomacyAllianceHost .alliance-join-button:active{transform:scale(.99)}
 </style>
 <style>
 #communicationsPage .comm-bg-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
@@ -5245,9 +5223,9 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 <p>نمای کلی
      وضعیت کشور و مرکز برنامه‌ریزی راهبردی</p>
 </div>
-<div class="hq-card diplomacy-home-card" id="openDiplomacy">
-<div class="hq-icon">⚖</div><h3>دیپلماسی</h3>
-<p>اتحادیه‌ها، روابط کشورها و پیمان‌های جهانی</p>
+<div class="hq-card" id="openDiplomacy">
+<div class="hq-icon"></div><h3>دیپلماسی</h3>
+<p></p>
 </div>
 </div>
 
@@ -5389,12 +5367,7 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 </section>
 </section>
 
-<section id="diplomacyPage" class="page">
- <div class="diplomacy-hero"><div class="diplomacy-kicker">WORLDINWAR • FOREIGN AFFAIRS</div><div class="diplomacy-hero-row"><div><h2>دیپلماسی جهان</h2><p>روابط بین کشورها را مدیریت کن؛ اتحادیه بساز یا به اتحادیه‌های موجود بپیوند.</p></div><span class="diplomacy-seal">⚖</span></div><div class="diplomacy-quick-stats"><div><strong id="diplomacyMyCountry">—</strong><small>کشور شما</small></div><div><strong id="diplomacyAllianceStatus">—</strong><small>وضعیت عضویت</small></div><div><strong id="diplomacyAllianceCount">—</strong><small>اتحادیه‌های جهان</small></div></div></div>
- <button class="back-button diplomacy-back" id="backDiplomacy">← بازگشت به خانه</button>
- <div id="diplomacyAllianceHost"></div>
- <div class="diplomacy-note"><strong>راهنمای دیپلماسی</strong><span>اتحادیه‌ها برای همکاری میان کشورها هستند. قبل از پیوستن، نام اتحادیه، رهبر و اعضای آن را بررسی کن.</span></div>
-</section>
+<section id="diplomacyPage" class="page"></section>
 
 <section id="communicationsPage" class="page">
   <button class="comm-back" id="backCommunications">← بازگشت به خانه</button>
@@ -8215,9 +8188,7 @@ $("resolutionGalleryInput")?.addEventListener("change",async()=>{
 $("submitResolution").addEventListener("click",submitResolution);
 $("createAlliance").addEventListener("click",createAlliance);
 $("alliancesList")?.addEventListener("click",event=>{const button=event.target.closest("[data-join-alliance]");if(button){button.disabled=true;joinAlliance(button.dataset.joinAlliance).finally(()=>{button.disabled=false;});}});
-/* پنل اتحادیه از ارتباطات جدا و در صفحه مستقل دیپلماسی نمایش داده می‌شود. */
-const diplomacyAlliancePane=$("commPaneAlliances");
-if(diplomacyAlliancePane){diplomacyAlliancePane.classList.remove("comm-panel","active");$("diplomacyAllianceHost")?.appendChild(diplomacyAlliancePane);}
+
 
 $("backCommunications").addEventListener("click",()=>{showPage("managementPage");renderManagement();});
 
