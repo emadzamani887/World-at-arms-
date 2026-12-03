@@ -4653,50 +4653,73 @@ updateWarCountdowns();
 }
 function openGlobeMissilePanel(marker){
  const old=document.getElementById("globeMissilePanel");if(old)old.remove();
+ const confirm=document.getElementById("globeMissileConfirm");if(confirm)confirm.remove();
  const rows=(globeRuntime.unitRows||[]).filter(u=>u.unit_key==="ballistic_missile"&&Number(u.quantity||0)>0);
- const owned=rows.reduce((n,u)=>n+Number(u.quantity||0),0);
- const available=owned;
+ const owned=rows.reduce((n,u)=>n+Number(u.quantity||0),0),available=owned;
  globeRuntime.missilePanelCount=Math.max(1,Math.min(Number(globeRuntime.missilePanelCount)||1,available||1));
  globeRuntime.missileTarget=null;globeRuntime.missileTargetMode=false;
  const panel=document.createElement("section");panel.id="globeMissilePanel";
- panel.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:100000;max-width:620px;margin:0 auto;padding:17px;border:1px solid rgba(126,236,255,.75);border-radius:22px;background:linear-gradient(145deg,rgba(7,30,58,.98),rgba(35,25,79,.98));color:#f2fbff;box-shadow:0 16px 55px rgba(0,0,0,.55);font-family:Tahoma,Arial,sans-serif;max-height:58vh;overflow:auto;backdrop-filter:blur(14px);";
+ panel.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:100000;max-width:620px;margin:0 auto;padding:16px;border:1px solid rgba(126,236,255,.75);border-radius:20px;background:linear-gradient(145deg,rgba(7,30,58,.98),rgba(35,25,79,.98));color:#f2fbff;box-shadow:0 16px 55px rgba(0,0,0,.55);font-family:Tahoma,Arial,sans-serif;max-height:58vh;overflow:auto;backdrop-filter:blur(14px);";
  const head=document.createElement("div");head.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;";
- const title=document.createElement("strong");title.textContent="🚀 مرکز موشک‌ها";title.style.cssText="font-size:17px;color:#9ef2ff;";
+ const title=document.createElement("strong");title.textContent="🚀 آماده‌سازی مأموریت";title.style.cssText="font-size:17px;color:#9ef2ff;";
  const close=document.createElement("button");close.type="button";close.textContent="✕";close.style.cssText="border:0;border-radius:10px;background:rgba(255,255,255,.13);color:white;padding:7px 11px;font-size:17px;";
  close.addEventListener("click",()=>{globeRuntime.missileTargetMode=false;const host=$("worldGlobe");if(host){host.style.cursor="";delete host.dataset.missileTargetMode;}panel.remove();});
  head.append(title,close);panel.appendChild(head);
  const card=document.createElement("div");card.style.cssText="padding:13px;border:1px solid rgba(154,225,255,.24);border-radius:15px;background:rgba(255,255,255,.08);";
  const stock=document.createElement("div");stock.style.cssText="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;";
- stock.innerHTML="<span>موجودی کل: <b>"+fa(owned)+"</b></span><span>قابل شلیک بدون استقرار: <b>"+fa(available)+"</b></span>";
- card.appendChild(stock);
+ stock.innerHTML="<span>موجودی کل: <b>"+fa(owned)+"</b></span><span>قابل استفاده: <b>"+fa(available)+"</b></span>";card.appendChild(stock);
  const unit=document.createElement("div");unit.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:12px;background:rgba(5,16,36,.55);";
- const unitName=document.createElement("div");unitName.innerHTML="<b>🚀 موشک بالستیک</b><div style='font-size:12px;color:#b9d7e8;margin-top:5px'>قدرت هر موشک: ۲۰۰</div>";
+ const unitName=document.createElement("div");unitName.innerHTML="<b>موشک بالستیک</b><div style='font-size:12px;color:#b9d7e8;margin-top:5px'>تعداد موردنظر را وارد کن</div>";
  const count=document.createElement("input");count.type="number";count.min="1";count.max=String(available);count.step="1";count.value=String(globeRuntime.missilePanelCount);count.disabled=available<1;count.style.cssText="width:86px;padding:10px;border:1px solid #69ddec;border-radius:10px;background:#071a31;color:white;font:bold 16px Tahoma;text-align:center;";
  unit.append(unitName,count);card.appendChild(unit);
- const total=document.createElement("div");total.style.cssText="margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg,rgba(24,183,213,.22),rgba(145,104,255,.22));text-align:center;font-size:15px;";
- const target=document.createElement("div");target.id="globeMissileTarget";target.style.cssText="margin-top:10px;padding:10px;border-radius:11px;background:rgba(255,255,255,.07);font-size:13px;text-align:center;";
+ const total=document.createElement("div");total.style.cssText="margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg,rgba(24,183,213,.22),rgba(145,104,255,.22));text-align:center;font-size:14px;";
  const choose=document.createElement("button");choose.type="button";choose.textContent="🗺️ انتخاب مقصد روی نقشه";choose.style.cssText="width:100%;margin-top:12px;padding:12px;border:1px solid #7deaff;border-radius:12px;background:linear-gradient(90deg,#087eae,#6351b9);color:white;font:bold 14px Tahoma;";
- const launch=document.createElement("button");launch.id="globeMissileLaunch";launch.type="button";launch.textContent="🚀 ثبت شلیک در بازی";launch.disabled=true;launch.style.cssText="width:100%;margin-top:9px;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#18a7b8,#6c55db);color:white;font:bold 15px Tahoma;opacity:.55;";
  const hint=document.createElement("div");hint.style.cssText="margin-top:9px;color:#b7d3e8;font-size:11px;line-height:1.8;text-align:center;";
- const update=()=>{
-  const n=Math.max(1,Math.min(available,Math.floor(Number(count.value)||1)));
-  globeRuntime.missilePanelCount=n;count.value=String(n);
-  total.innerHTML="قدرت حمله نهایی<br><b style='font-size:25px;color:#a8f5ff'>"+fa(n*200)+"</b>";
-  launch.disabled=!(available>0&&globeRuntime.missileTarget);launch.style.opacity=launch.disabled?".55":"1";
- };
+ const update=()=>{const n=Math.max(1,Math.min(available,Math.floor(Number(count.value)||1)));globeRuntime.missilePanelCount=n;count.value=String(n);total.innerHTML="تعداد انتخاب‌شده: <b style='font-size:22px;color:#a8f5ff'>"+fa(n)+"</b>";};
  count.addEventListener("input",update);
  choose.addEventListener("click",()=>{
   if(available<1){hint.textContent="موجودی موشک بالستیک نداری.";return;}
-  globeRuntime.missileTargetMode=true;globeRuntime.missileTarget=null;
-  target.textContent="حالت انتخاب مقصد فعال است؛ کشور یا نشانگر مقصد را روی کره لمس کن.";
-  hint.textContent="کشور مقصد را لمس کن؛ برای هدف دقیق، ★ پایتخت، 🪖 پادگان، ✈ فرودگاه یا ⚓ بندر را بزن.";
-  choose.textContent="🎯 حالت انتخاب مقصد فعال است";
-  choose.style.background="linear-gradient(90deg,#b66b12,#a52f78)";
+  update();globeRuntime.missileTarget=null;globeRuntime.missileTargetMode=true;
   const host=$("worldGlobe");if(host){host.style.cursor="crosshair";host.dataset.missileTargetMode="1";}
+  panel.remove();
   const layer=host?.querySelector("#globeForceOverlay");if(layer){layer.style.zIndex="1000";layer.querySelectorAll("button").forEach(b=>b.style.pointerEvents="auto");}
-  if(!globeRuntime.markerData?.length)hint.textContent="نشانگرهای نقشه هنوز بارگذاری نشده‌اند؛ نقشه را یک‌بار ببند و دوباره باز کن.";
-  update();
+  globeStatus("حالت انتخاب مقصد فعال است؛ نشانگر مقصد را روی نقشه لمس کن.");
  });
+ panel.append(card,total,choose,hint);document.body.appendChild(panel);update();
+ if(available<1)hint.textContent="برای ادامه، ابتدا موشک بالستیک به موجودی کشور اضافه کن.";
+}
+function estimateGlobeMissileArrival(marker){
+ const ownName=state.myCountry?.name||"";
+ const origin=globeMarkerLocations[ownName]?.capital;
+ if(!origin||!Number.isFinite(Number(marker.lat))||!Number.isFinite(Number(marker.lng)))return 5;
+ const rad=v=>v*Math.PI/180;
+ const lat1=rad(Number(origin[1])),lat2=rad(Number(marker.lat));
+ const dLat=lat2-lat1,dLng=rad(Number(marker.lng)-Number(origin[2]));
+ const a=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLng/2)**2;
+ const km=6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(Math.max(0,1-a)));
+ // زمان صرفاً برآورد نمایشیِ داخل بازی است؛ سرور زمان نهایی مأموریت را تعیین می‌کند.
+ return Math.max(1,Math.ceil(km/1000));
+}
+function selectGlobeMissileTarget(marker){
+ if(!globeRuntime.missileTargetMode)return;
+ const row=(globeRuntime.worldCountryRows||[]).find(c=>c.id===marker.countryId);
+ if(!row){globeStatus("شناسه این کشور در جهان پیدا نشد؛ دوباره نشانگر را انتخاب کن.");return;}
+ if(row.id===state.myCountry?.id){globeStatus("نمی‌توانی کشور خودت را مقصد انتخاب کنی.");return;}
+ const destinationType=marker.kind==="garrison"?"garrison":marker.kind==="airfield"?"airfield":marker.kind==="port"?"port":"capital";
+ const labels={capital:"پایتخت",garrison:"پادگان",airfield:"فرودگاه",port:"بندر"};
+ globeRuntime.missileTarget={id:row.id,name:row.name,destinationType,locationLabel:labels[destinationType]};
+ globeRuntime.missileTargetMode=false;
+ const host=$("worldGlobe");if(host){host.style.cursor="";delete host.dataset.missileTargetMode;}
+ const old=document.getElementById("globeMissileConfirm");if(old)old.remove();
+ const panel=document.createElement("section");panel.id="globeMissileConfirm";
+ panel.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:100001;max-width:620px;margin:0 auto;padding:16px;border:1px solid rgba(126,236,255,.8);border-radius:20px;background:linear-gradient(145deg,rgba(7,30,58,.98),rgba(35,25,79,.98));color:#f2fbff;box-shadow:0 16px 55px rgba(0,0,0,.55);font-family:Tahoma,Arial,sans-serif;";
+ const heading=document.createElement("strong");heading.textContent="🎯 تأیید مقصد مأموریت";heading.style.cssText="display:block;font-size:16px;color:#9ef2ff;margin-bottom:12px;";
+ const info=document.createElement("div");info.style.cssText="padding:13px;border-radius:13px;background:rgba(255,255,255,.08);font-size:13px;line-height:2.2;";
+ const eta=estimateGlobeMissileArrival(marker);
+ info.innerHTML="مقصد: <b style='color:#fff'>"+escapeHTML(row.name)+"</b><br>نقطه انتخاب‌شده: <b style='color:#fff'>"+labels[destinationType]+"</b><br>تعداد: <b style='color:#fff'>"+fa(globeRuntime.missilePanelCount)+"</b><br>زمان رسیدن تقریبی در بازی: <b style='color:#a8f5ff'>"+fa(eta)+" دقیقه</b>";
+ const launch=document.createElement("button");launch.type="button";launch.textContent="🚀 لانچ";launch.style.cssText="width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#18a7b8,#6c55db);color:white;font:bold 15px Tahoma;";
+ const change=document.createElement("button");change.type="button";change.textContent="انتخاب مقصد دیگر";change.style.cssText="width:100%;margin-top:8px;padding:10px;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(255,255,255,.09);color:#e7f7ff;font:bold 12px Tahoma;";
+ const cancel=document.createElement("button");cancel.type="button";cancel.textContent="لغو";cancel.style.cssText="width:100%;margin-top:8px;padding:9px;border:0;border-radius:10px;background:transparent;color:#b9d7e8;font:12px Tahoma;";
  launch.addEventListener("click",async()=>{
   if(launch.disabled||!globeRuntime.missileTarget)return;
   launch.disabled=true;launch.textContent="در حال ثبت مأموریت...";
@@ -4704,33 +4727,14 @@ function openGlobeMissilePanel(marker){
    const n=globeRuntime.missilePanelCount;
    const result=await stationApi("create_mission",{target_country_id:globeRuntime.missileTarget.id,unit_key:"ballistic_missile",origin_type:"capital",destination_type:globeRuntime.missileTarget.destinationType||"capital",unit_count:n,cargo_points:n*4});
    if(result?.success!==true)throw new Error(result?.error||"ثبت مأموریت موشکی ناموفق بود.");
-   hint.textContent="مأموریت موشکی با موفقیت در بازی ثبت شد.";
-   alert("مأموریت موشکی ثبت شد. قدرت حمله: "+fa(n*200));
-   globeRuntime.missileTargetMode=false;panel.remove();
+   alert("مأموریت در بازی ثبت شد. زمان رسیدن نهایی طبق سامانه بازی محاسبه می‌شود.");
+   globeRuntime.missileTargetMode=false;globeRuntime.missileTarget=null;panel.remove();
    await refreshGlobeForceMarkers();
-  }catch(e){
-   hint.textContent=String(e?.message||e||"خطای نامشخص");
-   launch.disabled=false;launch.textContent="🚀 ثبت شلیک در بازی";update();
-  }
+  }catch(e){globeStatus(String(e?.message||e||"خطای نامشخص"));launch.disabled=false;launch.textContent="🚀 لانچ";}
  });
- panel.append(card,total,target,choose,launch,hint);
- document.body.appendChild(panel);update();
- if(available<1)hint.textContent="برای شلیک، ابتدا موشک بالستیک بساز و به موجودی کشور اضافه کن.";
-}
-function selectGlobeMissileTarget(marker){
- const panel=document.getElementById("globeMissilePanel");if(!panel)return;
- const target=panel.querySelector("#globeMissileTarget"),launch=panel.querySelector("#globeMissileLaunch");
- const row=(globeRuntime.worldCountryRows||[]).find(c=>c.id===marker.countryId);
- if(!row){if(target)target.textContent="شناسه این کشور در جهان پیدا نشد؛ دوباره نشانگر را انتخاب کن.";return;}
- if(row.id===state.myCountry?.id){if(target)target.textContent="نمی‌توانی کشور خودت را مقصد انتخاب کنی.";return;}
- const destinationType=marker.kind==="garrison"?"garrison":marker.kind==="airfield"?"airfield":marker.kind==="port"?"port":"capital";
- const labels={capital:"پایتخت",garrison:"پادگان",airfield:"فرودگاه",port:"بندر"};
- globeRuntime.missileTarget={id:row.id,name:row.name,destinationType,locationLabel:labels[destinationType]};
- globeRuntime.missileTargetMode=false;
- if(target)target.textContent="مقصد: "+row.name+" • "+labels[destinationType];
- const host=$("worldGlobe");if(host){host.style.cursor="";delete host.dataset.missileTargetMode;}
- const choose=panel.querySelector("button");if(choose){choose.textContent="🗺️ تغییر مقصد روی نقشه";choose.style.background="linear-gradient(90deg,#087eae,#6351b9)";}
- if(launch){launch.disabled=false;launch.style.opacity="1";}
+ change.addEventListener("click",()=>{panel.remove();globeRuntime.missileTarget=null;globeRuntime.missileTargetMode=true;const h=$("worldGlobe");if(h){h.style.cursor="crosshair";h.dataset.missileTargetMode="1";}});
+ cancel.addEventListener("click",()=>{panel.remove();globeRuntime.missileTarget=null;});
+ panel.append(heading,info,launch,change,cancel);document.body.appendChild(panel);
 }
 async function stationApi(action,extra={}){
 return postFunction(STATION_URL,{initData:getTelegramInitData(),country_id:state.myCountry?.id,action,...extra});
