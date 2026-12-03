@@ -7403,6 +7403,33 @@ async function initializeWorldGlobe(){
    return name;
   };
   const normalizeCountryName=value=>canonicalCountryName(value).toLocaleLowerCase("fa").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
+  // کاهش جزئیات مرزها برای نمایش روان‌تر روی گوشی؛ شکل کلی کشورها حفظ می‌شود.
+  const simplifyAtlasRing=(ring,tolerance=0.075)=>{
+   if(!Array.isArray(ring)||ring.length<5)return ring;
+   const last=ring.length-1,keep=new Uint8Array(ring.length);keep[0]=1;keep[last]=1;
+   const stack=[[0,last]],tol2=tolerance*tolerance;
+   while(stack.length){
+    const [first,end]=stack.pop(),a=ring[first],b=ring[end];
+    const dx=b[0]-a[0],dy=b[1]-a[1],den=dx*dx+dy*dy;
+    let max=tol2,index=-1;
+    for(let i=first+1;i<end;i++){
+     const p=ring[i],t=den?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/den)):0;
+     const x=a[0]+t*dx,y=a[1]+t*dy,ex=p[0]-x,ey=p[1]-y,d=ex*ex+ey*ey;
+     if(d>max){max=d;index=i;}
+    }
+    if(index>=0){keep[index]=1;stack.push([first,index],[index,end]);}
+   }
+   const out=[];for(let i=0;i<ring.length;i++)if(keep[i])out.push(ring[i]);
+   if(out.length<4)return ring;
+   out[out.length-1]=out[0];
+   return out;
+  };
+  const simplifyAtlasGeometry=geometry=>{
+   if(!geometry)return geometry;
+   if(geometry.type==="Polygon")geometry.coordinates=geometry.coordinates.map(r=>simplifyAtlasRing(r));
+   else if(geometry.type==="MultiPolygon")geometry.coordinates=geometry.coordinates.map(poly=>poly.map(r=>simplifyAtlasRing(r)));
+   return geometry;
+  };
   const features=geo.features.filter(f=>{
    const rawName=String(f.properties?.NAME||"").trim();
    const translated=historicFaNames[rawName]||(rawName&&!/^\?+$/.test(rawName)?rawName:"");
@@ -7410,13 +7437,14 @@ async function initializeWorldGlobe(){
   }).map((f,index)=>{
    const rawName=String(f.properties?.NAME||"کشور").trim();
    const translated=historicFaNames[rawName]||(rawName&&!/^\?+$/.test(rawName)?rawName:"کشور");
+   f.geometry=simplifyAtlasGeometry(f.geometry);
    const pt=representativePoint(f),geom=f.geometry;
    const polys=geom?.type==="Polygon"?[geom.coordinates]:geom?.type==="MultiPolygon"?geom.coordinates:[];
    let mapArea=0;
    for(const poly of polys){const ring=poly?.[0];if(!ring)continue;let a=0;for(let i=0;i<ring.length-1;i++)a+=ring[i][0]*ring[i+1][1]-ring[i+1][0]*ring[i][1];mapArea+=Math.abs(a/2);}
    const englishName=(rawName&&!/^\?+$/.test(rawName))?rawName:String(f.properties?.NAME_EN||f.properties?.ADMIN||f.properties?.name||"Country "+(index+1)).trim();
    f.__faName=canonicalCountryName(translated);f.__englishName=englishName;f.__labelPoint=pt;f.__labelArea=mapArea;f.__atlasIndex=index;
-   f.__country={name:{common:englishName,official:englishName},translations:{fas:{common:f.__faName}},capital:[],region:"Historical border",cca3:null,cca2:null,historicName:englishName};
+   f.__country={name:{common:f.__faName,official:f.__faName},translations:{fas:{common:f.__faName}},capital:[],region:"مرز تاریخی",cca3:null,cca2:null,historicName:englishName};
    return f;
   });
   if(features.length!==25)console.warn("WORLD MAP: expected 25 core countries, matched",features.length,features.map(f=>f.__faName));
@@ -7453,9 +7481,9 @@ async function initializeWorldGlobe(){
    const searchName=myCountryAliases[myName]||myName;
    const mine=features.find(f=>normalizeCountryName(f.properties?.NAME)===normalizeCountryName(searchName)||normalizeCountryName(f.__faName)===normalizeCountryName(myName));
    if(!mine){row.innerHTML="کشور شما رنگش: <strong>در نقشه پیدا نشد</strong>";return;}
-   row.textContent="کشور شما: "+(mine.__englishName||mine.properties?.NAME||"Unknown");
+   row.textContent="کشور شما: "+(mine.__faName||"نامشخص");
   };
-  const labels=features.map(f=>({name:f.__englishName,lat:f.__labelPoint[1],lng:f.__labelPoint[0],feature:f}));
+  const labels=features.map(f=>({name:f.__faName,lat:f.__labelPoint[1],lng:f.__labelPoint[0],feature:f}));
   const globe=window.Globe()(host)
    .width(host.clientWidth||900).height(host.clientHeight||560)
    .backgroundColor("rgba(0,0,0,0)")
@@ -7468,7 +7496,7 @@ async function initializeWorldGlobe(){
    .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.24)"))
    .polygonStrokeColor(()=> "rgba(255,231,184,0.82)")
    .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
-   .polygonLabel(f=>"<b>"+escapeHTML(f.__englishName)+"</b><br>Historical border")
+   .polygonLabel(f=>"<b>"+escapeHTML(f.__faName)+"</b><br>مرز تاریخی")
    .polygonsTransitionDuration(250)
    .labelsData(labels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.name)
