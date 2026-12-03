@@ -3563,6 +3563,32 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #communicationsPage .comm-bg-choice[data-resolution-bg="council"]{background-image:radial-gradient(ellipse at 20% 85%,#d5bb7a88 0,transparent 42%),linear-gradient(135deg,#172b3b 0%,#36535c 52%,#92764e 100%)!important}
 #communicationsPage .comm-bg-choice[data-resolution-bg] span{display:none!important}
 </style>
+<style>
+#communicationsPage .comm-bg-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]{position:relative!important;display:block!important;min-height:112px!important;height:112px!important;padding:0!important;overflow:hidden!important;background:#263b49!important;border:2px solid #ffffff99!important}
+#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"] img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;z-index:0!important}
+#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,#07131b08,#07131b28)!important;pointer-events:none!important;z-index:1!important}
+#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"].active{border:3px solid #e6bf62!important;box-shadow:0 0 0 2px #e6bf6255,0 5px 13px #1c2b3030!important}
+#communicationsPage .comm-bg-choice.image-unavailable{background:linear-gradient(135deg,#253b4c,#8b704b)!important}
+
+/* نمایش کامل عکس‌های تاریخی در کادر انتخاب؛ بدون برش */
+#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]{
+  background-color:#101d29!important;
+  background-image:none!important;
+}
+#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"] img{
+  object-fit:contain!important;
+  object-position:center center!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  background:#101d29!important;
+}
+#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]:after{
+  display:none!important;
+}
+</style>
 </head>
 
 <body>
@@ -7536,30 +7562,3 @@ return;
 </script>
 </body>
 </html>
-
-<style>
-#communicationsPage .comm-bg-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]{position:relative!important;display:block!important;min-height:112px!important;height:112px!important;padding:0!important;overflow:hidden!important;background:#263b49!important;border:2px solid #ffffff99!important}
-#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"] img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;z-index:0!important}
-#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,#07131b08,#07131b28)!important;pointer-events:none!important;z-index:1!important}
-#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"].active{border:3px solid #e6bf62!important;box-shadow:0 0 0 2px #e6bf6255,0 5px 13px #1c2b3030!important}
-#communicationsPage .comm-bg-choice.image-unavailable{background:linear-gradient(135deg,#253b4c,#8b704b)!important}
-
-/* نمایش کامل عکس‌های تاریخی در کادر انتخاب؛ بدون برش */
-#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]{
-  background-color:#101d29!important;
-  background-image:none!important;
-}
-#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"] img{
-  object-fit:contain!important;
-  object-position:center center!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:100%!important;
-  max-height:100%!important;
-  background:#101d29!important;
-}
-#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]:after{
-  display:none!important;
-}
-</style>
