@@ -2347,7 +2347,7 @@ input:focus,textarea:focus,select:focus,.field:focus{
 
 
 /* EXTEND THE THEME THROUGH EVERY GAME SCREEN AND SUB-PANEL */
-#loadingPage,#rulesPage,#worldPage,#worldInfoPage,#mapPage,#shopPage,
+#loadingPage,#worldPage,#worldInfoPage,#mapPage,#shopPage,
 #countryPage,#managementPage,#warRoomPage,#infrastructurePage,
 #economyPage,#hqPage,#communicationsPage,#arsenalPage{
  background-color:#100b1c!important;
@@ -3613,26 +3613,7 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 </div>
 </section>
 
-<section id="rulesPage" class="page">
-<div class="panel" style="max-width:760px;margin:22px auto;padding:22px;border:1px solid #d6bd82;border-radius:18px;background:linear-gradient(145deg,#fffdf5,#f3ead4);color:#29394a">
-<div style="text-align:center;font-size:30px">📜</div>
-<h2 style="text-align:center;color:#243b52;margin:8px 0 4px">قوانین و شرایط ورود به WorldInWar</h2>
-<p style="text-align:center;color:#6b7480;font-size:12px">لطفاً پیش از ورود، قوانین را با دقت مطالعه کنید.</p>
-<div style="line-height:2;font-size:14px">
-<p><b>۱. قانون تک‌حساب در هر جهان:</b> هر بازیکن فقط مجاز به استفاده از یک حساب تلگرام در هر ورلد است. ساخت یا استفاده از اکانت دوم برای فعالیت هم‌زمان یا دور زدن محدودیت‌ها در همان ورلد ممنوع است.</p>
-<p><b>۲. ثبت نشانی IP:</b> برای کمک به شناسایی استفاده از چند حساب در یک ورلد، نشانی IP عمومی اتصال شما هنگام ورود و استفاده از بازی ثبت می‌شود. آخرین IP و زمان آخرین ورود در پنل مدیریت قابل مشاهده است.</p>
-<p><b>۳. مدت نگهداری:</b> اطلاعات IP تا زمانی که مدیران بازی به‌صورت دستی آن را حذف کنند نگهداری می‌شود و حذف خودکار زمان‌بندی‌شده ندارد.</p>
-<p><b>۴. استفاده از اطلاعات:</b> IP فقط برای بررسی تخلف احتمالی چندحسابی استفاده می‌شود و به‌تنهایی دلیل قطعی تخلف نیست؛ زیرا چند نفر ممکن است از اینترنت مشترک استفاده کنند یا IP یک نفر تغییر کند.</p>
-<p><b>۵. حریم خصوصی:</b> بازی اثرانگشت دستگاه یا محتوای شخصی دستگاه شما را جمع‌آوری نمی‌کند. IP ممکن است اطلاعات تقریبی اتصال را نشان دهد و الزاماً هویت یا محل دقیق شما را مشخص نمی‌کند.</p>
-</div>
-<label style="display:flex;align-items:flex-start;gap:10px;padding:13px;border-radius:12px;background:#e8e1d1;color:#29394a;cursor:pointer;margin-top:14px">
-<input id="acceptRulesCheckbox" type="checkbox" style="width:20px;height:20px;flex:0 0 20px;margin-top:4px">
-<span>قوانین را خواندم و با ثبت و نگهداری نشانی IP طبق توضیحات بالا موافقم.</span>
-</label>
-<button id="acceptRulesButton" type="button" disabled style="width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:#285d4b;color:white;font-weight:800;opacity:.5;cursor:not-allowed">تأیید قوانین و ورود به بازی</button>
-<p id="rulesError" style="color:#a52e38;font-size:12px;margin:10px 0 0"></p>
-</div>
-</section>
+
 
 <section id="worldPage" class="page">
 <div class="selection-cosmos earth-satellite-cosmos" aria-label="نقشه ماهواره‌ای دوبعدی با ماهواره در مدار">
@@ -4292,26 +4273,6 @@ headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY},
 body:JSON.stringify(payload)
 },18000);
 return readResponse(r);
-}
-
-/* بررسی رضایت، یک درخواست خواندنی و بدون اثر جانبی است؛
-   خطاهای موقت شبکه/سرور را بی‌سروصدا با فاصله افزایشی دوباره امتحان می‌کنیم. */
-async function checkConsentWithRetry(initData){
-const delays=[450,1100,2200];
-let lastError=null;
-for(let attempt=0;attempt<=delays.length;attempt++){
-try{
-return await postFunction(CLAIM_URL,{initData,action:"check_consent"});
-}catch(error){
-lastError=error;
-const message=String(error?.message||error||"");
-const transient=error instanceof TypeError||
-/failed to fetch|fetch failed|networkerror|load failed|network request failed|پاسخ سرور بیش از|دریافت اطلاعات از سرور متوقف شد|ارتباط با سرور برقرار نشد|Consent status lookup failed|Internal server error|HTTP 408|HTTP 425|HTTP 429|HTTP 5\\d\\d|502 Bad Gateway|503 Service Unavailable|504 Gateway Timeout/i.test(message);
-if(!transient||attempt===delays.length)throw error;
-await new Promise(resolve=>setTimeout(resolve,delays[attempt]));
-}
-}
-throw lastError||new Error("بررسی تأیید قوانین ناموفق بود.");
 }
 
 async function countryCommand(action,extra={}){
@@ -7558,50 +7519,15 @@ if(!telegramInitData||!telegramUser){
 throw new Error("اطلاعات ورود تلگرام دریافت نشد. بازی را از دکمه «ورود به بازی» داخل ربات باز کن و دوباره تلاش کن.");
 }
 state.player=telegramUser;
-stage="بررسی تأیید قوانین";
-setLoadingStatus(stage+"...");
-const consent=await checkConsentWithRetry(telegramInitData);
-if(__waaStartupTimedOut)return;
-if(consent?.success!==true)throw new Error(consent?.error||"بررسی تأیید قوانین ناموفق بود.");
-if(consent.accepted!==true){
-__waaFinishStartup();
-showPage("rulesPage");
-return;
-}
 stage="دریافت اطلاعات فرمانده";
 await continueAfterRules();
 }catch(e){
 if(__waaStartupTimedOut)return;
 console.error("INIT ERROR ["+stage+"]",e);
 __waaFinishStartup();
-__waaShowStartupError("ورود به بازی ناموفق بود","مرحله: "+stage+" | علت: "+errorMessage(e));
+__waaShowStartupError("ورود به بازی ناموفق بود",errorMessage(e));
 }
 }
-const rulesCheckbox=$("acceptRulesCheckbox");
-const rulesButton=$("acceptRulesButton");
-if(rulesCheckbox&&rulesButton){
-rulesCheckbox.addEventListener("change",()=>{
-rulesButton.disabled=!rulesCheckbox.checked;
-rulesButton.style.opacity=rulesCheckbox.checked?"1":".5";
-rulesButton.style.cursor=rulesCheckbox.checked?"pointer":"not-allowed";
-});
-rulesButton.addEventListener("click",async()=>{
-if(!rulesCheckbox.checked)return;
-rulesButton.disabled=true;
-rulesButton.textContent="در حال ثبت تأیید...";
-$("rulesError").textContent="";
-try{
-const result=await postFunction(CLAIM_URL,{initData:getTelegramInitData(),action:"accept_rules",accepted:true});
-if(result?.success!==true)throw new Error(result?.error||"ثبت تأیید قوانین ناموفق بود.");
-await continueAfterRules();
-}catch(e){
-$("rulesError").textContent=errorMessage(e);
-rulesButton.disabled=false;
-rulesButton.textContent="تأیید قوانین و ورود به بازی";
-}
-});
-}
-
 /* راه‌اندازی پس از آماده‌شدن تمام توابع و اتصال رویدادها */
 void init();
 
