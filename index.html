@@ -7544,4 +7544,22 @@ return;
 #communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,#07131b08,#07131b28)!important;pointer-events:none!important;z-index:1!important}
 #communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"].active{border:3px solid #e6bf62!important;box-shadow:0 0 0 2px #e6bf6255,0 5px 13px #1c2b3030!important}
 #communicationsPage .comm-bg-choice.image-unavailable{background:linear-gradient(135deg,#253b4c,#8b704b)!important}
+
+/* نمایش کامل عکس‌های تاریخی در کادر انتخاب؛ بدون برش */
+#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]{
+  background-color:#101d29!important;
+  background-image:none!important;
+}
+#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"] img{
+  object-fit:contain!important;
+  object-position:center center!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  background:#101d29!important;
+}
+#communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]:after{
+  display:none!important;
+}
 </style>
