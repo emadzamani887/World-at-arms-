@@ -3601,6 +3601,41 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]:after{
   display:none!important;
 }
+
+/* نقشه: جلوه فانتزی ملایم، فقط لایه بصری */
+#mapPage .globe-panel{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(113,91,190,.22),transparent 38%),
+  radial-gradient(ellipse at 88% 92%,rgba(35,178,190,.16),transparent 42%),
+  linear-gradient(145deg,#172746 0%,#17213e 52%,#202346 100%)!important;
+ border-color:#8b83d8!important;
+ box-shadow:0 12px 34px rgba(8,12,35,.28),inset 0 1px rgba(255,255,255,.08)!important;
+}
+#mapPage #worldGlobe{
+ position:relative!important;isolation:isolate;
+ background-color:#090f27!important;
+ background-image:
+  radial-gradient(1.3px 1.3px at 8% 17%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 19% 73%,#bceaff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 31% 29%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 76% 18%,#d9d0ff 98%,transparent),
+  radial-gradient(1.4px 1.4px at 88% 68%,#fff 98%,transparent),
+  radial-gradient(ellipse at 50% 50%,#17284b 0%,#0a1028 72%)!important;
+ box-shadow:0 0 0 1px rgba(194,174,255,.3),0 0 24px rgba(126,105,218,.22),0 14px 30px rgba(0,0,0,.32)!important;
+}
+#mapPage #worldGlobe:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+ background:
+  radial-gradient(ellipse at 8% 12%,rgba(144,111,255,.18),transparent 32%),
+  radial-gradient(ellipse at 92% 88%,rgba(69,220,208,.13),transparent 34%);
+}
+#mapPage #worldGlobe canvas{position:relative;z-index:1}
+#mapPage .globe-toolbar{filter:drop-shadow(0 1px 5px rgba(0,0,0,.16))}
+#mapPage .globe-live{background:linear-gradient(120deg,#28456d,#4b3c78)!important;border-color:#a89aef!important;color:#e8e2ff!important;box-shadow:0 0 14px rgba(157,133,255,.15)}
+#mapPage .globe-legend{color:#c6c8e8!important}
+#mapPage .globe-legend .legend-country{box-shadow:0 0 8px rgba(255,226,164,.45)}
+#mapPage .globe-controls .atlas-zoom-controls{filter:drop-shadow(0 3px 8px rgba(0,0,0,.2))}
+#mapPage #globeMyCountryColor{border-color:rgba(164,151,237,.45)!important;background:linear-gradient(120deg,rgba(74,65,123,.32),rgba(35,107,116,.28))!important}
 </style>
 </head>
 
@@ -7426,19 +7461,19 @@ async function initializeWorldGlobe(){
    .backgroundColor("rgba(0,0,0,0)")
    .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
    /* نقشه برای موبایل سبک‌تر: حذف بافت برجستگی پرهزینه */
-   .showAtmosphere(true).atmosphereColor("#66bde8").atmosphereAltitude(0.11)
+   .showAtmosphere(true).atmosphereColor("#9b8cff").atmosphereAltitude(0.13)
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
    .polygonCapColor(f=>colorFor(f))
    .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.24)"))
-   .polygonStrokeColor(()=> "rgba(235,242,250,0.88)")
+   .polygonStrokeColor(()=> "rgba(255,231,184,0.82)")
    .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
    .polygonLabel(f=>"<b>"+escapeHTML(f.__englishName)+"</b><br>Historical border")
    .polygonsTransitionDuration(250)
    .labelsData(labels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.name)
    .labelSize(d=>d.kind==="forceMarker"?0.72:Math.max(0.095,Math.min(0.56,Math.sqrt(Math.max(0.01,d.feature?.__labelArea||0.01))/11.5,6.2/Math.max(4,d.name.length))))
-   .labelDotRadius(0.12).labelColor(d=>d.kind==="forceMarker"?"rgba(255,220,145,0.99)":"rgba(255,248,225,0.96)")
+   .labelDotRadius(0.12).labelColor(d=>d.kind==="forceMarker"?"rgba(255,220,145,1)":"rgba(255,239,205,0.98)")
    .labelResolution(2).labelAltitude(d=>d.kind==="forceMarker"?0.025:0.012).labelIncludeDot(false)
    .onPolygonClick(f=>{
     if(!f)return;
