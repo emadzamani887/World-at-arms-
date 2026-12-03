@@ -4682,7 +4682,7 @@ function selectGlobeMissileTarget(marker){
    const routeTarget=(globeRuntime.markerData||[]).find(m=>String(m.countryId)===String(globeRuntime.missileTarget.id)&&m.kind===(globeRuntime.missileTarget.destinationType||"capital"));
    const result=await stationApi("create_mission",{target_country_id:globeRuntime.missileTarget.id,unit_key:"ballistic_missile",origin_type:"capital",destination_type:globeRuntime.missileTarget.destinationType||"capital",unit_count:n,cargo_points:n*4});
    if(result?.success!==true)throw new Error(result?.error||"ثبت مأموریت موشکی ناموفق بود.");
-   if(routeOrigin&&routeTarget){globeRuntime.missileRoute={from:{lat:Number(routeOrigin[1]),lng:Number(routeOrigin[2])},to:{lat:Number(routeTarget.lat),lng:Number(routeTarget.lng)},expiresAt:Date.now()+120000};updateGlobeForceOverlay();}
+   if(routeOrigin&&routeTarget){const launchedAt=Date.now();globeRuntime.missileRoute={from:{lat:Number(routeOrigin[1]),lng:Number(routeOrigin[2])},to:{lat:Number(routeTarget.lat),lng:Number(routeTarget.lng)},startedAt:launchedAt,durationMs:120000,expiresAt:launchedAt+120000};updateGlobeForceOverlay();}
    alert("مأموریت در بازی ثبت شد؛ مسیر روی نقشه نمایش داده می‌شود و زمان رسیدن ۲ دقیقه است.");
    globeRuntime.missileTargetMode=false;globeRuntime.missileTarget=null;panel.remove();
    await refreshGlobeForceMarkers();
@@ -6822,6 +6822,9 @@ function updateGlobeForceOverlay(){
   host.appendChild(layer);
  }
  const markers=globeRuntime.markerData||[];
+ const view=globe.pointOfView();
+ const altitude=Math.max(0,Number(view?.altitude??2.5));
+ const scale=Math.max(0.32,Math.min(1.05,2/(1+altitude)));
  const active=new Set(markers.map(m=>m.id));
  for(const child of [...layer.children])if(child.id!=="globeMissileRouteSvg"&&!active.has(child.dataset.markerId))child.remove();
  let routeSvg=layer.querySelector("#globeMissileRouteSvg");
@@ -6831,11 +6834,18 @@ function updateGlobeForceOverlay(){
   const r=globeRuntime.missileRoute;
   const a=globe.getScreenCoords(r.from.lat,r.from.lng,0.025),b=globe.getScreenCoords(r.to.lat,r.to.lng,0.025);
   const facing=(lat,lng)=>{const q=globe.getCoords(lat,lng,0.025),cam=globe.camera?.()?.position;if(!q||!cam)return false;const ql=Math.hypot(q.x,q.y,q.z),cl=Math.hypot(cam.x,cam.y,cam.z);return ql>0&&cl>0&&(q.x*cam.x+q.y*cam.y+q.z*cam.z)/(ql*cl)>0.10;};
-  if(!routeSvg){routeSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");routeSvg.id="globeMissileRouteSvg";routeSvg.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:9999;";routeSvg.innerHTML='<defs><filter id="waaMissileGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><line id="waaMissileRouteLine" stroke="#ffb34d" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7" filter="url(#waaMissileGlow)"/>';layer.prepend(routeSvg);}
+  if(!routeSvg){routeSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");routeSvg.id="globeMissileRouteSvg";routeSvg.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:9999;";routeSvg.innerHTML='<defs><filter id="waaMissileGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><line id="waaMissileRouteLine" stroke="#ffb34d" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7" filter="url(#waaMissileGlow)"/><circle id="waaMissileMover" r="7" fill="#fff3b0" stroke="#ff7a32" stroke-width="3" filter="url(#waaMissileGlow)"/>';layer.prepend(routeSvg);}
   const line=routeSvg.querySelector("#waaMissileRouteLine");
   const visible=a&&b&&facing(r.from.lat,r.from.lng)&&facing(r.to.lat,r.to.lng)&&[a.x,a.y,b.x,b.y].every(Number.isFinite);
   routeSvg.style.display=visible?"block":"none";
-  if(visible){line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);}
+  if(visible){
+   line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);
+   const mover=routeSvg.querySelector("#waaMissileMover");
+   const duration=Math.max(1000,Number(r.durationMs)||120000);
+   const progress=Math.max(0,Math.min(1,(Date.now()-(Number(r.startedAt)||Date.now()))/duration));
+   const eased=progress<1?progress:1;
+   if(mover){mover.style.display=progress>=1?"none":"block";mover.setAttribute("cx",a.x+(b.x-a.x)*eased);mover.setAttribute("cy",a.y+(b.y-a.y)*eased);}
+  }
  }else if(routeSvg){routeSvg.remove();}
  for(const marker of markers){
   let el=layer.querySelector('[data-marker-id="'+marker.id+'"]');
@@ -6858,9 +6868,6 @@ function updateGlobeForceOverlay(){
    el.style.display="none";continue;
   }
   // Scale the 2D icon with camera distance: zooming out makes it smaller.
-  const view=globe.pointOfView();
-  const altitude=Math.max(0,Number(view?.altitude??2.5));
-  const scale=Math.max(0.32,Math.min(1.05,2/(1+altitude)));
   el.style.display="flex";
   el.style.left=p.x+"px";el.style.top=p.y+"px";
   el.style.transform="translate(-50%,-50%) scale("+scale+")";
@@ -6868,10 +6875,13 @@ function updateGlobeForceOverlay(){
 }
 function startGlobeForceOverlayLoop(){
  if(globeRuntime.forceOverlayRaf)return;
- const tick=()=>{
+ const tick=now=>{
   globeRuntime.forceOverlayRaf=requestAnimationFrame(tick);
   const host=$("worldGlobe");
   if(!globeRuntime.started||!host||document.hidden||host.clientWidth===0||host.clientHeight===0)return;
+  /* نشانگرها با ۱۵ فریم در ثانیه به‌روزرسانی می‌شوند؛ انیمیشن موشک همچنان روان می‌ماند. */
+  if(now-(globeRuntime.lastOverlayUpdate||0)<66)return;
+  globeRuntime.lastOverlayUpdate=now;
   updateGlobeForceOverlay();
  };
  globeRuntime.forceOverlayRaf=requestAnimationFrame(tick);
@@ -7270,8 +7280,8 @@ async function initializeWorldGlobe(){
    .width(host.clientWidth||900).height(host.clientHeight||560)
    .backgroundColor("rgba(0,0,0,0)")
    .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
-   .bumpImageUrl("https://unpkg.com/three-globe/example/img/earth-topology.png")
-   .showAtmosphere(true).atmosphereColor("#66bde8").atmosphereAltitude(0.16)
+   /* نقشه برای موبایل سبک‌تر: حذف بافت برجستگی پرهزینه */
+   .showAtmosphere(true).atmosphereColor("#66bde8").atmosphereAltitude(0.11)
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
    .polygonCapColor(f=>colorFor(f))
@@ -7284,7 +7294,7 @@ async function initializeWorldGlobe(){
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.name)
    .labelSize(d=>d.kind==="forceMarker"?0.72:Math.max(0.095,Math.min(0.56,Math.sqrt(Math.max(0.01,d.feature?.__labelArea||0.01))/11.5,6.2/Math.max(4,d.name.length))))
    .labelDotRadius(0.12).labelColor(d=>d.kind==="forceMarker"?"rgba(255,220,145,0.99)":"rgba(255,248,225,0.96)")
-   .labelResolution(3).labelAltitude(d=>d.kind==="forceMarker"?0.025:0.012).labelIncludeDot(false)
+   .labelResolution(2).labelAltitude(d=>d.kind==="forceMarker"?0.025:0.012).labelIncludeDot(false)
    .onPolygonClick(f=>{
     if(!f)return;
     if(globeRuntime.missileTargetMode){const box=document.getElementById("globeMissileTarget");if(box)box.textContent="کشور "+(f.__faName||f.__englishName||"انتخاب‌شده")+" انتخاب شد؛ حالا یکی از نشانگرهای کوچک همان کشور را لمس کن.";globeRuntime.selected=f.__country;globe.pointOfView({lat:f.__labelPoint?.[1]||48,lng:f.__labelPoint?.[0]||17,altitude:1.45},650);updateGlobeForceOverlay();return;}
@@ -7300,6 +7310,8 @@ async function initializeWorldGlobe(){
     globe.pointOfView({lat:d.lat,lng:d.lng,altitude:1.55},700);
    });
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
+  /* محدودکردن فشار GPU روی گوشی‌های میان‌رده و جلوگیری از رندر بیش‌ازحد پیکسلی */
+  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.2));renderer.shadowMap.enabled=false;}}catch(e){}
   await refreshGlobeForceMarkers();
   globe.controls().autoRotate=false;
   globe.controls().enableDamping=true;
