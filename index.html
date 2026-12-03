@@ -7107,6 +7107,7 @@ function updateGlobeForceOverlay(){
    saveGlobeMissileRoute(null);
    routeSvg.remove();
    routeSvg=null;
+   return;
   }
   const toVector=(lat,lng)=>{
    const p=lat*Math.PI/180,l=lng*Math.PI/180,c=Math.cos(p);
