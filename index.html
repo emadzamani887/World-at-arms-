@@ -7266,10 +7266,18 @@ function airMissionElement(tag,text,css){
  const el=document.createElement(tag);if(text!==undefined)el.textContent=String(text);if(css)el.style.cssText=css;return el;
 }
 function airMissionStock(key){
- const rows=globeRuntime.ammoRows||[];
- const terms=key==="air_bomb"?["air_bomb","bomb","بمب"]:["air_shell","shell","artillery","گلوله","توپ"];
- const row=rows.find(x=>terms.some(term=>String(x.ammo_key||"").toLowerCase().includes(term.toLowerCase())||String(x.ammo_name||"").toLowerCase().includes(term.toLowerCase())));
- return Math.max(0,Number(row?.quantity||0));
+ const primary=Array.isArray(globeRuntime.ammoRows)?globeRuntime.ammoRows:[];
+ const fallback=Array.isArray(state.snapshot?.ammunition)?state.snapshot.ammunition:[];
+ const rows=[...primary,...fallback];
+ const aliases=key==="air_bomb"?["air_bomb","bomb","بمب"]:["air_shell","shell","artillery","گلوله","توپ"];
+ const norm=value=>String(value||"").trim().toLowerCase().replace(/[\\s_-]+/g,"");
+ const row=rows.find(x=>{
+  const k=norm(x.ammo_key||x.key||x.resource_key);
+  const n=norm(x.ammo_name||x.name||x.title);
+  return aliases.some(term=>k.includes(norm(term))||n.includes(norm(term)));
+ });
+ const quantity=Number(row?.quantity??row?.amount??row?.count??row?.value??0);
+ return Number.isFinite(quantity)?Math.max(0,quantity):0;
 }
 function openGlobeAirMissionPanel(marker){
  const old=document.getElementById("globeUnitPopup");if(old)old.remove();
