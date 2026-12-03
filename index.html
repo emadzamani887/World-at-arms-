@@ -3728,6 +3728,9 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #diplomacyAllianceHost #commPaneAlliances .alliance-page-head p{color:#75849e}
 .diplomacy-note{display:flex;flex-direction:column;gap:5px;padding:13px 15px;border:1px solid #cfe0e8;border-radius:15px;background:linear-gradient(120deg,#e8f6ff,#f8edf5);color:#667b91;font-size:11px;line-height:1.9;margin-top:14px}
 .diplomacy-note strong{color:#557b87;font-size:12px}
+
+#diplomacyAllianceHost .alliance-join-button{display:block;width:100%;margin-top:12px;padding:11px 14px;border:1px solid #a9d8d5;border-radius:12px;background:linear-gradient(110deg,#c9f0e9,#dceaff);color:#365f71;font:inherit;font-size:12px;font-weight:900;box-shadow:0 4px 12px #80b8c522}
+#diplomacyAllianceHost .alliance-join-button:active{transform:scale(.99)}
 </style>
 <style>
 #communicationsPage .comm-bg-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
@@ -6572,7 +6575,7 @@ function renderCommunications(){
  const memberChips=a=>(a.members||[]).map(m=>'<span class="alliance-member-chip">'+communicationsFlagMarkup(m,"alliance-member-flag")+'<span>'+escapeHTML(m.name||"کشور")+'</span></span>').join("");
  const allianceCard=(a,isMine)=>{
   const founder=a.founder||{};
-  return '<article class="alliance-card '+(isMine?"alliance-card-mine":"alliance-card-other")+'"><div class="alliance-card-top"><span class="alliance-card-symbol">'+(isMine?"♧":"⚑")+'</span><div class="alliance-card-title"><strong>'+escapeHTML(a.name)+'</strong><small>'+(isMine?"عضو اتحادیه هستید":"اتحادیه دیگر")+'</small></div><span class="alliance-card-lock">'+(isMine?"✓ عضو":"🔒 فقط مشاهده")+'</span></div><p>'+escapeHTML(a.description||"بدون توضیحات")+'</p><div class="alliance-card-meta"><span>👑 رهبر: '+communicationsFlagMarkup(founder,"alliance-founder-flag")+' '+escapeHTML(founder.name||"—")+'</span><span>👥 '+fa(a.member_count||0)+' عضو</span></div><div class="alliance-members-list">'+(memberChips(a)||'<span class="alliance-no-members">فهرست اعضا در دسترس نیست</span>')+'</div>'+(isMine?'<div class="alliance-member-note">این اتحادیه، اتحادیه کشور شماست.</div>':'<div class="alliance-locked-note"><span>🔒</span> امکان عضویت در این اتحادیه وجود ندارد</div>')+'</article>';
+  return '<article class="alliance-card '+(isMine?"alliance-card-mine":"alliance-card-other")+'"><div class="alliance-card-top"><span class="alliance-card-symbol">'+(isMine?"♧":"⚑")+'</span><div class="alliance-card-title"><strong>'+escapeHTML(a.name)+'</strong><small>'+(isMine?"عضو اتحادیه هستید":"اتحادیه دیگر")+'</small></div><span class="alliance-card-lock">'+(isMine?"✓ عضو":"🔒 فقط مشاهده")+'</span></div><p>'+escapeHTML(a.description||"بدون توضیحات")+'</p><div class="alliance-card-meta"><span>👑 رهبر: '+communicationsFlagMarkup(founder,"alliance-founder-flag")+' '+escapeHTML(founder.name||"—")+'</span><span>👥 '+fa(a.member_count||0)+' عضو</span></div><div class="alliance-members-list">'+(memberChips(a)||'<span class="alliance-no-members">فهرست اعضا در دسترس نیست</span>')+'</div>'+(isMine?'<div class="alliance-member-note">این اتحادیه، اتحادیه کشور شماست.</div>':'<button type="button" class="alliance-join-button" data-join-alliance="'+escapeHTML(a.id)+'">＋ درخواست عضویت</button>')+'</article>';
  };
  if(allianceBox)allianceBox.innerHTML=(myAlliance?'<div class="alliance-section-heading"><strong>اتحادیه من</strong><small>عضویت فعال شما</small></div>'+allianceCard(myAlliance,true):'<div class="alliance-no-membership"><strong>هنوز عضو اتحادیه‌ای نیستید</strong><p>برای عضویت، اتحادیه خودتان را تأسیس کنید.</p></div>')+(otherAlliances.length?'<div class="alliance-section-heading alliance-other-heading"><strong>اتحادیه‌های دیگر</strong><small>'+fa(otherAlliances.length)+' اتحادیه</small></div>'+otherAlliances.map(a=>allianceCard(a,false)).join(""):'<div class="alliance-empty-other">اتحادیه دیگری در این جهان ثبت نشده است.</div>');
  const hasMembership=Boolean(data.my_alliance_id);
@@ -8211,6 +8214,7 @@ $("resolutionGalleryInput")?.addEventListener("change",async()=>{
 });
 $("submitResolution").addEventListener("click",submitResolution);
 $("createAlliance").addEventListener("click",createAlliance);
+$("alliancesList")?.addEventListener("click",event=>{const button=event.target.closest("[data-join-alliance]");if(button){button.disabled=true;joinAlliance(button.dataset.joinAlliance).finally(()=>{button.disabled=false;});}});
 /* پنل اتحادیه از ارتباطات جدا و در صفحه مستقل دیپلماسی نمایش داده می‌شود. */
 const diplomacyAlliancePane=$("commPaneAlliances");
 if(diplomacyAlliancePane){diplomacyAlliancePane.classList.remove("comm-panel","active");$("diplomacyAllianceHost")?.appendChild(diplomacyAlliancePane);}
