@@ -303,6 +303,23 @@ tbody tr:hover{background:#edf8f8!important}
 .connection{color:#287a67!important;border-color:#b9dddd!important;background:#eaf7f7!important}
 *{scrollbar-color:#9ccfd0 transparent!important}
 
+
+/* ===== GIFT CENTER ===== */
+.gift-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.gift-card{position:relative;overflow:hidden;min-width:0;padding:19px;border-radius:20px;border:1px solid;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 28px #244b5a12}
+.gift-card:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-65px;top:-75px;opacity:.22;filter:blur(2px);pointer-events:none}
+.gift-card>*{position:relative}.gift-card .gift-icon{font-size:30px;line-height:1}.gift-card h3{margin:0;font-size:16px}
+.gift-card p{margin:0;font-size:11px;line-height:1.9;opacity:.8;min-height:40px}.gift-card .field{margin:0}.gift-card input{background:#ffffffd9!important}
+.gift-card .btn{width:100%;margin-top:auto}.gift-card.diamond{background:linear-gradient(145deg,#f3fbff,#dceeff 55%,#c7e4f6);border-color:#9bc8e8;color:#245879}
+.gift-card.diamond:before{background:#6acbff}.gift-card.diamond .btn{background:linear-gradient(110deg,#3b9dd2,#72c8f2)!important;color:white!important;border:0!important}
+.gift-card.money{background:linear-gradient(145deg,#f4fff8,#d9f6e5 55%,#c4ebd4);border-color:#9bd7b2;color:#236747}
+.gift-card.money:before{background:#57d89a}.gift-card.money .btn{background:linear-gradient(110deg,#259b68,#55c98d)!important;color:white!important;border:0!important}
+.gift-card.vip{background:linear-gradient(145deg,#fff5e9,#ffe0c5 52%,#ffc39e);border-color:#f0a36d;color:#873d1d}
+.gift-card.vip:before{background:#ff6b22}.gift-card.vip .btn{background:linear-gradient(110deg,#e84b19,#ff8a32)!important;color:white!important;border:0!important}
+.gift-card .gift-days{font-size:23px;font-weight:900;letter-spacing:-1px}
+.gift-selected-country{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 13px;border-radius:12px;background:#e9f6f5;border:1px solid #c8e5e5;color:#28595b;font-size:12px}
+.gift-card .btn:disabled{opacity:.55!important}@media(max-width:850px){.gift-cards{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -329,6 +346,7 @@ tbody tr:hover{background:#edf8f8!important}
    <button class="active" data-page="dashboard"><span>◈</span>داشبورد مرکزی</button>
    <button data-page="worlds"><span>🌐</span>جهان‌ها</button>
    <button data-page="countries"><span>🏳</span>کشورها</button>
+   <button data-page="gifts"><span>🎁</span>هدایا</button>
    <button data-page="resources"><span>⚙</span>مدیریت منابع</button>
    <button data-page="players"><span>👤</span>بازیکنان</button>
    <button data-page="userInfo"><span>🪪</span>اطلاعات کاربران</button>
@@ -434,6 +452,7 @@ const titles={
  dashboard:['داشبورد مرکزی','وضعیت کلی جهان‌ها و سامانه'],
  worlds:['مدیریت جهان‌ها','ساخت، ویرایش، ریست و حذف جهان'],
  countries:['مدیریت کشورها','مالکیت، وضعیت و اقتصاد کشورها'],
+ gifts:['مرکز هدایا','ارسال الماس، پول و اشتراک VIP به فرماندهان'],
  resources:['مدیریت منابع','کنترل اورانیوم، آهن، نفت، غذا و نیروی انسانی کشورها'],
  players:['مدیریت بازیکنان','بازیکنان ثبت‌شده در جهان‌ها'],
  userInfo:['اطلاعات کاربران','شناسه‌های تلگرام و محل فعالیت بازیکنان'], 
@@ -555,6 +574,40 @@ async function renderPage(page){
   html+=panel('فهرست کشورها',`<input class="search" id="countrySearch" placeholder="جستجوی کشور، جهان، فرمانروا یا بازیکن..." style="width:100%;margin-bottom:14px">`+
    `<section class="country-admin-section"><div class="country-admin-section-title"><h3>کشورهای فعال</h3><span>${fa(activeCountries.length)} کشور</span></div>${countryGrid(activeCountries)}</section>`+
    `<section class="country-admin-section"><div class="country-admin-section-title"><h3>سایر کشورها</h3><span>${fa(freeCountries.length)} کشور</span></div>${countryGrid(freeCountries)}</section>`);
+ }
+
+ 
+ if(page==='gifts'){
+  const eligible=countries.filter(c=>c.player_telegram_id),defaultWorld=worlds[0]?.id||'';
+  const initialCountry=eligible.find(c=>c.world_id===defaultWorld);
+  const giftCountryOptions=(worldId,selected='')=>eligible.filter(c=>!worldId||c.world_id===worldId).map(c=>`<option value="${c.id}" ${c.id===selected?'selected':''}>${esc(c.flag_emoji||'🏳')} ${esc(c.name)} — ${esc(c.player_telegram_username||c.player_telegram_id)}</option>`).join('');
+  html=panel('🎁 انتخاب مقصد هدیه',`<div class="grid2">
+   <div class="field"><label>جهان مقصد</label>${worldSelect('giftWorld',defaultWorld)}</div>
+   <div class="field"><label>کشور / فرمانده دریافت‌کننده</label><select id="giftCountry"><option value="">انتخاب کشور دارای بازیکن</option>${giftCountryOptions(defaultWorld,initialCountry?.id||'')}</select></div>
+  </div>
+  <div class="gift-selected-country" id="giftTargetInfo">${initialCountry?'🎯 هدیه برای '+esc(initialCountry.name)+' • '+esc(initialCountry.player_telegram_username||initialCountry.player_telegram_id):'ابتدا جهان و کشور دارای بازیکن را انتخاب کن.'}</div>
+  <div class="field"><label>دلیل یا پیام هدیه</label><input id="giftReason" maxlength="250" value="هدیه مدیریت WorldInWar" placeholder="مثلاً پاداش فعالیت یا رویداد"></div>
+  <p class="muted">هدیه فقط به کشوری ارسال می‌شود که فرمانده فعال داشته باشد. هر عملیات در گزارش مدیریتی ثبت می‌شود.</p>`);
+  html+=`<div class="gift-cards">
+   <article class="gift-card diamond"><div class="gift-icon">💎</div><h3>هدیه الماس</h3><p>افزایش مستقیم موجودی الماس کشور انتخاب‌شده</p><div class="field"><label>تعداد الماس</label><input id="giftDiamondsAmount" type="number" min="1" step="1" placeholder="مثلاً ۱۰۰"></div><button class="btn" id="giftDiamondsBtn">💎 ارسال الماس</button></article>
+   <article class="gift-card money"><div class="gift-icon">💰</div><h3>هدیه پول</h3><p>افزایش مستقیم خزانه کشور انتخاب‌شده</p><div class="field"><label>مقدار پول</label><input id="giftMoneyAmount" type="number" min="1" step="1" placeholder="مثلاً ۵۰۰۰۰"></div><button class="btn" id="giftMoneyBtn">💰 ارسال پول</button></article>
+   <article class="gift-card vip"><div class="gift-icon">🔥</div><h3>هدیه اشتراک VIP</h3><p>فعال‌سازی اشتراک پرمیوم فروشگاه برای فرمانده کشور</p><div class="gift-days">۳۰ روز VIP</div><button class="btn" id="giftVipBtn">🔥 فعال‌سازی VIP</button></article>
+  </div>`;
+ }
+
+ 
+ if(page==='gifts'){
+  const world=$('#giftWorld'),country=$('#giftCountry');
+  const updateGiftTargetInfo=()=>{const c=countries.find(x=>x.id===country.value);$('#giftTargetInfo').textContent=c?'🎯 هدیه برای '+c.name+' • '+(c.player_telegram_username||c.player_telegram_id):'ابتدا کشور دارای بازیکن را انتخاب کن.';};
+  world.onchange=()=>{
+   const list=countries.filter(c=>c.player_telegram_id&&(!world.value||c.world_id===world.value));
+   country.innerHTML='<option value="">انتخاب کشور دارای بازیکن</option>'+list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.flag_emoji||'🏳')+' '+esc(c.name)+' — '+esc(c.player_telegram_username||c.player_telegram_id)+'</option>').join('');
+   updateGiftTargetInfo();
+  };
+  country.onchange=updateGiftTargetInfo;
+  $('#giftDiamondsBtn').onclick=()=>sendAdminGift('diamonds');
+  $('#giftMoneyBtn').onclick=()=>sendAdminGift('money');
+  $('#giftVipBtn').onclick=()=>sendAdminGift('premium');
  }
 
  if(page==='resources'){
@@ -902,6 +955,29 @@ async function changeDiamonds(id){
    fail(e);
   }
  }
+}
+
+
+async function sendAdminGift(type){
+ const countryId=$('#giftCountry')?.value,country=countries.find(c=>c.id===countryId);
+ if(!countryId||!country)return toast('ابتدا کشور مقصد را انتخاب کن.');
+ if(!country.player_telegram_id)return toast('این کشور فرمانده فعال ندارد.');
+ const reason=$('#giftReason').value.trim();if(!reason)return toast('دلیل هدیه را وارد کن.');
+ const amount=type==='diamonds'?Number($('#giftDiamondsAmount').value):type==='money'?Number($('#giftMoneyAmount').value):0;
+ if(type!=='premium'&&(!Number.isSafeInteger(amount)||amount<=0))return toast('مقدار هدیه باید عدد صحیح و بیشتر از صفر باشد.');
+ const label=type==='diamonds'?'الماس':type==='money'?'پول':'اشتراک VIP سی‌روزه';
+ const detail=type==='premium'?'۳۰ روز VIP':fa(amount)+' '+label;
+ if(!ask(`هدیه ${detail} برای کشور «${country.name}» و فرمانده ${country.player_telegram_username||country.player_telegram_id} ثبت شود؟`))return;
+ const button=$('#gift'+(type==='diamonds'?'Diamonds':type==='money'?'Money':'Vip')+'Btn');
+ if(button){button.disabled=true;button.textContent='در حال ثبت هدیه...';}
+ try{
+  const {data,error}=await db.rpc('admin_gift_country_reward',{p_country_id:countryId,p_reward_type:type,p_amount:amount,p_reason:reason});
+  if(error)throw error;if(!data||data.success!==true)throw new Error('ثبت هدیه از سرور تأیید نشد.');
+  if(type==='premium')toast('اشتراک VIP با موفقیت فعال شد؛ پایان: '+date(data.active_until));
+  else toast('هدیه '+label+' با موفقیت به کشور '+country.name+' اضافه شد.');
+  await renderPage('gifts');
+ }catch(e){fail(e);}
+ finally{if(button?.isConnected){button.disabled=false;button.textContent=type==='diamonds'?'💎 ارسال الماس':type==='money'?'💰 ارسال پول':'🔥 فعال‌سازی VIP';}}
 }
 
 /* =========================
