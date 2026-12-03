@@ -6961,14 +6961,14 @@ function updateGlobeForceOverlay(){
   const camera=globe.camera?.()?.position;
   const surface=globe.getCoords(latNow,lngNow,0.055);
   const front=!!(surface&&camera&&((surface.x*camera.x+surface.y*camera.y+surface.z*camera.z)/(Math.hypot(surface.x,surface.y,surface.z)*Math.hypot(camera.x,camera.y,camera.z)))>0.015);
-  const onScreen=pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.y)&&pos.x>-28&&pos.x<host.clientWidth+28&&pos.y>-28&&pos.y<host.clientHeight+28;
+  const validPos=pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.y);\n  const drawPos=validPos?{x:Math.max(22,Math.min(host.clientWidth-22,pos.x)),y:Math.max(22,Math.min(host.clientHeight-22,pos.y))}:null;
   routeSvg.setAttribute("viewBox","0 0 "+Math.max(1,host.clientWidth)+" "+Math.max(1,host.clientHeight));
   /* مسیر خطی فقط وقتی دو سر مسیر در قاب‌اند نمایش داده می‌شود؛
      خود موشک مستقل از دیده‌شدن دو سر مسیر روی نقشه باقی می‌ماند. */
   const routeVisible=a&&b&&[a.x,a.y,b.x,b.y].every(Number.isFinite)&&a.x>=0&&a.x<=host.clientWidth&&b.x>=0&&b.x<=host.clientWidth&&a.y>=0&&a.y<=host.clientHeight&&b.y>=0&&b.y<=host.clientHeight;
   line.style.display=routeVisible?"block":"none";
   if(routeVisible){line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);}
-  routeSvg.style.display=front&&onScreen&&progress<1?"block":"none";
+  routeSvg.style.display=front&&validPos&&progress<1?"block":"none";
   if(mover&&front&&onScreen&&progress<1){
    const angle=nextPos&&Number.isFinite(nextPos.x)&&Number.isFinite(nextPos.y)?Math.atan2(nextPos.x-pos.x,-(nextPos.y-pos.y))*180/Math.PI:0;
    mover.setAttribute("transform","translate("+pos.x+" "+pos.y+") rotate("+angle+")");
