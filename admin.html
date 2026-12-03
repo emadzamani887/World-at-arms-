@@ -959,8 +959,23 @@ async function sendAdminGift(type){
  try{
   const {data,error}=await db.rpc('admin_gift_country_reward',{p_country_id:countryId,p_reward_type:type,p_amount:amount,p_reason:reason});
   if(error)throw error;if(!data||data.success!==true)throw new Error('ثبت هدیه از سرور تأیید نشد.');
-  if(type==='premium')toast('اشتراک VIP با موفقیت فعال شد؛ پایان: '+date(data.active_until));
-  else toast('هدیه '+label+' با موفقیت به کشور '+country.name+' اضافه شد.');
+  let notificationMessage='هدیه ثبت شد، اما پیام تلگرام ارسال نشد.';
+  try{
+   const {data:{session}}=await db.auth.getSession();
+   if(!session?.access_token)throw new Error('نشست مدیریت منقضی شده است.');
+   const response=await fetch(`${SUPABASE_URL}/functions/v1/dynamic-task`,{
+    method:'POST',
+    headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`},
+    body:JSON.stringify({action:'admin_send_gift_notification',country_id:countryId,reward_type:type,amount:type==='premium'?30:amount,reason})
+   });
+   const result=await response.json();
+   if(!response.ok||result?.success!==true)throw new Error(result?.error||'ارسال پیام ناموفق بود.');
+   notificationMessage=' پیام تلگرام هم برای فرمانده ارسال شد.';
+  }catch(notificationError){
+   notificationMessage=' ⚠️ هدیه ثبت شد اما پیام تلگرام ارسال نشد: '+(notificationError?.message||'خطای نامشخص');
+  }
+  if(type==='premium')toast('اشتراک VIP با موفقیت فعال شد؛ پایان: '+date(data.active_until)+notificationMessage);
+  else toast('هدیه '+label+' با موفقیت به کشور '+country.name+' اضافه شد.'+notificationMessage);
   await renderPage('gifts');
  }catch(e){fail(e);}
  finally{if(button?.isConnected){button.disabled=false;button.textContent=type==='diamonds'?'💎 ارسال الماس':type==='money'?'💰 ارسال پول':'🔥 فعال‌سازی VIP';}}
