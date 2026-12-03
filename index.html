@@ -6879,9 +6879,10 @@ const globeMarkerLocations={
  "یونان":{capital:["Athens",37.9838,23.7275],airfield:["Larissa",39.6390,22.4191],port:["Piraeus",37.9420,23.6460]}
 };
 function globeGroundTankIcon(){return '<svg viewBox="0 0 36 24" width="17" height="12" aria-hidden="true"><path d="M4 15h28l-2.5 6H6.5z" fill="#d5e0d0" stroke="#fff" stroke-width="1.1"/><path d="M8 10h17l5 5H5z" fill="#8fb18b" stroke="#fff" stroke-width="1.1"/><path d="M13 7h10v4H13z" fill="#c4d5bd" stroke="#fff" stroke-width=".8"/><path d="M19 8h13" stroke="#e8f0df" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="18" r="2" fill="#263d35"/><circle cx="25" cy="18" r="2" fill="#263d35"/></svg>';}
+function globeMissileIcon(){return '<svg viewBox="0 0 36 36" width="16" height="16" aria-hidden="true"><path d="M18 3C12 9 10 16 11 23l7 7 7-7c1-7-1-14-7-20z" fill="#e7edf4" stroke="#fff" stroke-width="1.1"/><path d="M18 7v17" stroke="#71879b" stroke-width="1.4"/><path d="M11 19 5 24l1 7 8-5M25 19l6 5-1 7-8-5" fill="#8aa7bb" stroke="#fff" stroke-width="1"/><path d="M15 29 18 35l3-6" fill="#ffb24c" stroke="#ffe0a2" stroke-width=".8"/><circle cx="18" cy="14" r="2.2" fill="#d18b42"/></svg>';}
 function globeMarkerHtml(d){
  const btn=document.createElement("button");
- const icon=d.kind==="capital"?"★":d.kind==="garrison"?globeGroundTankIcon():d.kind==="airfield"?"✈":d.kind==="missile"?"🚀":"⚓";
+ const icon=d.kind==="capital"?"★":d.kind==="garrison"?globeGroundTankIcon():d.kind==="airfield"?"✈":d.kind==="missile"?globeMissileIcon():"⚓";
  const title=d.kind==="capital"?"پایتخت":d.kind==="garrison"?"پادگان و نیروهای زمینی":d.kind==="airfield"?"فرودگاه":d.kind==="missile"?"موشک‌ها":"بندر";
  btn.type="button";btn.innerHTML=icon;btn.title=d.country+" • "+d.city+" • "+title;
  btn.setAttribute("aria-label",btn.title);
@@ -6937,7 +6938,7 @@ function updateGlobeForceOverlay(){
   const stationCount=marker.countryId===state.myCountry?.id?(globeRuntime.stationRows||[]).filter(st=>st.country_id===marker.countryId&&st.location_type===(marker.kind==="capital"?"capital":marker.kind)).reduce((n,st)=>n+Number(st.quantity||0),0):0;
   if(el.dataset.stationCount!==String(stationCount)){
    el.dataset.stationCount=String(stationCount);
-   const markerIcon=marker.kind==="capital"?"★":marker.kind==="garrison"?globeGroundTankIcon():marker.kind==="airfield"?"✈":marker.kind==="missile"?"🚀":"⚓";
+   const markerIcon=marker.kind==="capital"?"★":marker.kind==="garrison"?globeGroundTankIcon():marker.kind==="airfield"?"✈":marker.kind==="missile"?globeMissileIcon():"⚓";
    el.innerHTML=markerIcon+(stationCount>0?'<span style="position:absolute;right:-7px;top:-7px;min-width:14px;height:14px;padding:0 3px;border-radius:8px;background:#ffcf66;color:#142536;font:bold 9px Tahoma;display:flex;align-items:center;justify-content:center">'+fa(stationCount)+'</span>':"");
   }
   const surface=globe.getCoords(marker.lat,marker.lng,0.02);
