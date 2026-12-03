@@ -6201,6 +6201,7 @@ document.querySelectorAll("[data-comm-tab]").forEach(b=>b.addEventListener("clic
 document.querySelectorAll("[data-resolution-bg]").forEach(b=>b.addEventListener("click",()=>{
  state.resolutionBackground=b.dataset.resolutionBg;
  document.querySelectorAll("[data-resolution-bg]").forEach(x=>x.classList.toggle("active",x===b));
+ $("customResolutionBgChoice")?.classList.remove("active");
 }));
 $("chooseResolutionGallery")?.addEventListener("click",async()=>{
  const active=await refreshPremiumStatus();
