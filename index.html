@@ -3781,6 +3781,9 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 .dispatch-power-preview small{font-size:10px;color:#75849e}
 .dispatch-power-preview strong{font-size:20px;font-weight:900;color:#735b89}
 .dispatch-power-preview p{grid-column:1/-1;margin:0;text-align:center;font-size:10px;color:#8792a8}
+
+/* Air mission panel sizing on narrow mobile screens */
+@media(max-width:480px){#globeUnitPopup input{font-size:14px}#globeUnitPopup section{padding:12px}}
 </style>
 </head>
 
@@ -7040,7 +7043,7 @@ setText("gameDate",formatted);
 
 
 /* 3D atlas: loaded only when the map tab is opened; no background animation when hidden. */
-const globeRuntime={started:false,loading:false,globe:null,paused:false,countries:[],capitalRows:[],selected:null,resizeObserver:null,missileTargetMode:false,missileTarget:null,stationTargetMode:null,missilePanelCount:1,worldCountryRows:[]};
+const globeRuntime={started:false,loading:false,globe:null,paused:false,countries:[],capitalRows:[],selected:null,resizeObserver:null,missileTargetMode:false,missileTarget:null,stationTargetMode:null,missilePanelCount:1,worldCountryRows:[],airMissionTargetMode:false,airMissionDraft:null,airMissionOriginMarker:null,airMissionRoutes:[],ammoRows:[]};
 function globeProgress(value,label,detail){
  const bar=$("globeProgressBar"),val=$("globeProgressValue");
  if(bar)bar.style.width=Math.max(0,Math.min(100,value))+"%";
@@ -7100,7 +7103,7 @@ function updateGlobeForceOverlay(){
  if(!layer){
   layer=document.createElement("div");layer.id="globeForceOverlay";
   layer.style.cssText="position:absolute;inset:0;z-index:10000;pointer-events:none;overflow:visible;";
-  layer.addEventListener("click",event=>{const button=event.target?.closest?.("button[data-marker-id]");if(!button||!globeRuntime.missileTargetMode)return;const marker=(globeRuntime.markerData||[]).find(item=>String(item.id)===String(button.dataset.markerId));if(!marker||marker.kind==="missile")return;event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();selectGlobeMissileTarget(marker);},true);
+  layer.addEventListener("click",event=>{const button=event.target?.closest?.("button[data-marker-id]");if(!button)return;const marker=(globeRuntime.markerData||[]).find(item=>String(item.id)===String(button.dataset.markerId));if(!marker||marker.kind==="missile")return;if(globeRuntime.airMissionTargetMode){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();selectGlobeAirMissionTarget(marker);return;}if(!globeRuntime.missileTargetMode)return;event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();selectGlobeMissileTarget(marker);},true);
   host.appendChild(layer);
  }
  const ownId=String(state.myCountry?.id||"");
@@ -7112,7 +7115,7 @@ function updateGlobeForceOverlay(){
  const scale=Math.max(0.32,Math.min(1.05,2/(1+altitude)));
  const capitalScale=Math.max(0.07,Math.min(1.05,0.92/Math.pow(1+altitude,1.28)));
  const active=new Set(markers.map(m=>m.id));
- for(const child of [...layer.children])if(child.id!=="globeMissileRouteSvg"&&!active.has(child.dataset.markerId))child.remove();
+ for(const child of [...layer.children])if(child.dataset.markerId&&!active.has(child.dataset.markerId))child.remove();
  let routeSvg=layer.querySelector("#globeMissileRouteSvg");
  const route=globeRuntime.missileRoute;
  if(!globeRuntime.missileRoute){
@@ -7230,6 +7233,7 @@ function updateGlobeForceOverlay(){
   const markerScale=(marker.kind==="capitalLabel"||marker.kind==="capital")?capitalScale:scale;
   el.style.transform="translate(-50%,-50%) scale("+markerScale+")";
  }
+ updateGlobeAirMissionOverlay();
 }
 function startGlobeForceOverlayLoop(){
  if(globeRuntime.forceOverlayRaf)return;
@@ -7244,7 +7248,206 @@ function startGlobeForceOverlayLoop(){
  };
  globeRuntime.forceOverlayRaf=requestAnimationFrame(tick);
 }
+function airMissionElement(tag,text,css){
+ const el=document.createElement(tag);if(text!==undefined)el.textContent=String(text);if(css)el.style.cssText=css;return el;
+}
+function airMissionStock(key){
+ return Math.max(0,Number((globeRuntime.ammoRows||[]).find(x=>x.ammo_key===key)?.quantity||0));
+}
+function openGlobeAirMissionPanel(marker){
+ const old=document.getElementById("globeUnitPopup");if(old)old.remove();
+ globeRuntime.airMissionOriginMarker=marker;
+ const stations=globeRuntime.stationRows||[];
+ const fighters=Math.max(0,Number(stations.find(x=>x.country_id===marker.countryId&&x.unit_key==="fighter"&&x.location_type==="airfield")?.quantity||0));
+ const bombers=Math.max(0,Number(stations.find(x=>x.country_id===marker.countryId&&x.unit_key==="bomber"&&x.location_type==="airfield")?.quantity||0));
+ const bombs=airMissionStock("air_bomb"),shells=airMissionStock("air_shell");
+ const overlay=airMissionElement("div",undefined,"position:fixed;inset:0;z-index:100000;background:rgba(3,10,18,.76);display:flex;align-items:flex-end;justify-content:center;padding:10px;font-family:Tahoma,Arial,sans-serif;");
+ overlay.id="globeUnitPopup";
+ const panel=airMissionElement("section",undefined,"width:min(620px,100%);max-height:88vh;overflow:auto;padding:16px;border:1px solid rgba(126,236,255,.65);border-radius:20px;background:linear-gradient(145deg,#071e3a,#29204f);color:#f2fbff;box-shadow:0 16px 55px #0009;");
+ const head=airMissionElement("div",undefined,"display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;");
+ const title=airMissionElement("strong","✈️ نیروی هوایی • "+marker.country,"font-size:17px;color:#a8f3ff;");
+ const close=airMissionElement("button","✕","border:0;border-radius:10px;background:#ffffff20;color:white;padding:7px 11px;font-size:17px;");
+ close.type="button";close.onclick=()=>overlay.remove();head.append(title,close);panel.appendChild(head);
+ const stockCard=airMissionElement("div",undefined,"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;");
+ const stockBox=(label,value)=>{const b=airMissionElement("div",undefined,"padding:11px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0d;");b.append(airMissionElement("small",label,"display:block;color:#b9d7e8;font-size:11px;"),airMissionElement("strong",fa(value),"display:block;margin-top:5px;font-size:18px;color:#fff;"));return b;};
+ stockCard.append(stockBox("بمب در زرادخانه",bombs),stockBox("گلوله توپ جنگنده در زرادخانه",shells));
+ panel.appendChild(stockCard);
+ const aircraftCard=airMissionElement("div",undefined,"padding:12px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff20;margin-bottom:10px;");
+ aircraftCard.appendChild(airMissionElement("strong","هواپیماهای مستقر در این فرودگاه","display:block;margin-bottom:10px;color:#d9f7ff;"));
+ const grid=airMissionElement("div",undefined,"display:grid;grid-template-columns:1fr 1fr;gap:10px;");
+ const makeInput=(id,label,max,sub)=>{
+  const wrap=airMissionElement("label",undefined,"display:flex;flex-direction:column;gap:5px;font-size:12px;color:#c8dff0;");
+  wrap.appendChild(airMissionElement("span",label+" • موجود: "+fa(max)));
+  const input=airMissionElement("input");input.id=id;input.type="number";input.min="0";input.max=String(max);input.step="1";input.value="0";
+  input.style.cssText="width:100%;box-sizing:border-box;padding:10px;border:1px solid #70d8ec;border-radius:10px;background:#06182c;color:#fff;font:bold 16px Tahoma;text-align:center;";
+  wrap.append(input,airMissionElement("small",sub,"font-size:10px;color:#9ebbd0;"));return input;
+ };
+ const fighterInput=makeInput("waaAirFighterCount","جنگنده",fighters,"هر جنگنده: حداکثر ۳ بمب و ۱۰۰۰ گلوله");
+ const bomberInput=makeInput("waaAirBomberCount","بمب‌افکن",bombers,"هر بمب‌افکن: حداکثر ۱۰ بمب");
+ grid.append(fighterInput.parentElement,bomberInput.parentElement);aircraftCard.appendChild(grid);panel.appendChild(aircraftCard);
+ const ammoCard=airMissionElement("div",undefined,"padding:12px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff20;margin-bottom:10px;");
+ ammoCard.appendChild(airMissionElement("strong","بارگیری زرادخانه","display:block;margin-bottom:10px;color:#d9f7ff;"));
+ const ammoGrid=airMissionElement("div",undefined,"display:grid;grid-template-columns:1fr 1fr;gap:10px;");
+ const bombInput=makeInput("waaAirBombLoad","تعداد بمب",bombs,"ظرفیت: ۳ × جنگنده + ۱۰ × بمب‌افکن");
+ const shellInput=makeInput("waaAirShellLoad","گلوله توپ جنگنده",shells,"ظرفیت: ۱۰۰۰ × جنگنده");
+ ammoGrid.append(bombInput.parentElement,shellInput.parentElement);ammoCard.appendChild(ammoGrid);panel.appendChild(ammoCard);
+ const capacity=airMissionElement("div",undefined,"padding:12px;border-radius:13px;background:linear-gradient(90deg,#087eae44,#8a55cf44);line-height:2;font-size:12px;color:#dceeff;");
+ const scores=airMissionElement("div",undefined,"display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;");
+ const scoreBox=(label,id)=>{const b=airMissionElement("div",undefined,"padding:10px;border-radius:11px;background:#06182c;text-align:center;");b.append(airMissionElement("small",label,"display:block;color:#a8c8de;font-size:10px;"),airMissionElement("strong","۰","display:block;margin-top:4px;color:#a8f3ff;font-size:20px;"));b.lastChild.id=id;return b;};
+ scores.append(scoreBox("قدرت حمله زمینی • امتیاز بازی","waaAirGroundScore"),scoreBox("قدرت درگیری هوایی • امتیاز بازی","waaAirCombatScore"));
+ capacity.append(airMissionElement("div","ظرفیت بمب: — • ظرفیت گلوله: —"),scores);panel.appendChild(capacity);
+ const note=airMissionElement("div","بمب بدون گلوله: فقط امتیاز حمله زمینی. گلوله بدون بمب: فقط امتیاز درگیری هوایی. بارگیری هر دو نوع مهمات، امتیاز هر دو بخش را ۲۰٪ کاهش می‌دهد.","margin:10px 0;padding:10px;border-radius:11px;background:#ffffff0b;color:#bcd4e8;font-size:11px;line-height:1.9;");
+ panel.appendChild(note);
+ const choose=airMissionElement("button","🗺️ انتخاب هدف روی نقشه","width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#087eae,#6851bd);color:white;font:bold 14px Tahoma;margin-top:5px;");
+ choose.type="button";
+ const status=airMissionElement("div","ابتدا تعداد هواپیما و مهمات را انتخاب کن.","margin-top:8px;text-align:center;color:#b8d5e9;font-size:11px;line-height:1.8;");
+ const update=()=>{
+  const fc=Math.max(0,Math.min(fighters,Math.floor(Number(fighterInput.value)||0)));
+  const bc=Math.max(0,Math.min(bombers,Math.floor(Number(bomberInput.value)||0)));
+  fighterInput.value=String(fc);bomberInput.value=String(bc);
+  const bombCap=fc*3+bc*10,shellCap=fc*1000;
+  bombInput.max=String(Math.min(bombs,bombCap));shellInput.max=String(Math.min(shells,shellCap));
+  const bn=Math.max(0,Math.min(bombs,bombCap,Math.floor(Number(bombInput.value)||0)));
+  const sn=Math.max(0,Math.min(shells,shellCap,Math.floor(Number(shellInput.value)||0)));
+  bombInput.value=String(bn);shellInput.value=String(sn);
+  const factor=bn>0&&sn>0?0.8:1;
+  const ground=Math.floor(bn*50*factor),air=Math.floor(sn/10*factor);
+  capacity.firstChild.textContent="ظرفیت بمب: "+fa(bombCap)+" • ظرفیت گلوله: "+fa(shellCap)+" • ضریب عملکرد: "+(factor===0.8?"۸۰٪":"۱۰۰٪");
+  document.getElementById("waaAirGroundScore").textContent=fa(ground);
+  document.getElementById("waaAirCombatScore").textContent=fa(air);
+  const valid=fc+bc>0&&(bn+sn)>0;
+  status.textContent=valid?"آماده انتخاب هدف • "+fa(fc+bc)+" هواپیما":"برای مأموریت، هواپیما و دست‌کم یک نوع مهمات انتخاب کن.";
+  choose.disabled=!valid;choose.style.opacity=valid?"1":".5";
+  globeRuntime.airMissionDraft={fighter_count:fc,bomber_count:bc,bomb_count:bn,shell_count:sn,ground_attack_score:ground,air_attack_score:air,performance_factor:factor};
+ };
+ [fighterInput,bomberInput,bombInput,shellInput].forEach(input=>input.addEventListener("input",update));
+ choose.addEventListener("click",()=>{
+  update();if(choose.disabled)return;
+  globeRuntime.airMissionTargetMode=true;
+  const host=$("worldGlobe");if(host){host.style.cursor="crosshair";host.dataset.airMissionTargetMode="1";}
+  overlay.remove();
+  globeStatus("هدف مأموریت هوایی را روی نشانگر یک کشورِ در حال جنگ لمس کن.");
+ });
+ panel.append(status,choose);overlay.appendChild(panel);
+ overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
+ document.body.appendChild(overlay);update();
+}
+function selectGlobeAirMissionTarget(marker){
+ if(!globeRuntime.airMissionTargetMode)return;
+ const own=String(state.myCountry?.id||"");
+ if(String(marker.countryId)===own){globeStatus("کشور خودت نمی‌تواند هدف مأموریت باشد.");return;}
+ if(!(globeRuntime.warOpponentIds||[]).map(String).includes(String(marker.countryId))){globeStatus("فقط کشورهایی که با آن‌ها جنگ فعال داری قابل انتخاب‌اند.");return;}
+ const targetRow=(globeRuntime.worldCountryRows||[]).find(x=>String(x.id)===String(marker.countryId));
+ const origin=globeRuntime.airMissionOriginMarker,draft=globeRuntime.airMissionDraft;
+ if(!targetRow||!origin||!draft){globeStatus("اطلاعات مبدأ یا هدف ناقص است؛ پنل نیروی هوایی را دوباره باز کن.");return;}
+ globeRuntime.airMissionTargetMode=false;
+ const host=$("worldGlobe");if(host){host.style.cursor="";delete host.dataset.airMissionTargetMode;}
+ const old=document.getElementById("globeAirMissionConfirm");if(old)old.remove();
+ const panel=airMissionElement("section",undefined,"position:fixed;left:12px;right:12px;bottom:12px;z-index:100002;max-width:620px;margin:0 auto;padding:16px;border:1px solid #78e7f6;border-radius:19px;background:linear-gradient(145deg,#071e3a,#29204f);color:#f2fbff;box-shadow:0 16px 55px #0009;font-family:Tahoma,Arial,sans-serif;");
+ panel.id="globeAirMissionConfirm";
+ panel.appendChild(airMissionElement("strong","تأیید مأموریت هوایی","display:block;color:#a8f3ff;font-size:16px;margin-bottom:10px;"));
+ panel.appendChild(airMissionElement("div","مقصد: "+targetRow.name+" • نقطه: "+(marker.city||"هدف انتخاب‌شده"),"padding:10px;background:#ffffff10;border-radius:11px;font-size:12px;line-height:2;"));
+ panel.appendChild(airMissionElement("div","جنگنده: "+fa(draft.fighter_count)+" • بمب‌افکن: "+fa(draft.bomber_count)+" • بمب: "+fa(draft.bomb_count)+" • گلوله: "+fa(draft.shell_count),"margin-top:8px;font-size:12px;line-height:2;color:#dceeff;"));
+ panel.appendChild(airMissionElement("div","قدرت زمینی: "+fa(draft.ground_attack_score)+" • قدرت هوایی: "+fa(draft.air_attack_score),"margin-top:5px;color:#9ef2ff;font-weight:bold;font-size:13px;"));
+ const launch=airMissionElement("button","✈️ اعزام هواپیماها","width:100%;padding:13px;margin-top:12px;border:0;border-radius:12px;background:linear-gradient(90deg,#0b9bb3,#6354c4);color:#fff;font:bold 14px Tahoma;");
+ const back=airMissionElement("button","انتخاب هدف دیگر","width:100%;padding:10px;margin-top:8px;border:1px solid #ffffff30;border-radius:11px;background:#ffffff10;color:#e8f7ff;font:bold 12px Tahoma;");
+ const cancel=airMissionElement("button","لغو","width:100%;padding:9px;margin-top:5px;border:0;background:transparent;color:#b9d7e8;font:12px Tahoma;");
+ launch.onclick=async()=>{
+  if(launch.disabled)return;launch.disabled=true;launch.textContent="در حال ثبت مأموریت...";
+  try{
+   const r=await stationApi("create_air_mission",{
+    target_country_id:targetRow.id,fighter_count:draft.fighter_count,bomber_count:draft.bomber_count,
+    bomb_count:draft.bomb_count,shell_count:draft.shell_count,destination_type:marker.kind==="garrison"?"garrison":marker.kind,
+    origin:{lat:origin.lat,lng:origin.lng},target:{lat:marker.lat,lng:marker.lng}
+   });
+   if(r?.success!==true)throw new Error(r?.error||"ثبت مأموریت هوایی ناموفق بود.");
+   panel.remove();globeRuntime.airMissionDraft=null;
+   globeStatus("مأموریت ثبت شد؛ هواپیماها در مسیر رفت و بازگشت روی نقشه نمایش داده می‌شوند.");
+   await refreshGlobeForceMarkers();
+   await refreshGlobeAirMissionRoutes();
+   alert("مأموریت هوایی ثبت شد. مهمات از انبار کسر شد و هواپیماها پس از عملیات به فرودگاه مبدأ بازمی‌گردند.");
+  }catch(e){globeStatus("ثبت مأموریت ناموفق بود: "+errorMessage(e));launch.disabled=false;launch.textContent="✈️ اعزام هواپیماها";}
+ };
+ back.onclick=()=>{panel.remove();globeRuntime.airMissionTargetMode=true;if(host){host.style.cursor="crosshair";host.dataset.airMissionTargetMode="1";}globeStatus("هدف دیگری را روی نقشه انتخاب کن.");};
+ cancel.onclick=()=>{panel.remove();globeRuntime.airMissionDraft=null;globeRuntime.airMissionOriginMarker=null;};
+ panel.append(launch,back,cancel);document.body.appendChild(panel);
+}
+function updateGlobeAirMissionOverlay(){
+ const host=$("worldGlobe"),globe=globeRuntime.globe,layer=host?.querySelector("#globeForceOverlay");
+ if(!host||!globe||!layer)return;
+ const missions=globeRuntime.airMissionRoutes||[],active=new Set(missions.map(m=>String(m.id)));
+ layer.querySelectorAll("[data-air-mission-id]").forEach(el=>{if(!active.has(String(el.dataset.airMissionId)))el.remove();});
+ const vec=(point)=>{const lat=Number(point?.lat)*Math.PI/180,lng=Number(point?.lng)*Math.PI/180,c=Math.cos(lat);return{x:c*Math.cos(lng),y:Math.sin(lat),z:c*Math.sin(lng)};};
+ const slerp=(a,b,t)=>{
+  const dot=Math.max(-1,Math.min(1,a.x*b.x+a.y*b.y+a.z*b.z)),omega=Math.acos(dot),sn=Math.sin(omega);
+  let p;if(omega<1e-5||Math.abs(sn)<1e-5)p={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t};
+  else{const x=Math.sin((1-t)*omega)/sn,y=Math.sin(t*omega)/sn;p={x:x*a.x+y*b.x,y:x*a.y+y*b.y,z:x*a.z+y*b.z};}
+  const n=Math.hypot(p.x,p.y,p.z)||1;return{lat:Math.asin(p.y/n)*180/Math.PI,lng:Math.atan2(p.z,p.x)*180/Math.PI};
+ };
+ const project=(point)=>{
+  const surface=globe.getCoords(point.lat,point.lng,.055),camera=globe.camera?.()?.position,screen=globe.getScreenCoords(point.lat,point.lng,.055);
+  const sl=surface?Math.hypot(surface.x,surface.y,surface.z):0,cl=camera?Math.hypot(camera.x,camera.y,camera.z):0;
+  const facing=sl>0&&cl>0?(surface.x*camera.x+surface.y*camera.y+surface.z*camera.z)/(sl*cl):-1;
+  return{screen,front:facing>.015};
+ };
+ for(const mission of missions){
+  const data=mission.mission_data||{},from=data.origin,to=data.target;
+  if(!from||!to)continue;
+  const started=new Date(data.route_started_at||mission.starts_at||mission.created_at).getTime();
+  const out=Math.max(5,Number(data.outbound_seconds)||90),back=Math.max(5,Number(data.return_seconds)||90);
+  const elapsed=Math.max(0,(Date.now()-started)/1000),total=out+back;
+  if(elapsed>=total)continue;
+  const returning=elapsed>=out,progress=returning?(elapsed-out)/back:elapsed/out;
+  const a=vec(returning?to:from),b=vec(returning?from:to);
+  const current=slerp(a,b,Math.max(0,Math.min(1,progress))),ahead=slerp(a,b,Math.min(1,progress+.004));
+  let svg=layer.querySelector('[data-air-mission-id="'+String(mission.id)+'"]');
+  if(!svg){
+   svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+   svg.dataset.airMissionId=String(mission.id);
+   svg.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:10001;";
+   svg.innerHTML='<path data-air-route fill="none" stroke="#8eeaff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 7" opacity=".9"/><g data-air-plane visibility="hidden" style="filter:drop-shadow(0 0 5px #54dfff)"><path d="M50 3 L59 39 L94 56 L94 66 L59 58 L59 87 L72 96 L72 102 L50 96 L28 102 L28 96 L41 87 L41 58 L6 66 L6 56 L41 39Z" fill="#d9f7ff" stroke="#287f9e" stroke-width="3" stroke-linejoin="round"/></g>';
+   layer.appendChild(svg);
+  }
+  svg.setAttribute("viewBox","0 0 "+Math.max(1,host.clientWidth)+" "+Math.max(1,host.clientHeight));
+  const path=svg.querySelector("[data-air-route]"),plane=svg.querySelector("[data-air-plane]");
+  let d="",open=false;
+  for(let i=0;i<=70;i++){
+   const point=slerp(vec(from),vec(to),i/70),p=project(point);
+   if(p.front&&p.screen&&Number.isFinite(p.screen.x)&&Number.isFinite(p.screen.y)){
+    d+=(open?" L ":"M ")+p.screen.x.toFixed(1)+" "+p.screen.y.toFixed(1);open=true;
+   }else open=false;
+  }
+  path.setAttribute("d",d);
+  const pos=project(current),next=project(ahead),p=pos.screen,q=next.screen;
+  const inside=p&&p.x>=0&&p.y>=0&&p.x<=host.clientWidth&&p.y<=host.clientHeight;
+  if(pos.front&&inside){
+   const angle=q?Math.atan2(q.x-p.x,-(q.y-p.y))*180/Math.PI:0;
+   plane.setAttribute("transform","translate("+p.x+" "+p.y+") rotate("+angle+")");
+   plane.setAttribute("visibility","visible");
+  }else plane.setAttribute("visibility","hidden");
+ }
+}
+async function refreshGlobeAirMissionRoutes(){
+ const own=state.myCountry?.id;if(!own)return;
+ try{
+  const rows=await dbGet("country_missions?select=id,origin_unit_key,starts_at,created_at,mission_data,status&country_id=eq."+encodeURIComponent(own)+"&origin_unit_key=eq.air_mission&status=eq.registered&order=created_at.asc");
+  const previous=(globeRuntime.airMissionRoutes||[]).length;
+  globeRuntime.airMissionRoutes=(rows||[]).filter(m=>m.mission_data?.kind==="air");
+  if(previous>0&&globeRuntime.airMissionRoutes.length===0){
+   const [units,stations,ammo]=await Promise.allSettled([
+    dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(own)),
+    dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(own)),
+    dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(own)+"&category=eq.air")
+   ]);
+   if(units.status==="fulfilled")globeRuntime.unitRows=units.value||[];
+   if(stations.status==="fulfilled")globeRuntime.stationRows=stations.value||[];
+   if(ammo.status==="fulfilled")globeRuntime.ammoRows=ammo.value||[];
+  }
+  updateGlobeAirMissionOverlay();
+ }catch(e){console.warn("AIR MISSION ROUTES",e);}
+}
 function openGlobeUnitPopup(marker){
+ if(marker?.kind==="airfield"&&String(marker.countryId)===String(state.myCountry?.id)){openGlobeAirMissionPanel(marker);return;}
  const old=document.getElementById("globeUnitPopup");if(old)old.remove();
  const rows=(globeRuntime.unitRows||[]).filter(u=>u.country_id===marker.countryId&&Number(u.quantity||0)>0);
  const categories=marker.kind==="capital"?["armor","support"]:marker.kind==="airfield"?["air"]:["navy"];
@@ -7336,10 +7539,13 @@ async function refreshGlobeForceMarkers(){
   globeRuntime.markerData=markers;globeRuntime.warOpponentIds=[...enemies];updateGlobeForceOverlay();
   const results=await Promise.allSettled([
    dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(own)),
-   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(own))
+   dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(own)),
+   dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(own)+"&category=eq.air")
   ]);
   globeRuntime.unitRows=results[0].status==="fulfilled"?(results[0].value||[]):[];
   globeRuntime.stationRows=results[1].status==="fulfilled"?(results[1].value||[]):[];
+  globeRuntime.ammoRows=results[2].status==="fulfilled"?(results[2].value||[]):[];
+  await refreshGlobeAirMissionRoutes();
   updateGlobeForceOverlay();
   globeStatus(enemies.size?"نشانگرهای نظامی برای دشمنان در حال جنگ نمایش داده می‌شوند.":"کشورهای دیگر فقط با ستاره و نام پایتخت مشخص شده‌اند.");
  }catch(e){console.warn("WORLD GLOBE FORCE MARKERS",e);globeStatus("دریافت اطلاعات نشانگرهای نقشه ناموفق بود: "+String(e?.message||e).slice(0,100));}
@@ -7373,6 +7579,10 @@ async function pollMissileImpactNotifications(){
 if(!window.__waaMissileImpactPoll){
  window.__waaMissileImpactPoll=setInterval(pollMissileImpactNotifications,4500);
  setTimeout(pollMissileImpactNotifications,1800);
+}
+if(!window.__waaAirMissionPoll){
+ window.__waaAirMissionPoll=setInterval(()=>{if(globeRuntime.started&&state.myCountry?.id)refreshGlobeAirMissionRoutes();},10000);
+ setTimeout(()=>{if(globeRuntime.started&&state.myCountry?.id)refreshGlobeAirMissionRoutes();},3500);
 }
 
 function persianCountryName(c){
