@@ -4836,20 +4836,21 @@ function getResolutionBackgroundUrl(key){
  return photo?historicalResolutionUrl(photo[1]):resolutionBackgrounds.assembly;
 }
 function renderResolutionCountryBackgrounds(){
- const host=$("resolutionCountryBackgroundOptions"),name=state.myCountry?.name||"";
+ const host=$("resolutionCountryBackgroundOptions");
  if(!host)return;
- const normalized=normalizeResolutionCountry(name);
- const country=Object.keys(resolutionCountryPhotoSets).find(n=>normalizeResolutionCountry(n)===normalized);
- const photos=country?resolutionCountryPhotoSets[country]:null;
  const heading=$("resolutionCountryGalleryHead");
- if(heading)heading.textContent=country?"تصاویر تاریخی اختصاصی "+country:"تصاویر تاریخی کشور شما";
- if(!photos){host.innerHTML='<div class="resolution-country-no-photos">برای این کشور هنوز مجموعه تصویر اختصاصی تعریف نشده است.</div>';state.resolutionBackground="assembly";return;}
- host.innerHTML=photos.map((photo,index)=>{
-  const key="hist_"+resolutionCountrySlug(country)+"_"+(index+1);
-  const imageUrl=historicalResolutionUrl(photo[1]);
-  return '<button type="button" class="comm-bg-choice '+(index===0?"active":"")+'" data-resolution-bg="'+key+'" style="background-image:url(\''+escapeHTML(imageUrl)+'\')"><span>'+escapeHTML(photo[0])+'</span></button>';
- }).join("");
- state.resolutionBackground="hist_"+resolutionCountrySlug(country)+"_1";
+ if(heading)heading.textContent="";
+ const options=[
+  ["assembly",resolutionBackgrounds.assembly],
+  ["montreux",resolutionBackgrounds.montreux],
+  ["parchment",resolutionBackgrounds.parchment],
+  ["council",resolutionBackgrounds.council]
+ ];
+ const selected=options.some(([key])=>key===state.resolutionBackground)?state.resolutionBackground:"assembly";
+ state.resolutionBackground=selected;
+ host.innerHTML=options.map(([key,url])=>
+  '<button type="button" class="comm-bg-choice '+(key===selected?"active":"")+'" data-resolution-bg="'+key+'" aria-label="انتخاب پس‌زمینه" title="انتخاب پس‌زمینه" style="background-image:url(\''+escapeHTML(url)+'\')"></button>'
+ ).join("");
  host.querySelectorAll("[data-resolution-bg]").forEach(button=>button.addEventListener("click",()=>{
   state.resolutionBackground=button.dataset.resolutionBg;
   host.querySelectorAll("[data-resolution-bg]").forEach(item=>item.classList.toggle("active",item===button));
