@@ -395,55 +395,90 @@ tbody tr:hover{background:#82cfff0d}
 .country-admin-status.is-free{background:#28304a;color:#b4bfd9}
 
 
-/* ===== APPLY NEON THEME TO EVERY ADMIN SECTION ===== */
-#pageContent, #pageContent>*, #pageContent section, #pageContent article,
-#pageContent .panel, #pageContent .stat, #pageContent .gift-card,
-#pageContent .country-admin-card, #pageContent [class*="card"],
-#pageContent [class*="box"], #pageContent [class*="section"],
-#pageContent [class*="tile"], #pageContent [class*="wrap"],
-#pageContent [class*="list"], #pageContent [class*="table"]{
- color:#edf1ff!important;
+
+/* ===== FULL ICE-NEON BLUE THEME: ALL ADMIN PAGES ===== */
+:root{
+ --bg:#061321;--panel:#0b2035;--panel2:#0e2943;
+ --line:#267db4;--text:#eaf8ff;--muted:#9bc6df;
+ --blue:#27bfff;--cyan:#73e2ff;--purple:#27bfff;
 }
-#pageContent .panel,#pageContent .stat,#pageContent [class*="card"],
-#pageContent [class*="box"],#pageContent [class*="section"],
-#pageContent [class*="tile"],#pageContent [class*="list"],
+body{background:#061321!important;color:#eaf8ff!important}
+body:before{
+ background:
+ radial-gradient(ellipse at 12% 8%,#087bb955 0,transparent 42%),
+ radial-gradient(ellipse at 88% 78%,#075b9c55 0,transparent 44%),
+ linear-gradient(140deg,#061321,#09213a 55%,#061525)!important;
+}
+.orb.one,.orb.two{background:#16bfff!important;opacity:.32!important}
+#app,.main,#pageContent{background:transparent!important;color:#eaf8ff!important}
+.side{background:linear-gradient(180deg,#071a2dF5,#08243bF5)!important;border-color:#1b91ca!important}
+.nav button{color:#a8d7ef!important}
+.nav button:hover,.nav button.active{
+ background:linear-gradient(100deg,#087eb955,#16bfff35)!important;
+ border-color:#38caff!important;color:#fff!important;
+ box-shadow:0 0 16px #16bfff33!important;
+}
+.top h1,.top p,.brand strong,.brand small{color:#eaf8ff!important}
+.login,.modal{
+ background:linear-gradient(145deg,#0d2944,#081b30)!important;
+ border:1px solid #28bfff99!important;color:#eaf8ff!important;
+ box-shadow:0 15px 50px #0008,0 0 24px #18bfff20!important;
+}
+.logo{background:linear-gradient(135deg,#087fbd,#20c8ff)!important;box-shadow:0 0 25px #20c8ff66!important}
+.stat,.panel,#pageContent .panel,#pageContent .stat,
+#pageContent section,#pageContent article,
+#pageContent [class*="card"],#pageContent [class*="box"],
+#pageContent [class*="section"],#pageContent [class*="tile"],
+#pageContent [class*="wrap"],#pageContent [class*="list"],
 #pageContent [class*="table-wrap"],#pageContent .gift-selected-country{
- background:linear-gradient(145deg,rgba(31,27,73,.97),rgba(13,31,57,.98))!important;
- border-color:#8290e477!important;
- box-shadow:0 12px 32px #0005,0 0 20px #856aff16!important;
+ background:linear-gradient(145deg,#0d2944,#091d33 72%,#0b2540)!important;
+ color:#eaf8ff!important;border:1px solid #238fc5aa!important;
+ box-shadow:0 12px 30px #0005,0 0 18px #13bfff18!important;
 }
-#pageContent .gift-card.diamond,#pageContent .gift-card.money,#pageContent .gift-card.vip{
- background:linear-gradient(145deg,#292052,#173451 58%,#172746)!important;
- border:1px solid #8a9bff99!important;color:#edf5ff!important;
+#pageContent .gift-card,#pageContent .gift-card.diamond,
+#pageContent .gift-card.money,#pageContent .gift-card.vip{
+ background:linear-gradient(145deg,#10375a,#0b2947 60%,#09213b)!important;
+ border:1px solid #42caff!important;color:#eaf8ff!important;
+ box-shadow:0 12px 30px #0005,0 0 22px #13bfff25!important;
 }
-#pageContent .gift-card:before{background:#75dfff!important;opacity:.22!important}
-#pageContent .gift-card h3,#pageContent .gift-card p,
-#pageContent .gift-card label,#pageContent .gift-selected-country{color:#eaf1ff!important}
-#pageContent .gift-card input,#pageContent input,#pageContent select,#pageContent textarea{
- background:#101a35!important;color:#edf4ff!important;border-color:#6375b8aa!important;
-}
-#pageContent input::placeholder,#pageContent textarea::placeholder{color:#8e9dc4!important}
-#pageContent .btn:not(.primary):not(.good):not(.danger):not(.gold){
- background:linear-gradient(130deg,#25244f,#17354f)!important;
- color:#eaf3ff!important;border-color:#7787d188!important;
-}
-#pageContent .btn.primary{background:linear-gradient(110deg,#8055ed,#438fd1 58%,#62c9e8)!important;color:#fff!important}
-#pageContent .btn.good{background:#123d42!important;color:#75f0d0!important}
-#pageContent .btn.danger{background:#421d3a!important;color:#ff9ac1!important}
-#pageContent .btn.gold{background:#30234b!important;color:#e0c3ff!important}
+#pageContent .gift-card:before{background:#27c5ff!important;opacity:.3!important}
 #pageContent h1,#pageContent h2,#pageContent h3,#pageContent h4,
-#pageContent strong,#pageContent label{color:#edf1ff}
+#pageContent strong,#pageContent label,#pageContent .gift-card p,
+#pageContent .gift-card .gift-days{color:#eaf8ff!important}
 #pageContent p,#pageContent small,#pageContent .muted,
-#pageContent [class*="sub"],#pageContent [class*="hint"]{color:#aab8df}
-#pageContent th{background:#18264b!important;color:#c5dcff!important}
-#pageContent td{color:#e5edff!important;border-color:#6474a52e!important}
-#pageContent tbody tr:hover{background:#83dfff12!important}
-#pageContent .pill,#pageContent .badge{background:#30305f!important;color:#c7ddff!important;border-color:#8795e766!important}
-#pageContent .notice{background:#33264f!important;color:#e4d4ff!important;border-color:#a88bff88!important}
-#pageContent [style*="background:#fff"],#pageContent [style*="background: #fff"],
-#pageContent [style*="background-color:#fff"],#pageContent [style*="background-color: #fff"]{
- background:linear-gradient(145deg,#292052,#173451)!important;color:#edf1ff!important;
+#pageContent [class*="sub"],#pageContent [class*="hint"]{color:#a9d2e8!important}
+input,select,textarea,#pageContent input,#pageContent select,#pageContent textarea{
+ background:#071b30!important;color:#eaf8ff!important;border:1px solid #258fc5!important;
 }
+input::placeholder,textarea::placeholder{color:#7faec8!important}
+input:focus,select:focus,textarea:focus{
+ border-color:#50d5ff!important;box-shadow:0 0 0 3px #20bfff2b,0 0 18px #20bfff22!important;
+}
+option{background:#0b2035!important;color:#eaf8ff!important}
+.btn,#pageContent .btn{
+ background:linear-gradient(120deg,#0b4770,#087fb5)!important;
+ color:#effbff!important;border:1px solid #36bfff!important;
+ box-shadow:0 4px 14px #08a9e51c!important;
+}
+.btn.primary,#pageContent .btn.primary{
+ background:linear-gradient(110deg,#087fbd,#16bfff 65%,#72e4ff)!important;
+ color:#fff!important;border:0!important;box-shadow:0 5px 20px #10bfff44!important;
+}
+.btn.good,#pageContent .btn.good{background:linear-gradient(110deg,#087f9d,#16b8c8)!important;color:#fff!important;border-color:#48dfff!important}
+.btn.danger,#pageContent .btn.danger{background:linear-gradient(110deg,#174d78,#087eb5)!important;color:#fff!important;border-color:#36bfff!important}
+.btn.gold,#pageContent .btn.gold{background:linear-gradient(110deg,#12496e,#1689b9)!important;color:#fff!important;border-color:#55d5ff!important}
+.connection{color:#80e7ff!important;background:#092b45!important;border-color:#2bbfff!important}
+th,#pageContent th{background:#103453!important;color:#bcecff!important}
+td,#pageContent td{color:#e5f6ff!important;border-color:#1e6388!important}
+tbody tr:hover,#pageContent tbody tr:hover{background:#18bfff16!important}
+.pill,#pageContent .pill,.badge{background:#0d4568!important;color:#bceeff!important;border:1px solid #269fd0!important}
+.notice,#pageContent .notice{background:#0c3655!important;color:#c5f0ff!important;border:1px solid #2bbfff!important}
+.toast{background:#09243d!important;color:#effbff!important;border:1px solid #36caff!important;box-shadow:0 0 22px #12bfff33!important}
+.modal-bg{background:#020b16dd!important}
+.country-admin-card{background:linear-gradient(145deg,#103453,#091e34)!important;border-color:#28bfff!important}
+.country-admin-head,.country-admin-actions{border-color:#268ab7!important}
+.country-admin-status.is-active,.country-admin-status.is-free{background:#0c4568!important;color:#bdeeff!important;border-color:#2bbfff!important}
+*{scrollbar-color:#168fc5 #071a2d!important}
 
 </style>
 </head>
