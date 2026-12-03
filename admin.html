@@ -508,6 +508,7 @@ body:before{
    <button data-page="worlds"><span>🌐</span>جهان‌ها</button>
    <button data-page="countries"><span>🏳</span>کشورها</button>
    <button data-page="gifts"><span>🎁</span>هدایا</button>
+   <button data-page="army"><span>🚀</span>ارتش</button>
    <button data-page="resources"><span>⚙</span>مدیریت منابع</button>
    <button data-page="players"><span>👤</span>بازیکنان</button>
    <button data-page="userInfo"><span>🪪</span>اطلاعات کاربران</button>
@@ -614,6 +615,7 @@ const titles={
  worlds:['مدیریت جهان‌ها','ساخت، ویرایش، ریست و حذف جهان'],
  countries:['مدیریت کشورها','مالکیت، وضعیت و اقتصاد کشورها'],
  gifts:['مرکز هدایا','ارسال الماس، پول و اشتراک VIP به فرماندهان'],
+ army:['ارتش','اهدای موشک به کشورهای انتخاب‌شده و مشاهده موجودی آن‌ها'],
  resources:['مدیریت منابع','کنترل اورانیوم، آهن، نفت، غذا و نیروی انسانی کشورها'],
  players:['مدیریت بازیکنان','بازیکنان ثبت‌شده در جهان‌ها'],
  userInfo:['اطلاعات کاربران','شناسه‌های تلگرام و محل فعالیت بازیکنان'], 
@@ -756,6 +758,24 @@ async function renderPage(page){
   </div>`;
  }
 
+
+ if(page==='army'){
+  const missileRows=await db.from('country_units').select('country_id,quantity').eq('unit_key','ballistic_missile').order('quantity',{ascending:false});
+  if(missileRows.error)throw missileRows.error;
+  const missileMap=new Map((missileRows.data||[]).map(x=>[x.country_id,Number(x.quantity)||0]));
+  const sortedCountries=[...countries].sort((a,b)=>(missileMap.get(b.id)||0)-(missileMap.get(a.id)||0));
+  const defaultWorld=worlds[0]?.id||'';
+  html=panel('🚀 هدیه موشک بالستیک',
+   '<div class="grid2">'+
+   '<div class="field"><label>جهان مقصد</label>'+worldSelect('armyWorld',defaultWorld)+'</div>'+
+   '<div class="field"><label>کشور دریافت‌کننده</label>'+countrySelect('armyCountry',defaultWorld)+'</div>'+
+   '<div class="field"><label>تعداد موشک برای هدیه</label><input id="armyMissileAmount" type="number" min="1" max="100000000" step="1" placeholder="مثلاً ۱۰"></div>'+
+   '<div class="field"><label>دلیل هدیه</label><input id="armyMissileReason" maxlength="250" value="هدیه موشک از مدیریت" placeholder="دلیل هدیه"></div></div>'+
+   '<div class="gift-selected-country" id="armyMissileBalance">ابتدا کشور مقصد را انتخاب کن.</div>'+
+   '<p class="muted">موشک‌ها مستقیماً به موجودی کشور اضافه می‌شوند. هدیه در گزارش فعالیت مدیریتی ثبت خواهد شد.</p>'+
+   '<button class="btn primary" id="armyMissileGiftBtn">🚀 ثبت هدیه موشک</button>');
+  html+=panel('موجودی موشک کشورها',tableHTML(['کشور','جهان','موجودی موشک'],sortedCountries.map(c=>'<tr><td>'+esc(c.flag_emoji||'🏳')+' '+esc(c.name)+'</td><td>'+esc(worldName(c.world_id))+'</td><td>'+fa(missileMap.get(c.id)||0)+'</td></tr>')));
+ }
 
  if(page==='resources'){
   const resourceRows=countries.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.uranium)}</td><td>${fa(c.iron)}</td><td>${fa(c.oil)}</td><td>${fa(c.food)}</td><td>${fa(c.manpower)}</td></tr>`);
@@ -1142,6 +1162,38 @@ async function sendAdminGift(type){
  finally{if(button?.isConnected){button.disabled=false;button.textContent=type==='diamonds'?'💎 ارسال الماس':type==='money'?'💰 ارسال پول':'🔥 فعال‌سازی VIP';}}
 }
 
+async function updateArmyMissileBalance(){
+ const countryId=$('#armyCountry')?.value;
+ const box=$('#armyMissileBalance');
+ if(!box)return;
+ if(!countryId){box.textContent='ابتدا کشور مقصد را انتخاب کن.';return;}
+ const country=countries.find(c=>c.id===countryId);
+ const {data,error}=await db.from('country_units').select('quantity').eq('country_id',countryId).eq('unit_key','ballistic_missile').maybeSingle();
+ if(error)throw error;
+ box.textContent='🎯 '+(country?.name||'کشور انتخاب‌شده')+' • موجودی فعلی: '+fa(data?.quantity||0)+' موشک';
+}
+async function submitArmyMissileGift(){
+ const countryId=$('#armyCountry')?.value;
+ const amount=Number($('#armyMissileAmount')?.value);
+ const reason=$('#armyMissileReason')?.value.trim();
+ const country=countries.find(c=>c.id===countryId);
+ if(!countryId||!country)return toast('ابتدا کشور مقصد را انتخاب کن.');
+ if(!Number.isSafeInteger(amount)||amount<=0||amount>100000000)return toast('تعداد موشک باید عدد صحیح مثبت باشد.');
+ if(!reason)return toast('دلیل هدیه را وارد کن.');
+ if(!ask('تعداد '+fa(amount)+' موشک به کشور «'+country.name+'» هدیه داده شود؟'))return;
+ const button=$('#armyMissileGiftBtn');
+ if(button){button.disabled=true;button.textContent='در حال ثبت هدیه...';}
+ try{
+  const {data,error}=await db.rpc('admin_gift_country_missiles',{p_country_id:countryId,p_amount:amount,p_reason:reason});
+  if(error)throw error;
+  if(!data||data.success!==true)throw new Error('ثبت هدیه از سرور تأیید نشد.');
+  toast('🚀 '+fa(amount)+' موشک به '+country.name+' اضافه شد. موجودی جدید: '+fa(data.total));
+  $('#armyMissileAmount').value='';
+  await renderPage('army');
+ }catch(e){fail(e);}
+ finally{if(button?.isConnected){button.disabled=false;button.textContent='🚀 ثبت هدیه موشک';}}
+}
+
 /* =========================
    RESOURCE MANAGEMENT
 ========================= */
@@ -1354,6 +1406,13 @@ async function cancelMission(id){
 function bindPageEvents(page){
  const on=(selector,fn)=>{const el=$(selector);if(el)el.onclick=()=>Promise.resolve(fn()).catch(fail)};
 
+ if(page==='army'){
+  const world=$('#armyWorld'),country=$('#armyCountry');
+  world.onchange=()=>{country.innerHTML=countrySelect('armyCountry',world.value).replace('<select id="armyCountry">','').replace('</select>','');updateArmyMissileBalance().catch(fail);};
+  country.onchange=()=>updateArmyMissileBalance().catch(fail);
+  on('#armyMissileGiftBtn',submitArmyMissileGift);
+  updateArmyMissileBalance().catch(fail);
+ }
  if(page==='gifts'){
   const world=$('#giftWorld'),country=$('#giftCountry');
   const updateGiftTargetInfo=()=>{const selected=countries.find(x=>x.id===country.value);$('#giftTargetInfo').textContent=selected?'🎯 هدیه برای '+selected.name+' • '+(selected.player_telegram_username||selected.player_telegram_id):'ابتدا کشور دارای بازیکن را انتخاب کن.';};
