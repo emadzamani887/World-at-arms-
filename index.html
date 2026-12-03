@@ -4842,6 +4842,24 @@ function getResolutionBackgroundUrl(key){
  const photo=country&&resolutionCountryPhotoSets[country][Number(m[2])-1];
  return photo?historicalResolutionUrl(photo[1]):resolutionBackgrounds.assembly;
 }
+async function loadHistoricalResolutionPhotos(host,photos,country){
+ const images=[...host.querySelectorAll("[data-resolution-bg] img")];
+ await Promise.all(photos.map(async(photo,i)=>{
+  const img=images[i];if(!img)return;
+  try{
+   const params=new URLSearchParams({action:"query",generator:"search",gsrsearch:photo[0]+" "+country,gsrnamespace:"6",gsrlimit:"1",prop:"imageinfo",iiprop:"url",iiurlwidth:"900",format:"json",origin:"*"});
+   const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
+   if(!response.ok)throw new Error("Commons request failed");
+   const data=await response.json();
+   const page=Object.values(data.query?.pages||{})[0];
+   const imageUrl=page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url||historicalResolutionUrl(photo[1]);
+   if(img.isConnected)img.src=imageUrl;
+  }catch(_){
+   if(img.isConnected)img.src=historicalResolutionUrl(photo[1]);
+  }
+  img.onerror=()=>{img.style.display="none";img.parentNode?.classList.add("image-unavailable");};
+ }));
+}
 function renderResolutionCountryBackgrounds(){
  const host=$("resolutionCountryBackgroundOptions");
  if(!host)return;
@@ -4857,9 +4875,10 @@ function renderResolutionCountryBackgrounds(){
  const selected=keys.includes(state.resolutionBackground)?state.resolutionBackground:keys[0];
  state.resolutionBackground=selected;
  host.innerHTML=photos.slice(0,4).map((photo,i)=>{
-  const key=keys[i],url=historicalResolutionUrl(photo[1]);
-  return '<button type="button" class="comm-bg-choice" data-resolution-bg="'+key+'" aria-label="'+escapeHTML(photo[0])+'" title="'+escapeHTML(photo[0])+'"><img src="'+escapeHTML(url)+'" alt="'+escapeHTML(photo[0])+'" loading="eager" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'image-unavailable\')"></button>';
+  const key=keys[i];
+  return '<button type="button" class="comm-bg-choice" data-resolution-bg="'+key+'" aria-label="'+escapeHTML(photo[0])+'" title="'+escapeHTML(photo[0])+'"><img alt="'+escapeHTML(photo[0])+'" loading="eager" referrerpolicy="no-referrer"></button>';
  }).join("");
+ loadHistoricalResolutionPhotos(host,photos.slice(0,4),country);
  host.querySelectorAll("[data-resolution-bg]").forEach(button=>button.addEventListener("click",()=>{
   state.resolutionBackground=button.dataset.resolutionBg;
   host.querySelectorAll("[data-resolution-bg]").forEach(item=>item.classList.toggle("active",item===button));
