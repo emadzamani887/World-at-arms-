@@ -6918,20 +6918,63 @@ function updateGlobeForceOverlay(){
   const r=globeRuntime.missileRoute;
   const a=globe.getScreenCoords(r.from.lat,r.from.lng,0.025),b=globe.getScreenCoords(r.to.lat,r.to.lng,0.025);
   const facing=(lat,lng)=>{const q=globe.getCoords(lat,lng,0.025),cam=globe.camera?.()?.position;if(!q||!cam)return false;const ql=Math.hypot(q.x,q.y,q.z),cl=Math.hypot(cam.x,cam.y,cam.z);return ql>0&&cl>0&&(q.x*cam.x+q.y*cam.y+q.z*cam.z)/(ql*cl)>0.10;};
-  if(!routeSvg){routeSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");routeSvg.id="globeMissileRouteSvg";routeSvg.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:9999;";routeSvg.innerHTML='<defs><filter id="waaMissileGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><line id="waaMissileRouteLine" stroke="#ffb34d" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="9 7" filter="url(#waaMissileGlow)"/><text id="waaMissileMover" text-anchor="middle" dominant-baseline="central" font-size="27" filter="url(#waaMissileGlow)">🚀</text>';layer.prepend(routeSvg);}
-  const line=routeSvg.querySelector("#waaMissileRouteLine");
-  const visible=a&&b&&[a.x,a.y,b.x,b.y].every(Number.isFinite)&&a.x>-host.clientWidth*0.5&&a.x<host.clientWidth*1.5&&b.x>-host.clientWidth*0.5&&b.x<host.clientWidth*1.5&&a.y>-host.clientHeight*0.5&&a.y<host.clientHeight*1.5&&b.y>-host.clientHeight*0.5&&b.y<host.clientHeight*1.5;
-  routeSvg.style.display=visible?"block":"none";
-  if(visible){
-   routeSvg.setAttribute("viewBox","0 0 "+Math.max(1,host.clientWidth)+" "+Math.max(1,host.clientHeight));
-   line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);
-   const mover=routeSvg.querySelector("#waaMissileMover");
-   const duration=Math.max(1000,Number(r.durationMs)||120000);
-   const progress=Math.max(0,Math.min(1,(Date.now()-(Number(r.startedAt)||Date.now()))/duration));
-   const eased=progress<1?progress:1;
-   if(mover){const x=a.x+(b.x-a.x)*eased,y=a.y+(b.y-a.y)*eased,angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;mover.setAttribute("visibility",progress>=1?"hidden":"visible");mover.setAttribute("x",x);mover.setAttribute("y",y);mover.setAttribute("transform","rotate("+angle+" "+x+" "+y+")");}
+  if(!routeSvg){
+   routeSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+   routeSvg.id="globeMissileRouteSvg";
+   routeSvg.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:9999;";
+   routeSvg.innerHTML='<defs><filter id="waaMissileGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="waaMissileBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#b9d8e8"/><stop offset="1" stop-color="#587d98"/></linearGradient><linearGradient id="waaMissileFin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2bd68"/><stop offset="1" stop-color="#a95b35"/></linearGradient></defs><line id="waaMissileRouteLine" stroke="#ffc46b" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 8" opacity=".82"/><g id="waaMissileMover" filter="url(#waaMissileGlow)" visibility="hidden"><path d="M0 -19 C-5 -14 -7 -5 -6 5 L0 12 L6 5 C7 -5 5 -14 0 -19Z" fill="url(#waaMissileBody)" stroke="#f5fbff" stroke-width="1.1"/><path d="M0 -15V7" stroke="#6b879b" stroke-width="1.1" opacity=".8"/><path d="M-5 1L-12 9L-10 15L-2 9Z" fill="url(#waaMissileFin)" stroke="#ffe0a6" stroke-width=".8"/><path d="M5 1L12 9L10 15L2 9Z" fill="url(#waaMissileFin)" stroke="#ffe0a6" stroke-width=".8"/><path d="M-3 11L0 21L3 11Z" fill="#ff9e43" stroke="#ffe1a6" stroke-width=".7"/><path d="M-1.4 14L0 19L1.4 14Z" fill="#fff0b3"/></g>';
+   layer.prepend(routeSvg);
   }
- }else if(routeSvg){routeSvg.remove();}
+  const line=routeSvg.querySelector("#waaMissileRouteLine");
+  const mover=routeSvg.querySelector("#waaMissileMover");
+  const duration=Math.max(1000,Number(r.durationMs)||120000);
+  const progress=Math.max(0,Math.min(1,(Date.now()-(Number(r.startedAt)||Date.now()))/duration));
+  const toVector=(lat,lng)=>{
+   const p=lat*Math.PI/180,l=lng*Math.PI/180,c=Math.cos(p);
+   return {x:c*Math.cos(l),y:Math.sin(p),z:c*Math.sin(l)};
+  };
+  const from=toVector(Number(r.from.lat),Number(r.from.lng));
+  const to=toVector(Number(r.to.lat),Number(r.to.lng));
+  const dot=Math.max(-1,Math.min(1,from.x*to.x+from.y*to.y+from.z*to.z));
+  const omega=Math.acos(dot),sinOmega=Math.sin(omega);
+  let point;
+  if(omega<1e-5||Math.abs(sinOmega)<1e-5){
+   point={x:from.x+(to.x-from.x)*progress,y:from.y+(to.y-from.y)*progress,z:from.z+(to.z-from.z)*progress};
+  }else{
+   const wa=Math.sin((1-progress)*omega)/sinOmega,wb=Math.sin(progress*omega)/sinOmega;
+   point={x:wa*from.x+wb*to.x,y:wa*from.y+wb*to.y,z:wa*from.z+wb*to.z};
+  }
+  const plen=Math.hypot(point.x,point.y,point.z)||1;
+  const latNow=Math.asin(point.y/plen)*180/Math.PI;
+  const lngNow=Math.atan2(point.z,point.x)*180/Math.PI;
+  const pos=globe.getScreenCoords(latNow,lngNow,0.055);
+  const nextProgress=Math.min(1,progress+0.006);
+  let next;
+  if(omega<1e-5||Math.abs(sinOmega)<1e-5){
+   next={x:from.x+(to.x-from.x)*nextProgress,y:from.y+(to.y-from.y)*nextProgress,z:from.z+(to.z-from.z)*nextProgress};
+  }else{
+   const na=Math.sin((1-nextProgress)*omega)/sinOmega,nb=Math.sin(nextProgress*omega)/sinOmega;
+   next={x:na*from.x+nb*to.x,y:na*from.y+nb*to.y,z:na*from.z+nb*to.z};
+  }
+  const nlen=Math.hypot(next.x,next.y,next.z)||1;
+  const nextPos=globe.getScreenCoords(Math.asin(next.y/nlen)*180/Math.PI,Math.atan2(next.z,next.x)*180/Math.PI,0.055);
+  const camera=globe.camera?.()?.position;
+  const surface=globe.getCoords(latNow,lngNow,0.055);
+  const front=!!(surface&&camera&&((surface.x*camera.x+surface.y*camera.y+surface.z*camera.z)/(Math.hypot(surface.x,surface.y,surface.z)*Math.hypot(camera.x,camera.y,camera.z)))>0.015);
+  const onScreen=pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.y)&&pos.x>-28&&pos.x<host.clientWidth+28&&pos.y>-28&&pos.y<host.clientHeight+28;
+  routeSvg.setAttribute("viewBox","0 0 "+Math.max(1,host.clientWidth)+" "+Math.max(1,host.clientHeight));
+  /* مسیر خطی فقط وقتی دو سر مسیر در قاب‌اند نمایش داده می‌شود؛
+     خود موشک مستقل از دیده‌شدن دو سر مسیر روی نقشه باقی می‌ماند. */
+  const routeVisible=a&&b&&[a.x,a.y,b.x,b.y].every(Number.isFinite)&&a.x>=0&&a.x<=host.clientWidth&&b.x>=0&&b.x<=host.clientWidth&&a.y>=0&&a.y<=host.clientHeight&&b.y>=0&&b.y<=host.clientHeight;
+  line.style.display=routeVisible?"block":"none";
+  if(routeVisible){line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);}
+  routeSvg.style.display=front&&onScreen&&progress<1?"block":"none";
+  if(mover&&front&&onScreen&&progress<1){
+   const angle=nextPos&&Number.isFinite(nextPos.x)&&Number.isFinite(nextPos.y)?Math.atan2(nextPos.x-pos.x,-(nextPos.y-pos.y))*180/Math.PI:0;
+   mover.setAttribute("transform","translate("+pos.x+" "+pos.y+") rotate("+angle+")");
+   mover.setAttribute("visibility","visible");
+  }else if(mover){mover.setAttribute("visibility","hidden");}
+ }
  for(const marker of markers){
   let el=layer.querySelector('[data-marker-id="'+marker.id+'"]');
   if(!el){el=globeMarkerHtml(marker);el.dataset.markerId=marker.id;layer.appendChild(el);}
