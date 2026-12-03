@@ -3774,6 +3774,13 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 .waa-impact-ring{transform-origin:50px 50px;animation:waaImpactRing .85s ease-out forwards}
 .waa-impact-core{transform-origin:50px 50px;animation:waaImpactCore .75s ease-out forwards}
 .waa-impact-rays{transform-origin:50px 50px;animation:waaImpactRays .9s ease-out forwards}
+
+/* Live abstract game combat scores in the operation panel */
+.dispatch-power-preview{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:1px solid #d5dced;border-radius:12px;background:linear-gradient(120deg,#e7f4ff,#fff0f6)}
+.dispatch-power-preview>div{display:flex;flex-direction:column;gap:4px;padding:9px;border-radius:9px;background:#ffffffb8;text-align:center}
+.dispatch-power-preview small{font-size:10px;color:#75849e}
+.dispatch-power-preview strong{font-size:20px;font-weight:900;color:#735b89}
+.dispatch-power-preview p{grid-column:1/-1;margin:0;text-align:center;font-size:10px;color:#8792a8}
 </style>
 </head>
 
@@ -4066,6 +4073,7 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 <div class="operation-field"><label for="dispatchOrigin">مبدأ و واحد مستقر</label><select id="dispatchOrigin"><option value="">ابتدا نوع نیرو را انتخاب کن</option></select></div>
 <div class="operation-field"><label for="dispatchDestination">محل عملیات</label><select id="dispatchDestination"><option value="capital">پایتخت</option><option value="garrison">پادگان</option><option value="airfield">فرودگاه</option><option value="port">بندر</option></select></div>
 <div class="operation-field"><label for="dispatchUnitCount">تعداد واحد</label><input id="dispatchUnitCount" type="number" min="1" step="1" value="1"></div>
+<div class="operation-field full"><div class="dispatch-power-preview" id="dispatchPowerPreview"><div><small>قدرت حمله • امتیاز بازی</small><strong id="dispatchAttackPower">—</strong></div><div><small>قدرت دفاع • امتیاز بازی</small><strong id="dispatchDefensePower">—</strong></div><p>محاسبه بر اساس واحد انتخاب‌شده و تعداد آن؛ فقط امتیاز انتزاعی داخل بازی.</p></div></div>
 <div class="operation-field full"><label for="dispatchCargoPoints">امتیاز محموله بازی</label><input id="dispatchCargoPoints" type="number" min="0" step="1" value="0"><small>این مقدار فقط امتیاز انتزاعی داخل بازی است.</small></div>
 </div>
 <button id="dispatchMissionButton" class="operation-submit" type="button" onclick="createDispatchMission()">🚀 ثبت و اعزام عملیات</button>
@@ -5013,6 +5021,15 @@ async function applyMissionResult(){
  }catch(e){if(resultBox)resultBox.textContent=errorMessage(e);alert("ثبت نتیجه ناموفق بود: "+errorMessage(e));}
  finally{if(button){button.disabled=false;button.textContent="ثبت نتیجه و به‌روزرسانی موجودی حریف";}}
 }
+function updateDispatchPowerPreview(){
+ const origin=$("dispatchOrigin"),countInput=$("dispatchUnitCount");
+ const parts=String(origin?.value||"").split("|"),count=Number(countInput?.value||0);
+ const unit=parts.length===2?(waaStationState.units||[]).find(u=>u.unit_key===parts[1]):null;
+ const attack=$("dispatchAttackPower"),defense=$("dispatchDefensePower");
+ const valid=unit&&Number.isSafeInteger(count)&&count>0;
+ if(attack)attack.textContent=valid?fa(Math.round(Number(unit.attack||0)*count)):"—";
+ if(defense)defense.textContent=valid?fa(Math.round(Number(unit.defense||0)*count)):"—";
+}
 function renderDispatchMissionOptions(units,stations,missions){
  const origin=$("dispatchOrigin"),target=$("dispatchTarget"),history=$("dispatchMissionHistory"),forceType=$("dispatchForceType");
  const labels={port:"بندر",airfield:"فرودگاه",capital:"پایگاه زمینی"};
@@ -5031,6 +5048,9 @@ function renderDispatchMissionOptions(units,stations,missions){
   if([...origin.options].some(o=>o.value===previous))origin.value=previous;
   origin.onchange=()=>{const o=origin.selectedOptions[0],count=$("dispatchUnitCount");if(count){count.max=o?.dataset.max||"0";count.value=o?"1":"";}};
   origin.onchange();
+  const countInput=$("dispatchUnitCount");
+  if(countInput&&!countInput.dataset.powerBound){countInput.addEventListener("input",updateDispatchPowerPreview);countInput.dataset.powerBound="1";}
+  updateDispatchPowerPreview();
  }
  if(target&&waaBattleTarget)target.innerHTML='<option value="'+escapeHTML(waaBattleTarget)+'">'+escapeHTML($("battleTargetSelect")?.selectedOptions[0]?.textContent||"کشور مقابل")+'</option>';
  else if(target)target.innerHTML='<option value="">ابتدا کشور مقابل را در بالای صفحه انتخاب کن</option>';
