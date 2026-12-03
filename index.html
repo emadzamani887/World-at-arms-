@@ -4911,6 +4911,63 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 @media(max-width:620px){body.private-chat-fullscreen #communicationsPage{inset:0 0 82px 0!important}body.private-chat-fullscreen #privateChatWindow{min-height:0!important}}
 
 </style>
+<style>
+
+/* World leaderboard — podium, category ranking and active nations */
+.topbar .world-label{width:43px!important;height:43px!important;min-width:43px!important;padding:3px!important;display:grid!important;place-items:center!important;overflow:hidden!important;border-radius:50%!important;background:linear-gradient(145deg,#3b2b50,#21172e)!important;border:2px solid #9a7bc0!important;box-shadow:0 0 0 3px #ffffff10,0 5px 16px #0007!important}
+.topbar .world-label img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;border-radius:50%!important}
+.topbar .world-label span{font-size:23px!important}
+.world-leaderboard{margin:0 0 18px!important;padding:17px 14px 15px!important;border:1px solid #4b365f!important;border-radius:25px!important;background:radial-gradient(ellipse at 50% 0%,#57366a55,transparent 45%),linear-gradient(155deg,#21142f,#171323 65%,#21162e)!important;box-shadow:0 15px 34px #05030b80,inset 0 1px #ffffff18!important;color:#f5efff!important;overflow:hidden!important}
+.leaderboard-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px!important}
+.leaderboard-kicker{display:block;color:#b49bd0;font-size:9px;letter-spacing:2px;font-weight:900}
+.leaderboard-head h2{margin:4px 0!important;color:#f8edff;font-size:17px;font-weight:900}
+.leaderboard-head small{color:#b6a6c8;font-size:10px}
+.leaderboard-live{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #367d70;border-radius:20px;background:#1a493e55;color:#8ce4c7;font-size:10px;font-weight:800}
+.leaderboard-live i{width:7px;height:7px;border-radius:50%;background:#48ddb0;box-shadow:0 0 9px #48ddb0}
+.leaderboard-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:7px;min-height:240px;padding:8px 0 13px!important}
+.leaderboard-podium-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;padding:0 5px 11px!important;border:1px solid #66517a;border-radius:20px 20px 7px 7px;background:linear-gradient(180deg,#49334f,#261a35 78%);box-shadow:0 9px 23px #07040d88;text-align:center}
+.leaderboard-podium-card.first{min-height:220px;border-color:#d6b66a;background:linear-gradient(180deg,#78603a,#392a3e 75%,#261a35);box-shadow:0 0 22px #d5ad4a30}
+.leaderboard-podium-card.second{min-height:174px;border-color:#9587aa}
+.leaderboard-podium-card.third{min-height:150px;border-color:#a47c57;background:linear-gradient(180deg,#634936,#2b1d32 80%)}
+.leaderboard-podium-crown{position:absolute;top:-25px;color:#f4d36f;font-size:22px;text-shadow:0 0 13px #d9ad47}
+.leaderboard-podium-flag{width:61px;height:61px;margin-top:-30px;margin-bottom:7px;border-radius:50%;padding:3px;background:linear-gradient(145deg,#f3d37b,#8061a3);box-shadow:0 0 0 3px #1c1328,0 5px 15px #0008;overflow:hidden}
+.first .leaderboard-podium-flag{width:77px;height:77px;margin-top:-39px}
+.leaderboard-podium-flag img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.leaderboard-podium-name{max-width:100%;color:#fff;font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leaderboard-podium-points{margin-top:5px;color:#f4e3ff;font-size:23px;font-weight:900;font-variant-numeric:tabular-nums}
+.first .leaderboard-podium-points{color:#ffe28c;font-size:29px}
+.leaderboard-podium-label{margin-top:4px;color:#c5b5d3;font-size:9px}
+.leaderboard-podium-medal{margin-top:5px;color:#e9d8a4;font-size:10px}
+.leaderboard-rewards{display:flex;gap:7px;margin:0 0 15px!important}
+.leaderboard-reward{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 5px;border:1px solid #705a82;border-radius:13px;background:linear-gradient(135deg,#30223f,#24223b);color:#e8d8f6;font-size:9px;font-weight:800;text-align:center}
+.leaderboard-reward b{font-size:14px;color:#e8c879}
+.leaderboard-category-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px!important;border:1px solid #4e3a65;border-radius:20px;background:linear-gradient(145deg,#281936,#20172f);margin:7px 0 17px!important}
+.leaderboard-category-strip button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:76px;padding:7px 2px;border:1px solid #58436f;border-radius:13px;background:#251a35;color:#e9ddf5}
+.leaderboard-category-strip button strong{font-size:16px;color:#d4a9ff;font-weight:900;font-variant-numeric:tabular-nums}
+.leaderboard-category-strip button span{font-size:9px;white-space:nowrap;color:#cbbbd9}
+.leaderboard-category-strip button.active{border-color:#d6b2ff;background:linear-gradient(145deg,#d9b8ff,#a77bda);box-shadow:0 5px 16px #b58ae955}
+.leaderboard-category-strip button.active strong,.leaderboard-category-strip button.active span{color:#281b3a}
+.leaderboard-list-head{display:flex;justify-content:space-between;align-items:center;margin:0 3px 9px!important}
+.leaderboard-list-head strong{font-size:14px;color:#f5eaff}
+.leaderboard-list-head small{font-size:10px;color:#b8a5ca}
+.leaderboard-rows{display:flex;flex-direction:column;gap:8px}
+.leaderboard-row{display:flex;align-items:center;gap:10px;min-height:67px;padding:10px 11px;border:1px solid #443252;border-radius:19px;background:linear-gradient(110deg,#2c1d3d,#21172f);box-shadow:0 6px 15px #08040e55}
+.leaderboard-row.is-me{border-color:#8f70b5;background:linear-gradient(110deg,#3a2850,#25203e);box-shadow:0 0 0 1px #a37bc633}
+.leaderboard-rank{flex:0 0 35px;width:35px;height:35px;display:grid;place-items:center;border:1px solid #6c5484;border-radius:50%;background:#3a294c;color:#e3c9ff;font-size:14px;font-weight:900}
+.leaderboard-row:nth-child(1) .leaderboard-rank{background:linear-gradient(145deg,#f4d989,#c69c49);color:#382643;border-color:#ffe9a8}
+.leaderboard-row:nth-child(2) .leaderboard-rank{background:linear-gradient(145deg,#e1dce9,#9f94b1);color:#292035}
+.leaderboard-row:nth-child(3) .leaderboard-rank{background:linear-gradient(145deg,#d7a47d,#976044);color:#2d1d25}
+.leaderboard-row-flag{flex:0 0 38px;width:38px;height:38px;border:2px solid #715a8a;border-radius:50%;overflow:hidden;background:#382849}
+.leaderboard-row-flag img{width:100%;height:100%;object-fit:cover}
+.leaderboard-row-info{flex:1;min-width:0}
+.leaderboard-row-info strong{display:block;color:#f7efff;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leaderboard-row-info small{display:block;margin-top:4px;color:#bba9ca;font-size:9px}
+.leaderboard-row-score{flex:0 0 auto;color:#e0c3ff;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.leaderboard-footnote{margin-top:12px;padding:9px 10px;border-radius:12px;background:#ffffff08;color:#a997ba;font-size:9px;line-height:1.9}
+.leaderboard-loading,.leaderboard-empty{grid-column:1/-1;padding:20px 8px;text-align:center;color:#bba9cc;font-size:12px}
+@media(max-width:420px){.world-leaderboard{padding:14px 10px!important}.leaderboard-podium{gap:5px;min-height:215px}.leaderboard-podium-card{padding-left:3px!important;padding-right:3px!important}.leaderboard-podium-card.first{min-height:202px}.leaderboard-podium-card.second{min-height:162px}.leaderboard-podium-card.third{min-height:140px}.leaderboard-podium-flag{width:53px;height:53px}.first .leaderboard-podium-flag{width:68px;height:68px}.leaderboard-podium-name{font-size:10px}.leaderboard-category-strip{gap:4px;padding:7px!important}.leaderboard-category-strip button{min-height:68px}.leaderboard-category-strip button span{font-size:8px}.leaderboard-row{gap:7px;padding:9px}.leaderboard-row-score{font-size:15px}}
+
+</style>
 </head>
 
 <body>
@@ -4919,7 +4976,7 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 <header class="topbar">
 <div class="logo">WorldInWar</div>
 <div class="game-year-center" aria-label="سال جاری بازی"><span id="gameYearHeader">1939</span></div>
-<div class="world-label">WORLD OF NATIONS</div>
+<div class="world-label" id="worldLeaderFlag" aria-label="پرچم کشور رتبه اول جهان"><span>🏆</span></div>
 </header>
 
 <section id="loadingPage" class="page active">
@@ -5094,6 +5151,20 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 </div>
 </div>
 </div>
+<section id="worldLeaderboard" class="world-leaderboard">
+ <div class="leaderboard-head"><div><span class="leaderboard-kicker">WORLD RANKING</span><h2>رده‌بندی قدرت‌های جهان</h2><small id="leaderboardWorldName">جهان شما</small></div><span class="leaderboard-live"><i></i> زنده</span></div>
+ <div id="leaderboardPodium" class="leaderboard-podium"><div class="leaderboard-loading">در حال محاسبه رتبه کشورها...</div></div>
+ <div class="leaderboard-category-strip" id="leaderboardCategoryStrip">
+  <button type="button" class="active" data-ranking-category="all"><strong>—</strong><span>کلی</span></button>
+  <button type="button" data-ranking-category="economy"><strong>—</strong><span>اقتصادی</span></button>
+  <button type="button" data-ranking-category="military"><strong>—</strong><span>قدرت نظامی</span></button>
+  <button type="button" data-ranking-category="territory"><strong>—</strong><span>قلمرو</span></button>
+  <button type="button" data-ranking-category="development"><strong>—</strong><span>توسعه</span></button>
+ </div>
+ <div class="leaderboard-list-head"><strong>رتبه‌بندی کشورها</strong><small id="leaderboardActiveCount">۰ کشور فعال</small></div>
+ <div id="leaderboardRows" class="leaderboard-rows"><div class="leaderboard-loading">در حال دریافت اطلاعات...</div></div>
+ <div class="leaderboard-footnote">امتیازها بر اساس وضعیت اقتصادی، منابع، نیروی نظامی و زیرساخت‌های ثبت‌شده محاسبه می‌شوند.</div>
+</section>
 <div class="world-news-strip" id="worldNewsTicker" hidden data-open-world-news>
   <span class="world-news-live-dot"></span><span class="world-news-kicker">خبر تازه جهان</span>
   <strong id="worldNewsTickerText">هنوز خبری ثبت نشده است.</strong><span class="world-news-arrow">↗</span>
@@ -5693,6 +5764,8 @@ showPage("managementPage");
 setText("countryName",country.name||"کشور شما");
 refreshPremiumStatus().then(active=>{const badge=$("countryVipBadge");if(badge)badge.hidden=!active;});
 renderCountryHeritage(country);
+loadWorldLeaderboard();
+if(!window.worldRankingRefreshTimer)window.worldRankingRefreshTimer=setInterval(()=>{if(state.currentView==="managementPage")loadWorldLeaderboard();},30000);
 setText("countryWorld","در حال دریافت اطلاعات جهان...");
 setText("constructionOrders","در حال دریافت پروژه‌های زیرساختی...");
 setText("productionOrders","در حال دریافت سفارش‌های تولید...");
@@ -5747,6 +5820,7 @@ if(state.currentView==="managementPage")renderManagement();
 }
 if(globeRuntime.started)refreshGlobeForceMarkers().catch(e=>console.warn("GLOBE MARKER REFRESH",e));
 loadHomeNewsTicker();
+ if(state.currentView==="managementPage")loadWorldLeaderboard();
 
 }catch(e){
 throw e;
@@ -6496,6 +6570,7 @@ function renderPrivateChat(otherId){document.body.classList.add("private-chat-fu
 async function startPrivateMessage(id){const c=(privateMessagesData.active_countries||[]).find(x=>String(x.id)===String(id));if(!c)return;privateSelectedRecipientId=String(id);privateSelectedChatId=String(id);selectPrivateTab("chats");renderPrivateChats();renderPrivateChat(id);$("privateChatWindow")?.scrollIntoView({behavior:"smooth",block:"start"});}
 async function sendPrivateMessage(id,value){const message=String(value||"").trim();if(!message){alert("متن پیام را بنویس.");return;}const r=await communicationsApi("send_private_message",{recipient_country_id:id,message_text:message});if(r?.success!==true)throw new Error(r?.error||"ارسال پیام ناموفق بود.");privateSelectedChatId=String(id);privateSelectedRecipientId=null;await loadPrivateMessages();selectPrivateTab("chats");renderPrivateChat(id);}
 async function handlePrivateReport(b){const stateName=b.dataset.reportState;b.disabled=true;try{const r=await communicationsApi(stateName==="pending"?"confirm_private_report":"prepare_private_report",{message_id:b.dataset.privateReport});if(r?.success!==true)throw new Error(r?.error||"ثبت گزارش ناموفق بود.");await loadPrivateMessages();if(privateSelectedChatId)renderPrivateChat(privateSelectedChatId);if(stateName==="pending")alert("گزارش پیام برای بررسی مدیریت ثبت شد.");}catch(e){alert(errorMessage(e));b.disabled=false;}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ranking-category]");if(b){e.preventDefault();setWorldRankingCategory(b.dataset.rankingCategory);}});
 document.addEventListener("click",async e=>{const n=e.target.closest("[data-private-new]");if(n){await startPrivateMessage(n.dataset.privateNew);return;}const c=e.target.closest("[data-private-chat]");if(c){privateSelectedChatId=c.dataset.privateChat;renderPrivateChat(privateSelectedChatId);return;}if(e.target.closest("#privateChatBack")){document.body.classList.remove("private-chat-fullscreen");$("privateChatLayout")?.classList.remove("is-open");privateSelectedChatId=null;renderPrivateChats();return;}const sc=e.target.closest("[data-private-send-chat]");if(sc){sc.disabled=true;try{await sendPrivateMessage(sc.dataset.privateSendChat,$("privateChatText")?.value);}catch(x){alert(errorMessage(x));}finally{sc.disabled=false;}return;}const rp=e.target.closest("[data-private-report]");if(rp){await handlePrivateReport(rp);return;}const t=e.target.closest("[data-private-tab]");if(t){selectPrivateTab(t.dataset.privateTab);return;}});
 
 async function submitResolution(){
@@ -6666,6 +6741,74 @@ function historicalFlagUrl(country){
 const file=HISTORICAL_FLAG_FILES[String(country?.name||"").trim()];
 return file?"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=320":"";
 }
+
+let worldRankingCache=[];
+let worldRankingCategory="all";
+let worldRankingLoading=false;
+function worldRankingNumber(v){const n=Number(v||0);return Number.isFinite(n)&&n>0?n:0;}
+function worldRankingScore(country,units=[],buildings=[]){
+ const balance=worldRankingNumber(country.balance),daily=worldRankingNumber(country.daily_income)+worldRankingNumber(country.economy_daily_income);
+ const resources=worldRankingNumber(country.iron)+worldRankingNumber(country.oil)+worldRankingNumber(country.uranium)+worldRankingNumber(country.food)+worldRankingNumber(country.special_material);
+ const resourceIncome=worldRankingNumber(country.daily_iron_income)+worldRankingNumber(country.daily_oil_income)+worldRankingNumber(country.daily_uranium_income)+worldRankingNumber(country.daily_food_income);
+ const economy=Math.round(Math.log10(balance+1)*120+Math.log10(daily+1)*100+Math.log10(worldRankingNumber(country.diamonds)+1)*35);
+ const military=Math.round((units||[]).filter(x=>String(x.country_id)===String(country.id)).reduce((n,x)=>n+worldRankingNumber(x.quantity)*(worldRankingNumber(x.attack)+worldRankingNumber(x.defense)),0)+worldRankingNumber(country.manpower)*0.02);
+ const development=Math.round((buildings||[]).filter(x=>String(x.country_id)===String(country.id)).reduce((n,x)=>n+worldRankingNumber(x.quantity)*(Math.max(1,worldRankingNumber(x.level))*35),0)+worldRankingNumber(country.electricity)*0.04+(country.nuclear_infrastructure?250:0));
+ const resourcePoints=Math.round(Math.log10(resources+1)*70+Math.log10(resourceIncome+1)*55);
+ // در نسخه فعلی بازی مالکیت استان/زمین مستقل ثبت نمی‌شود؛ قلمرو تا زمان اضافه‌شدن آن صفر می‌ماند.
+ const territory=0;
+ const total=economy+military+development+resourcePoints+territory;
+ return {total,economy,military,territory,development,resourcePoints};
+}
+function worldRankingFlag(country,cls="leaderboard-row-flag"){
+ const url=historicalFlagUrl(country)||fallbackFlagUrl(country);
+ return '<span class="'+cls+'">'+(url?'<img src="'+escapeHTML(url)+'" alt="پرچم '+escapeHTML(country.name||"کشور")+'" loading="lazy" referrerpolicy="no-referrer">':escapeHTML(country.flag_emoji||"🏳️"))+'</span>';
+}
+function setWorldRankingCategory(category){
+ worldRankingCategory=["all","economy","military","territory","development"].includes(category)?category:"all";
+ renderWorldLeaderboard();
+}
+function renderWorldLeaderboard(){
+ const pod=$("leaderboardPodium"),rows=$("leaderboardRows"),strip=$("leaderboardCategoryStrip");
+ if(!pod||!rows)return;
+ const key=worldRankingCategory;
+ const labels={all:"امتیاز کل",economy:"اقتصادی",military:"قدرت نظامی",territory:"قلمرو",development:"توسعه"};
+ const scoreKey={all:"total",economy:"economy",military:"military",territory:"territory",development:"development"}[key];
+ const sorted=[...worldRankingCache].sort((a,b)=>(b.scores[scoreKey]-a.scores[scoreKey])||a.name.localeCompare(b.name,"fa"));
+ if(strip){strip.querySelectorAll("[data-ranking-category]").forEach(b=>{const k=b.dataset.rankingCategory;b.classList.toggle("active",k===key);const n=sorted.length?sorted.filter(x=>x.scores[scoreKey]>=0).length:0;const top=sorted[0];const score=top?top.scores[scoreKey]:0;const strong=b.querySelector("strong");if(strong)strong.textContent=k===key?fa(score):fa(k==="all"?(top?.scores.total||0):Math.max(0,...worldRankingCache.map(x=>x.scores[{economy:"economy",military:"military",territory:"territory",development:"development"}[k]]||0)));});}
+ const top=sorted.slice(0,3),podiumOrder=[top[1],top[0],top[2]];
+ pod.innerHTML=top.length?podiumOrder.filter(Boolean).map(c=>{const rank=sorted.indexOf(c)+1,cls=rank===1?"first":rank===2?"second":"third";return '<article class="leaderboard-podium-card '+cls+'">'+(rank===1?'<span class="leaderboard-podium-crown">♛</span>':"")+worldRankingFlag(c,"leaderboard-podium-flag")+'<strong class="leaderboard-podium-name">'+escapeHTML(c.name)+'</strong><b class="leaderboard-podium-points">'+fa(c.scores[scoreKey])+'</b><small class="leaderboard-podium-label">امتیاز '+labels[key]+'</small><span class="leaderboard-podium-medal">'+(rank===1?"🥇 رتبه اول":rank===2?"🥈 رتبه دوم":"🥉 رتبه سوم")+'</span></article>';}).join(""):'<div class="leaderboard-empty">هنوز کشور فعالی در این جهان وجود ندارد.</div>';
+ rows.innerHTML=sorted.length?sorted.map((c,i)=>'<article class="leaderboard-row '+(String(c.id)===String(state.myCountry?.id)?"is-me":"")+'"><span class="leaderboard-rank">'+fa(i+1)+'</span>'+worldRankingFlag(c)+'<div class="leaderboard-row-info"><strong>'+escapeHTML(c.name)+(String(c.id)===String(state.myCountry?.id)?' <small>کشور شما</small>':"")+'</strong><small>'+labels[key]+' • '+fa(c.scores[scoreKey])+' پوینت</small></div><b class="leaderboard-row-score">'+fa(c.scores[scoreKey])+'</b></article>').join(""):'<div class="leaderboard-empty">کشور فعالی برای رتبه‌بندی پیدا نشد.</div>';
+ setText("leaderboardActiveCount",fa(sorted.length)+" کشور فعال");
+}
+async function loadWorldLeaderboard(){
+ const worldId=state.myCountry?.world_id||state.activeWorld?.id;
+ if(!worldId||worldRankingLoading)return;
+ worldRankingLoading=true;
+ const pod=$("leaderboardPodium"),rows=$("leaderboardRows");
+ try{
+  const wid=encodeURIComponent(String(worldId));
+  const countries=await dbGet("countries?select=id,world_id,name,player_telegram_id,flag_emoji,balance,daily_income,economy_daily_income,diamonds,manpower,iron,oil,uranium,food,electricity,daily_iron_income,daily_oil_income,daily_uranium_income,daily_food_income,special_material,nuclear_infrastructure&world_id=eq."+wid+"&player_telegram_id=not.is.null&order=name.asc");
+  const active=(countries||[]).filter(c=>String(c.player_telegram_id||"").trim()!=="");
+  if(!active.length){worldRankingCache=[];renderWorldLeaderboard();return;}
+  const ids=active.map(c=>String(c.id)).join(",");
+  const [unitRows,buildingRows]=await Promise.all([
+   dbGet("country_units?select=country_id,quantity,attack,defense&country_id=in.("+ids+")").catch(()=>[]),
+   dbGet("country_infrastructure?select=country_id,quantity,level&country_id=in.("+ids+")").catch(()=>[])
+  ]);
+  worldRankingCache=active.map(c=>({id:c.id,name:c.name||"کشور",flag_emoji:c.flag_emoji,scores:worldRankingScore(c,unitRows||[],buildingRows||[])}));
+  setText("leaderboardWorldName",state.activeWorld?.name||"رتبه‌بندی جهان شما");
+  const leader=[...worldRankingCache].sort((a,b)=>b.scores.total-a.scores.total)[0];
+  const leaderRow=active.find(c=>String(c.id)===String(leader?.id));
+  const flagBox=$("worldLeaderFlag");
+  if(flagBox&&leaderRow){const url=historicalFlagUrl(leaderRow)||fallbackFlagUrl(leaderRow);flagBox.innerHTML=url?'<img src="'+escapeHTML(url)+'" alt="پرچم کشور رتبه اول" loading="lazy" referrerpolicy="no-referrer">':'<span>'+escapeHTML(leaderRow.flag_emoji||"🏆")+'</span>';flagBox.title="رتبه اول: "+leaderRow.name;}
+  renderWorldLeaderboard();
+ }catch(e){
+  console.warn("WORLD LEADERBOARD",e);
+  if(pod)pod.innerHTML='<div class="leaderboard-empty">دریافت رتبه‌بندی ناموفق بود؛ دوباره تلاش می‌شود.</div>';
+  if(rows)rows.innerHTML='<div class="leaderboard-empty">اطلاعات رتبه‌بندی موقتاً در دسترس نیست.</div>';
+ }finally{worldRankingLoading=false;}
+}
+
 function fallbackFlagUrl(country){
 const file=HISTORICAL_FLAG_FILES[String(country?.name||"").trim()];
 return file?"https://commons.wikimedia.org/wiki/Special:Redirect/file/"+encodeURIComponent(file):"";
