@@ -4678,11 +4678,12 @@ function selectGlobeMissileTarget(marker){
   launch.disabled=true;launch.textContent="در حال ثبت مأموریت...";
   try{
    const n=globeRuntime.missilePanelCount;
-   const routeOrigin=globeMarkerLocations[state.myCountry?.name||""]?.capital;
+   const ownCapitalMarker=(globeRuntime.markerData||[]).find(m=>String(m.countryId)===String(state.myCountry?.id)&&m.kind==="capital");
+   const routeOrigin=ownCapitalMarker?["",Number(ownCapitalMarker.lat),Number(ownCapitalMarker.lng)]:globeMarkerLocations[state.myCountry?.name||""]?.capital;
    const routeTarget=(globeRuntime.markerData||[]).find(m=>String(m.countryId)===String(globeRuntime.missileTarget.id)&&m.kind===(globeRuntime.missileTarget.destinationType||"capital"));
    const result=await stationApi("create_mission",{target_country_id:globeRuntime.missileTarget.id,unit_key:"ballistic_missile",origin_type:"capital",destination_type:globeRuntime.missileTarget.destinationType||"capital",unit_count:n,cargo_points:n*4});
    if(result?.success!==true)throw new Error(result?.error||"ثبت مأموریت موشکی ناموفق بود.");
-   if(routeOrigin&&routeTarget){const launchedAt=Date.now();globeRuntime.missileRoute={from:{lat:Number(routeOrigin[1]),lng:Number(routeOrigin[2])},to:{lat:Number(routeTarget.lat),lng:Number(routeTarget.lng)},startedAt:launchedAt,durationMs:120000,expiresAt:launchedAt+120000};updateGlobeForceOverlay();}
+   if(routeOrigin&&routeTarget){const launchedAt=Date.now();globeRuntime.missileRoute={from:{lat:Number(routeOrigin[1]),lng:Number(routeOrigin[2])},to:{lat:Number(routeTarget.lat),lng:Number(routeTarget.lng)},startedAt:launchedAt,durationMs:120000,expiresAt:launchedAt+120000};saveGlobeMissileRoute(globeRuntime.missileRoute);updateGlobeForceOverlay();}
    alert("مأموریت در بازی ثبت شد؛ مسیر روی نقشه نمایش داده می‌شود و زمان رسیدن ۲ دقیقه است.");
    globeRuntime.missileTargetMode=false;globeRuntime.missileTarget=null;panel.remove();
    await refreshGlobeForceMarkers();
@@ -6811,6 +6812,9 @@ function globeMarkerHtml(d){
  btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(globeRuntime.missileTargetMode){if(d.kind==="missile")return;selectGlobeMissileTarget(d);return;}if(d.kind==="missile"&&d.countryId===state.myCountry?.id)openGlobeMissilePanel(d);else if(d.countryId===state.myCountry?.id&&["capital","garrison","airfield","port"].includes(d.kind))openGlobeUnitPopup({...d,kind:d.kind==="garrison"?"capital":d.kind});else if(d.countryId)showGlobeCountry(globeRuntime.features?.find(f=>f.__faName===d.country)?.__country);});
  return btn;
 }
+function globeMissileRouteStorageKey(){return "waa_globe_missile_route_v1_"+String(state.myCountry?.id||"guest");}
+function saveGlobeMissileRoute(route){try{if(route)localStorage.setItem(globeMissileRouteStorageKey(),JSON.stringify(route));else localStorage.removeItem(globeMissileRouteStorageKey());}catch(e){}}
+function restoreGlobeMissileRoute(){try{const raw=localStorage.getItem(globeMissileRouteStorageKey());if(!raw)return null;const route=JSON.parse(raw);if(!route||!route.from||!route.to||!Number.isFinite(Number(route.expiresAt))||Date.now()>=Number(route.expiresAt)){localStorage.removeItem(globeMissileRouteStorageKey());return null;}return route;}catch(e){return null;}}
 function updateGlobeForceOverlay(){
  const host=$("worldGlobe"),globe=globeRuntime.globe;
  if(!host||!globe)return;
@@ -6829,22 +6833,23 @@ function updateGlobeForceOverlay(){
  for(const child of [...layer.children])if(child.id!=="globeMissileRouteSvg"&&!active.has(child.dataset.markerId))child.remove();
  let routeSvg=layer.querySelector("#globeMissileRouteSvg");
  const route=globeRuntime.missileRoute;
- if(route&&Date.now()>=route.expiresAt)globeRuntime.missileRoute=null;
+ if(route&&Date.now()>=route.expiresAt){globeRuntime.missileRoute=null;saveGlobeMissileRoute(null);}
  if(globeRuntime.missileRoute){
   const r=globeRuntime.missileRoute;
   const a=globe.getScreenCoords(r.from.lat,r.from.lng,0.025),b=globe.getScreenCoords(r.to.lat,r.to.lng,0.025);
   const facing=(lat,lng)=>{const q=globe.getCoords(lat,lng,0.025),cam=globe.camera?.()?.position;if(!q||!cam)return false;const ql=Math.hypot(q.x,q.y,q.z),cl=Math.hypot(cam.x,cam.y,cam.z);return ql>0&&cl>0&&(q.x*cam.x+q.y*cam.y+q.z*cam.z)/(ql*cl)>0.10;};
-  if(!routeSvg){routeSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");routeSvg.id="globeMissileRouteSvg";routeSvg.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:9999;";routeSvg.innerHTML='<defs><filter id="waaMissileGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><line id="waaMissileRouteLine" stroke="#ffb34d" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7" filter="url(#waaMissileGlow)"/><g id="waaMissileMover" filter="url(#waaMissileGlow)"><path d="M0 -12 L4 4 L0 2 L-4 4 Z" fill="#fff3b0" stroke="#ff7a32" stroke-width="1.5"/><path d="M-2 4 L0 10 L2 4 Z" fill="#ff6a32"/><path d="M-4 2 L-8 7 L-2 5 Z M4 2 L8 7 L2 5 Z" fill="#e84c38"/></g>';layer.prepend(routeSvg);}
+  if(!routeSvg){routeSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");routeSvg.id="globeMissileRouteSvg";routeSvg.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:9999;";routeSvg.innerHTML='<defs><filter id="waaMissileGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><line id="waaMissileRouteLine" stroke="#ffb34d" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="9 7" filter="url(#waaMissileGlow)"/><text id="waaMissileMover" text-anchor="middle" dominant-baseline="central" font-size="27" filter="url(#waaMissileGlow)">🚀</text>';layer.prepend(routeSvg);}
   const line=routeSvg.querySelector("#waaMissileRouteLine");
-  const visible=a&&b&&facing(r.from.lat,r.from.lng)&&facing(r.to.lat,r.to.lng)&&[a.x,a.y,b.x,b.y].every(Number.isFinite);
+  const visible=a&&b&&[a.x,a.y,b.x,b.y].every(Number.isFinite)&&a.x>-host.clientWidth*0.5&&a.x<host.clientWidth*1.5&&b.x>-host.clientWidth*0.5&&b.x<host.clientWidth*1.5&&a.y>-host.clientHeight*0.5&&a.y<host.clientHeight*1.5&&b.y>-host.clientHeight*0.5&&b.y<host.clientHeight*1.5;
   routeSvg.style.display=visible?"block":"none";
   if(visible){
+   routeSvg.setAttribute("viewBox","0 0 "+Math.max(1,host.clientWidth)+" "+Math.max(1,host.clientHeight));
    line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);
    const mover=routeSvg.querySelector("#waaMissileMover");
    const duration=Math.max(1000,Number(r.durationMs)||120000);
    const progress=Math.max(0,Math.min(1,(Date.now()-(Number(r.startedAt)||Date.now()))/duration));
    const eased=progress<1?progress:1;
-   if(mover){const x=a.x+(b.x-a.x)*eased,y=a.y+(b.y-a.y)*eased,angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;mover.style.display=progress>=1?"none":"block";mover.setAttribute("transform","translate("+x+" "+y+") rotate("+angle+")");}
+   if(mover){const x=a.x+(b.x-a.x)*eased,y=a.y+(b.y-a.y)*eased,angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;mover.setAttribute("visibility",progress>=1?"hidden":"visible");mover.setAttribute("x",x);mover.setAttribute("y",y);mover.setAttribute("transform","rotate("+angle+" "+x+" "+y+")");}
   }
  }else if(routeSvg){routeSvg.remove();}
  for(const marker of markers){
@@ -6879,8 +6884,8 @@ function startGlobeForceOverlayLoop(){
   globeRuntime.forceOverlayRaf=requestAnimationFrame(tick);
   const host=$("worldGlobe");
   if(!globeRuntime.started||!host||document.hidden||host.clientWidth===0||host.clientHeight===0)return;
-  /* نشانگرها با ۱۵ فریم در ثانیه به‌روزرسانی می‌شوند؛ انیمیشن موشک همچنان روان می‌ماند. */
-  if(now-(globeRuntime.lastOverlayUpdate||0)<66)return;
+  /* انیمیشن مسیر با نرخ ۳۰ فریم در ثانیه */
+  if(now-(globeRuntime.lastOverlayUpdate||0)<33)return;
   globeRuntime.lastOverlayUpdate=now;
   updateGlobeForceOverlay();
  };
@@ -7310,6 +7315,7 @@ async function initializeWorldGlobe(){
     globe.pointOfView({lat:d.lat,lng:d.lng,altitude:1.55},700);
    });
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
+  globeRuntime.missileRoute=restoreGlobeMissileRoute();
   /* محدودکردن فشار GPU روی گوشی‌های میان‌رده و جلوگیری از رندر بیش‌ازحد پیکسلی */
   try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.2));renderer.shadowMap.enabled=false;}}catch(e){}
   await refreshGlobeForceMarkers();
