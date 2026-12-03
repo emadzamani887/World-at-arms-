@@ -7270,10 +7270,10 @@ function openGlobeAirMissionPanel(marker){
  close.type="button";close.onclick=()=>overlay.remove();head.append(title,close);panel.appendChild(head);
  const stockCard=airMissionElement("div",undefined,"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;");
  const stockBox=(label,value)=>{const b=airMissionElement("div",undefined,"padding:11px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0d;");b.append(airMissionElement("small",label,"display:block;color:#b9d7e8;font-size:11px;"),airMissionElement("strong",fa(value),"display:block;margin-top:5px;font-size:18px;color:#fff;"));return b;};
- stockCard.append(stockBox("بمب در زرادخانه",bombs),stockBox("گلوله توپ جنگنده در زرادخانه",shells));
+ stockCard.append(stockBox("بمب در زرادخانه",bombs),stockBox("گلوله توپ در زرادخانه",shells));
  panel.appendChild(stockCard);
  const aircraftCard=airMissionElement("div",undefined,"padding:12px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff20;margin-bottom:10px;");
- aircraftCard.appendChild(airMissionElement("strong","هواپیماهای مستقر در این فرودگاه","display:block;margin-bottom:10px;color:#d9f7ff;"));
+ aircraftCard.appendChild(airMissionElement("strong","هواپیماهای اعزامی","display:block;margin-bottom:10px;color:#d9f7ff;"));
  const grid=airMissionElement("div",undefined,"display:grid;grid-template-columns:1fr 1fr;gap:10px;");
  const makeInput=(id,label,max,sub)=>{
   const wrap=airMissionElement("label",undefined,"display:flex;flex-direction:column;gap:5px;font-size:12px;color:#c8dff0;");
@@ -7282,37 +7282,43 @@ function openGlobeAirMissionPanel(marker){
   input.style.cssText="width:100%;box-sizing:border-box;padding:10px;border:1px solid #70d8ec;border-radius:10px;background:#06182c;color:#fff;font:bold 16px Tahoma;text-align:center;";
   wrap.append(input,airMissionElement("small",sub,"font-size:10px;color:#9ebbd0;"));return input;
  };
- const fighterInput=makeInput("waaAirFighterCount","جنگنده",fighters,"هر جنگنده: حداکثر ۳ بمب و ۱۰۰۰ گلوله");
- const bomberInput=makeInput("waaAirBomberCount","بمب‌افکن",bombers,"هر بمب‌افکن: حداکثر ۱۰ بمب");
+ const fighterInput=makeInput("waaAirFighterCount","جنگنده",fighters,"تعداد جنگنده‌های اعزامی");
+ const bomberInput=makeInput("waaAirBomberCount","بمب‌افکن",bombers,"تعداد بمب‌افکن‌های اعزامی");
  grid.append(fighterInput.parentElement,bomberInput.parentElement);aircraftCard.appendChild(grid);panel.appendChild(aircraftCard);
  const ammoCard=airMissionElement("div",undefined,"padding:12px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff20;margin-bottom:10px;");
- ammoCard.appendChild(airMissionElement("strong","بارگیری زرادخانه","display:block;margin-bottom:10px;color:#d9f7ff;"));
+ ammoCard.appendChild(airMissionElement("strong","انتخاب مهمات زرادخانه","display:block;margin-bottom:10px;color:#d9f7ff;"));
  const ammoGrid=airMissionElement("div",undefined,"display:grid;grid-template-columns:1fr 1fr;gap:10px;");
- const bombInput=makeInput("waaAirBombLoad","تعداد بمب",bombs,"ظرفیت: ۳ × جنگنده + ۱۰ × بمب‌افکن");
- const shellInput=makeInput("waaAirShellLoad","گلوله توپ جنگنده",shells,"ظرفیت: ۱۰۰۰ × جنگنده");
+ const bombInput=makeInput("waaAirBombLoad","تعداد بمب",bombs,"هر بمب: ۵۰ امتیاز زمینی بازی");
+ const shellInput=makeInput("waaAirShellLoad","گلوله توپ",shells,"هر گلوله: ۵ امتیاز پشتیبانی بازی");
  ammoGrid.append(bombInput.parentElement,shellInput.parentElement);ammoCard.appendChild(ammoGrid);panel.appendChild(ammoCard);
  const capacity=airMissionElement("div",undefined,"padding:12px;border-radius:13px;background:linear-gradient(90deg,#087eae44,#8a55cf44);line-height:2;font-size:12px;color:#dceeff;");
  const scores=airMissionElement("div",undefined,"display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;");
  const scoreBox=(label,id)=>{const b=airMissionElement("div",undefined,"padding:10px;border-radius:11px;background:#06182c;text-align:center;");b.append(airMissionElement("small",label,"display:block;color:#a8c8de;font-size:10px;"),airMissionElement("strong","۰","display:block;margin-top:4px;color:#a8f3ff;font-size:20px;"));b.lastChild.id=id;return b;};
- scores.append(scoreBox("قدرت حمله زمینی • امتیاز بازی","waaAirGroundScore"),scoreBox("قدرت درگیری هوایی • امتیاز بازی","waaAirCombatScore"));
- capacity.append(airMissionElement("div","ظرفیت بمب: — • ظرفیت گلوله: —"),scores);panel.appendChild(capacity);
- const note=airMissionElement("div","بمب بدون گلوله: فقط امتیاز حمله زمینی و ناتوانی در درگیری هوایی؛ در برابر نیروی هوایی دشمن آسیب‌پذیر است. گلوله بدون بمب: فقط امتیاز درگیری هوایی و بدون حمله زمینی. بارگیری هر دو نوع مهمات، امتیاز هر دو بخش را ۲۰٪ کاهش می‌دهد.","margin:10px 0;padding:10px;border-radius:11px;background:#ffffff0b;color:#bcd4e8;font-size:11px;line-height:1.9;");
+ scores.append(scoreBox("امتیاز زمینی بازی","waaAirGroundScore"),scoreBox("امتیاز پشتیبانی بازی","waaAirCombatScore"));
+ capacity.append(airMissionElement("div","سهمیه بارگیری بازی: —"),scores);panel.appendChild(capacity);
+ const note=airMissionElement("div","بمب و گلوله توپ امتیازهای جداگانه دارند. اگر هر دو نوع را انتخاب کنی، ۱۰٪ پاداش ترکیبی می‌گیری. سهمیه بارگیری فقط یک قانون امتیازی داخل بازی است.","margin:10px 0;padding:10px;border-radius:11px;background:#ffffff0b;color:#bcd4e8;font-size:11px;line-height:1.9;");
  panel.appendChild(note);
  const choose=airMissionElement("button","🗺️ انتخاب هدف روی نقشه","width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#087eae,#6851bd);color:white;font:bold 14px Tahoma;margin-top:5px;");
  choose.type="button";
  const status=airMissionElement("div","ابتدا تعداد هواپیما و مهمات را انتخاب کن.","margin-top:8px;text-align:center;color:#b8d5e9;font-size:11px;line-height:1.8;");
+ let lastAmmoEdited="bomb";
  const update=()=>{
   const fc=Math.max(0,Math.min(fighters,Math.floor(Number(fighterInput.value)||0)));
   const bc=Math.max(0,Math.min(bombers,Math.floor(Number(bomberInput.value)||0)));
   fighterInput.value=String(fc);bomberInput.value=String(bc);
-  const bombCap=fc*3+bc*10,shellCap=fc*1000;
-  bombInput.max=String(Math.min(bombs,bombCap));shellInput.max=String(Math.min(shells,shellCap));
-  const bn=Math.max(0,Math.min(bombs,bombCap,Math.floor(Number(bombInput.value)||0)));
-  const sn=Math.max(0,Math.min(shells,shellCap,Math.floor(Number(shellInput.value)||0)));
+  const cargoCapacity=(fc+bc)*20;
+  bombInput.max=String(Math.min(bombs,cargoCapacity));
+  shellInput.max=String(Math.min(shells,cargoCapacity));
+  let bn=Math.max(0,Math.min(bombs,cargoCapacity,Math.floor(Number(bombInput.value)||0)));
+  let sn=Math.max(0,Math.min(shells,cargoCapacity,Math.floor(Number(shellInput.value)||0)));
+  if(bn+sn>cargoCapacity){
+   if(lastAmmoEdited==="bomb")bn=Math.max(0,cargoCapacity-sn);
+   else sn=Math.max(0,cargoCapacity-bn);
+  }
   bombInput.value=String(bn);shellInput.value=String(sn);
-  const factor=bn>0&&sn>0?0.8:1;
-  const ground=Math.floor(bn*50*factor),air=Math.floor(sn/10*factor);
-  capacity.firstChild.textContent="ظرفیت بمب: "+fa(bombCap)+" • ظرفیت گلوله: "+fa(shellCap)+" • ضریب عملکرد: "+(factor===0.8?"۸۰٪":"۱۰۰٪");
+  const factor=bn>0&&sn>0?1.1:1;
+  const ground=Math.floor(bn*50*factor),air=Math.floor(sn*5*factor);
+  capacity.firstChild.textContent="سهمیه بارگیری بازی: "+fa(cargoCapacity)+" • پاداش ترکیبی: "+(factor===1.1?"۱۰٪":"ندارد");
   document.getElementById("waaAirGroundScore").textContent=fa(ground);
   document.getElementById("waaAirCombatScore").textContent=fa(air);
   const valid=fc+bc>0&&(bn+sn)>0;
@@ -7320,7 +7326,9 @@ function openGlobeAirMissionPanel(marker){
   choose.disabled=!valid;choose.style.opacity=valid?"1":".5";
   globeRuntime.airMissionDraft={fighter_count:fc,bomber_count:bc,bomb_count:bn,shell_count:sn,ground_attack_score:ground,air_attack_score:air,performance_factor:factor};
  };
- [fighterInput,bomberInput,bombInput,shellInput].forEach(input=>input.addEventListener("input",update));
+ [fighterInput,bomberInput].forEach(input=>input.addEventListener("input",update));
+ bombInput.addEventListener("input",()=>{lastAmmoEdited="bomb";update();});
+ shellInput.addEventListener("input",()=>{lastAmmoEdited="shell";update();});
  choose.addEventListener("click",()=>{
   update();if(choose.disabled)return;
   globeRuntime.airMissionTargetMode=true;
@@ -7348,7 +7356,7 @@ function selectGlobeAirMissionTarget(marker){
  panel.appendChild(airMissionElement("strong","تأیید مأموریت هوایی","display:block;color:#a8f3ff;font-size:16px;margin-bottom:10px;"));
  panel.appendChild(airMissionElement("div","مقصد: "+targetRow.name+" • نقطه: "+(marker.city||"هدف انتخاب‌شده"),"padding:10px;background:#ffffff10;border-radius:11px;font-size:12px;line-height:2;"));
  panel.appendChild(airMissionElement("div","جنگنده: "+fa(draft.fighter_count)+" • بمب‌افکن: "+fa(draft.bomber_count)+" • بمب: "+fa(draft.bomb_count)+" • گلوله: "+fa(draft.shell_count),"margin-top:8px;font-size:12px;line-height:2;color:#dceeff;"));
- panel.appendChild(airMissionElement("div","قدرت زمینی: "+fa(draft.ground_attack_score)+" • قدرت هوایی: "+fa(draft.air_attack_score),"margin-top:5px;color:#9ef2ff;font-weight:bold;font-size:13px;"));
+ panel.appendChild(airMissionElement("div","امتیاز زمینی: "+fa(draft.ground_attack_score)+" • امتیاز پشتیبانی: "+fa(draft.air_attack_score),"margin-top:5px;color:#9ef2ff;font-weight:bold;font-size:13px;"));
  const launch=airMissionElement("button","✈️ اعزام هواپیماها","width:100%;padding:13px;margin-top:12px;border:0;border-radius:12px;background:linear-gradient(90deg,#0b9bb3,#6354c4);color:#fff;font:bold 14px Tahoma;");
  const back=airMissionElement("button","انتخاب هدف دیگر","width:100%;padding:10px;margin-top:8px;border:1px solid #ffffff30;border-radius:11px;background:#ffffff10;color:#e8f7ff;font:bold 12px Tahoma;");
  const cancel=airMissionElement("button","لغو","width:100%;padding:9px;margin-top:5px;border:0;background:transparent;color:#b9d7e8;font:12px Tahoma;");
