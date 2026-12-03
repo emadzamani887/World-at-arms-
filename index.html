@@ -3954,7 +3954,6 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 <button class="tab" data-unit-category="armor">نیروی زرهی</button>
 <button class="tab" data-unit-category="navy">نیروی دریایی</button>
 <button class="tab" data-unit-category="support">پشتیبانی دوربرد</button>
-<button class="tab" data-unit-category="launcher">🚀 لانچر</button>
 </div>
 <div id="unitList" class="unit-grid"></div>
 <div class="notice" id="categoryInfo">واحدهای کشور</div>
@@ -4738,7 +4737,7 @@ function renderStationCards(){
  const cfg=[["capital","نیروی زمینی"],["airfield","نیروی هوایی"],["port","نیروی دریایی"]];
  for(const [location,label] of cfg){
   const select=$("station-unit-"+location),count=$("station-count-"+location),info=$("station-info-"+location);if(!select)continue;
-  const rows=waaStationState.units.filter(u=>u.unit_key!=="missile_launcher"&&stationCategoryForLocation(location).includes(u.category)&&Number(u.quantity||0)>0);
+  const rows=waaStationState.units.filter(u=>stationCategoryForLocation(location).includes(u.category)&&Number(u.quantity||0)>0);
   const previous=select.value;
   select.innerHTML=rows.length?'<option value="">انتخاب واحد</option>'+rows.map(u=>'<option value="'+escapeHTML(u.unit_key)+'">'+escapeHTML(u.unit_name||u.unit_key)+' • موجودی '+fa(u.quantity)+'</option>').join(""):'<option value="">واحدی در موجودی نیست</option>';
   if(rows.some(u=>u.unit_key===previous))select.value=previous;
@@ -6249,9 +6248,6 @@ support:[
 {key:"rocket",name:"راکت",iron:20,oil:15,people:18,price:1000,time:40,attack:30,defense:0},
 {key:"drone",name:"پهپاد",iron:60,oil:20,people:100,price:10000,time:60,attack:100,defense:0},
 {key:"ballistic_missile",name:"موشک بالستیک",iron:100,oil:150,people:450,price:500000,time:900,attack:200,defense:0}
-],
-launcher:[
-{key:"missile_launcher",name:"لانچر موشک",iron:1800,oil:1200,people:900,price:250000,time:1800,attack:0,defense:0}
 ]
 };
 
@@ -6259,8 +6255,7 @@ const unitCategoryNames={
 air:"نیروی هوایی",
 armor:"نیروی زرهی",
 navy:"نیروی دریایی",
-support:"پشتیبانی دوربرد",
-launcher:"لانچر"
+support:"پشتیبانی دوربرد"
 };
 
 function formatDuration(sec){
@@ -6278,7 +6273,6 @@ if(category==="air")return hasBuilding("airfield")&&hasBuilding("aircraft_indust
 if(category==="armor")return hasBuilding("barracks")&&hasBuilding("armor_factory");
 if(category==="navy")return hasBuilding("port")&&hasBuilding("shipyard");
 if(category==="support")return hasBuilding("missile_depot")&&hasBuilding("missile_factory");
-if(category==="launcher")return hasBuilding("missile_depot")&&hasBuilding("missile_factory");
 return false;
 }
 
@@ -6297,8 +6291,7 @@ const requirements={
 air:"پایگاه هوایی و صنایع هواپیمایی",
 armor:"پادگان و کارخانه زرهی",
 navy:"بندر و کارخانه کشتی‌سازی",
-support:"انبار موشکی و کارخانه موشکی",
-launcher:"انبار موشکی و کارخانه موشکی"
+support:"انبار موشکی و کارخانه موشکی"
 };
 
 box.innerHTML=`
