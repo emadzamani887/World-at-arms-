@@ -3766,6 +3766,15 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #commPaneAlliances .alliance-no-membership p{font-size:12px;color:#c4afd9;margin:5px 0 0}
 
 </style>
+
+<style id="waa-missile-impact-style">
+@keyframes waaImpactRing{0%{r:9;opacity:1;stroke-width:4}100%{r:45;opacity:0;stroke-width:1}}
+@keyframes waaImpactCore{0%{transform:scale(.3);opacity:1}35%{transform:scale(1.7);opacity:.95}100%{transform:scale(.1);opacity:0}}
+@keyframes waaImpactRays{0%{transform:scale(.3) rotate(0);opacity:1}100%{transform:scale(1.35) rotate(35deg);opacity:0}}
+.waa-impact-ring{transform-origin:50px 50px;animation:waaImpactRing .85s ease-out forwards}
+.waa-impact-core{transform-origin:50px 50px;animation:waaImpactCore .75s ease-out forwards}
+.waa-impact-rays{transform-origin:50px 50px;animation:waaImpactRays .9s ease-out forwards}
+</style>
 </head>
 
 <body>
@@ -4875,7 +4884,7 @@ function selectGlobeMissileTarget(marker){
    const routeTarget=(globeRuntime.markerData||[]).find(m=>String(m.countryId)===String(globeRuntime.missileTarget.id)&&m.kind===(globeRuntime.missileTarget.destinationType||"capital"));
    const result=await stationApi("create_mission",{target_country_id:globeRuntime.missileTarget.id,unit_key:"ballistic_missile",origin_type:"capital",destination_type:globeRuntime.missileTarget.destinationType||"capital",unit_count:n,cargo_points:n*4});
    if(result?.success!==true)throw new Error(result?.error||"ثبت مأموریت موشکی ناموفق بود.");
-   if(routeOrigin&&routeTarget){const launchedAt=Date.now();globeRuntime.missileRoute={from:{lat:Number(routeOrigin[1]),lng:Number(routeOrigin[2])},to:{lat:Number(routeTarget.lat),lng:Number(routeTarget.lng)},startedAt:launchedAt,durationMs:120000,expiresAt:launchedAt+120000};saveGlobeMissileRoute(globeRuntime.missileRoute);updateGlobeForceOverlay();}
+   if(routeOrigin&&routeTarget){const launchedAt=Date.now();globeRuntime.missileRoute={from:{lat:Number(routeOrigin[1]),lng:Number(routeOrigin[2])},to:{lat:Number(routeTarget.lat),lng:Number(routeTarget.lng)},startedAt:launchedAt,durationMs:120000,expiresAt:launchedAt+125000};saveGlobeMissileRoute(globeRuntime.missileRoute);updateGlobeForceOverlay();}
    alert("مأموریت در بازی ثبت شد؛ مسیر روی نقشه نمایش داده می‌شود و زمان رسیدن ۲ دقیقه است.");
    globeRuntime.missileTargetMode=false;globeRuntime.missileTarget=null;panel.remove();
    await refreshGlobeForceMarkers();
@@ -7086,12 +7095,6 @@ function updateGlobeForceOverlay(){
  for(const child of [...layer.children])if(child.id!=="globeMissileRouteSvg"&&!active.has(child.dataset.markerId))child.remove();
  let routeSvg=layer.querySelector("#globeMissileRouteSvg");
  const route=globeRuntime.missileRoute;
- if(route&&Date.now()>=Number(route.expiresAt)){
-  globeRuntime.missileRoute=null;
-  saveGlobeMissileRoute(null);
-  if(routeSvg)routeSvg.remove();
-  routeSvg=null;
- }
  if(!globeRuntime.missileRoute){
   /* پس از رسیدن موشک، کل لایه SVG حذف شود تا خط و آیکون پروازکرده باقی نمانند. */
   if(routeSvg)routeSvg.remove();
@@ -7112,10 +7115,23 @@ function updateGlobeForceOverlay(){
   const duration=Math.max(1000,Number(r.durationMs)||120000);
   const progress=Math.max(0,Math.min(1,(Date.now()-(Number(r.startedAt)||Date.now()))/duration));
   if(progress>=1){
+   const impact=globe.getScreenCoords(Number(r.to.lat),Number(r.to.lng),0.035);
+   const impactSurface=globe.getCoords(Number(r.to.lat),Number(r.to.lng),0.035);
+   const impactCamera=globe.camera?.()?.position;
+   const il=impactSurface?Math.hypot(impactSurface.x,impactSurface.y,impactSurface.z):0;
+   const cl=impactCamera?Math.hypot(impactCamera.x,impactCamera.y,impactCamera.z):0;
+   const impactFacing=il>0&&cl>0?(impactSurface.x*impactCamera.x+impactSurface.y*impactCamera.y+impactSurface.z*impactCamera.z)/(il*cl):0;
+   if(impact&&impactFacing>0.015&&impact.x>=0&&impact.y>=0&&impact.x<=host.clientWidth&&impact.y<=host.clientHeight){
+    const blast=document.createElement("div");
+    blast.className="waa-missile-impact";
+    blast.style.cssText="position:absolute;left:"+impact.x+"px;top:"+impact.y+"px;width:76px;height:76px;transform:translate(-50%,-50%);pointer-events:none;z-index:10002;";
+    blast.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow:visible"><defs><radialGradient id="waaImpactCore"><stop stop-color="#fffbd0"/><stop offset=".28" stop-color="#ffd36a"/><stop offset=".62" stop-color="#ff7a32" stop-opacity=".85"/><stop offset="1" stop-color="#f33b20" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="13" fill="url(#waaImpactCore)" class="waa-impact-core"/><circle cx="50" cy="50" r="15" fill="none" stroke="#ffe8a1" stroke-width="3" class="waa-impact-ring"/><g class="waa-impact-rays" stroke="#ffb34e" stroke-width="3" stroke-linecap="round"><path d="M50 4V19M50 81V96M4 50H19M81 50H96M17 17L28 28M72 72L83 83M83 17L72 28M28 72L17 83"/></g></svg>';
+    layer.appendChild(blast);
+    setTimeout(()=>blast.remove(),1150);
+   }
    globeRuntime.missileRoute=null;
    saveGlobeMissileRoute(null);
-   routeSvg.remove();
-   routeSvg=null;
+   if(routeSvg)routeSvg.remove();
    return;
   }
   const toVector=(lat,lng)=>{
@@ -7151,11 +7167,12 @@ function updateGlobeForceOverlay(){
   const current=pointAt(progress),ahead=pointAt(Math.min(1,progress+0.003));
   const pos=current.screen,nextPos=ahead.screen;
   const validPos=!!(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.y));
-  const drawPos=validPos?{x:Math.max(0,Math.min(host.clientWidth,pos.x)),y:Math.max(0,Math.min(host.clientHeight,pos.y))}:null;
+  const insideViewport=validPos&&pos.x>=0&&pos.y>=0&&pos.x<=host.clientWidth&&pos.y<=host.clientHeight;
+  const drawPos=insideViewport?{x:pos.x,y:pos.y}:null;
   routeSvg.setAttribute("viewBox","0 0 "+Math.max(1,host.clientWidth)+" "+Math.max(1,host.clientHeight));
   line.style.display=pathData&&progress<1?"block":"none";
   routeSvg.style.display=pathData&&progress<1?"block":"none";
-  if(mover&&current.front&&validPos&&drawPos&&progress<1){
+  if(mover&&current.front&&insideViewport&&drawPos&&progress<1){
    const angle=nextPos&&Number.isFinite(nextPos.x)&&Number.isFinite(nextPos.y)?Math.atan2(nextPos.x-pos.x,-(nextPos.y-pos.y))*180/Math.PI:0;
    mover.setAttribute("transform","translate("+drawPos.x+" "+drawPos.y+") rotate("+angle+")");
    mover.setAttribute("visibility","visible");
