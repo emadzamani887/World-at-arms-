@@ -4730,7 +4730,7 @@ function selectGlobeMissileTarget(marker){
    alert("مأموریت در بازی ثبت شد. زمان رسیدن نهایی طبق سامانه بازی محاسبه می‌شود.");
    globeRuntime.missileTargetMode=false;globeRuntime.missileTarget=null;panel.remove();
    await refreshGlobeForceMarkers();
-  }catch(e){globeStatus(String(e?.message||e||"خطای نامشخص"));launch.disabled=false;launch.textContent="🚀 لانچ";}
+  }catch(e){const message=String(e?.message||e||"خطای نامشخص");globeStatus("❌ لانچ ثبت نشد: "+message);alert("❌ لانچ ثبت نشد.\n\n"+message);launch.disabled=false;launch.textContent="🚀 لانچ";}
  });
  change.addEventListener("click",()=>{panel.remove();globeRuntime.missileTarget=null;globeRuntime.missileTargetMode=true;const h=$("worldGlobe");if(h){h.style.cursor="crosshair";h.dataset.missileTargetMode="1";}});
  cancel.addEventListener("click",()=>{panel.remove();globeRuntime.missileTarget=null;});
