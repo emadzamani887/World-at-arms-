@@ -595,20 +595,6 @@ async function renderPage(page){
   </div>`;
  }
 
- 
- if(page==='gifts'){
-  const world=$('#giftWorld'),country=$('#giftCountry');
-  const updateGiftTargetInfo=()=>{const c=countries.find(x=>x.id===country.value);$('#giftTargetInfo').textContent=c?'🎯 هدیه برای '+c.name+' • '+(c.player_telegram_username||c.player_telegram_id):'ابتدا کشور دارای بازیکن را انتخاب کن.';};
-  world.onchange=()=>{
-   const list=countries.filter(c=>c.player_telegram_id&&(!world.value||c.world_id===world.value));
-   country.innerHTML='<option value="">انتخاب کشور دارای بازیکن</option>'+list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.flag_emoji||'🏳')+' '+esc(c.name)+' — '+esc(c.player_telegram_username||c.player_telegram_id)+'</option>').join('');
-   updateGiftTargetInfo();
-  };
-  country.onchange=updateGiftTargetInfo;
-  $('#giftDiamondsBtn').onclick=()=>sendAdminGift('diamonds');
-  $('#giftMoneyBtn').onclick=()=>sendAdminGift('money');
-  $('#giftVipBtn').onclick=()=>sendAdminGift('premium');
- }
 
  if(page==='resources'){
   const resourceRows=countries.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.uranium)}</td><td>${fa(c.iron)}</td><td>${fa(c.oil)}</td><td>${fa(c.food)}</td><td>${fa(c.manpower)}</td></tr>`);
@@ -1191,6 +1177,21 @@ async function cancelMission(id){
 ========================= */
 function bindPageEvents(page){
  const on=(selector,fn)=>{const el=$(selector);if(el)el.onclick=()=>Promise.resolve(fn()).catch(fail)};
+
+ if(page==='gifts'){
+  const world=$('#giftWorld'),country=$('#giftCountry');
+  const updateGiftTargetInfo=()=>{const selected=countries.find(x=>x.id===country.value);$('#giftTargetInfo').textContent=selected?'🎯 هدیه برای '+selected.name+' • '+(selected.player_telegram_username||selected.player_telegram_id):'ابتدا کشور دارای بازیکن را انتخاب کن.';};
+  world.onchange=()=>{
+   const list=countries.filter(c=>c.player_telegram_id&&(!world.value||c.world_id===world.value));
+   country.innerHTML='<option value="">انتخاب کشور دارای بازیکن</option>'+list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.flag_emoji||'🏳')+' '+esc(c.name)+' — '+esc(c.player_telegram_username||c.player_telegram_id)+'</option>').join('');
+   updateGiftTargetInfo();
+  };
+  country.onchange=updateGiftTargetInfo;
+  $('#giftDiamondsBtn').onclick=()=>sendAdminGift('diamonds');
+  $('#giftMoneyBtn').onclick=()=>sendAdminGift('money');
+  $('#giftVipBtn').onclick=()=>sendAdminGift('premium');
+ }
+
  if(page==='worlds'){
   on('#createWorld',createWorld);
   document.querySelectorAll('[data-edit-calendar]').forEach(b=>b.onclick=()=>editWorldCalendar(b.dataset.editCalendar).catch(fail));
