@@ -578,7 +578,7 @@ async function renderPage(page){
 
  
  if(page==='gifts'){
-  const eligible=countries.filter(c=>c.player_telegram_id),defaultWorld=worlds[0]?.id||'';
+  const eligible=countries.filter(c=>c.player_telegram_id),defaultWorld=eligible[0]?.world_id||worlds[0]?.id||'';
   const initialCountry=eligible.find(c=>c.world_id===defaultWorld);
   const giftCountryOptions=(worldId,selected='')=>eligible.filter(c=>!worldId||c.world_id===worldId).map(c=>`<option value="${c.id}" ${c.id===selected?'selected':''}>${esc(c.flag_emoji||'🏳')} ${esc(c.name)} — ${esc(c.player_telegram_username||c.player_telegram_id)}</option>`).join('');
   html=panel('🎁 انتخاب مقصد هدیه',`<div class="grid2">
