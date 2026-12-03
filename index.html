@@ -4723,6 +4723,179 @@ hr,.divider{opacity:.75}
 }
 
 </style>
+<style>
+
+/* SHOP + CHECKOUT: stacked premium product cards and colorful payment flow */
+#shopPage{padding-bottom:112px!important}
+#shopPage>.banner{margin-bottom:13px!important}
+#shopPage .shop-panel{
+ padding:14px!important;border:0!important;border-radius:22px!important;
+ background:transparent!important;box-shadow:none!important
+}
+#shopPage .shop-balance{
+ justify-content:space-between!important;min-height:62px!important;margin:0 0 15px!important;
+ padding:15px 17px!important;border:1px solid #6b5481!important;border-radius:17px!important;
+ background:linear-gradient(115deg,#302040,#202a48)!important;color:#d9c8e8!important;
+ box-shadow:0 8px 20px #08051266!important
+}
+#shopPage .shop-balance strong{color:#8ce7d0!important;font-size:21px!important}
+#shopPage .shop-category-grid,#shopPage .shop-package-grid{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important
+}
+#shopPage .shop-category-card{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;justify-content:flex-start!important;gap:10px!important;
+ width:100%!important;min-height:190px!important;padding:19px 18px 17px!important;
+ text-align:right!important;border-radius:23px!important;overflow:hidden!important;
+ box-shadow:0 12px 28px #08051277,inset 0 1px #ffffff25!important;
+ transition:transform .18s ease,filter .18s ease!important
+}
+#shopPage .shop-category-card:before{
+ content:"";position:absolute;width:155px;height:155px;left:-42px;top:-75px;
+ border-radius:50%;background:#ffffff20;filter:blur(2px);pointer-events:none
+}
+#shopPage .shop-money-category{
+ color:#f5fff9!important;border:1px solid #55d9b4!important;
+ background:radial-gradient(circle at 8% 12%,#176e74 0,transparent 36%),linear-gradient(135deg,#182c43,#26304c 65%,#203e43)!important
+}
+#shopPage .shop-diamond-category{
+ color:#f4f2ff!important;border:1px solid #8e9df1!important;
+ background:radial-gradient(circle at 8% 12%,#4668b7 0,transparent 38%),linear-gradient(135deg,#20284a,#34284e 65%,#242344)!important
+}
+#shopPage .shop-category-icon{
+ align-self:flex-end;display:grid;place-items:center;width:66px;height:66px;
+ border-radius:19px;font-size:32px!important;background:#ffffff16;
+ border:1px solid #ffffff3b;box-shadow:0 6px 16px #08051255!important
+}
+#shopPage .shop-category-card strong{font-size:20px!important;font-weight:900!important;color:#fff!important}
+#shopPage .shop-category-card small{font-size:12px!important;line-height:1.9!important;text-align:right!important;color:#d4d7ed!important}
+#shopPage .shop-category-arrow{
+ display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;
+ margin-top:3px!important;padding:10px 14px;border-radius:14px;
+ background:linear-gradient(110deg,#56dcb8,#20ad9e)!important;color:#102e36!important;
+ font-size:13px!important;font-weight:900!important
+}
+#shopPage .shop-diamond-category .shop-category-arrow{
+ background:linear-gradient(110deg,#a8baff,#6e8fe9)!important;color:#172447!important
+}
+#shopPage .shop-package-heading{
+ margin:7px 0 14px!important;padding:12px 13px;border:1px solid #56436b;border-radius:15px;
+ background:linear-gradient(120deg,#2c1e3c,#202744)!important;color:#f1e8fa!important
+}
+#shopPage .shop-package-heading strong{color:#f3e8ff!important;font-size:16px!important}
+#shopPage .shop-package-card{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:6px!important;min-height:160px!important;padding:17px!important;text-align:right!important;
+ border-radius:21px!important;color:#eff8ff!important;
+ background:radial-gradient(circle at 7% 0%,#315d8a 0,transparent 42%),linear-gradient(140deg,#202c4b,#2c2348 72%,#24334b)!important;
+ border:1px solid #6e8fc1!important;box-shadow:0 10px 23px #08051277,inset 0 1px #ffffff22!important
+}
+#shopPage .shop-package-card.money{
+ background:radial-gradient(circle at 7% 0%,#267d72 0,transparent 42%),linear-gradient(140deg,#183d42,#24334d 72%,#263c4b)!important;
+ border-color:#60d4b8!important;color:#f1fff9!important
+}
+#shopPage .shop-package-card strong{font-size:19px!important;color:#fff!important;margin-bottom:3px!important}
+#shopPage .shop-package-card span{font-size:12px!important;color:#d4dff2!important}
+#shopPage .shop-package-card em{
+ display:block!important;margin-top:8px!important;padding:12px 14px!important;
+ border-radius:13px!important;background:linear-gradient(110deg,#9debd3,#38bea9)!important;
+ color:#103c3b!important;font-size:15px!important;font-weight:900!important
+}
+#shopPage .shop-package-card.money em{background:linear-gradient(110deg,#9debd3,#38bea9)!important;color:#103c3b!important}
+#shopPage #pendingShopCheckout{border-radius:15px!important;background:linear-gradient(120deg,#3b3155,#253d53)!important;color:#f1eaff!important;border-color:#76669a!important}
+#checkoutPage{padding:10px 9px 110px!important}
+#checkoutPage .checkout-shell{
+ width:100%!important;max-width:620px!important;margin:0 auto!important;padding:13px!important;
+ border:1px solid #55416c!important;border-radius:24px!important;
+ background:radial-gradient(ellipse at 5% 0%,#46305e 0,transparent 39%),radial-gradient(ellipse at 100% 35%,#263f68 0,transparent 38%),linear-gradient(155deg,#1d142c,#11182d 65%,#21142b)!important;
+ box-shadow:0 16px 38px #05030b99!important;color:#f4efff!important
+}
+#checkoutPage .checkout-heading{
+ display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;
+ margin-bottom:13px!important;padding:15px!important;border-radius:18px!important;
+ border:1px solid #655184!important;background:linear-gradient(120deg,#35244a,#243554)!important
+}
+#checkoutPage .checkout-heading h2{color:#f5e8ff!important;font-size:20px!important}
+#checkoutPage .checkout-eyebrow{color:#bda9dc!important;font-size:9px!important}
+#checkoutPage #exitCheckoutPage{
+ flex:0 0 auto!important;min-height:40px!important;padding:8px 11px!important;
+ border:1px solid #806c9d!important;border-radius:12px!important;
+ background:#443257!important;color:#f5eaff!important;font-size:10px!important
+}
+#checkoutPage .checkout-timer-card{
+ padding:14px!important;border-radius:16px!important;border:1px solid #8c75b1!important;
+ background:linear-gradient(110deg,#302548,#203653)!important;color:#e5d9f4!important;
+ box-shadow:0 8px 19px #07040e66!important
+}
+#checkoutPage .checkout-timer-card strong{color:#9fe9d6!important;font-size:24px!important}
+#checkoutPage .checkout-panel{
+ padding:15px!important;border-radius:19px!important;border:1px solid #665080!important;
+ background:linear-gradient(145deg,#2a203e,#1b263e)!important;
+ box-shadow:0 10px 25px #07040e77!important
+}
+#checkoutPage .checkout-package-title{
+ padding:4px 0 13px!important;margin-bottom:12px!important;border-bottom:1px solid #59466f!important;
+ color:#f2dfff!important;font-size:17px!important
+}
+#checkoutPage .checkout-payment-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:12px 0 17px!important}
+#checkoutPage .checkout-payment-card{
+ min-width:0!important;min-height:128px!important;justify-content:center!important;
+ padding:13px 9px!important;border-radius:16px!important;border:1px solid #6487bd!important;
+ background:linear-gradient(145deg,#263d62,#292444)!important;color:#f3efff!important;
+ box-shadow:0 7px 17px #07040e66!important
+}
+#checkoutPage .checkout-payment-card small{color:#c9d7f0!important;font-size:10px!important}
+#checkoutPage .checkout-payment-card strong{font-size:clamp(12px,3.4vw,16px)!important;color:#a9d8ff!important;letter-spacing:.3px!important}
+#checkoutPage .checkout-payment-card .btn{
+ min-height:36px!important;border-radius:10px!important;border:1px solid #8ba9dc!important;
+ background:linear-gradient(110deg,#597fbe,#7865a9)!important;color:white!important;font-size:10px!important
+}
+#checkoutPage .checkout-payment-card.recipient-card-payment,
+#checkoutPage .recipient-card-payment{
+ border-color:#8b6cae!important;background:linear-gradient(145deg,#48345f,#302747)!important
+}
+#checkoutPage .recipient-card-payment strong{color:#e6c9ff!important}
+#checkoutPage .checkout-panel .form-label{display:block;margin:14px 0 7px!important;color:#d9c9ee!important;font-size:12px!important;font-weight:800!important}
+#checkoutPage .checkout-panel .field,#checkoutPage .checkout-panel .receipt{
+ width:100%!important;min-height:47px!important;padding:12px!important;border-radius:13px!important;
+ border:1px solid #5b527e!important;background:#151629!important;color:#f7f2ff!important
+}
+#checkoutPage .checkout-panel .receipt{min-height:105px!important;line-height:1.9!important}
+#checkoutPage .checkout-panel .notice{
+ margin:13px 0!important;padding:12px!important;border-radius:13px!important;
+ border:1px solid #5b6d91!important;background:linear-gradient(120deg,#243650,#302442)!important;
+ color:#dce7f8!important;font-size:11px!important;line-height:1.9!important
+}
+#checkoutPage .checkout-finalize{
+ width:100%!important;min-height:54px!important;margin-top:10px!important;padding:14px!important;
+ border:1px solid #8be6d0!important;border-radius:15px!important;
+ background:linear-gradient(105deg,#7ce5c5,#31bca9 55%,#5a9fda)!important;
+ color:#102e38!important;font-size:13px!important;font-weight:900!important;
+ box-shadow:0 8px 20px #20bda944!important
+}
+#shopPurchaseModal .modal-box,#purchaseModal .modal-box{
+ border:1px solid #78639b!important;border-radius:21px!important;
+ background:linear-gradient(145deg,#302344,#1d2943)!important;color:#f5efff!important;
+ box-shadow:0 18px 42px #05030caa!important
+}
+#shopPurchaseModal .modal-title,#purchaseModal .modal-title{color:#f4ddff!important}
+#shopPurchaseModal .notice,#purchaseModal .notice{border-radius:13px!important;background:#263451!important;color:#e0e9fa!important}
+#shopPurchaseModal .confirm-button,#purchaseModal .confirm-button{
+ background:linear-gradient(110deg,#8fe7ce,#4db9ad)!important;color:#12383a!important;border-color:#a4f4dc!important
+}
+#shopPurchaseModal .close-button,#purchaseModal .close-button{
+ background:#342b49!important;color:#e5d9f4!important;border-color:#65527e!important
+}
+@media(max-width:480px){
+ #shopPage .shop-category-card{min-height:185px!important;padding:17px!important}
+ #shopPage .shop-package-card{min-height:150px!important}
+ #checkoutPage .checkout-shell{padding:10px!important}
+ #checkoutPage .checkout-heading{align-items:flex-start!important;flex-direction:column!important}
+ #checkoutPage .checkout-payment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #checkoutPage .checkout-payment-card{min-height:122px!important;padding:10px 6px!important}
+}
+
+</style>
 </head>
 
 <body>
