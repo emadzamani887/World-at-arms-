@@ -4848,14 +4848,26 @@ function renderResolutionCountryBackgrounds(){
  const options=["assembly","montreux","parchment","council"];
  const selected=options.includes(state.resolutionBackground)?state.resolutionBackground:"assembly";
  state.resolutionBackground=selected;
+ const previewStyles={
+  assembly:"radial-gradient(ellipse at 18% 18%,#d7bd7a99 0,transparent 42%),linear-gradient(135deg,#203b4c 0%,#496b70 48%,#b49a66 100%)",
+  montreux:"radial-gradient(ellipse at 82% 18%,#e6d3ad88 0,transparent 40%),linear-gradient(135deg,#263a4d 0%,#687d86 48%,#9c785c 100%)",
+  parchment:"radial-gradient(ellipse at 50% 0%,#fff0c088 0,transparent 48%),linear-gradient(135deg,#756047 0%,#b59a6b 50%,#594b3b 100%)",
+  council:"radial-gradient(ellipse at 20% 85%,#d5bb7a88 0,transparent 42%),linear-gradient(135deg,#172b3b 0%,#36535c 52%,#92764e 100%)"
+ };
  host.innerHTML=options.map(key=>
   '<button type="button" class="comm-bg-choice" data-resolution-bg="'+key+'" aria-label="انتخاب پس‌زمینه" title="انتخاب پس‌زمینه"></button>'
  ).join("");
- host.querySelectorAll("[data-resolution-bg]").forEach(button=>button.addEventListener("click",()=>{
-  state.resolutionBackground=button.dataset.resolutionBg;
-  host.querySelectorAll("[data-resolution-bg]").forEach(item=>item.classList.toggle("active",item===button));
-  $("customResolutionBgChoice")?.classList.remove("active");
- }));
+ host.querySelectorAll("[data-resolution-bg]").forEach(button=>{
+  button.style.setProperty("background-image",previewStyles[button.dataset.resolutionBg],"important");
+  button.style.setProperty("background-color","#263b49","important");
+  button.style.setProperty("background-size","cover","important");
+  button.style.setProperty("background-position","center","important");
+  button.addEventListener("click",()=>{
+   state.resolutionBackground=button.dataset.resolutionBg;
+   host.querySelectorAll("[data-resolution-bg]").forEach(item=>item.classList.toggle("active",item===button));
+   $("customResolutionBgChoice")?.classList.remove("active");
+  });
+ });
  host.querySelector('[data-resolution-bg="'+selected+'"]')?.classList.add("active");
 }
 function communicationsFlagMarkup(country,cls){
