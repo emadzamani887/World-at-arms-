@@ -7438,7 +7438,7 @@ function updateGlobeAirMissionOverlay(){
   const inside=p&&p.x>=0&&p.y>=0&&p.x<=host.clientWidth&&p.y<=host.clientHeight;
   if(pos.front&&inside){
    const angle=q?Math.atan2(q.x-p.x,-(q.y-p.y))*180/Math.PI:0;
-   plane.setAttribute("transform","translate("+p.x+" "+p.y+") rotate("+angle+")");
+   plane.setAttribute("transform","translate("+p.x+" "+p.y+") rotate("+angle+") translate(-50 -50)");
    plane.setAttribute("visibility","visible");
    if(countLabel){countLabel.setAttribute("x",String(p.x+15));countLabel.setAttribute("y",String(p.y-10));countLabel.setAttribute("visibility","visible");}
   }else{plane.setAttribute("visibility","hidden");if(countLabel)countLabel.setAttribute("visibility","hidden");}
@@ -7447,13 +7447,15 @@ function updateGlobeAirMissionOverlay(){
 async function refreshGlobeAirMissionRoutes(){
  const own=state.myCountry?.id;if(!own)return;
  try{
-  const recentSince=encodeURIComponent(new Date(Date.now()-300000).toISOString());
-  // Keep recently completed missions in the visual timeline until the persisted
-  // outbound + return duration has elapsed. This prevents a status update from
-  // making the aircraft/route disappear early or restart when the map is reopened.
-  const rows=await dbGet("country_missions?select=id,origin_unit_key,starts_at,created_at,mission_data,status&country_id=eq."+encodeURIComponent(own)+"&origin_unit_key=eq.air_mission&starts_at=gte."+recentSince+"&status=in.(registered,completed)&order=created_at.asc");
+  // Read latest air missions without relying on starts_at timing filters.
+  const rows=await dbGet("country_missions?select=id,origin_unit_key,starts_at,created_at,mission_data,status&country_id=eq."+encodeURIComponent(own)+"&origin_unit_key=eq.air_mission&status=in.(registered,completed)&order=created_at.desc&limit=100");
   const previous=(globeRuntime.airMissionRoutes||[]).length;
-  globeRuntime.airMissionRoutes=(rows||[]).filter(m=>m.mission_data?.kind==="air");
+  globeRuntime.airMissionRoutes=(rows||[]).filter(m=>{
+   if(m.mission_data?.kind!=="air")return false;
+   const data=m.mission_data||{},started=new Date(data.route_started_at||m.starts_at||m.created_at).getTime();
+   const total=(Math.max(5,Number(data.outbound_seconds)||90)+Math.max(5,Number(data.return_seconds)||90))*1000;
+   return Number.isFinite(started)&&Date.now()-started<total;
+  }).reverse();
   if(previous>0&&globeRuntime.airMissionRoutes.length===0){
    const [units,stations,ammo]=await Promise.allSettled([
     dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(own)),
