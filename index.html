@@ -3465,6 +3465,23 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #communicationsPage .resolution-card[data-background-key="montreux"]{background-image:radial-gradient(ellipse at 82% 18%,#e6d3ad88 0,transparent 40%),linear-gradient(135deg,#263a4d 0%,#687d86 48%,#9c785c 100%)!important}
 #communicationsPage .resolution-card[data-background-key="parchment"]{background-image:radial-gradient(ellipse at 50% 0%,#fff0c088 0,transparent 48%),linear-gradient(135deg,#756047 0%,#b59a6b 50%,#594b3b 100%)!important}
 #communicationsPage .resolution-card[data-background-key="council"]{background-image:radial-gradient(ellipse at 20% 85%,#d5bb7a88 0,transparent 42%),linear-gradient(135deg,#172b3b 0%,#36535c 52%,#92764e 100%)!important}
+
+/* Custom gallery images: fit the complete image inside the resolution frame without cropping. */
+#communicationsPage .resolution-card[data-custom-background]{
+ background-size:contain!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+ background-color:#111b2b!important;
+}
+#communicationsPage .resolution-card[data-custom-background]:before{
+ background:linear-gradient(180deg,#09071318 0%,#09071310 30%,#09071388 72%,#090713d9 100%)!important;
+}
+#communicationsPage .comm-bg-choice.comm-bg-custom{
+ background-size:contain!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+ background-color:#172333!important;
+}
 </style>
 </head>
 
