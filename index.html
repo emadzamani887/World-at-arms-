@@ -4689,16 +4689,8 @@ function openGlobeMissilePanel(marker){
  if(available<1)hint.textContent="برای ادامه، ابتدا موشک بالستیک به موجودی کشور اضافه کن.";
 }
 function estimateGlobeMissileArrival(marker){
- const ownName=state.myCountry?.name||"";
- const origin=globeMarkerLocations[ownName]?.capital;
- if(!origin||!Number.isFinite(Number(marker.lat))||!Number.isFinite(Number(marker.lng)))return 5;
- const rad=v=>v*Math.PI/180;
- const lat1=rad(Number(origin[1])),lat2=rad(Number(marker.lat));
- const dLat=lat2-lat1,dLng=rad(Number(marker.lng)-Number(origin[2]));
- const a=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLng/2)**2;
- const km=6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(Math.max(0,1-a)));
- // زمان صرفاً برآورد نمایشیِ داخل بازی است؛ سرور زمان نهایی مأموریت را تعیین می‌کند.
- return Math.max(1,Math.ceil(km/1000));
+ // زمان ثابت و قراردادی در قوانین بازی؛ بدون محاسبه فاصله یا عملکرد واقعی.
+ return 2;
 }
 function selectGlobeMissileTarget(marker){
  if(!globeRuntime.missileTargetMode)return;
@@ -4716,7 +4708,7 @@ function selectGlobeMissileTarget(marker){
  const heading=document.createElement("strong");heading.textContent="🎯 تأیید مقصد مأموریت";heading.style.cssText="display:block;font-size:16px;color:#9ef2ff;margin-bottom:12px;";
  const info=document.createElement("div");info.style.cssText="padding:13px;border-radius:13px;background:rgba(255,255,255,.08);font-size:13px;line-height:2.2;";
  const eta=estimateGlobeMissileArrival(marker);
- info.innerHTML="مقصد: <b style='color:#fff'>"+escapeHTML(row.name)+"</b><br>نقطه انتخاب‌شده: <b style='color:#fff'>"+labels[destinationType]+"</b><br>تعداد: <b style='color:#fff'>"+fa(globeRuntime.missilePanelCount)+"</b><br>زمان رسیدن تقریبی در بازی: <b style='color:#a8f5ff'>"+fa(eta)+" دقیقه</b>";
+ info.innerHTML="مقصد: <b style='color:#fff'>"+escapeHTML(row.name)+"</b><br>نقطه انتخاب‌شده: <b style='color:#fff'>"+labels[destinationType]+"</b><br>تعداد: <b style='color:#fff'>"+fa(globeRuntime.missilePanelCount)+"</b><br>قدرت حمله هر موشک: <b style='color:#ffcf8a'>۲۰۰</b><br>قدرت حمله کل: <b style='color:#ffcf8a'>"+fa(globeRuntime.missilePanelCount*200)+"</b><br>زمان رسیدن در بازی: <b style='color:#a8f5ff'>۲ دقیقه</b>";
  const launch=document.createElement("button");launch.type="button";launch.textContent="🚀 لانچ";launch.style.cssText="width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#18a7b8,#6c55db);color:white;font:bold 15px Tahoma;";
  const change=document.createElement("button");change.type="button";change.textContent="انتخاب مقصد دیگر";change.style.cssText="width:100%;margin-top:8px;padding:10px;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(255,255,255,.09);color:#e7f7ff;font:bold 12px Tahoma;";
  const cancel=document.createElement("button");cancel.type="button";cancel.textContent="لغو";cancel.style.cssText="width:100%;margin-top:8px;padding:9px;border:0;border-radius:10px;background:transparent;color:#b9d7e8;font:12px Tahoma;";
@@ -4725,9 +4717,12 @@ function selectGlobeMissileTarget(marker){
   launch.disabled=true;launch.textContent="در حال ثبت مأموریت...";
   try{
    const n=globeRuntime.missilePanelCount;
+   const routeOrigin=globeMarkerLocations[state.myCountry?.name||""]?.capital;
+   const routeTarget=(globeRuntime.markerData||[]).find(m=>String(m.countryId)===String(globeRuntime.missileTarget.id)&&m.kind===(globeRuntime.missileTarget.destinationType||"capital"));
    const result=await stationApi("create_mission",{target_country_id:globeRuntime.missileTarget.id,unit_key:"ballistic_missile",origin_type:"capital",destination_type:globeRuntime.missileTarget.destinationType||"capital",unit_count:n,cargo_points:n*4});
    if(result?.success!==true)throw new Error(result?.error||"ثبت مأموریت موشکی ناموفق بود.");
-   alert("مأموریت در بازی ثبت شد. زمان رسیدن نهایی طبق سامانه بازی محاسبه می‌شود.");
+   if(routeOrigin&&routeTarget){globeRuntime.missileRoute={from:{lat:Number(routeOrigin[1]),lng:Number(routeOrigin[2])},to:{lat:Number(routeTarget.lat),lng:Number(routeTarget.lng)},expiresAt:Date.now()+120000};updateGlobeForceOverlay();}
+   alert("مأموریت در بازی ثبت شد؛ مسیر روی نقشه نمایش داده می‌شود و زمان رسیدن ۲ دقیقه است.");
    globeRuntime.missileTargetMode=false;globeRuntime.missileTarget=null;panel.remove();
    await refreshGlobeForceMarkers();
   }catch(e){const message=String(e?.message||e||"خطای نامشخص");globeStatus("❌ لانچ ثبت نشد: "+message);alert("❌ لانچ ثبت نشد.\n\n"+message);launch.disabled=false;launch.textContent="🚀 لانچ";}
@@ -6867,7 +6862,20 @@ function updateGlobeForceOverlay(){
  }
  const markers=globeRuntime.markerData||[];
  const active=new Set(markers.map(m=>m.id));
- for(const child of [...layer.children])if(!active.has(child.dataset.markerId))child.remove();
+ for(const child of [...layer.children])if(child.id!=="globeMissileRouteSvg"&&!active.has(child.dataset.markerId))child.remove();
+ let routeSvg=layer.querySelector("#globeMissileRouteSvg");
+ const route=globeRuntime.missileRoute;
+ if(route&&Date.now()>=route.expiresAt)globeRuntime.missileRoute=null;
+ if(globeRuntime.missileRoute){
+  const r=globeRuntime.missileRoute;
+  const a=globe.getScreenCoords(r.from.lat,r.from.lng,0.025),b=globe.getScreenCoords(r.to.lat,r.to.lng,0.025);
+  const facing=(lat,lng)=>{const q=globe.getCoords(lat,lng,0.025),cam=globe.camera?.()?.position;if(!q||!cam)return false;const ql=Math.hypot(q.x,q.y,q.z),cl=Math.hypot(cam.x,cam.y,cam.z);return ql>0&&cl>0&&(q.x*cam.x+q.y*cam.y+q.z*cam.z)/(ql*cl)>0.10;};
+  if(!routeSvg){routeSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");routeSvg.id="globeMissileRouteSvg";routeSvg.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:9999;";routeSvg.innerHTML='<defs><filter id="waaMissileGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><line id="waaMissileRouteLine" stroke="#ffb34d" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7" filter="url(#waaMissileGlow)"/>';layer.prepend(routeSvg);}
+  const line=routeSvg.querySelector("#waaMissileRouteLine");
+  const visible=a&&b&&facing(r.from.lat,r.from.lng)&&facing(r.to.lat,r.to.lng)&&[a.x,a.y,b.x,b.y].every(Number.isFinite);
+  routeSvg.style.display=visible?"block":"none";
+  if(visible){line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);}
+ }else if(routeSvg){routeSvg.remove();}
  for(const marker of markers){
   let el=layer.querySelector('[data-marker-id="'+marker.id+'"]');
   if(!el){el=globeMarkerHtml(marker);el.dataset.markerId=marker.id;layer.appendChild(el);}
