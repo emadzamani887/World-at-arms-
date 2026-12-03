@@ -6751,8 +6751,10 @@ function worldRankingScore(country,units=[],buildings=[]){
  const resources=worldRankingNumber(country.iron)+worldRankingNumber(country.oil)+worldRankingNumber(country.uranium)+worldRankingNumber(country.food)+worldRankingNumber(country.special_material);
  const resourceIncome=worldRankingNumber(country.daily_iron_income)+worldRankingNumber(country.daily_oil_income)+worldRankingNumber(country.daily_uranium_income)+worldRankingNumber(country.daily_food_income);
  const economy=Math.round(Math.log10(balance+1)*120+Math.log10(daily+1)*100+Math.log10(worldRankingNumber(country.diamonds)+1)*35);
- const military=Math.round((units||[]).filter(x=>String(x.country_id)===String(country.id)).reduce((n,x)=>n+worldRankingNumber(x.quantity)*(worldRankingNumber(x.attack)+worldRankingNumber(x.defense)),0)+worldRankingNumber(country.manpower)*0.02);
- const development=Math.round((buildings||[]).filter(x=>String(x.country_id)===String(country.id)).reduce((n,x)=>n+worldRankingNumber(x.quantity)*(Math.max(1,worldRankingNumber(x.level))*35),0)+worldRankingNumber(country.electricity)*0.04+(country.nuclear_infrastructure?250:0));
+ const militaryRaw=(units||[]).filter(x=>String(x.country_id)===String(country.id)).reduce((n,x)=>n+worldRankingNumber(x.quantity)*(worldRankingNumber(x.attack)+worldRankingNumber(x.defense)),0);
+ const military=Math.round(Math.log10(militaryRaw+1)*220+worldRankingNumber(country.manpower)*0.02);
+ const developmentRaw=(buildings||[]).filter(x=>String(x.country_id)===String(country.id)).reduce((n,x)=>n+worldRankingNumber(x.quantity)*(Math.max(1,worldRankingNumber(x.level))*35),0);
+ const development=Math.round(Math.log10(developmentRaw+1)*180+worldRankingNumber(country.electricity)*0.04+(country.nuclear_infrastructure?250:0));
  const resourcePoints=Math.round(Math.log10(resources+1)*70+Math.log10(resourceIncome+1)*55);
  // در نسخه فعلی بازی مالکیت استان/زمین مستقل ثبت نمی‌شود؛ قلمرو تا زمان اضافه‌شدن آن صفر می‌ماند.
  const territory=0;
