@@ -7239,13 +7239,16 @@ function globeGroundTankIcon(){return '<svg viewBox="0 0 36 24" width="17" heigh
 function globeMissileIcon(){return '<svg viewBox="0 0 36 36" width="16" height="16" aria-hidden="true"><path d="M18 3C12 9 10 16 11 23l7 7 7-7c1-7-1-14-7-20z" fill="#e7edf4" stroke="#fff" stroke-width="1.1"/><path d="M18 7v17" stroke="#71879b" stroke-width="1.4"/><path d="M11 19 5 24l1 7 8-5M25 19l6 5-1 7-8-5" fill="#8aa7bb" stroke="#fff" stroke-width="1"/><path d="M15 29 18 35l3-6" fill="#ffb24c" stroke="#ffe0a2" stroke-width=".8"/><circle cx="18" cy="14" r="2.2" fill="#d18b42"/></svg>';}
 function globeMarkerHtml(d){
  const btn=document.createElement("button"),star='<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg>';
- const icon=d.kind==="capital"||d.kind==="capitalLabel"?star:d.kind==="garrison"?globeGroundTankIcon():d.kind==="airfield"?"✈":d.kind==="missile"?globeMissileIcon():"⚓";
- const title=d.kind==="capitalLabel"?"پایتخت":d.kind==="garrison"?"پادگان و نیروهای زمینی":d.kind==="airfield"?"فرودگاه":d.kind==="missile"?"موشک‌ها":d.kind==="capital"?"پایتخت":"بندر";
- btn.type="button";btn.innerHTML=icon+(d.kind==="capitalLabel"?'<span style="font:9px Tahoma;color:#f5e8c7;white-space:nowrap;margin-left:3px;text-shadow:0 1px 3px #000">'+escapeHTML(d.city)+'</span>':"");
+ const plane='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M21.5 3.2c-.5-.5-1.3-.5-1.9-.1L14 7.2 5.8 4.7 3.7 6.1l6.5 4.3-3.8 3.2-3-.6-1.3 1.1 3.7 2.2 2.2 3.7 1.1-1.3-.6-3 3.2-3.8 4.3 6.5 1.4-2.1-2.5-8.2 4.1-5.6c.5-.7.4-1.5-.1-2z" fill="#e9fbff" stroke="#55b9d8" stroke-width=".8" stroke-linejoin="round"/></svg>';
+ const icon=d.kind==="capital"||d.kind==="capitalLabel"?star:d.kind==="garrison"?globeGroundTankIcon():d.kind==="airfield"?plane:d.kind==="missile"?globeMissileIcon():"⚓";
+ const title=d.kind==="capitalLabel"?"پایتخت":d.kind==="garrison"?"نیروهای زمینی":d.kind==="airfield"?"فرودگاه":d.kind==="missile"?"انبار موشک":d.kind==="capital"?"پایتخت":"بندر";
+ btn.type="button";btn.innerHTML=d.kind==="capitalLabel"?icon+'<span style="font:9px Tahoma;color:#f5e8c7;white-space:nowrap;margin-left:3px;text-shadow:0 1px 3px #000">'+escapeHTML(d.city)+'</span>':'<span class="waa-marker-visual">'+icon+'</span>';
  btn.title=d.country+" • "+d.city+" • "+title;btn.setAttribute("aria-label",btn.title);
- btn.style.cssText=d.kind==="capitalLabel"?"position:absolute;transform:translate(-50%,-50%);border:0;background:rgba(8,18,32,.48);border-radius:8px;padding:2px 4px;box-shadow:0 1px 4px #0008;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;white-space:nowrap;":"position:absolute;width:"+(d.compact?"17px":"30px")+";height:"+(d.compact?"17px":"30px")+";transform:translate(-50%,-50%);border-radius:50%;border:"+(d.compact?"1px":"1.5px")+" solid "+(d.compact?"rgba(255,226,160,.72)":"#ffe2a0")+";background:rgba(12,28,43,"+(d.compact?".78":".96")+");color:white;font-size:"+(d.compact?"11px":"17px")+";line-height:1;padding:0;box-shadow:0 1px 5px rgba(0,0,0,.75);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;";
+ btn.style.cssText=d.kind==="capitalLabel"?"position:absolute;transform:translate(-50%,-50%);border:0;background:rgba(8,18,32,.48);border-radius:8px;padding:2px 4px;box-shadow:0 1px 4px #0008;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;white-space:nowrap;":"position:absolute;width:46px;height:46px;transform:translate(-50%,-50%);border:0;background:transparent;border-radius:50%;padding:0;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;touch-action:manipulation;-webkit-tap-highlight-color:transparent;";
+ const visual=btn.querySelector(".waa-marker-visual");
+ if(visual)visual.style.cssText="width:"+(d.compact?"17px":"30px")+";height:"+(d.compact?"17px":"30px")+";flex:0 0 auto;border-radius:50%;border:"+(d.compact?"1px":"1.5px")+" solid "+(d.compact?"rgba(255,226,160,.72)":"#ffe2a0")+";background:rgba(12,28,43,"+(d.compact?".78":".96")+");color:white;font-size:15px;line-height:1;box-shadow:0 1px 5px rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;";
  const stationed=d.kind==="capitalLabel"?0:(globeRuntime.stationRows||[]).filter(st=>st.country_id===d.countryId&&st.location_type===(d.kind==="capital"?"capital":d.kind)).reduce((n,st)=>n+Number(st.quantity||0),0);
- if(d.countryId===state.myCountry?.id&&stationed>0)btn.innerHTML+='<span style="position:absolute;right:-7px;top:-7px;min-width:14px;height:14px;padding:0 3px;border-radius:8px;background:#ffcf66;color:#142536;font:bold 9px Tahoma;display:flex;align-items:center;justify-content:center">'+fa(stationed)+'</span>';
+ if(d.countryId===state.myCountry?.id&&stationed>0)btn.innerHTML+='<span class="waa-marker-count" style="position:absolute;right:0;top:0;min-width:14px;height:14px;padding:0 3px;border-radius:8px;background:#ffcf66;color:#142536;font:bold 9px Tahoma;display:flex;align-items:center;justify-content:center">'+fa(stationed)+'</span>';
  btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(globeRuntime.stationTargetMode){completeGlobeStationTarget(d);return;}if(globeRuntime.missileTargetMode){if(d.kind==="missile"||d.kind==="capitalLabel")return;selectGlobeMissileTarget(d);return;}if(d.kind==="missile"&&d.countryId===state.myCountry?.id)openGlobeMissilePanel(d);else if(d.countryId===state.myCountry?.id&&["capital","garrison","airfield","port"].includes(d.kind))openGlobeUnitPopup({...d,kind:d.kind==="garrison"?"capital":d.kind});else if(d.countryId)showGlobeCountry(globeRuntime.features?.find(f=>f.__markerKey===d.country||f.__faName===d.country)?.__country);});
  return btn;
 }
@@ -7363,8 +7366,9 @@ function updateGlobeForceOverlay(){
   const stationCount=marker.countryId===state.myCountry?.id?(globeRuntime.stationRows||[]).filter(st=>st.country_id===marker.countryId&&st.location_type===(marker.kind==="capital"?"capital":marker.kind)).reduce((n,st)=>n+Number(st.quantity||0),0):0;
   if(el.dataset.stationCount!==String(stationCount)){
    el.dataset.stationCount=String(stationCount);
-   const markerIcon=marker.kind==="capitalLabel"?'<svg viewBox="0 0 24 24" width="7" height="7"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg><span style="font:6px Tahoma;color:#f5e8c7;white-space:nowrap;margin-left:2px;text-shadow:0 1px 3px #000">'+escapeHTML(marker.city)+'</span>':marker.kind==="capital"?'<svg viewBox="0 0 24 24" width="9" height="9"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg>':marker.kind==="garrison"?globeGroundTankIcon():marker.kind==="airfield"?"✈":marker.kind==="missile"?globeMissileIcon():"⚓";
-   el.innerHTML=markerIcon+(stationCount>0?'<span style="position:absolute;right:-7px;top:-7px;min-width:14px;height:14px;padding:0 3px;border-radius:8px;background:#ffcf66;color:#142536;font:bold 9px Tahoma;display:flex;align-items:center;justify-content:center">'+fa(stationCount)+'</span>':"");
+   const markerIcon=marker.kind==="capitalLabel"?'<svg viewBox="0 0 24 24" width="7" height="7"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg><span style="font:6px Tahoma;color:#f5e8c7;white-space:nowrap;margin-left:2px;text-shadow:0 1px 3px #000">'+escapeHTML(marker.city)+'</span>':marker.kind==="capital"?'<svg viewBox="0 0 24 24" width="9" height="9"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg>':marker.kind==="garrison"?globeGroundTankIcon():marker.kind==="airfield"?' <svg viewBox="0 0 24 24" width="17" height="17"><path d="M21.5 3.2c-.5-.5-1.3-.5-1.9-.1L14 7.2 5.8 4.7 3.7 6.1l6.5 4.3-3.8 3.2-3-.6-1.3 1.1 3.7 2.2 2.2 3.7 1.1-1.3-.6-3 3.2-3.8 4.3 6.5 1.4-2.1-2.5-8.2 4.1-5.6c.5-.7.4-1.5-.1-2z" fill="#e9fbff" stroke="#55b9d8" stroke-width=".8"/></svg>':marker.kind==="missile"?globeMissileIcon():"⚓";
+   el.innerHTML='<span class="waa-marker-visual">'+markerIcon+'</span>'+(stationCount>0?'<span class="waa-marker-count" style="position:absolute;right:0;top:0;min-width:14px;height:14px;padding:0 3px;border-radius:8px;background:#ffcf66;color:#142536;font:bold 9px Tahoma;display:flex;align-items:center;justify-content:center">'+fa(stationCount)+'</span>':"");
+   const visual=el.querySelector(".waa-marker-visual");if(visual)visual.style.cssText="width:"+(marker.compact?"17px":"30px")+";height:"+(marker.compact?"17px":"30px")+";flex:0 0 auto;border-radius:50%;border:"+(marker.compact?"1px":"1.5px")+" solid "+(marker.compact?"rgba(255,226,160,.72)":"#ffe2a0")+";background:rgba(12,28,43,"+(marker.compact?".78":".96")+");color:white;font-size:15px;line-height:1;box-shadow:0 1px 5px rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center";
   }
   const surface=globe.getCoords(marker.lat,marker.lng,0.02);
   const camera=globe.camera?.();
@@ -7387,7 +7391,8 @@ function updateGlobeForceOverlay(){
   el.style.display="flex";
   el.style.left=p.x+"px";el.style.top=p.y+"px";
   const markerScale=(marker.kind==="capitalLabel"||marker.kind==="capital")?capitalScale:scale;
-  el.style.transform="translate(-50%,-50%) scale("+markerScale+")";
+  if(marker.kind==="capitalLabel")el.style.transform="translate(-50%,-50%) scale("+markerScale+")";
+  else{el.style.transform="translate(-50%,-50%)";const visual=el.querySelector(".waa-marker-visual");if(visual)visual.style.transform="scale("+markerScale+")";}
  }
  updateGlobeAirMissionOverlay();
 }
@@ -7458,7 +7463,7 @@ async function openGlobeAirMissionPanel(marker){
 }
 function selectGlobeAirMissionTarget(marker){
  if(!globeRuntime.airMissionTargetMode)return;
- if(marker.kind==="missile"){globeStatus("انبار موشک فقط با مأموریت موشکی قابل انتخاب است.");return;}
+ if(!["airfield","port","missile","garrison"].includes(marker.kind)){globeStatus("این نشانگر مقصد مأموریت هوایی نیست.");return;}
  const own=String(state.myCountry?.id||"");
  if(String(marker.countryId)===own){globeStatus("کشور خودت نمی‌تواند هدف مأموریت باشد.");return;}
  if(!(globeRuntime.warOpponentIds||[]).map(String).includes(String(marker.countryId))){globeStatus("فقط کشورهایی که با آن‌ها جنگ فعال داری قابل انتخاب‌اند.");return;}
@@ -7483,7 +7488,7 @@ function selectGlobeAirMissionTarget(marker){
   try{
    const r=await stationApi("create_air_mission",{
     target_country_id:targetRow.id,fighter_count:draft.fighter_count,bomber_count:draft.bomber_count,
-    bomb_count:draft.bomb_count,shell_count:draft.shell_count,destination_type:marker.kind==="garrison"?"garrison":marker.kind,
+    bomb_count:draft.bomb_count,shell_count:draft.shell_count,destination_type:marker.kind==="missile"?"missile_depot":marker.kind==="garrison"?"garrison":marker.kind,
     origin:{lat:origin.lat,lng:origin.lng},target:{lat:marker.lat,lng:marker.lng}
    });
    if(r?.success!==true)throw new Error(r?.error||"ثبت مأموریت هوایی ناموفق بود.");
@@ -7531,7 +7536,7 @@ function updateGlobeAirMissionOverlay(){
    svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
    svg.dataset.airMissionId=String(mission.id);
    svg.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:10001;";
-   svg.innerHTML='<path data-air-route fill="none" stroke="#8eeaff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 7" opacity=".9"/><circle data-air-origin r="4.5" fill="#5cf2a5" stroke="#073c2a" stroke-width="2"/><circle data-air-target r="4.5" fill="#ffb45c" stroke="#5b2b08" stroke-width="2"/><g data-air-plane visibility="hidden" style="filter:drop-shadow(0 0 5px #54dfff)"><path d="M50 3 L59 39 L94 56 L94 66 L59 58 L59 87 L72 96 L72 102 L50 96 L28 102 L28 96 L41 87 L41 58 L6 66 L6 56 L41 39Z" fill="#d9f7ff" stroke="#287f9e" stroke-width="3" stroke-linejoin="round"/></g><text data-air-count visibility="hidden" font-size="12" font-weight="bold" fill="#ffffff" stroke="#09263b" stroke-width="3" paint-order="stroke" text-anchor="start"></text>';
+   svg.innerHTML='<path data-air-route fill="none" stroke="#8eeaff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 7" opacity=".9"/><circle data-air-origin r="4.5" fill="#5cf2a5" stroke="#073c2a" stroke-width="2"/><circle data-air-target r="4.5" fill="#ffb45c" stroke="#5b2b08" stroke-width="2"/><g data-air-plane visibility="hidden" style="filter:drop-shadow(0 0 2px #54dfff)"><path d="M12 1.5c-.6 0-1 .4-1.2 1L9.2 9.2 2.1 12c-.6.2-.9.8-.9 1.4v1.1l8.1-1.4-.7 5.3-2.4 1.7v1.1l3.9-1 1.9 1.1 1.9-1.1 3.9 1v-1.1l-2.4-1.7-.7-5.3 8.1 1.4v-1.1c0-.6-.3-1.2-.9-1.4l-7.1-2.8-1.6-6.7c-.2-.6-.6-1-1.2-1Z" fill="#e9fbff" stroke="#287f9e" stroke-width=".8" stroke-linejoin="round"/></g><text data-air-count visibility="hidden" font-size="12" font-weight="bold" fill="#ffffff" stroke="#09263b" stroke-width="3" paint-order="stroke" text-anchor="start"></text>';
    layer.appendChild(svg);
   }
   svg.setAttribute("viewBox","0 0 "+Math.max(1,host.clientWidth)+" "+Math.max(1,host.clientHeight));
@@ -7554,7 +7559,7 @@ function updateGlobeAirMissionOverlay(){
   const inside=p&&p.x>=0&&p.y>=0&&p.x<=host.clientWidth&&p.y<=host.clientHeight;
   if(pos.front&&inside){
    const angle=q?Math.atan2(q.x-p.x,-(q.y-p.y))*180/Math.PI:0;
-   plane.setAttribute("transform","translate("+p.x+" "+p.y+") rotate("+angle+") translate(-50 -50)");
+   plane.setAttribute("transform","translate("+p.x+" "+p.y+") rotate("+angle+") translate(-12 -12) scale(.72)");
    plane.setAttribute("visibility","visible");
    if(countLabel){countLabel.setAttribute("x",String(p.x+15));countLabel.setAttribute("y",String(p.y-10));countLabel.setAttribute("visibility","visible");}
   }else{plane.setAttribute("visibility","hidden");if(countLabel)countLabel.setAttribute("visibility","hidden");}
@@ -7662,7 +7667,7 @@ async function refreshGlobeForceMarkers(){
    const row=resolve(f,key);if(!f||!row)continue;
    const mine=row.id===own,enemy=enemies.has(row.id);
    const add=(kind,p)=>{if(!p||p.length<3)return;markers.push({id:row.id+"-"+kind,kind,country:key,city:p[0],lat:Number(p[1]),lng:Number(p[2]),countryId:row.id,compact:!mine});};
-   if(mine||enemy){add("capital",loc.capital);if(mine&&loc.capital)add("garrison",["پادگان",Number(loc.capital[1])+.42,Number(loc.capital[2])+.42]);add("airfield",loc.airfield);add("port",loc.port);if((mine||enemy)&&loc.capital)add("missile",["انبار موشک",Number(loc.capital[1])+.72,Number(loc.capital[2])+.72]);}
+   if(mine||enemy){add("capital",loc.capital);if(loc.capital)add("garrison",["نیروهای زمینی",Number(loc.capital[1])+.42,Number(loc.capital[2])+.42]);add("airfield",loc.airfield);add("port",loc.port);if((mine||enemy)&&loc.capital)add("missile",["انبار موشک",Number(loc.capital[1])+.72,Number(loc.capital[2])+.72]);}
    else add("capitalLabel",loc.capital);
   }
   globeRuntime.markerData=markers;globeRuntime.warOpponentIds=[...enemies];updateGlobeForceOverlay();
