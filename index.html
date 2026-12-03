@@ -1128,6 +1128,15 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 @media(min-width:700px){#communicationsPage{padding:22px}.comm-panel{padding:20px}.comm-bg-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 
+/* کارت ساخت اتحادیه با فرم مینیمال و درخواست نام پس از کلیک */
+#allianceCreatePanel{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;margin:12px 0 18px;border:1px solid rgba(163,126,222,.38);border-radius:18px;background:linear-gradient(135deg,rgba(74,48,112,.95),rgba(40,28,69,.96));box-shadow:0 8px 22px rgba(20,8,40,.22)}
+#allianceCreatePanel .alliance-create-intro{display:flex;flex-direction:column;gap:5px;min-width:0}
+#allianceCreatePanel .alliance-create-intro strong{color:#f3eaff;font-size:14px}
+#allianceCreatePanel .alliance-create-intro span{color:#c7b4df;font-size:10px;line-height:1.7}
+#allianceCreatePanel .alliance-create-action{flex:0 0 auto;min-width:112px;padding:11px 13px;border:1px solid #b89ae4;border-radius:13px;background:linear-gradient(135deg,#9863d2,#6842a7);color:#fff;font-weight:900;box-shadow:0 5px 14px #170b2d55}
+#allianceCreatePanel .alliance-create-action:disabled{opacity:.65}
+@media(max-width:390px){#allianceCreatePanel{gap:7px;padding:12px}#allianceCreatePanel .alliance-create-action{min-width:98px;padding:10px 8px;font-size:11px}}
+
 /* نشانگر پیام‌های خوانده‌نشده و چیدمان تازه ارتباطات */
 .comm-unread-wrap{display:flex;justify-content:center;margin:0 0 14px}
 .comm-unread-sticker{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#fff1c8,#d9b96f);color:#263640;border:1px solid #fff0bd;box-shadow:0 5px 18px #0005;font-size:12px;font-weight:900;animation:commStickerFloat 2.2s ease-in-out infinite}
@@ -4173,10 +4182,8 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
   <div class="comm-panel" id="commPaneAlliances">
     <div class="alliance-page-head"><div><h3>اتحادیه‌های جهان</h3><p>هر کشور فقط می‌تواند عضو یک اتحادیه باشد.</p></div><span class="alliance-page-emblem">♧</span></div>
     <div id="allianceCreatePanel" class="alliance-create-panel">
-      <strong>تأسیس اتحادیه جدید</strong>
-      <input class="comm-field" id="allianceName" maxlength="48" placeholder="نام اتحادیه جدید">
-      <textarea class="comm-field" id="allianceDescription" rows="2" maxlength="500" placeholder="اهداف و توضیحات اتحادیه"></textarea>
-      <button class="comm-submit" id="createAlliance">＋ تأسیس اتحادیه</button>
+      <div class="alliance-create-intro"><strong>اتحادیه خودت را بساز</strong><span>برای ایجاد یک پیمان تازه، نام اتحادیه را انتخاب کن.</span></div>
+      <button type="button" class="comm-submit alliance-create-action" id="createAlliance">＋ ساخت اتحادیه</button>
     </div>
     <div id="alliancesList"><div class="comm-empty">در حال دریافت اتحادیه‌ها...</div></div>
   </div>
@@ -5259,7 +5266,7 @@ function renderCommunications(){
  const createPanel=$("allianceCreatePanel");
  if(createPanel)createPanel.hidden=hasMembership;
  const create=$("createAlliance");
- if(create){create.disabled=hasMembership;create.textContent=hasMembership?"عضو یک اتحادیه هستید":"＋ تأسیس اتحادیه";}
+ if(create){create.disabled=hasMembership;create.textContent=hasMembership?"✓ کشور شما عضو اتحادیه است":"＋ ساخت اتحادیه";}
 }
 async function loadCommunications(){
  if(!state.myCountry?.id)return;
@@ -5314,17 +5321,20 @@ async function castResolutionVote(resolutionId,vote,button){
 }
 
 async function createAlliance(){
- const name=$("allianceName").value.trim(),description=$("allianceDescription").value.trim();
- if(name.length<2){alert("نام اتحادیه را وارد کنید.");return;}
- const button=$("createAlliance");button.disabled=true;
+ const current=state.communicationsData||{};
+ if(current.my_alliance_id){alert("کشور شما همین حالا عضو یک اتحادیه است.");return;}
+ const name=String(prompt("چه اسمی برای اتحادیه‌ات می‌خواهی؟\nنام اتحادیه را وارد کن:")||"").trim();
+ if(!name)return;
+ if(name.length<2){alert("نام اتحادیه باید حداقل ۲ حرف داشته باشد.");return;}
+ if(name.length>48){alert("نام اتحادیه حداکثر ۴۸ حرف می‌تواند باشد.");return;}
+ const button=$("createAlliance");if(button){button.disabled=true;button.textContent="در حال ساخت...";}
  try{
-  const result=await communicationsApi("create_alliance",{name,description});
-  if(result?.success!==true)throw new Error(result?.error||"تأسیس اتحادیه ناموفق بود.");
-  $("allianceName").value="";$("allianceDescription").value="";
-  alert("اتحادیه با موفقیت تأسیس شد.");
+  const result=await communicationsApi("create_alliance",{name,description:""});
+  if(result?.success!==true)throw new Error(result?.error||"ساخت اتحادیه ناموفق بود.");
+  alert("اتحادیه «"+name+"» با موفقیت ساخته شد.");
   await loadCommunications();
- }catch(e){alert("تأسیس اتحادیه ناموفق بود:\n"+errorMessage(e));}
- finally{button.disabled=false;renderCommunications();}
+ }catch(e){alert("ساخت اتحادیه ناموفق بود:\n"+errorMessage(e));}
+ finally{if(button)button.disabled=false;renderCommunications();}
 }
 async function joinAlliance(id){
  if(!confirm("کشور شما به این اتحادیه بپیوندد؟"))return;
@@ -7071,6 +7081,7 @@ function updateGlobeForceOverlay(){
  const view=globe.pointOfView();
  const altitude=Math.max(0,Number(view?.altitude??2.5));
  const scale=Math.max(0.32,Math.min(1.05,2/(1+altitude)));
+ const capitalScale=Math.max(0.07,Math.min(1.05,0.92/Math.pow(1+altitude,1.28)));
  const active=new Set(markers.map(m=>m.id));
  for(const child of [...layer.children])if(child.id!=="globeMissileRouteSvg"&&!active.has(child.dataset.markerId))child.remove();
  let routeSvg=layer.querySelector("#globeMissileRouteSvg");
@@ -7167,7 +7178,8 @@ function updateGlobeForceOverlay(){
   // Scale the 2D icon with camera distance: zooming out makes it smaller.
   el.style.display="flex";
   el.style.left=p.x+"px";el.style.top=p.y+"px";
-  el.style.transform="translate(-50%,-50%) scale("+scale+")";
+  const markerScale=(marker.kind==="capitalLabel"||marker.kind==="capital")?capitalScale:scale;
+  el.style.transform="translate(-50%,-50%) scale("+markerScale+")";
  }
 }
 function startGlobeForceOverlayLoop(){
