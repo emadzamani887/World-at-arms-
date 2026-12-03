@@ -4682,7 +4682,7 @@ function openGlobeMissilePanel(marker){
   update();globeRuntime.missileTarget=null;globeRuntime.missileTargetMode=true;
   const host=$("worldGlobe");if(host){host.style.cursor="crosshair";host.dataset.missileTargetMode="1";}
   panel.remove();
-  const layer=host?.querySelector("#globeForceOverlay");if(layer){layer.style.zIndex="1000";layer.querySelectorAll("button").forEach(b=>b.style.pointerEvents="auto");}
+  const layer=host?.querySelector("#globeForceOverlay");if(layer){layer.style.zIndex="10000";layer.style.pointerEvents="none";layer.querySelectorAll("button").forEach(b=>{b.style.pointerEvents="auto";b.style.zIndex="10001";});}
   globeStatus("حالت انتخاب مقصد فعال است؛ نشانگر مقصد را روی نقشه لمس کن.");
  });
  panel.append(card,total,choose,hint);document.body.appendChild(panel);update();
@@ -6861,7 +6861,9 @@ function updateGlobeForceOverlay(){
  let layer=host.querySelector("#globeForceOverlay");
  if(!layer){
   layer=document.createElement("div");layer.id="globeForceOverlay";
-  layer.style.cssText="position:absolute;inset:0;z-index:1000;pointer-events:none;overflow:visible;";
+  layer.style.cssText="position:absolute;inset:0;z-index:10000;pointer-events:none;overflow:visible;";
+  layer.addEventListener("click",event=>{const button=event.target?.closest?.("button[data-marker-id]");if(!button||!globeRuntime.missileTargetMode)return;const marker=(globeRuntime.markerData||[]).find(item=>String(item.id)===String(button.dataset.markerId));if(!marker||marker.kind==="missile")return;event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();selectGlobeMissileTarget(marker);},true);
+  layer.addEventListener("pointerup",event=>{const button=event.target?.closest?.("button[data-marker-id]");if(!button||!globeRuntime.missileTargetMode)return;const marker=(globeRuntime.markerData||[]).find(item=>String(item.id)===String(button.dataset.markerId));if(!marker||marker.kind==="missile")return;event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();selectGlobeMissileTarget(marker);},true);
   host.appendChild(layer);
  }
  const markers=globeRuntime.markerData||[];
