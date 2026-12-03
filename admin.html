@@ -760,23 +760,40 @@ async function renderPage(page){
 
 
  if(page==='army'){
-  const missileRows=await db.from('country_units').select('country_id,quantity').eq('unit_key','ballistic_missile').order('quantity',{ascending:false});
-  if(missileRows.error)throw missileRows.error;
-  const missileMap=new Map((missileRows.data||[]).map(x=>[x.country_id,Number(x.quantity)||0]));
-  const sortedCountries=[...countries].sort((a,b)=>(missileMap.get(b.id)||0)-(missileMap.get(a.id)||0));
+  const [unitRows,ammoRows]=await Promise.all([
+   db.from('country_units').select('country_id,unit_key,quantity'),
+   db.from('country_ammunition').select('country_id,ammo_key,quantity').eq('ammo_key','air_bomb')
+  ]);
+  if(unitRows.error)throw unitRows.error;if(ammoRows.error)throw ammoRows.error;
+  const unitMap=new Map((unitRows.data||[]).map(x=>[x.country_id+':'+x.unit_key,Number(x.quantity)||0]));
+  const bombMap=new Map((ammoRows.data||[]).map(x=>[x.country_id,Number(x.quantity)||0]));
+  const missileMap=new Map((unitRows.data||[]).filter(x=>x.unit_key==='ballistic_missile').map(x=>[x.country_id,Number(x.quantity)||0]));
+  const activeCountries=countries.filter(c=>c.player_telegram_id&&String(c.player_telegram_id).trim());
   const defaultWorld=worlds[0]?.id||'';
-  html=panel('🚀 هدیه موشک بالستیک',
+  const targetOptions=activeCountries.filter(c=>!defaultWorld||c.world_id===defaultWorld);
+  const targetSelect='<select id="armyCountry"><option value="">انتخاب فرمانده دریافت‌کننده</option>'+targetOptions.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.flag_emoji||'🏳')+' '+esc(c.name)+' — '+esc(c.player_telegram_username||c.player_telegram_id)+'</option>').join('')+'</select>';
+  html=panel('🎁 هدیه تجهیزات ارتش',
    '<div class="grid2">'+
    '<div class="field"><label>جهان مقصد</label>'+worldSelect('armyWorld',defaultWorld)+'</div>'+
-   '<div class="field"><label>کشور دریافت‌کننده</label>'+countrySelect('armyCountry',defaultWorld)+'</div>'+
+   '<div class="field"><label>فرمانده دریافت‌کننده</label>'+targetSelect+'</div>'+
+   '<div class="field"><label>تعداد جنگنده</label><input id="armyGiftFighters" type="number" min="0" max="9007199254740991" step="1" value="0"></div>'+
+   '<div class="field"><label>تعداد بمب‌افکن</label><input id="armyGiftBombers" type="number" min="0" max="9007199254740991" step="1" value="0"></div>'+
+   '<div class="field"><label>تعداد تانک</label><input id="armyGiftTanks" type="number" min="0" max="9007199254740991" step="1" value="0"></div>'+
+   '<div class="field"><label>تعداد بمب</label><input id="armyGiftBombs" type="number" min="0" max="9007199254740991" step="1" value="0"></div>'+
+   '<div class="field" style="grid-column:1/-1"><label>دلیل هدیه</label><input id="armyGiftReason" maxlength="250" value="هدیه تجهیزات از مدیریت" placeholder="دلیل هدیه"></div>'+
+   '</div>'+
+   '<div class="gift-selected-country" id="armyGiftBalance">ابتدا فرمانده دریافت‌کننده را انتخاب کن.</div>'+
+   '<p class="muted">جنگنده‌ها و بمب‌افکن‌ها در فرودگاه مستقر می‌شوند؛ تانک‌ها در پایتخت ثبت می‌شوند. پس از ثبت، برای فرمانده پیام تلگرام ارسال می‌شود.</p>'+
+   '<button class="btn primary" id="armyGiftBtn">🎁 ثبت هدیه و ارسال پیام</button>');
+  html+=panel('🚀 هدیه موشک بالستیک',
+   '<div class="grid2">'+
    '<div class="field"><label>تعداد موشک برای هدیه</label><input id="armyMissileAmount" type="number" min="1" max="9007199254740991" step="1" placeholder="مثلاً ۱۰"></div>'+
    '<div class="field"><label>دلیل هدیه</label><input id="armyMissileReason" maxlength="250" value="هدیه موشک از مدیریت" placeholder="دلیل هدیه"></div></div>'+
-   '<div class="gift-selected-country" id="armyMissileBalance">ابتدا کشور مقصد را انتخاب کن.</div>'+
-   '<p class="muted">موشک‌ها مستقیماً به موجودی کشور اضافه می‌شوند. هدیه در گزارش فعالیت مدیریتی ثبت خواهد شد.</p>'+
+   '<div class="gift-selected-country" id="armyMissileBalance">ابتدا فرمانده دریافت‌کننده را انتخاب کن.</div>'+
    '<button class="btn primary" id="armyMissileGiftBtn">🚀 ثبت هدیه موشک</button>');
-  html+=panel('موجودی موشک کشورها',tableHTML(['کشور','جهان','موجودی موشک'],sortedCountries.map(c=>'<tr><td>'+esc(c.flag_emoji||'🏳')+' '+esc(c.name)+'</td><td>'+esc(worldName(c.world_id))+'</td><td>'+fa(missileMap.get(c.id)||0)+'</td></tr>')));
+  const inventoryRows=activeCountries.map(c=>'<tr><td>'+esc(c.flag_emoji||'🏳')+' '+esc(c.name)+'</td><td>'+esc(worldName(c.world_id))+'</td><td>'+fa(unitMap.get(c.id+':fighter')||0)+'</td><td>'+fa(unitMap.get(c.id+':bomber')||0)+'</td><td>'+fa(unitMap.get(c.id+':tank')||0)+'</td><td>'+fa(bombMap.get(c.id)||0)+'</td><td>'+fa(missileMap.get(c.id)||0)+'</td></tr>');
+  html+=panel('موجودی تجهیزات فرماندهان',tableHTML(['کشور','جهان','جنگنده','بمب‌افکن','تانک','بمب','موشک بالستیک'],inventoryRows));
  }
-
  if(page==='resources'){
   const resourceRows=countries.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.uranium)}</td><td>${fa(c.iron)}</td><td>${fa(c.oil)}</td><td>${fa(c.food)}</td><td>${fa(c.manpower)}</td></tr>`);
   html=panel('تغییر موجودی منابع',`<div class="grid2">
@@ -1162,6 +1179,70 @@ async function sendAdminGift(type){
  finally{if(button?.isConnected){button.disabled=false;button.textContent=type==='diamonds'?'💎 ارسال الماس':type==='money'?'💰 ارسال پول':'🔥 فعال‌سازی VIP';}}
 }
 
+async function updateArmyGiftBalance(){
+ const countryId=$('#armyCountry')?.value;
+ const box=$('#armyGiftBalance');
+ if(!box)return;
+ if(!countryId){box.textContent='ابتدا فرمانده دریافت‌کننده را انتخاب کن.';return;}
+ const country=countries.find(c=>c.id===countryId);
+ const [unitsResult,ammoResult]=await Promise.all([
+  db.from('country_units').select('unit_key,quantity').eq('country_id',countryId).in('unit_key',['fighter','bomber','tank']),
+  db.from('country_ammunition').select('quantity').eq('country_id',countryId).eq('ammo_key','air_bomb').maybeSingle()
+ ]);
+ if(unitsResult.error)throw unitsResult.error;if(ammoResult.error)throw ammoResult.error;
+ const values=Object.fromEntries((unitsResult.data||[]).map(x=>[x.unit_key,Number(x.quantity)||0]));
+ box.textContent='🎯 '+country.name+' • جنگنده: '+fa(values.fighter||0)+' • بمب‌افکن: '+fa(values.bomber||0)+' • تانک: '+fa(values.tank||0)+' • بمب: '+fa(ammoResult.data?.quantity||0);
+}
+async function submitArmyAssetsGift(){
+ const countryId=$('#armyCountry')?.value;
+ const country=countries.find(c=>c.id===countryId);
+ const fighter=Number($('#armyGiftFighters')?.value||0);
+ const bomber=Number($('#armyGiftBombers')?.value||0);
+ const tank=Number($('#armyGiftTanks')?.value||0);
+ const bomb=Number($('#armyGiftBombs')?.value||0);
+ const reason=$('#armyGiftReason')?.value.trim();
+ if(!countryId||!country)return toast('ابتدا فرمانده دریافت‌کننده را انتخاب کن.');
+ if(!country.player_telegram_id)return toast('این کشور فرمانده تلگرامی فعال ندارد.');
+ const values=[fighter,bomber,tank,bomb];
+ if(values.some(v=>!Number.isSafeInteger(v)||v<0||v>Number.MAX_SAFE_INTEGER))return toast('تعدادها باید عدد صحیح نامنفی باشند.');
+ if(values.every(v=>v===0))return toast('حداقل یکی از تجهیزات را با تعداد بیشتر از صفر وارد کن.');
+ if(!reason)return toast('دلیل هدیه را وارد کن.');
+ const summary=['جنگنده: '+fa(fighter),'بمب‌افکن: '+fa(bomber),'تانک: '+fa(tank),'بمب: '+fa(bomb)].join(' • ');
+ if(!ask('این تجهیزات برای کشور «'+country.name+'» ارسال شود؟\n'+summary))return;
+ const button=$('#armyGiftBtn');if(button){button.disabled=true;button.textContent='در حال ثبت هدیه...';}
+ try{
+  const {data,error}=await db.rpc('admin_gift_country_assets',{
+   p_country_id:countryId,p_fighter_count:fighter,p_bomber_count:bomber,
+   p_tank_count:tank,p_bomb_count:bomb,p_reason:reason
+  });
+  if(error)throw error;
+  if(!data||data.success!==true)throw new Error('ثبت هدیه از سرور تأیید نشد.');
+  let notification='هدیه ثبت شد، اما پیام تلگرام ارسال نشد.';
+  try{
+   const message='🎁 هدیه تجهیزات از مدیریت\n\n'+summary+'\n\n📄 دلیل هدیه: '+reason+'\n\n🏛️ ستاد کل فرماندهی مرکزی';
+   const {data:warning,error:warningError}=await db.from('admin_warnings').insert({
+    world_id:country.world_id,country_id:country.id,level:'admin_message',
+    message,status:'active',admin_id:adminId
+   }).select('id').single();
+   if(warningError)throw warningError;
+   const {data:{session}}=await db.auth.getSession();
+   if(!session?.access_token)throw new Error('نشست مدیریت منقضی شده است.');
+   const response=await fetch(`${SUPABASE_URL}/functions/v1/waa-bot`,{
+    method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`},
+    body:JSON.stringify({action:'send_admin_warning',warning_id:warning.id})
+   });
+   const result=await response.json();
+   if(!response.ok||result?.success!==true)throw new Error(result?.error||'ارسال پیام تلگرام ناموفق بود.');
+   notification=' پیام تلگرام برای فرمانده ارسال شد.';
+   if(result.failed)notification+=' ('+fa(result.failed)+' ارسال ناموفق)';
+  }catch(sendError){notification=' ⚠️ هدیه ثبت شد اما پیام تلگرام ارسال نشد: '+(sendError?.message||'خطای نامشخص');}
+  toast('هدیه تجهیزات به '+country.name+' ثبت شد.'+notification);
+  ['armyGiftFighters','armyGiftBombers','armyGiftTanks','armyGiftBombs'].forEach(id=>{const el=$('#'+id);if(el)el.value='0';});
+  await renderPage('army');
+ }catch(e){fail(e);}
+ finally{if(button?.isConnected){button.disabled=false;button.textContent='🎁 ثبت هدیه و ارسال پیام';}}
+}
+
 async function updateArmyMissileBalance(){
  const countryId=$('#armyCountry')?.value;
  const box=$('#armyMissileBalance');
@@ -1408,10 +1489,16 @@ function bindPageEvents(page){
 
  if(page==='army'){
   const world=$('#armyWorld'),country=$('#armyCountry');
-  world.onchange=()=>{country.innerHTML=countrySelect('armyCountry',world.value).replace('<select id="armyCountry">','').replace('</select>','');updateArmyMissileBalance().catch(fail);};
-  country.onchange=()=>updateArmyMissileBalance().catch(fail);
+  const refreshTargets=()=>{
+   const list=countries.filter(c=>c.player_telegram_id&&String(c.player_telegram_id).trim()&&(!world.value||c.world_id===world.value));
+   country.innerHTML='<option value="">انتخاب فرمانده دریافت‌کننده</option>'+list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.flag_emoji||'🏳')+' '+esc(c.name)+' — '+esc(c.player_telegram_username||c.player_telegram_id)+'</option>').join('');
+   updateArmyGiftBalance().catch(fail);updateArmyMissileBalance().catch(fail);
+  };
+  world.onchange=refreshTargets;
+  country.onchange=()=>{updateArmyGiftBalance().catch(fail);updateArmyMissileBalance().catch(fail);};
+  on('#armyGiftBtn',submitArmyAssetsGift);
   on('#armyMissileGiftBtn',submitArmyMissileGift);
-  updateArmyMissileBalance().catch(fail);
+  updateArmyGiftBalance().catch(fail);updateArmyMissileBalance().catch(fail);
  }
  if(page==='gifts'){
   const world=$('#giftWorld'),country=$('#giftCountry');
