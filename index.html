@@ -7266,7 +7266,10 @@ function airMissionElement(tag,text,css){
  const el=document.createElement(tag);if(text!==undefined)el.textContent=String(text);if(css)el.style.cssText=css;return el;
 }
 function airMissionStock(key){
- return Math.max(0,Number((globeRuntime.ammoRows||[]).find(x=>x.ammo_key===key)?.quantity||0));
+ const rows=globeRuntime.ammoRows||[];
+ const terms=key==="air_bomb"?["air_bomb","bomb","بمب"]:["air_shell","shell","artillery","گلوله","توپ"];
+ const row=rows.find(x=>terms.some(term=>String(x.ammo_key||"").toLowerCase().includes(term.toLowerCase())||String(x.ammo_name||"").toLowerCase().includes(term.toLowerCase())));
+ return Math.max(0,Number(row?.quantity||0));
 }
 function openGlobeAirMissionPanel(marker){
  const old=document.getElementById("globeUnitPopup");if(old)old.remove();
@@ -7404,7 +7407,7 @@ async function refreshGlobeAirMissionRoutes(){
    const [units,stations,ammo]=await Promise.allSettled([
     dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(own)),
     dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(own)),
-    dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(own)+"&category=eq.air")
+    dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(own))
    ]);
    if(units.status==="fulfilled")globeRuntime.unitRows=units.value||[];
    if(stations.status==="fulfilled")globeRuntime.stationRows=stations.value||[];
@@ -7507,7 +7510,7 @@ async function refreshGlobeForceMarkers(){
   const results=await Promise.allSettled([
    dbGet("country_units?select=country_id,unit_key,unit_name,category,quantity&country_id=eq."+encodeURIComponent(own)),
    dbGet("country_unit_stations?select=country_id,unit_key,location_type,quantity&country_id=eq."+encodeURIComponent(own)),
-   dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(own)+"&category=eq.air")
+   dbGet("country_ammunition?select=ammo_key,ammo_name,category,quantity&country_id=eq."+encodeURIComponent(own))
   ]);
   globeRuntime.unitRows=results[0].status==="fulfilled"?(results[0].value||[]):[];
   globeRuntime.stationRows=results[1].status==="fulfilled"?(results[1].value||[]):[];
