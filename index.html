@@ -7306,7 +7306,7 @@ async function initializeWorldGlobe(){
    .labelResolution(3).labelAltitude(d=>d.kind==="forceMarker"?0.025:0.012).labelIncludeDot(false)
    .onPolygonClick(f=>{
     if(!f)return;
-    if(globeRuntime.missileTargetMode){selectGlobeMissileTarget(f);return;}
+    if(globeRuntime.missileTargetMode){const box=document.getElementById("globeMissileTarget");if(box)box.textContent="کشور انتخاب شد؛ حالا نشانگر کوچک ★ پایتخت، 🪖 پادگان، ✈ فرودگاه یا ⚓ بندر همان کشور را بزن.";globeRuntime.selected=f.__country;globe.pointOfView({lat:f.__labelPoint?.[1]||48,lng:f.__labelPoint?.[0]||17,altitude:1.55},650);return;}
     globeRuntime.selected=f.__country;
     globe.polygonAltitude(d=>d===f?0.02:0.006);
     showGlobeCountry(f.__country);
