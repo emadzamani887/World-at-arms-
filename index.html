@@ -7396,7 +7396,7 @@ function renderShopHome(){
  state.shopKind=null;state.shopPackage=null;
  const root=$("shopContent");if(!root)return;
  root.innerHTML=`
-  <div class="shop-category-grid">
+  <div id="shopCategoryGrid" class="shop-category-grid">
    <button class="shop-category-card shop-money-category" type="button" data-shop-kind="money"><span class="shop-category-icon">💵</span><strong>پول</strong><small>بسته‌های دلار برای خزانه کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span></button>
    <button class="shop-category-card shop-diamond-category" type="button" data-shop-kind="diamonds"><span class="shop-category-icon">💎</span><strong>الماس</strong><small>خرید الماس برای حساب کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span></button>
    <button id="shopPremiumCategory" class="shop-category-card shop-premium-category" type="button" data-shop-kind="premium"><span class="shop-category-icon">👑</span><span class="shop-premium-copy"><strong>حساب پرمیوم</strong><small>۳۰ روز امکانات ویژه برای حساب تلگرام</small></span><span class="shop-premium-price">۱۰۰٬۰۰۰ تومان</span></button>
@@ -7409,19 +7409,22 @@ function showShopPackages(kind){
  if(!SHOP_PACKAGES[kind])return;
  state.shopKind=kind;
  if(kind==="premium"){openShopPurchase("premium",SHOP_PACKAGES.premium[0]);return;}
- const panel=$("shopPackagePanel"),grid=$("shopPackageGrid");
+ const panel=$("shopPackagePanel"),grid=$("shopPackageGrid"),categories=$("shopCategoryGrid");
  if(!panel||!grid)return;
  panel.classList.remove("hidden");
- setText("shopPackageTitle",kind==="diamonds"?"💎 بسته‌های الماس":"💵 بسته‌های پول");
+ if(categories)categories.classList.add("hidden");
+ panel.classList.remove("money-mode","diamond-mode");
+ panel.classList.add(kind==="money"?"money-mode":"diamond-mode");
+ setText("shopPackageTitle",kind==="diamonds"?"💎 بسته‌های الماس":"💰 بسته‌های پول");
  grid.innerHTML=SHOP_PACKAGES[kind].map(p=>`
   <button type="button" class="shop-package-card ${kind==="money"?"money":""}" data-shop-package="${p.code}">
-   <strong>${p.name}</strong><span>${kind==="diamonds"?"افزایش موجودی الماس":"افزایش خزانه کشور"}</span><em>${fa(p.price)} تومان</em>
+   <strong>${p.name}</strong><span>${kind==="diamonds"?"💎 افزایش موجودی الماس":"💰 افزایش خزانه کشور"}</span><em>${fa(p.price)} تومان</em>
   </button>`).join("");
  grid.querySelectorAll("[data-shop-package]").forEach(b=>b.addEventListener("click",()=>{
   const pkg=SHOP_PACKAGES[kind].find(x=>x.code===b.dataset.shopPackage);
   if(pkg)openShopPurchase(kind,pkg);
  }));
- const back=$("shopBackCategories");if(back)back.onclick=()=>{panel.classList.add("hidden");state.shopKind=null;};
+ const back=$("shopBackCategories");if(back)back.onclick=()=>{panel.classList.add("hidden");if(categories)categories.classList.remove("hidden");panel.classList.remove("money-mode","diamond-mode");state.shopKind=null;};
 }
 function openShopPurchase(kind,pkg){
  if(!state.myCountry?.id||!state.myCountry?.world_id){
@@ -10234,6 +10237,23 @@ body{
 #hqPage .unit-card.unit-card-artillery .unit-info b,
 #hqPage .unit-card.unit-card-tank .unit-name,
 #hqPage .unit-card.unit-card-artillery .unit-name{color:#fff!important}
+
+/* فروشگاه: صفحه مستقل بسته‌ها با چیدمان دو ستونه و هویت رنگی مجزا */
+#shopPage #shopPackagePanel{margin-top:4px;padding:14px;border-radius:20px;animation:shopPanelIn .22s ease-out}
+#shopPage #shopPackagePanel.money-mode{background:linear-gradient(145deg,#fff8df 0%,#f4e3b2 48%,#e8c879 100%);border:1px solid #d7b35c;box-shadow:0 10px 26px #a77a2430}
+#shopPage #shopPackagePanel.diamond-mode{background:linear-gradient(145deg,#f1fcff 0%,#d8f3ff 48%,#b5dfff 100%);border:1px solid #83cbed;box-shadow:0 10px 26px #399edb2b}
+#shopPage #shopPackagePanel .shop-package-heading{margin:0 0 14px;color:#294c68}
+#shopPage #shopPackagePanel.money-mode .shop-package-heading{color:#725016}
+#shopPage #shopPackageGrid.shop-package-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#shopPage #shopPackageGrid .shop-package-card{min-height:132px;padding:14px 8px;border-radius:17px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+#shopPage #shopPackagePanel.diamond-mode .shop-package-card{background:linear-gradient(150deg,#ffffff 0%,#d8f4ff 48%,#75c6ed 100%)!important;border:1px solid #68c5ed!important;color:#124c78!important;box-shadow:0 7px 17px #279bd333,inset 0 1px #fff!important}
+#shopPage #shopPackagePanel.money-mode .shop-package-card{background:linear-gradient(150deg,#fffdf1 0%,#f7e6b2 48%,#d6a94f 100%)!important;border:1px solid #c99a3e!important;color:#63430d!important;box-shadow:0 7px 17px #a8792533,inset 0 1px #fff!important}
+#shopPage #shopPackageGrid .shop-package-card strong{font-size:15px;line-height:1.6;color:inherit!important}
+#shopPage #shopPackageGrid .shop-package-card span{font-size:10px;color:inherit!important;opacity:.85}
+#shopPage #shopPackageGrid .shop-package-card em{width:100%;font-size:12px;background:#ffffffb8;color:inherit!important;border-radius:10px}
+#shopPage #shopPackagePanel .btn{border-radius:12px}
+@keyframes shopPanelIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){#shopPage #shopPackageGrid.shop-package-grid{gap:8px!important}#shopPage #shopPackageGrid .shop-package-card{min-height:120px;padding:10px 5px}}
 </style>
 
 </body>
