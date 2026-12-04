@@ -9772,6 +9772,54 @@ return;
 }
 
 
+
+/* HQ cards: archival-inspired, non-operational historical artwork */
+#hqPage .hq-category-card{
+ background-size:cover!important;
+ background-position:center!important;
+ border:1px solid rgba(220,230,242,.38)!important;
+}
+#hqPage .hq-category-card:before{
+ opacity:.98;
+ background:
+   radial-gradient(ellipse at 76% 28%,rgba(255,255,255,.24),transparent 30%),
+   repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px),
+   linear-gradient(135deg,rgba(10,24,39,.08),rgba(7,15,28,.78))!important;
+}
+#hqPage .hq-category-card:after{
+ width:150px;height:150px;left:-30px;top:-35px;
+ border:1px solid rgba(255,255,255,.19);
+ box-shadow:0 0 0 12px rgba(255,255,255,.045),0 0 0 28px rgba(255,255,255,.025);
+}
+#hqPage .hq-category-card[data-hq-category="air"]{
+ background-image:linear-gradient(125deg,#7796a8 0%,#344e64 48%,#17283b 100%)!important;
+}
+#hqPage .hq-category-card[data-hq-category="armor"]{
+ background-image:linear-gradient(125deg,#9a8b70 0%,#5e594b 48%,#292d2b 100%)!important;
+}
+#hqPage .hq-category-card[data-hq-category="navy"]{
+ background-image:linear-gradient(125deg,#77a7b9 0%,#315d75 48%,#152e45 100%)!important;
+}
+#hqPage .hq-category-card[data-hq-category="support"]{
+ background-image:linear-gradient(125deg,#9b8e9f 0%,#5d586c 48%,#28283b 100%)!important;
+}
+#hqPage .hq-category-symbol{
+ background:rgba(8,18,30,.38)!important;
+ border-color:rgba(255,255,255,.3)!important;
+ color:#fff!important;
+ backdrop-filter:blur(5px);
+}
+#hqPage .hq-category-count{
+ background:rgba(7,15,25,.42)!important;
+ color:#fff!important;
+ border:1px solid rgba(255,255,255,.16);
+}
+#hqPage .hq-category-card small{color:rgba(255,255,255,.82)!important}
+#hqPage .hq-category-card.active{
+ border-color:rgba(255,255,255,.8)!important;
+ box-shadow:0 0 0 1px rgba(255,255,255,.22),0 10px 24px rgba(0,0,0,.28)!important;
+}
+
 /* HQ category selector — large two-column cards matching the reference layout */
 #hqPage .hq-category-grid{
  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
