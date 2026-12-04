@@ -6098,7 +6098,7 @@ function selectGlobeMissileTarget(marker){
  if(row.id===state.myCountry?.id){globeStatus("نمی‌توانی کشور خودت را مقصد انتخاب کنی.");return;}
  const destinationType=marker.kind==="missile"?"missile_depot":marker.kind==="garrison"?"garrison":marker.kind==="airfield"?"airfield":marker.kind==="port"?"port":"capital";
  const labels={capital:"پایتخت",garrison:"پادگان",airfield:"فرودگاه",port:"بندر",missile_depot:"انبار موشک"};
- globeRuntime.missileTarget={id:row.id,name:row.name,destinationType,locationLabel:labels[destinationType]};
+ globeRuntime.missileTarget={id:row.id,name:row.name,destinationType,locationLabel:labels[destinationType],lat:Number(marker.lat),lng:Number(marker.lng)};
  globeRuntime.missileTargetMode=false;
  const host=$("worldGlobe");if(host){host.style.cursor="";delete host.dataset.missileTargetMode;}
  const old=document.getElementById("globeMissileConfirm");if(old)old.remove();
@@ -6117,11 +6117,21 @@ function selectGlobeMissileTarget(marker){
   try{
    const n=globeRuntime.missilePanelCount;
    const ownCapitalMarker=(globeRuntime.markerData||[]).find(m=>String(m.countryId)===String(state.myCountry?.id)&&m.kind==="capital");
-   const routeOrigin=ownCapitalMarker?["",Number(ownCapitalMarker.lat),Number(ownCapitalMarker.lng)]:globeMarkerLocations[state.myCountry?.name||""]?.capital;
-   const routeTarget=(globeRuntime.markerData||[]).find(m=>String(m.countryId)===String(globeRuntime.missileTarget.id)&&m.kind===(globeRuntime.missileTarget.destinationType||"capital"));
+   const ownLocation=Object.entries(globeMarkerLocations||{}).find(([name])=>[state.myCountry?.name,getCountryData()?.name].some(v=>String(v||"").trim().toLowerCase()===String(name).trim().toLowerCase()))?.[1]?.capital;
+   const originLat=ownCapitalMarker?Number(ownCapitalMarker.lat):Number(ownLocation?.[1]);
+   const originLng=ownCapitalMarker?Number(ownCapitalMarker.lng):Number(ownLocation?.[2]);
+   const targetMarker=(globeRuntime.markerData||[]).find(m=>String(m.countryId)===String(globeRuntime.missileTarget.id)&&m.kind===(globeRuntime.missileTarget.destinationType||"capital"));
+   const targetLat=targetMarker?Number(targetMarker.lat):Number(globeRuntime.missileTarget.lat);
+   const targetLng=targetMarker?Number(targetMarker.lng):Number(globeRuntime.missileTarget.lng);
    const result=await stationApi("create_mission",{target_country_id:globeRuntime.missileTarget.id,unit_key:"ballistic_missile",origin_type:"capital",destination_type:globeRuntime.missileTarget.destinationType||"capital",unit_count:n,cargo_points:n*4});
    if(result?.success!==true)throw new Error(result?.error||"ثبت مأموریت موشکی ناموفق بود.");
-   if(routeOrigin&&routeTarget){const launchedAt=Date.now();globeRuntime.missileRoute={from:{lat:Number(routeOrigin[1]),lng:Number(routeOrigin[2])},to:{lat:Number(routeTarget.lat),lng:Number(routeTarget.lng)},startedAt:launchedAt,durationMs:120000,expiresAt:launchedAt+125000};saveGlobeMissileRoute(globeRuntime.missileRoute);updateGlobeForceOverlay();startGlobeForceOverlayLoop();}
+   if(Number.isFinite(originLat)&&Number.isFinite(originLng)&&Number.isFinite(targetLat)&&Number.isFinite(targetLng)){
+    const launchedAt=Date.now();
+    globeRuntime.missileRoute={from:{lat:originLat,lng:originLng},to:{lat:targetLat,lng:targetLng},startedAt:launchedAt,durationMs:120000,expiresAt:launchedAt+125000};
+    saveGlobeMissileRoute(globeRuntime.missileRoute);
+    updateGlobeForceOverlay();
+    startGlobeForceOverlayLoop();
+   }else{globeStatus("مأموریت ثبت شد، اما مختصات مسیر روی نقشه پیدا نشد.");}
    alert("مأموریت در بازی ثبت شد؛ مسیر روی نقشه نمایش داده می‌شود و زمان رسیدن ۲ دقیقه است.");
    globeRuntime.missileTargetMode=false;globeRuntime.missileTarget=null;panel.remove();
    await refreshGlobeForceMarkers();
