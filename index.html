@@ -8484,10 +8484,10 @@ function showGlobeStraitPanel(marker){
 function globeMarkerHtml(d){
  const btn=document.createElement("button"),star='<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 1.8 14.8 8.7 22.2 9.2 16.5 14 18.4 21.2 12 17.2 5.6 21.2 7.5 14 1.8 9.2 9.2 8.7Z" fill="#ffd978" stroke="#fff1bd" stroke-width=".8"/></svg>';
  const plane='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M21.5 3.2c-.5-.5-1.3-.5-1.9-.1L14 7.2 5.8 4.7 3.7 6.1l6.5 4.3-3.8 3.2-3-.6-1.3 1.1 3.7 2.2 2.2 3.7 1.1-1.3-.6-3 3.2-3.8 4.3 6.5 1.4-2.1-2.5-8.2 4.1-5.6c.5-.7.4-1.5-.1-2z" fill="#e9fbff" stroke="#55b9d8" stroke-width=".8" stroke-linejoin="round"/></svg>';
- const straitIcon='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2v13m-5-8 5-5 5 5M5 15c2.2 0 2.2 2 4.5 2s2.3-2 4.5-2 2.3 2 4.5 2" fill="none" stroke="#e9fbff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20c2.8-1.6 5.8-1.6 9 0 3.2-1.6 6.2-1.6 9 0" fill="none" stroke="#7ee7ff" stroke-width="1.5" stroke-linecap="round"/></svg>';
+ const straitIcon='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 14.5 6.1 8h11.8l3.1 6.5-3.2 3.1H6.2Z" fill="#eafaff" stroke="#69dfff" stroke-width="1.1" stroke-linejoin="round"/><path d="M8 8V5.2h7V8M11.5 5.2V2.8h1.8v2.4" fill="none" stroke="#eafaff" stroke-width="1.2" stroke-linecap="round"/><path d="M2 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 8 0" fill="none" stroke="#42caff" stroke-width="1.7" stroke-linecap="round"/></svg>';
  const icon=d.kind==="capital"||d.kind==="capitalLabel"?star:d.kind==="garrison"?globeGroundTankIcon():d.kind==="airfield"?plane:d.kind==="missile"?globeMissileIcon():d.kind==="strait"?straitIcon:"⚓";
  const title=d.kind==="capitalLabel"?"پایتخت":d.kind==="garrison"?"نیروهای زمینی":d.kind==="airfield"?"فرودگاه":d.kind==="missile"?"انبار موشک":d.kind==="capital"?"پایتخت":d.kind==="strait"?"تنگه":"بندر";
- btn.type="button";btn.innerHTML=d.kind==="capitalLabel"?icon+'<span style="font:9px Tahoma;color:#f5e8c7;white-space:nowrap;margin-left:3px;text-shadow:0 1px 3px #000">'+escapeHTML(d.city)+'</span>':'<span class="waa-marker-visual">'+icon+'</span>';
+ btn.type="button";btn.innerHTML=d.kind==="capitalLabel"?icon+'<span style="font:9px Tahoma;color:#f5e8c7;white-space:nowrap;margin-left:3px;text-shadow:0 1px 3px #000">'+escapeHTML(d.city)+'</span>':'<span class="waa-marker-visual">'+icon+(d.kind==="strait"&&d.status==="closed"?'<span style="position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:#e32636;color:white;font:bold 10px/11px Arial;text-align:center;border:1px solid #fff">×</span>':"")+'</span>';
  btn.title=d.country+" • "+d.city+" • "+title;btn.setAttribute("aria-label",btn.title);
  btn.style.cssText=d.kind==="capitalLabel"?"position:absolute;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.62);background:rgba(225,243,255,.78);border-radius:7px;padding:1px 4px;box-shadow:0 1px 4px rgba(62,105,145,.18);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;white-space:nowrap;":"position:absolute;appearance:none!important;width:22px;height:22px;min-width:22px;min-height:22px;transform:translate(-50%,-50%);border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;margin:0;box-shadow:none!important;outline:0;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:20;touch-action:manipulation;-webkit-tap-highlight-color:transparent;";
  const visual=btn.querySelector(".waa-marker-visual");
@@ -8907,12 +8907,12 @@ async function refreshGlobeForceMarkers(){
   const resolve=(f,k)=>{const names=[k,f?.__markerKey,f?.__faName,f?.__englishName,aliases[k],aliases[f?.__englishName]].filter(Boolean).map(norm);return rows.find(r=>names.includes(norm(r.name))||names.includes(norm(aliases[r.name])));};
   const markers=[];
   const straits=[
-   {id:"strait-hormuz",name:"تنگه هرمز",lat:26.566,lng:56.25},
-   {id:"strait-suez",name:"کانال سوئز",lat:30.45,lng:32.35},
-   {id:"strait-gibraltar",name:"تنگه جبل‌الطارق",lat:35.96,lng:-5.5},
-   {id:"strait-bosphorus",name:"تنگه بسفر",lat:41.12,lng:29.08},
-   {id:"strait-bab-el-mandeb",name:"تنگه باب‌المندب",lat:12.58,lng:43.33},
-   {id:"strait-malacca",name:"تنگه مالاکا",lat:2.5,lng:101.2}
+   {id:"strait-hormuz",name:"تنگه هرمز",lat:26.566,lng:56.25,status:"open",owner:null},
+   {id:"strait-suez",name:"کانال سوئز",lat:30.45,lng:32.35,status:"open",owner:null},
+   {id:"strait-gibraltar",name:"تنگه جبل‌الطارق",lat:35.96,lng:-5.5,status:"open",owner:null},
+   {id:"strait-bosphorus",name:"تنگه بسفر",lat:41.12,lng:29.08,status:"open",owner:null},
+   {id:"strait-bab-el-mandeb",name:"تنگه باب‌المندب",lat:12.58,lng:43.33,status:"open",owner:null},
+   {id:"strait-malacca",name:"تنگه مالاکا",lat:2.5,lng:101.2,status:"open",owner:null}
   ];
   const addStraits=()=>straits.forEach(st=>markers.push({...st,kind:"strait",city:st.name,country:"آبراه بین‌المللی",countryId:null,compact:false}));
   for(const [key,loc] of Object.entries(globeMarkerLocations)){
