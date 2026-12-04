@@ -316,17 +316,14 @@ padding:13px;transition:.2s;
 box-shadow:0 4px 12px #9caac51c;
 }
 .unit-card:hover,.ammo-card:hover,.building-card:hover{border-color:#d8b8d3}
-.unit-art{
-width:100%;aspect-ratio:16/9;min-height:0;display:block;
-border-radius:10px;margin:0 0 12px;
-background-color:#101d22;background-repeat:no-repeat;
-background-size:cover;background-position:center;
-border:1px solid #ffffff20;overflow:hidden;
+/* Aircraft artwork is now the background of the original unit card */
+.unit-card-fighter{
+background-image:linear-gradient(180deg,rgba(239,247,255,.62),rgba(255,248,252,.88)),url("assets/air/fighter.webp");
+background-size:cover;background-position:center 48%;background-repeat:no-repeat;
 }
-.unit-art-fighter{background-image:url("assets/air/fighter.webp");background-position:center 48%}
-.unit-art-bomber{background-image:url("assets/air/bomber.webp");background-position:center 50%}
-@media(max-width:520px){
-.unit-art{aspect-ratio:16/9;max-height:190px}
+.unit-card-bomber{
+background-image:linear-gradient(180deg,rgba(239,247,255,.62),rgba(255,248,252,.88)),url("assets/air/bomber.webp");
+background-size:cover;background-position:center 50%;background-repeat:no-repeat;
 }
 .unit-name,.ammo-name,.building-name{
 color:#765d89;font-size:15px;font-weight:800;margin-bottom:9px;
@@ -7965,8 +7962,7 @@ const owned=state.snapshot?.units||[];
 box.innerHTML=units[category].map(u=>{
 const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
 return `
-<article class="unit-card">
-${u.key==="fighter"?'<div class="unit-art unit-art-fighter" role="img" aria-label="تصویر جنگنده"></div>':u.key==="bomber"?'<div class="unit-art unit-art-bomber" role="img" aria-label="تصویر بمب‌افکن"></div>':""}
+<article class="unit-card ${u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":""}">
 <div class="unit-name">${escapeHTML(u.name)}</div>
 <div class="unit-info">
 موجودی فعلی: <b>${fa(current)}</b><br>
