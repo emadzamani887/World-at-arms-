@@ -7981,7 +7981,7 @@ const owned=state.snapshot?.units||[];
 box.innerHTML=units[category].map(u=>{
 const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
 return `
-<article class="unit-card ${u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":u.key==="warship"?"unit-card-warship":u.key==="carrier"?"unit-card-carrier":u.key==="transport"?"unit-card-transport":""}">
+<article class="unit-card ${u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":u.key==="warship"?"unit-card-warship":u.key==="carrier"?"unit-card-carrier":u.key==="transport"?"unit-card-transport":u.key==="tank"?"unit-card-tank":u.key==="artillery"?"unit-card-artillery":""}">
 <div class="unit-name">${escapeHTML(u.name)}</div>
 <div class="unit-info ${u.key==="submarine"?"unit-info-submarine":""}">
 موجودی فعلی: <b>${fa(current)}</b><br>
@@ -10163,6 +10163,33 @@ body{
  audio.addEventListener("error",()=>{play.textContent="▶";setStatus("فایل در دسترس نیست یا فرمت پشتیبانی نمی‌شود")});
 })();
 </script>
+
+
+<style id="waa-ground-unit-card-images">
+/* تصاویر واقعی واحدهای زمینی بارگذاری‌شده در assets */
+#hqPage .unit-card.unit-card-tank,
+#hqPage .unit-card.unit-card-artillery{
+ color:#fff!important;background-color:#172b3b!important;
+ background-size:cover!important;background-position:center 45%!important;
+ background-repeat:no-repeat!important;border:1px solid rgba(220,235,248,.42)!important;
+ text-shadow:0 1px 4px rgba(0,0,0,.9)!important;
+}
+#hqPage .unit-card.unit-card-tank{
+ background-image:linear-gradient(180deg,rgba(5,15,25,.03) 0%,rgba(5,15,25,.18) 38%,rgba(5,15,25,.88) 100%),url("https://emadzamani887.github.io/World-at-arms-/assets/IMG_20261205_005235_015.jpg")!important;
+}
+#hqPage .unit-card.unit-card-artillery{
+ background-image:linear-gradient(180deg,rgba(5,15,25,.03) 0%,rgba(5,15,25,.18) 38%,rgba(5,15,25,.88) 100%),url("https://emadzamani887.github.io/World-at-arms-/assets/IMG_20261205_005234_457.jpg")!important;
+}
+#hqPage .unit-card.unit-card-tank .unit-info,
+#hqPage .unit-card.unit-card-artillery .unit-info{
+ color:#fff!important;background:rgba(5,14,24,.52)!important;
+ border:1px solid rgba(230,239,247,.28)!important;
+}
+#hqPage .unit-card.unit-card-tank .unit-info b,
+#hqPage .unit-card.unit-card-artillery .unit-info b,
+#hqPage .unit-card.unit-card-tank .unit-name,
+#hqPage .unit-card.unit-card-artillery .unit-name{color:#fff!important}
+</style>
 
 </body>
 </html>
