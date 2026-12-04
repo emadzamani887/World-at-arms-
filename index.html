@@ -8945,11 +8945,7 @@ async function refreshGlobeForceMarkers(){
    else add("capitalLabel",loc.capital);
   }
   addStraits();
-  const resourceSites=await dbGet("world_resource_sites?select=id,site_key,site_type,name,country_name,country_id,lat,lng,daily_production&world_id=eq."+encodeURIComponent(world)+"&active=eq.true");
-  for(const site of (resourceSites||[])){
-   const ownerRow=rows.find(r=>String(r.id)===String(site.country_id))||rows.find(r=>norm(r.name)===norm(site.country_name));
-   markers.push({id:"resource-"+site.site_key,kind:"resource_"+site.site_type,resourceType:site.site_type,name:site.name,city:site.name,country:ownerRow?.name||site.country_name,countryId:ownerRow?.id||null,lat:Number(site.lat),lng:Number(site.lng),dailyProduction:Number(site.daily_production||0),compact:false});
-  }
+  // منابع نقشه فعلاً غیرفعال‌اند؛ سکوهای نفتی و معادن بعداً دوباره اضافه می‌شوند.
   globeRuntime.markerData=markers;globeRuntime.warOpponentIds=[...enemies];updateGlobeForceOverlay();
   const forceState=await stationApi("state");
   if(forceState?.success!==true)throw new Error(forceState?.error||"دریافت نیروها و مأموریت‌ها ناموفق بود.");
@@ -9364,8 +9360,8 @@ async function initializeWorldGlobe(){
    .showAtmosphere(true).atmosphereColor("#54cfff").atmosphereAltitude(0.10)
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
-   .polygonCapColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.34)"))
-   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.26)"))
+   .polygonCapColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.43)"))
+   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.32)"))
    .polygonStrokeColor(()=> "rgba(245,251,255,0.92)")
    .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
    .polygonLabel(f=>"<b>"+escapeHTML(f.__englishName||f.__faName)+"</b><br>Historical border")
@@ -9391,15 +9387,16 @@ async function initializeWorldGlobe(){
    });
   /* بافت طبیعی زمین و رنگ‌بندی نزدیک به تصویر مرجع: اقیانوس آبی عمیق، خشکی با رنگ واقعی و بدون ته‌رنگ فیروزه‌ای */
   try{
-   globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-day.jpg");
+   // بافت Blue Marble با اقیانوس‌های آبی‌تر و جزئیات جغرافیایی واضح‌تر
+   globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
    if(window.THREE?.MeshPhongMaterial){
-    globe.globeMaterial(new window.THREE.MeshPhongMaterial({color:0xffffff,emissive:0x02070b,shininess:22,specular:0x526879}));
+    globe.globeMaterial(new window.THREE.MeshPhongMaterial({color:0xffffff,emissive:0x010509,shininess:26,specular:0x66869a}));
    }
   }catch(materialError){console.warn("GLOBE MATERIAL FALLBACK",materialError);}
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
   globeRuntime.missileRoute=restoreGlobeMissileRoute();
   /* محدودکردن فشار GPU روی گوشی‌های میان‌رده و جلوگیری از رندر بیش‌ازحد پیکسلی */
-  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(host.clientWidth||900)<700?0.86:1.0));renderer.shadowMap.enabled=false;renderer.setSize(host.clientWidth||900,host.clientHeight||560,false);renderer.info.autoReset=true;renderer.setClearColor(0x000000,0);}}catch(e){}
+  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(host.clientWidth||900)<700?1.0:1.2));renderer.shadowMap.enabled=false;renderer.setSize(host.clientWidth||900,host.clientHeight||560,false);renderer.info.autoReset=true;renderer.setClearColor(0x000000,0);}}catch(e){}
   await refreshGlobeForceMarkers();
   globe.controls().autoRotate=false;
   globe.controls().enableDamping=false;
