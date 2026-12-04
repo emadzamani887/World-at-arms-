@@ -7964,7 +7964,7 @@ const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
 return `
 <article class="unit-card ${u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":""}">
 <div class="unit-name">${escapeHTML(u.name)}</div>
-<div class="unit-info">
+<div class="unit-info ${u.key==="submarine"?"unit-info-submarine":""}">
 موجودی فعلی: <b>${fa(current)}</b><br>
 آهن موردنیاز: <b>${fa(u.iron)}</b><br>
 نفت موردنیاز: <b>${fa(u.oil)}</b><br>
@@ -9972,6 +9972,24 @@ return;
 #hqPage .unit-card.unit-card-submarine .unit-name{
  color:#fff!important;text-shadow:0 1px 4px #000!important;
 }
+</style>
+
+
+<style id="waa-submarine-inner-image-fix">
+/* عکس زیردریایی دقیقاً داخل کادر اطلاعات خودش قرار می‌گیرد */
+#hqPage .unit-card .unit-info.unit-info-submarine{
+ min-height:190px!important;
+ display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
+ position:relative!important;overflow:hidden!important;
+ padding:13px!important;border-radius:11px!important;
+ color:#fff!important;
+ background:
+  linear-gradient(180deg,rgba(4,13,24,.08) 0%,rgba(4,13,24,.18) 35%,rgba(4,13,24,.88) 100%),
+  url("https://emadzamani887.github.io/World-at-arms-/assets/ships/IMG_20261204_224354_529.jpg") center 50%/cover no-repeat!important;
+ border:1px solid rgba(220,235,248,.35)!important;
+ text-shadow:0 1px 3px #000!important;
+}
+#hqPage .unit-card .unit-info.unit-info-submarine b{color:#fff!important}
 </style>
 
 </body>
