@@ -10361,5 +10361,161 @@ body{
 }
 </style>
 
+
+<style id="waa-warroom-forces-dispatch-polish">
+/* نیروها: کارت‌های استقرار مرتب و خوانا */
+#warRoomPage #forcesPane .warroom-section-title{
+ margin:18px 0 7px;color:#ffe29a;font-size:14px;font-weight:900;
+}
+#warRoomPage #forcesPane .warroom-help{
+ margin:0;padding:10px 12px;border:1px solid #47758a;border-radius:12px;
+ background:linear-gradient(120deg,#10344a,#173b55);color:#c7e1ed;
+ font-size:11px;line-height:1.9;
+}
+#warRoomPage #forcesPane .warroom-deploy-grid{
+ display:grid!important;grid-template-columns:1fr!important;gap:12px!important;margin-top:13px;
+}
+#warRoomPage #forcesPane .warroom-deploy-card{
+ position:relative;display:grid!important;
+ grid-template-columns:minmax(0,1fr) 92px!important;
+ grid-template-rows:auto auto auto auto auto!important;
+ gap:8px 10px!important;align-items:center!important;
+ padding:15px!important;border-radius:18px!important;
+ border:1px solid #65b9ce!important;
+ background:linear-gradient(145deg,rgba(18,73,96,.98),rgba(22,48,83,.98))!important;
+ box-shadow:0 8px 22px #00152166,inset 0 1px #ffffff18!important;
+ overflow:hidden;
+}
+#warRoomPage #forcesPane .warroom-deploy-card:before{
+ content:"";position:absolute;inset:0 auto 0 0;width:4px;
+ background:linear-gradient(180deg,#75e0d1,#67a9ef);
+}
+#warRoomPage #forcesPane .warroom-deploy-icon{
+ grid-row:1!important;grid-column:1!important;text-align:right!important;
+ font-size:23px!important;line-height:1.2;
+}
+#warRoomPage #forcesPane .warroom-deploy-title{
+ grid-row:1!important;grid-column:2!important;text-align:right;
+ color:#ffe6a4!important;font-size:13px!important;
+}
+#warRoomPage #forcesPane .warroom-deploy-card>small{
+ grid-row:2!important;grid-column:1/-1!important;color:#c2dbe8!important;
+ font-size:10px!important;
+}
+#warRoomPage #forcesPane .warroom-deploy-card select{
+ grid-row:3!important;grid-column:1/-1!important;width:100%!important;min-width:0!important;
+ padding:11px 12px!important;border:1px solid #6094ad!important;border-radius:11px!important;
+ background:#09283b!important;color:#f4fbff!important;font:inherit!important;font-size:11px!important;
+}
+#warRoomPage #forcesPane .warroom-deploy-card input{
+ grid-row:4!important;grid-column:2!important;width:100%!important;min-width:0!important;
+ padding:10px 8px!important;border:1px solid #6094ad!important;border-radius:11px!important;
+ background:#09283b!important;color:#fff!important;font:inherit!important;font-weight:900!important;
+ text-align:center!important;
+}
+#warRoomPage #forcesPane .warroom-deploy-info{
+ grid-row:4!important;grid-column:1!important;color:#bde8df!important;
+ font-size:10px!important;line-height:1.7;
+}
+#warRoomPage #forcesPane .warroom-deploy-card button{
+ grid-row:5!important;grid-column:1/-1!important;width:100%!important;margin:0!important;
+ padding:11px 12px!important;border:1px solid #8ce2d2!important;border-radius:12px!important;
+ background:linear-gradient(110deg,#168b86,#277fc0)!important;color:#fff!important;
+ font-size:11px!important;font-weight:900!important;box-shadow:0 4px 12px #001a2a66;
+}
+#warRoomPage #forcesPane .warroom-deploy-card.ground{border-color:#d0ad6c!important}
+#warRoomPage #forcesPane .warroom-deploy-card.air{border-color:#72c6e8!important}
+#warRoomPage #forcesPane .warroom-deploy-card.navy{border-color:#70d1c2!important}
+#warRoomPage #stationDeployStatus{
+ margin-top:12px;padding:12px 13px;border:1px dashed #6eb6c8;border-radius:13px;
+ background:#0d3045;color:#d4edf5;font-size:11px;line-height:1.9;
+}
+#warRoomPage #stationOverview{gap:9px!important;margin-top:9px}
+#warRoomPage #stationOverview .warroom-item{
+ border-radius:13px!important;border-color:#416e85!important;
+ background:linear-gradient(120deg,#12364c,#142d49)!important;
+}
+/* اعزام عملیات: فرم یکپارچه و قابل لمس */
+#warRoomPage #battlePane .operation-intro{
+ padding:16px 12px!important;border:1px solid #4d7891!important;
+ border-radius:16px!important;background:linear-gradient(130deg,#143e5b,#343a70)!important;
+}
+#warRoomPage #battlePane .operation-intro h3{color:#ffe5a4!important}
+#warRoomPage #battlePane .operation-intro p{color:#d2e5f1!important}
+#warRoomPage #battlePane .operation-card{
+ padding:14px!important;border:1px solid #648aa4!important;border-radius:18px!important;
+ background:linear-gradient(145deg,rgba(19,53,79,.98),rgba(35,42,82,.98))!important;
+ box-shadow:0 9px 24px #0004!important;
+}
+#warRoomPage #battlePane .operation-card-head{
+ padding-bottom:10px;margin-bottom:12px!important;border-bottom:1px solid #ffffff20;
+}
+#warRoomPage #battlePane .operation-icon{
+ border:1px solid #79bcd0;background:linear-gradient(135deg,#17617b,#43518b)!important;
+}
+#warRoomPage #dispatchInventoryOverview{
+ margin:0 0 13px!important;border-radius:13px!important;
+ border-color:#588ca4!important;background:linear-gradient(120deg,#123d54,#1d4261)!important;
+}
+#warRoomPage #battlePane .operation-form-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+}
+#warRoomPage #battlePane .operation-field{gap:7px!important}
+#warRoomPage #battlePane .operation-field label{
+ color:#d5e9f4!important;font-size:11px!important;font-weight:900!important;
+}
+#warRoomPage #battlePane .operation-field select,
+#warRoomPage #battlePane .operation-field input{
+ min-height:43px!important;width:100%!important;box-sizing:border-box!important;
+ padding:10px 11px!important;border:1px solid #648da7!important;border-radius:11px!important;
+ background:#0a263b!important;color:#f5fbff!important;font:inherit!important;font-size:11px!important;
+}
+#warRoomPage #battlePane .operation-field select:focus,
+#warRoomPage #battlePane .operation-field input:focus{
+ border-color:#82e0d2!important;box-shadow:0 0 0 3px #4ccbb52b!important;
+}
+#warRoomPage #battlePane #dispatchPowerPreview{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:11px;
+ border:1px solid #648da7;border-radius:13px;
+ background:linear-gradient(120deg,#0d344c,#253b68);
+}
+#warRoomPage #battlePane #dispatchPowerPreview>div{
+ padding:9px;border-radius:10px;background:#ffffff0d;text-align:center;
+}
+#warRoomPage #battlePane #dispatchPowerPreview small{
+ display:block;color:#b9d8e7;font-size:9px;line-height:1.6;
+}
+#warRoomPage #battlePane #dispatchPowerPreview strong{
+ display:block;margin-top:4px;color:#ffe39c;font-size:18px;
+}
+#warRoomPage #battlePane #dispatchPowerPreview p{
+ grid-column:1/-1;margin:0;color:#b9d3e2;font-size:9px;line-height:1.7;text-align:center;
+}
+#warRoomPage #battlePane .operation-field>small{
+ color:#b8d2e0;font-size:9px;line-height:1.7;
+}
+#warRoomPage #battlePane .operation-submit{
+ width:100%!important;min-height:47px!important;margin-top:15px!important;
+ border:1px solid #8de2d1!important;border-radius:13px!important;
+ background:linear-gradient(110deg,#138d82,#287fc0)!important;
+ color:#fff!important;font-size:12px!important;font-weight:900!important;
+ box-shadow:0 6px 16px #001a2c88!important;
+}
+#warRoomPage #battlePane .operation-feedback{
+ min-height:18px;padding:5px 3px;color:#c9f3e5!important;
+}
+#warRoomPage #battlePane #dispatchMissionHistory{gap:9px!important}
+#warRoomPage #battlePane #dispatchMissionHistory .warroom-item{
+ border-radius:13px!important;border-color:#4b7890!important;
+ background:linear-gradient(120deg,#12374f,#1d3659)!important;
+}
+@media(max-width:390px){
+ #warRoomPage #battlePane .operation-form-grid{grid-template-columns:1fr!important}
+ #warRoomPage #battlePane .operation-field.full{grid-column:1!important}
+ #warRoomPage #battlePane #dispatchPowerPreview{grid-template-columns:1fr 1fr}
+ #warRoomPage #forcesPane .warroom-deploy-card{grid-template-columns:minmax(0,1fr) 82px!important;padding:12px!important}
+}
+</style>
+
 </body>
 </html>
