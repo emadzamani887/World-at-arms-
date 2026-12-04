@@ -9081,7 +9081,7 @@ async function pollAirMissionReturnNotifications(){
  }catch(e){console.warn("AIR MISSION RETURN NOTIFICATION",e);}
 }
 if(!window.__waaAirMissionReturnPoll){
- window.__waaAirMissionReturnPoll=setInterval(pollAirMissionReturnNotifications,4500);
+ window.__waaAirMissionReturnPoll=setInterval(()=>{if(!document.hidden)pollAirMissionReturnNotifications();},15000);
  setTimeout(pollAirMissionReturnNotifications,2400);
 }
 async function pollMissileImpactNotifications(){
@@ -9103,11 +9103,11 @@ async function pollMissileImpactNotifications(){
  }catch(e){console.warn("MISSILE IMPACT NOTIFICATION",e);}
 }
 if(!window.__waaMissileImpactPoll){
- window.__waaMissileImpactPoll=setInterval(pollMissileImpactNotifications,4500);
+ window.__waaMissileImpactPoll=setInterval(()=>{if(!document.hidden)pollMissileImpactNotifications();},15000);
  setTimeout(pollMissileImpactNotifications,1800);
 }
 if(!window.__waaAirMissionPoll){
- window.__waaAirMissionPoll=setInterval(()=>{if(globeRuntime.started&&state.myCountry?.id)refreshGlobeAirMissionRoutes();},10000);
+ window.__waaAirMissionPoll=setInterval(()=>{if(!document.hidden&&state.currentView==="mapPage"&&globeRuntime.started&&state.myCountry?.id)refreshGlobeAirMissionRoutes();},30000);
  setTimeout(()=>{if(globeRuntime.started&&state.myCountry?.id)refreshGlobeAirMissionRoutes();},3500);
 }
 
@@ -9723,6 +9723,7 @@ console.error("TIMER UPDATE ERROR",e);
 
 /* به‌روزرسانی خودکار اطلاعات */
 setInterval(async()=>{
+if(document.hidden)return;
 if(state.myCountry){
 if(
 !state.commanding&&
@@ -9742,7 +9743,7 @@ return;
 
 /* صفحه‌های انتخاب جهان و انتخاب کشور به‌صورت خودکار بازخوانی نمی‌شوند.
    دریافت اطلاعات فقط هنگام ورود، بازگشت یا فشردن دکمه به‌روزرسانی انجام می‌شود. */
-},5000);
+},20000);
 
 </script>
 
