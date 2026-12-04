@@ -7962,7 +7962,7 @@ const owned=state.snapshot?.units||[];
 box.innerHTML=units[category].map(u=>{
 const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
 return `
-<article class="unit-card ${u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":""}">
+<article class="unit-card ${u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":u.key==="warship"?"unit-card-warship":u.key==="carrier"?"unit-card-carrier":""}">
 <div class="unit-name">${escapeHTML(u.name)}</div>
 <div class="unit-info ${u.key==="submarine"?"unit-info-submarine":""}">
 موجودی فعلی: <b>${fa(current)}</b><br>
@@ -9990,6 +9990,15 @@ return;
  text-shadow:0 1px 3px #000!important;
 }
 #hqPage .unit-card .unit-info.unit-info-submarine b{color:#fff!important}
+</style>
+
+
+<style id="waa-navy-unit-card-images">
+#hqPage .unit-card.unit-card-warship,#hqPage .unit-card.unit-card-carrier{color:#fff!important;background-color:#172b3b!important;background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important;border:1px solid rgba(220,235,248,.42)!important;text-shadow:0 1px 4px rgba(0,0,0,.9)!important}
+#hqPage .unit-card.unit-card-warship{background-image:linear-gradient(180deg,rgba(5,15,25,.03) 0%,rgba(5,15,25,.18) 38%,rgba(5,15,25,.88) 100%),url("https://emadzamani887.github.io/World-at-arms-/assets/ships/battleship1(1).jpg")!important}
+#hqPage .unit-card.unit-card-carrier{background-image:linear-gradient(180deg,rgba(5,15,25,.03) 0%,rgba(5,15,25,.18) 38%,rgba(5,15,25,.88) 100%),url("https://emadzamani887.github.io/World-at-arms-/assets/ships/IMG_20261204_231514_656.jpg")!important}
+#hqPage .unit-card.unit-card-warship .unit-info,#hqPage .unit-card.unit-card-carrier .unit-info{color:#fff!important;background:rgba(5,14,24,.52)!important;border:1px solid rgba(230,239,247,.28)!important}
+#hqPage .unit-card.unit-card-warship .unit-info b,#hqPage .unit-card.unit-card-carrier .unit-info b,#hqPage .unit-card.unit-card-warship .unit-name,#hqPage .unit-card.unit-card-carrier .unit-name{color:#fff!important}
 </style>
 
 </body>
