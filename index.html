@@ -10216,23 +10216,30 @@ body{
  audio.volume=.65;
  const seekFromPointer=e=>{
   if(!audio.src||!Number.isFinite(audio.duration)||audio.duration<=0)return;
-  const track=progress?.closest(".waa-music-progress")||progress?.parentElement;
-  if(!track)return;
-  const rect=track.getBoundingClientRect();if(!rect.width)return;
-  audio.currentTime=Math.max(0,Math.min(1,(rect.right-e.clientX)/rect.width))*audio.duration;
+  const bar=e.currentTarget?.classList?.contains("waa-music-progress")?e.currentTarget:(progress?.closest(".waa-music-progress"));
+  if(!bar)return;
+  const rect=bar.getBoundingClientRect();
+  if(rect.width<=0)return;
+  // نوار فارسی از راست به چپ است: راست=ابتدای آهنگ، چپ=انتهای آهنگ
+  const ratio=Math.max(0,Math.min(1,(rect.right-e.clientX)/rect.width));
+  const targetTime=ratio*audio.duration;
+  audio.currentTime=targetTime;
  };
  const seekBar=progress?.closest(".waa-music-progress")||progress?.parentElement;
  if(seekBar){
   seekBar.style.cursor="pointer";
+  seekBar.style.direction="rtl";
   seekBar.setAttribute("role","slider");
   seekBar.setAttribute("aria-label","تغییر زمان پخش آهنگ");
   seekBar.setAttribute("tabindex","0");
-  seekBar.addEventListener("pointerdown",e=>{
+  const handleSeek=e=>{
    if(e.button!==undefined&&e.button!==0)return;
+   e.preventDefault();
    seekFromPointer(e);
-   if(seekBar.setPointerCapture&&e.pointerId!==undefined){try{seekBar.setPointerCapture(e.pointerId)}catch(_){}}
-  });
-  seekBar.addEventListener("pointermove",e=>{if(e.buttons===1)seekFromPointer(e)});
+  };
+  seekBar.addEventListener("pointerdown",handleSeek);
+  seekBar.addEventListener("pointerup",handleSeek);
+  seekBar.addEventListener("click",e=>{if(e.detail===0)return;handleSeek(e)});
   seekBar.addEventListener("keydown",e=>{
    if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
    if(e.key==="ArrowRight")audio.currentTime=Math.min(audio.duration,audio.currentTime+5);
