@@ -8602,7 +8602,7 @@ function updateGlobeForceOverlay(){
   /* مسیر و موشک از یک منحنی و یک پارامتر مشترک استفاده می‌کنند؛
      بنابراین با چرخش و زوم دوربین، موشک دقیقاً روی خط می‌ماند. */
   let pathData="",segmentOpen=false;
-  const samples=120;
+  const samples=48;
   for(let i=0;i<=samples;i++){
    const sample=pointAt(i/samples),p=sample.screen;
    if(sample.front&&p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){
@@ -8664,12 +8664,11 @@ function updateGlobeForceOverlay(){
 function startGlobeForceOverlayLoop(){
  if(globeRuntime.forceOverlayRaf||!globeRuntime.missileRoute)return;
  const tick=now=>{
-  if(!globeRuntime.missileRoute){globeRuntime.forceOverlayRaf=0;return;}
-  globeRuntime.forceOverlayRaf=requestAnimationFrame(tick);
   const host=$("worldGlobe");
-  if(!globeRuntime.started||!host||document.hidden||host.clientWidth===0||host.clientHeight===0)return;
-  /* فقط هنگام حرکت موشک، بروزرسانی پیوسته انجام شود؛ حالت عادی با رویداد چرخش دوربین رندر می‌شود. */
-  if(now-(globeRuntime.lastOverlayUpdate||0)<66)return;
+  if(!globeRuntime.missileRoute||!globeRuntime.started||!host||document.hidden||host.clientWidth===0||host.clientHeight===0||host.style.visibility==="hidden"||host.offsetParent===null){globeRuntime.forceOverlayRaf=0;return;}
+  /* حلقه فقط وقتی نقشه واقعاً روی صفحه دیده می‌شود اجرا شود. */
+  globeRuntime.forceOverlayRaf=requestAnimationFrame(tick);
+  if(now-(globeRuntime.lastOverlayUpdate||0)<180)return;
   globeRuntime.lastOverlayUpdate=now;
   updateGlobeForceOverlay();
  };
@@ -8812,8 +8811,8 @@ function updateGlobeAirMissionOverlay(){
   if(targetDot&&targetPos.front&&targetPos.screen){targetDot.setAttribute("cx",String(targetPos.screen.x));targetDot.setAttribute("cy",String(targetPos.screen.y));targetDot.setAttribute("visibility","visible");}else if(targetDot)targetDot.setAttribute("visibility","hidden");
   if(countLabel){countLabel.textContent="×"+String(mission.unit_count||0);countLabel.setAttribute("visibility","visible");}
   let d="",open=false;
-  for(let i=0;i<=70;i++){
-   const point=slerp(vec(from),vec(to),i/70),p=project(point);
+  for(let i=0;i<=32;i++){
+   const point=slerp(vec(from),vec(to),i/32),p=project(point);
    if(p.front&&p.screen&&Number.isFinite(p.screen.x)&&Number.isFinite(p.screen.y)){
     d+=(open?" L ":"M ")+p.screen.x.toFixed(1)+" "+p.screen.y.toFixed(1);open=true;
    }else open=false;
@@ -9450,6 +9449,8 @@ async function initializeWorldGlobe(){
 }
 function setGlobeVisible(visible){
  const host=$("worldGlobe");if(host)host.style.visibility=visible?"visible":"hidden";
+ if(visible)startGlobeForceOverlayLoop();
+ else if(globeRuntime.forceOverlayRaf){cancelAnimationFrame(globeRuntime.forceOverlayRaf);globeRuntime.forceOverlayRaf=0;}
 }
 
 
