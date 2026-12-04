@@ -10158,8 +10158,9 @@ body{
 .waa-music-stop{width:32px;height:32px;flex-basis:32px;background:#ffffff16;color:#e8f4ff;border:1px solid #ffffff28;font-size:12px}
 .waa-music-track{flex:1;min-width:0}
 .waa-music-track-name{font-size:10px;color:#e8f5ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:8px}
-.waa-music-progress{height:4px;border-radius:9px;background:#ffffff24;overflow:hidden}
-.waa-music-progress span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#7cebd2,#92bfff,#e2a8ef)}
+.waa-music-progress{height:22px;position:relative;border-radius:9px;background:transparent;overflow:visible;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-tap-highlight-color:transparent}
+.waa-music-progress::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:9px;background:#ffffff35}
+.waa-music-progress span{position:absolute;left:0;top:9px;display:block;width:0;height:4px;border-radius:9px;background:linear-gradient(90deg,#7cebd2,#92bfff,#e2a8ef);pointer-events:none;box-shadow:0 0 8px #7cebd277}
 .waa-music-source{margin-top:11px;flex-wrap:wrap}
 .waa-music-file,.waa-music-source button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;border:1px solid #a4dce4aa;border-radius:11px;background:#ffffff14;color:#f0fbff;font-size:10px;font-weight:800}
 .waa-music-file input{display:none}
@@ -10206,6 +10207,35 @@ body{
  $("waaMusicStop")?.addEventListener("click",()=>{audio.pause();audio.currentTime=0;play.textContent="▶";setStatus("متوقف شد")});
  $("waaMusicVolume")?.addEventListener("input",e=>audio.volume=Number(e.target.value));
  audio.volume=.65;
+ const seekFromPointer=e=>{
+  if(!audio.src||!Number.isFinite(audio.duration)||audio.duration<=0)return;
+  const track=progress?.closest(".waa-music-progress")||progress?.parentElement;
+  if(!track)return;
+  const rect=track.getBoundingClientRect();if(!rect.width)return;
+  audio.currentTime=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width))*audio.duration;
+ };
+ const seekBar=progress?.closest(".waa-music-progress")||progress?.parentElement;
+ if(seekBar){
+  seekBar.style.cursor="pointer";
+  seekBar.setAttribute("role","slider");
+  seekBar.setAttribute("aria-label","تغییر زمان پخش آهنگ");
+  seekBar.setAttribute("tabindex","0");
+  seekBar.addEventListener("pointerdown",e=>{
+   if(e.button!==undefined&&e.button!==0)return;
+   seekFromPointer(e);
+   if(seekBar.setPointerCapture&&e.pointerId!==undefined){try{seekBar.setPointerCapture(e.pointerId)}catch(_){}}
+  });
+  seekBar.addEventListener("pointermove",e=>{if(e.buttons===1)seekFromPointer(e)});
+  seekBar.addEventListener("keydown",e=>{
+   if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+   if(e.key==="ArrowRight")audio.currentTime=Math.min(audio.duration,audio.currentTime+5);
+   else if(e.key==="ArrowLeft")audio.currentTime=Math.max(0,audio.currentTime-5);
+   else if(e.key==="Home")audio.currentTime=0;
+   else if(e.key==="End")audio.currentTime=audio.duration;
+   else return;
+   e.preventDefault();
+  });
+ }
  audio.addEventListener("timeupdate",()=>{if(audio.duration)progress.style.width=(audio.currentTime/audio.duration*100)+"%"});
  audio.addEventListener("ended",()=>{play.textContent="▶";setStatus("پخش آهنگ تمام شد")});
  audio.addEventListener("error",()=>{play.textContent="▶";setStatus("فایل در دسترس نیست یا فرمت پشتیبانی نمی‌شود")});
