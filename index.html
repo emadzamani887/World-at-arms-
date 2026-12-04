@@ -9370,8 +9370,8 @@ async function initializeWorldGlobe(){
    .showAtmosphere(true).atmosphereColor("#54cfff").atmosphereAltitude(0.10)
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
-   .polygonCapColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.13)"))
-   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.10)"))
+   .polygonCapColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.43)"))
+   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.32)"))
    .polygonStrokeColor(()=> "rgba(225,240,250,0.58)")
    .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
    .polygonLabel(f=>"<b>"+escapeHTML(f.__englishName||f.__faName)+"</b><br>Historical border")
@@ -9679,5 +9679,17 @@ return;
 },5000);
 
 </script>
+
+<style id="waa-full-globe-page">
+/* نقشه تمام‌صفحه: تمرکز فقط روی کره زمین */
+#mapPage.page{padding:0!important;margin:0!important;min-height:calc(100dvh - 70px)!important;height:calc(100dvh - 70px)!important;overflow:visible!important}
+#mapPage>.banner,#mapPage .globe-toolbar,#mapPage .globe-progress,#mapPage .globe-info-panel,#mapPage .globe-legend,#mapPage #globeMyCountryColor{display:none!important}
+#mapPage .globe-panel{position:relative!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#mapPage #worldGlobe{width:100%!important;height:calc(100dvh - 70px)!important;min-height:520px!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:radial-gradient(ellipse at 50% 45%,#123c58 0%,#071522 76%)!important}
+#mapPage .globe-controls{position:absolute!important;left:0!important;right:0!important;bottom:14px!important;z-index:10020!important;display:flex!important;justify-content:center!important;margin:0!important;pointer-events:none!important}
+#mapPage .globe-controls .atlas-zoom-controls{pointer-events:auto!important}
+#mapPage .globe-error{z-index:10030!important}
+</style>
+
 </body>
 </html>
