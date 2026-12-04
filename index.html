@@ -10219,7 +10219,7 @@ body{
  });
  $("waaMusicLoad")?.addEventListener("click",()=>{
   const src=$("waaMusicUrl").value.trim();
-  if(!/^https?:\\/\\//i.test(src)){setStatus("لینک مستقیم فایل صوتی وارد کن");return;}
+  if(!(src.startsWith("http://")||src.startsWith("https://"))){setStatus("لینک مستقیم فایل صوتی وارد کن");return;}
   try{localStorage.setItem("waa_music_url",src)}catch(_){}
   load(src,src.split("/").pop().split("?")[0]||"آهنگ آنلاین");
  });
