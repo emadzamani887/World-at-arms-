@@ -5032,16 +5032,16 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 .waa-music-dialog-head h2{margin:0;color:#fff;font-size:18px}
 .waa-music-dialog-head p{margin:4px 0 0;color:#b9d6e8;font-size:11px}
 .waa-music-close{margin-right:auto;width:36px;height:36px;border:1px solid #ffffff28;border-radius:12px;background:#ffffff12;color:#fff;font-size:25px;cursor:pointer}
-.waa-music-now{padding:14px 18px 12px;background:#071a2b55;border-bottom:1px solid #ffffff14}
-.waa-music-now-title{margin-bottom:9px;color:#d9f5ef;font-size:13px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.waa-music-now audio{display:block;width:100%;height:38px}
-.waa-music-track-list{padding:12px;overflow:auto;min-height:120px}
-.waa-music-track-row{display:flex;align-items:center;gap:12px;padding:12px;margin:5px 0;border:1px solid #ffffff16;border-radius:15px;background:#ffffff0b}
-.waa-music-track-row.active{border-color:#86e9d4a8;background:#76dfce18}
-.waa-music-track-play{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:13px;background:linear-gradient(145deg,#8af0d7,#78b7ed);color:#15344a;font-weight:900;font-size:16px}
+.waa-music-now{display:none}
+.waa-music-track-list{padding:13px;overflow:auto;min-height:120px}
+.waa-music-track-row{display:flex;align-items:center;gap:12px;padding:13px;margin:7px 0;border:1px solid rgba(151,213,231,.2);border-radius:17px;background:linear-gradient(115deg,rgba(255,255,255,.09),rgba(128,115,190,.12));transition:border-color .2s,background .2s}
+.waa-music-track-row.active{border-color:#82eed8;background:linear-gradient(115deg,rgba(42,183,164,.22),rgba(120,147,235,.2));box-shadow:0 6px 20px #071a2b55}
+.waa-music-track-play{width:43px;height:43px;flex:0 0 43px;border:1px solid #b5fff0aa;border-radius:15px;background:linear-gradient(145deg,#9af5d9,#83c8f5 60%,#c9a2f5);color:#18334a;font-weight:900;font-size:17px;box-shadow:0 5px 14px #0003}
 .waa-music-track-meta{min-width:0;flex:1}
 .waa-music-track-meta strong{display:block;color:#f7fbff;font-size:13px;overflow-wrap:anywhere}
-.waa-music-track-meta small{display:block;margin-top:4px;color:#9ebbd0;font-size:10px}
+.waa-music-track-meta small{display:block;margin-top:4px;color:#b5d4e5;font-size:10px}
+.waa-track-progress{height:5px;margin-top:9px;border-radius:20px;overflow:hidden;background:#ffffff20}
+.waa-track-progress span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#8af0d7,#78b7ed,#d1a2f4);transition:width .15s linear}
 .waa-music-empty{padding:28px 12px;text-align:center;color:#b8cce0;font-size:12px;line-height:2}
 .waa-music-dialog-foot{padding:12px 16px;border-top:1px solid #ffffff18;color:#a9c5d8;font-size:10px;text-align:center}
 .waa-music-dialog-foot span{color:#8cebd7;font-size:15px}
@@ -5064,7 +5064,7 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
  <div class="waa-music-backdrop" data-music-close></div>
  <section class="waa-music-dialog" role="dialog" aria-modal="true" aria-labelledby="waaMusicModalTitle">
   <header class="waa-music-dialog-head"><div class="waa-music-dialog-mark">♪</div><div><h2 id="waaMusicModalTitle">موسیقی جهان</h2><p>فهرست آهنگ‌های منتشرشده</p></div><button type="button" class="waa-music-close" data-music-close aria-label="بستن">×</button></header>
-  <div class="waa-music-now"><div class="waa-music-now-title" id="waaMusicNowTitle">هنوز آهنگی انتخاب نشده</div><audio id="waaMusicModalAudio" controls preload="none"></audio></div>
+  <div class="waa-music-now"><div class="waa-music-now-title" id="waaMusicNowTitle">هنوز آهنگی انتخاب نشده</div><audio id="waaMusicModalAudio" preload="none" aria-hidden="true"></audio></div>
   <div class="waa-music-track-list" id="waaMusicTrackList"><div class="waa-music-empty">برای دریافت فهرست آهنگ‌ها آماده می‌شود...</div></div>
   <footer class="waa-music-dialog-foot"><span>♪</span> آهنگ‌ها توسط مدیریت بازی اضافه می‌شوند</footer>
  </section>
@@ -6713,12 +6713,12 @@ async function handlePrivateReport(b){const stateName=b.dataset.reportState;b.di
  function show(){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";if(!loaded)loadTracks();}
  function hide(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";audio.pause();}
  async function loadTracks(){if(loading)return;loading=true;list.innerHTML='<div class="waa-music-empty">در حال دریافت فهرست آهنگ‌ها...</div>';try{const rows=await dbGet("game_music?select=id,title,file_path&is_active=eq.true&order=created_at.desc");tracks=Array.isArray(rows)?rows:[];loaded=true;render();}catch(e){list.innerHTML='<div class="waa-music-empty">دریافت آهنگ‌ها ناموفق بود. دوباره پنجره را باز کن.</div>';console.warn("Music list load failed:",e);}finally{loading=false;}}
- function render(){if(!tracks.length){list.innerHTML='<div class="waa-music-empty">هنوز آهنگی توسط مدیریت منتشر نشده است.</div>';return;}list.innerHTML=tracks.map(t=>'<div class="waa-music-track-row '+(String(t.id)===String(currentId)?"active":"")+'"><button type="button" class="waa-music-track-play" data-track-play="'+escapeHTML(t.id)+'">'+(String(t.id)===String(currentId)&&!audio.paused?"Ⅱ":"▶")+'</button><div class="waa-music-track-meta"><strong>'+escapeHTML(t.title)+'</strong><small>'+(String(t.id)===String(currentId)&&!audio.paused?"در حال پخش":"برای پخش انتخاب کن")+'</small></div></div>').join("");}
+ function render(){if(!tracks.length){list.innerHTML='<div class="waa-music-empty">هنوز آهنگی توسط مدیریت منتشر نشده است.</div>';return;}list.innerHTML=tracks.map(t=>{const active=String(t.id)===String(currentId),pct=active&&audio.duration?Math.max(0,Math.min(100,audio.currentTime/audio.duration*100)):0;return '<div class="waa-music-track-row '+(active?"active":"")+'"><button type="button" class="waa-music-track-play" data-track-play="'+escapeHTML(t.id)+'">'+(active&&!audio.paused?"Ⅱ":"▶")+'</button><div class="waa-music-track-meta"><strong>'+escapeHTML(t.title)+'</strong><small>'+(active&&!audio.paused?"در حال پخش":"برای پخش انتخاب کن")+'</small><div class="waa-track-progress"><span style="width:'+pct+'%"></span></div></div></div>';}).join("");}
  async function playTrack(id){const t=tracks.find(x=>String(x.id)===String(id));if(!t)return;if(String(currentId)===String(id)&&!audio.paused){audio.pause();render();return;}if(String(currentId)!==String(id)){currentId=String(id);audio.src=publicUrl(t.file_path);audio.load();now.textContent=t.title;}try{await audio.play();render();}catch(e){alert("پخش این فایل ممکن نشد. فرمت فایل را بررسی کن.");console.warn(e);}}
  open.addEventListener("click",show);
  modal.addEventListener("click",e=>{if(e.target.closest("[data-music-close]"))hide();const b=e.target.closest("[data-track-play]");if(b)playTrack(b.dataset.trackPlay);});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))hide();});
- audio.addEventListener("play",render);audio.addEventListener("pause",render);audio.addEventListener("ended",()=>{currentId=null;now.textContent="پخش آهنگ تمام شد";render();});
+ audio.addEventListener("play",render);audio.addEventListener("pause",render);audio.addEventListener("timeupdate",()=>{if(currentId)render();});audio.addEventListener("ended",()=>{currentId=null;now.textContent="پخش آهنگ تمام شد";render();});
 })();
 
 document.addEventListener("click",e=>{
