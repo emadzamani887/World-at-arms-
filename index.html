@@ -9360,9 +9360,9 @@ async function initializeWorldGlobe(){
    .showAtmosphere(true).atmosphereColor("#54cfff").atmosphereAltitude(0.10)
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
-   .polygonCapColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.43)"))
-   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.32)"))
-   .polygonStrokeColor(()=> "rgba(245,251,255,0.92)")
+   .polygonCapColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.13)"))
+   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.10)"))
+   .polygonStrokeColor(()=> "rgba(225,240,250,0.58)")
    .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
    .polygonLabel(f=>"<b>"+escapeHTML(f.__englishName||f.__faName)+"</b><br>Historical border")
    .polygonsTransitionDuration(0)
@@ -9387,10 +9387,10 @@ async function initializeWorldGlobe(){
    });
   /* بافت طبیعی زمین و رنگ‌بندی نزدیک به تصویر مرجع: اقیانوس آبی عمیق، خشکی با رنگ واقعی و بدون ته‌رنگ فیروزه‌ای */
   try{
-   // بافت Blue Marble با اقیانوس‌های آبی‌تر و جزئیات جغرافیایی واضح‌تر
-   globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
+   // بافت طبیعی روز زمین؛ رنگ واقعی خشکی و اقیانوس آبی بدون فیلتر رنگی
+   globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-day.jpg");
    if(window.THREE?.MeshPhongMaterial){
-    globe.globeMaterial(new window.THREE.MeshPhongMaterial({color:0xffffff,emissive:0x010509,shininess:26,specular:0x66869a}));
+    globe.globeMaterial(new window.THREE.MeshPhongMaterial({color:0xffffff,emissive:0x000000,shininess:18,specular:0x3f647d}));
    }
   }catch(materialError){console.warn("GLOBE MATERIAL FALLBACK",materialError);}
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
