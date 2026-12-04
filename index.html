@@ -8518,6 +8518,8 @@ function globeMarkerHtml(d){
 function globeMissileRouteStorageKey(){return "waa_globe_missile_route_v1_"+String(state.myCountry?.id||"guest");}
 function saveGlobeMissileRoute(route){try{if(route)localStorage.setItem(globeMissileRouteStorageKey(),JSON.stringify(route));else localStorage.removeItem(globeMissileRouteStorageKey());}catch(e){}}
 function restoreGlobeMissileRoute(){try{const raw=localStorage.getItem(globeMissileRouteStorageKey());if(!raw)return null;const route=JSON.parse(raw);if(!route||!route.from||!route.to||!Number.isFinite(Number(route.expiresAt))||Date.now()>=Number(route.expiresAt)){localStorage.removeItem(globeMissileRouteStorageKey());return null;}return route;}catch(e){return null;}}
+let globeOverlayScheduled=false;
+function scheduleGlobeForceOverlay(){if(globeOverlayScheduled)return;globeOverlayScheduled=true;requestAnimationFrame(()=>{globeOverlayScheduled=false;updateGlobeForceOverlay();});}
 function updateGlobeForceOverlay(){
  const host=$("worldGlobe"),globe=globeRuntime.globe;
  if(!host||!globe)return;
@@ -9390,7 +9392,7 @@ async function initializeWorldGlobe(){
    });
   /* بافت طبیعی زمین و رنگ‌بندی نزدیک به تصویر مرجع: اقیانوس آبی عمیق، خشکی با رنگ واقعی و بدون ته‌رنگ فیروزه‌ای */
   try{
-   globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-day.jpg");
+   globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
    if(window.THREE?.MeshPhongMaterial){
     globe.globeMaterial(new window.THREE.MeshPhongMaterial({color:0xffffff,emissive:0x07121b,shininess:12,specular:0x354b5d}));
    }
@@ -9398,7 +9400,7 @@ async function initializeWorldGlobe(){
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
   globeRuntime.missileRoute=restoreGlobeMissileRoute();
   /* محدودکردن فشار GPU روی گوشی‌های میان‌رده و جلوگیری از رندر بیش‌ازحد پیکسلی */
-  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(host.clientWidth||900)<700?0.88:1));renderer.shadowMap.enabled=false;renderer.setSize(host.clientWidth||900,host.clientHeight||560,false);renderer.info.autoReset=true;renderer.setClearColor(0x000000,0);}}catch(e){}
+  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(host.clientWidth||900)<700?0.62:0.82));renderer.shadowMap.enabled=false;renderer.setSize(host.clientWidth||900,host.clientHeight||560,false);renderer.info.autoReset=true;renderer.setClearColor(0x000000,0);}}catch(e){}
   await refreshGlobeForceMarkers();
   globe.controls().autoRotate=false;
   globe.controls().enableDamping=false;
@@ -9406,9 +9408,9 @@ async function initializeWorldGlobe(){
    globeRuntime.forceOverlayControl.removeEventListener("change",updateGlobeForceOverlay);
   }
   globeRuntime.forceOverlayControl=globe.controls();
-  globeRuntime.forceOverlayControl.addEventListener("change",updateGlobeForceOverlay);
-  // globe.gl emits onZoom while the user rotates or zooms.
-  globe.onZoom(()=>updateGlobeForceOverlay());
+  globeRuntime.forceOverlayControl.addEventListener("change",scheduleGlobeForceOverlay);
+  // همگام‌سازی نشانگرها حداکثر یک‌بار در هر فریم؛ جلوگیری از اجرای چندباره هنگام حرکت دوربین.
+  globe.onZoom(()=>scheduleGlobeForceOverlay());
   updateGlobeForceOverlay();
   globe.pointOfView({lat:48,lng:17,altitude:2.05},0);
   updateMyCountryColor();
