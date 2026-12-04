@@ -9307,7 +9307,7 @@ async function initializeWorldGlobe(){
   const globe=window.Globe()(host)
    .width(host.clientWidth||900).height(host.clientHeight||560)
    .backgroundColor("rgba(0,0,0,0)")
-   .showAtmosphere(true).atmosphereColor("#9b8cff").atmosphereAltitude(0.13)
+   .showAtmosphere(true).atmosphereColor("#54cfff").atmosphereAltitude(0.10)
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
    .polygonCapColor(f=>colorFor(f))
@@ -9315,12 +9315,12 @@ async function initializeWorldGlobe(){
    .polygonStrokeColor(()=> "rgba(255,231,184,0.82)")
    .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
    .polygonLabel(f=>"<b>"+escapeHTML(f.__englishName||f.__faName)+"</b><br>Historical border")
-   .polygonsTransitionDuration(250)
+   .polygonsTransitionDuration(0)
    .labelsData(labels)
    .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.name)
    .labelSize(d=>d.kind==="forceMarker"?0.72:Math.max(0.095,Math.min(0.56,Math.sqrt(Math.max(0.01,d.feature?.__labelArea||0.01))/11.5,6.2/Math.max(4,d.name.length))))
    .labelDotRadius(0.12).labelColor(d=>d.kind==="forceMarker"?"rgba(255,220,145,1)":"rgba(255,239,205,0.98)")
-   .labelResolution(2).labelAltitude(d=>d.kind==="forceMarker"?0.025:0.012).labelIncludeDot(false)
+   .labelResolution(1).labelAltitude(d=>d.kind==="forceMarker"?0.025:0.012).labelIncludeDot(false)
    .onPolygonClick(f=>{
     if(!f)return;
     if(globeRuntime.missileTargetMode){const box=document.getElementById("globeMissileTarget");if(box)box.textContent="کشور "+(f.__faName||f.__englishName||"انتخاب‌شده")+" انتخاب شد؛ حالا یکی از نشانگرهای کوچک همان کشور را لمس کن.";globeRuntime.selected=f.__country;globe.pointOfView({lat:f.__labelPoint?.[1]||48,lng:f.__labelPoint?.[0]||17,altitude:1.45},650);updateGlobeForceOverlay();return;}
@@ -9338,19 +9338,18 @@ async function initializeWorldGlobe(){
   /* جلوگیری از سیاه‌شدن سطح کره: متریال آبیِ روشن با بافت طبیعی در صورت نبود THREE */
   try{
    if(window.THREE?.MeshPhongMaterial){
-    globe.globeMaterial(new window.THREE.MeshPhongMaterial({color:0x4b91ad,emissive:0x102c3b,shininess:10,specular:0x34566a}));
+    globe.globeMaterial(new window.THREE.MeshPhongMaterial({color:0x38bdf8,emissive:0x073b5b,shininess:24,specular:0x8be4ff}));
    }else{
-    globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
+    globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-day.jpg");
    }
-  }catch(materialError){console.warn("GLOBE MATERIAL FALLBACK",materialError);try{globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");}catch(_){}}
+  }catch(materialError){console.warn("GLOBE MATERIAL FALLBACK",materialError);try{globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-day.jpg");}catch(_){}}
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
   globeRuntime.missileRoute=restoreGlobeMissileRoute();
   /* محدودکردن فشار GPU روی گوشی‌های میان‌رده و جلوگیری از رندر بیش‌ازحد پیکسلی */
-  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.2));renderer.shadowMap.enabled=false;}}catch(e){}
+  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(host.clientWidth||900)<700?1:1.15));renderer.shadowMap.enabled=false;renderer.setSize(host.clientWidth||900,host.clientHeight||560,false);renderer.info.autoReset=true;}}catch(e){}
   await refreshGlobeForceMarkers();
   globe.controls().autoRotate=false;
-  globe.controls().enableDamping=true;
-  globe.controls().dampingFactor=0.08;
+  globe.controls().enableDamping=false;
   if(globeRuntime.forceOverlayControl&&globeRuntime.forceOverlayControl.removeEventListener){
    globeRuntime.forceOverlayControl.removeEventListener("change",updateGlobeForceOverlay);
   }
