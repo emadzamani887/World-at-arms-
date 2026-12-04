@@ -7409,22 +7409,29 @@ function showShopPackages(kind){
  if(!SHOP_PACKAGES[kind])return;
  state.shopKind=kind;
  if(kind==="premium"){openShopPurchase("premium",SHOP_PACKAGES.premium[0]);return;}
- const panel=$("shopPackagePanel"),grid=$("shopPackageGrid"),categories=$("shopCategoryGrid");
- if(!panel||!grid)return;
- panel.classList.remove("hidden");
- if(categories)categories.classList.add("hidden");
- panel.classList.remove("money-mode","diamond-mode");
- panel.classList.add(kind==="money"?"money-mode":"diamond-mode");
- setText("shopPackageTitle",kind==="diamonds"?"💎 بسته‌های الماس":"💰 بسته‌های پول");
- grid.innerHTML=SHOP_PACKAGES[kind].map(p=>`
-  <button type="button" class="shop-package-card ${kind==="money"?"money":""}" data-shop-package="${p.code}">
-   <strong>${p.name}</strong><span>${kind==="diamonds"?"💎 افزایش موجودی الماس":"💰 افزایش خزانه کشور"}</span><em>${fa(p.price)} تومان</em>
-  </button>`).join("");
- grid.querySelectorAll("[data-shop-package]").forEach(b=>b.addEventListener("click",()=>{
+ const root=$("shopContent");if(!root)return;
+ const isMoney=kind==="money";
+ root.innerHTML=`
+  <section id="shopPackagePanel" class="shop-package-screen ${isMoney?"money-mode":"diamond-mode"}">
+   <div class="shop-package-heading">
+    <button id="shopBackCategories" type="button" class="btn btn-quiet">→ بازگشت به فروشگاه</button>
+    <strong id="shopPackageTitle">${isMoney?"💰 بسته‌های پول":"💎 بسته‌های الماس"}</strong>
+   </div>
+   <div id="shopPackageGrid" class="shop-package-grid">
+    ${SHOP_PACKAGES[kind].map(p=>`
+     <button type="button" class="shop-package-card ${isMoney?"money":""}" data-shop-package="${p.code}">
+      <strong>${p.name}</strong>
+      <span>${isMoney?"💰 افزایش خزانه کشور":"💎 افزایش موجودی الماس"}</span>
+      <em>${fa(p.price)} تومان</em>
+     </button>`).join("")}
+   </div>
+   <p class="shop-purchase-note">اعتبار فقط پس از بررسی و تأیید درخواست توسط مدیریت به کشور افزوده می‌شود.</p>
+  </section>`;
+ root.querySelector("#shopBackCategories")?.addEventListener("click",renderShopHome);
+ root.querySelectorAll("[data-shop-package]").forEach(b=>b.addEventListener("click",()=>{
   const pkg=SHOP_PACKAGES[kind].find(x=>x.code===b.dataset.shopPackage);
   if(pkg)openShopPurchase(kind,pkg);
  }));
- const back=$("shopBackCategories");if(back)back.onclick=()=>{panel.classList.add("hidden");if(categories)categories.classList.remove("hidden");panel.classList.remove("money-mode","diamond-mode");state.shopKind=null;};
 }
 function openShopPurchase(kind,pkg){
  if(!state.myCountry?.id||!state.myCountry?.world_id){
@@ -10284,6 +10291,14 @@ body{
 #shopPage #shopPackagePanel .btn{border-radius:12px}
 @keyframes shopPanelIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:360px){#shopPage #shopPackageGrid.shop-package-grid{gap:8px!important}#shopPage #shopPackageGrid .shop-package-card{min-height:120px;padding:10px 5px}}
+
+/* بسته‌های فروشگاه در یک صفحه مستقل */
+#shopPage #shopContent:has(.shop-package-screen){min-height:100%;}
+#shopPage #shopPackagePanel.shop-package-screen{display:block!important;min-height:100%;margin:0;padding:16px;border-radius:22px;animation:shopPanelIn .22s ease-out}
+#shopPage #shopPackagePanel.shop-package-screen .shop-package-heading{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:0 0 18px}
+#shopPage #shopPackagePanel.shop-package-screen .shop-package-heading strong{font-size:19px;text-align:center;padding:8px}
+#shopPage #shopPackagePanel.shop-package-screen .shop-package-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#shopPage #shopPackagePanel.shop-package-screen .shop-purchase-note{margin-top:18px}
 </style>
 
 </body>
