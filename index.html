@@ -9400,7 +9400,7 @@ async function initializeWorldGlobe(){
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
   globeRuntime.missileRoute=restoreGlobeMissileRoute();
   /* محدودکردن فشار GPU روی گوشی‌های میان‌رده و جلوگیری از رندر بیش‌ازحد پیکسلی */
-  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(host.clientWidth||900)<700?0.62:0.82));renderer.shadowMap.enabled=false;renderer.setSize(host.clientWidth||900,host.clientHeight||560,false);renderer.info.autoReset=true;renderer.setClearColor(0x000000,0);}}catch(e){}
+  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(host.clientWidth||900)<700?0.48:0.68));renderer.shadowMap.enabled=false;renderer.setSize(host.clientWidth||900,host.clientHeight||560,false);renderer.info.autoReset=true;renderer.setClearColor(0x000000,0);}}catch(e){}
   await refreshGlobeForceMarkers();
   globe.controls().autoRotate=false;
   globe.controls().enableDamping=false;
@@ -9560,25 +9560,15 @@ function animateBlackHole(){
   runtimes.push({canvas,gl,time:gl.getUniformLocation(program,"uTime"),aspect:gl.getUniformLocation(program,"uAspect")});
  }
  if(!runtimes.length)return;
- let raf=0,last=0;
- function render(now){
-  if(document.hidden){raf=0;return;}
-  if(now-last>100){
-   runtimes.forEach(({canvas,gl,time,aspect})=>{
-    if(!canvas.isConnected||!canvas.getClientRects().length)return;
-    const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,0.82);
-    const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
-    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-    gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(time,now*.001);gl.uniform1f(aspect,w/h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-   });
-   last=now;
-  }
-  raf=requestAnimationFrame(render);
- }
- function resume(){if(!raf&&!document.hidden)raf=requestAnimationFrame(render);}
- document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else resume();});
- resume();
+ /* رندر سیاه‌چاله فقط یک‌بار؛ حلقه دائمی شیدر روی کل بازی فشار GPU ایجاد می‌کرد. */
+ runtimes.forEach(({canvas,gl,time,aspect})=>{
+  if(!canvas.isConnected||!canvas.getClientRects().length)return;
+  const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,0.48);
+  const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+  canvas.width=w;canvas.height=h;
+  gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(time,0.0);gl.uniform1f(aspect,w/h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ });
 }
 try{animateBlackHole();}catch(e){console.warn("BLACK HOLE RENDERER DISABLED",e);}
 
