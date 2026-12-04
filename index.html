@@ -5018,6 +5018,9 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 </style>
 <style id="waa-music-modal-styles">
 .topbar{display:flex;align-items:center;gap:8px}
+/* Keep the rank portrait intact; place the music control immediately to its visual right in RTL. */
+.music-header-button{order:0;margin-inline-start:5px}
+.topbar .world-label{order:1}
 .music-header-button{width:42px;height:42px;flex:0 0 42px;border-radius:14px;border:1px solid rgba(135,226,222,.62);background:linear-gradient(145deg,#8af0d7,#78b7ed 58%,#c89af4);color:#17324b;font-size:27px;font-weight:900;line-height:1;box-shadow:0 5px 16px #071a2b55;cursor:pointer}
 .music-header-button:active{transform:scale(.94)}
 .waa-music-modal{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
@@ -5053,8 +5056,8 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 <header class="topbar">
 <div class="logo">WorldInWar</div>
 <div class="game-year-center" aria-label="سال جاری بازی"><span id="gameYearHeader">1939</span></div>
-<button type="button" class="world-label" id="worldLeaderFlag" aria-label="نمایش رتبه‌بندی جهان" title="رتبه‌بندی جهان"><span>🏆</span></button>
 <button type="button" class="music-header-button" id="waaMusicOpen" aria-label="باز کردن فهرست موسیقی" title="موسیقی بازی">♪</button>
+<button type="button" class="world-label" id="worldLeaderFlag" aria-label="نمایش رتبه‌بندی جهان" title="رتبه‌بندی جهان"><span>🏆</span></button>
 </header>
 
 <div class="waa-music-modal" id="waaMusicModal" aria-hidden="true">
