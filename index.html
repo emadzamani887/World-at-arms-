@@ -316,14 +316,19 @@ padding:13px;transition:.2s;
 box-shadow:0 4px 12px #9caac51c;
 }
 .unit-card:hover,.ammo-card:hover,.building-card:hover{border-color:#d8b8d3}
-/* Aircraft artwork is now the background of the original unit card */
-.unit-card-fighter{
-background-image:linear-gradient(180deg,rgba(239,247,255,.62),rgba(255,248,252,.88)),url("assets/air/fighter.webp");
-background-size:cover;background-position:center 48%;background-repeat:no-repeat;
+/* Aircraft artwork: force the image on the existing unit card */
+.unit-card.unit-card-fighter{
+background-color:#26343d!important;
+background-image:linear-gradient(180deg,rgba(9,20,29,.18),rgba(9,20,29,.58)),url("https://emadzamani887.github.io/World-at-arms-/assets/air/fighter.webp")!important;
+background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important;
 }
-.unit-card-bomber{
-background-image:linear-gradient(180deg,rgba(239,247,255,.62),rgba(255,248,252,.88)),url("assets/air/bomber.webp");
-background-size:cover;background-position:center 50%;background-repeat:no-repeat;
+.unit-card.unit-card-bomber{
+background-color:#26343d!important;
+background-image:linear-gradient(180deg,rgba(9,20,29,.18),rgba(9,20,29,.58)),url("https://emadzamani887.github.io/World-at-arms-/assets/air/bomber.webp")!important;
+background-size:cover!important;background-position:center 50%!important;background-repeat:no-repeat!important;
+}
+.unit-card.unit-card-fighter .unit-info,.unit-card.unit-card-bomber .unit-info{
+background:rgba(255,255,255,.82);
 }
 .unit-name,.ammo-name,.building-name{
 color:#765d89;font-size:15px;font-weight:800;margin-bottom:9px;
