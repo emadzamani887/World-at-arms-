@@ -7875,11 +7875,9 @@ return `${fa(s)} ثانیه`;
 }
 
 function unitUnlocked(category){
-if(category==="air")return hasBuilding("airfield")&&hasBuilding("aircraft_industry");
-if(category==="armor")return hasBuilding("barracks")&&hasBuilding("armor_factory");
-if(category==="navy")return hasBuilding("port")&&hasBuilding("shipyard");
-if(category==="support")return hasBuilding("missile_depot")&&hasBuilding("missile_factory");
-return false;
+/* دسته‌های ستاد کل مستقل از پیش‌نیاز ساختمان هستند؛
+   هر چهار بخش برای همه کشورها همیشه قابل مشاهده‌اند. */
+return ["air","armor","navy","support"].includes(category);
 }
 
 function renderHQCategoryCards(){
