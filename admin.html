@@ -515,6 +515,7 @@ body:before{
    <button data-page="purchases"><span>💳</span>درخواست خرید</button>
    <button data-page="economy"><span>◉</span>اقتصاد و تراکنش‌ها</button>
    <button data-page="messages"><span>✉</span>مرکز پیام‌ها</button>
+   <button data-page="music"><span>♪</span>مدیریت موسیقی</button>
    <button data-page="warnings"><span>⚑</span>اخطارها</button>
    <button data-page="adminMessages"><span>🎖</span>پیام مدیریت</button>
    <button data-page="resolutions"><span>▤</span>قطعنامه‌ها</button>
@@ -622,6 +623,7 @@ const titles={
  purchases:['درخواست خرید','بررسی و تصمیم‌گیری درخواست‌ها'],
  economy:['اقتصاد و تراکنش‌ها','کنترل موجودی و سوابق مالی'],
  messages:['مرکز پیام‌ها','ثبت پیام در صف ارسال بازی'],
+ music:['مدیریت موسیقی','بارگذاری و مدیریت آهنگ‌های قابل پخش در بازی'],
  warnings:['اخطارهای مدیریتی','پیگیری اخطارهای ثبت‌شده'],
  adminMessages:['پیام مدیریت','ارسال پیام رسمی ستاد فرماندهی به فرماندهان'],
  resolutions:['مرکز قطعنامه‌ها','مدیریت قطعنامه‌های جهان‌ها'],
@@ -886,6 +888,15 @@ async function renderPage(page){
   const activeMissions=missions.filter(x=>x.status==='registered');
   html=panel('جنگ‌های فعال و در حال مذاکره',tableHTML(['جهان','مهاجم','هدف','وضعیت','تاریخ','عملیات'],activeWars.map(w=>`<tr><td>${esc(worldName(w.world_id))}</td><td>${esc(countryName(w.attacker_country_id))}</td><td>${esc(countryName(w.target_country_id))}</td><td>${pill(w.status)}</td><td>${date(w.created_at)}</td><td><button class="btn small danger" data-end-war="${w.id}">پایان جنگ / آتش‌بس</button></td></tr>`)));
   html+=panel('مأموریت‌های در جریان',tableHTML(['مبدأ','مقصد','نوع مبدأ','نوع مقصد','تعداد نیرو','وضعیت','زمان ثبت','عملیات'],activeMissions.map(m=>`<tr><td>${esc(countryName(m.country_id))}</td><td>${esc(countryName(m.target_country_id))}</td><td>${esc(m.origin_type)} / ${esc(m.origin_unit_key)}</td><td>${esc(m.destination_type)}</td><td>${fa(m.unit_count)}</td><td>${pill(m.status)}</td><td>${date(m.created_at)}</td><td><button class="btn small danger" data-cancel-mission="${m.id}">لغو مأموریت</button></td></tr>`)));
+ }
+ if(page==='music'){
+  const {data:tracks,error:musicError}=await db.from('game_music').select('*').order('created_at',{ascending:false});
+  if(musicError)throw musicError;
+  html=panel('افزودن آهنگ جدید','<div class="notice">فقط مدیران می‌توانند آهنگ اضافه کنند. فایل صوتی پس از انتشار برای همه بازیکنان در فهرست موسیقی نمایش داده می‌شود. حداکثر حجم هر فایل: ۵۰ مگابایت.</div>'+
+   '<div class="grid2"><div class="field"><label>نام نمایشی آهنگ</label><input id="musicTitle" maxlength="120" placeholder="نام آهنگ"></div><div class="field"><label>انتخاب فایل از گوشی</label><input id="musicFile" type="file" accept="audio/*"></div></div>'+
+   '<div class="field"><label>پیش‌نمایش فایل</label><audio id="musicPreview" controls style="width:100%;display:none"></audio></div><button class="btn primary" id="uploadMusicBtn">↑ بارگذاری و انتشار آهنگ</button>');
+  html+=panel('فهرست آهنگ‌های منتشرشده',tableHTML(['نام آهنگ','وضعیت','تاریخ افزودن','پیش‌نمایش','عملیات'],
+   (tracks||[]).map(t=>{const url=db.storage.from('game-music').getPublicUrl(t.file_path).data.publicUrl;return '<tr><td>'+esc(t.title)+'</td><td>'+pill(t.is_active?'active':'inactive')+'</td><td>'+date(t.created_at)+'</td><td><audio controls preload="none" style="width:180px;max-width:100%"><source src="'+esc(url)+'"></audio></td><td><button class="btn small danger" data-delete-music="'+t.id+'" data-music-path="'+esc(t.file_path)+'">حذف آهنگ</button></td></tr>';})));
  }
  if(page==='settings'){
   const {data:settingRows,error:settingError}=await db.from('bot_settings').select('*').order('updated_at',{ascending:false});if(settingError)throw settingError;const rows=settingRows||[],cfg=Object.fromEntries(rows.map(x=>[x.key,x.value]));
@@ -1481,6 +1492,26 @@ async function cancelMission(id){
  const {error}=await db.from('country_missions').update({status:'cancelled',resolved_at:new Date().toISOString()}).eq('id',id).eq('status','registered');if(error)throw error;
  await logAction('mission_cancelled','مدیر مأموریت را لغو کرد.');toast('مأموریت لغو شد.');await renderPage('wars');
 }
+async function uploadGameMusic(){
+ const title=$('#musicTitle')?.value.trim(),file=$('#musicFile')?.files?.[0];
+ if(!title)return toast('نام آهنگ را وارد کن.');if(!file)return toast('ابتدا فایل آهنگ را انتخاب کن.');
+ if(!file.type.startsWith('audio/'))return toast('فقط فایل صوتی قابل قبول است.');if(file.size>50*1024*1024)return toast('حجم فایل نباید بیشتر از ۵۰ مگابایت باشد.');
+ const button=$('#uploadMusicBtn');button.disabled=true;button.textContent='در حال بارگذاری...';
+ try{
+  const safeName=String(file.name||'track').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-90);
+  const path=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2))+'/'+safeName;
+  const {data:uploaded,error:uploadError}=await db.storage.from('game-music').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(uploadError)throw uploadError;
+  const {error}=await db.from('game_music').insert({title,file_path:uploaded.path,created_by:adminId,is_active:true});
+  if(error){await db.storage.from('game-music').remove([uploaded.path]);throw error;}
+  await logAction('music_uploaded','آهنگ منتشر شد: '+title);toast('آهنگ با موفقیت منتشر شد.');await renderPage('music');
+ }catch(e){fail(e);}finally{const b=$('#uploadMusicBtn');if(b){b.disabled=false;b.textContent='↑ بارگذاری و انتشار آهنگ';}}
+}
+async function deleteGameMusic(id,path){
+ if(!ask('این آهنگ از فهرست همه بازیکنان حذف شود؟'))return;
+ const {error}=await db.from('game_music').delete().eq('id',id);if(error)throw error;
+ const {error:storageError}=await db.storage.from('game-music').remove([path]);if(storageError)console.warn('Music file cleanup failed:',storageError.message);
+ await logAction('music_deleted','یک آهنگ از فهرست موسیقی حذف شد.');toast('آهنگ حذف شد.');await renderPage('music');
+}
 /* =========================
    PAGE EVENT BINDINGS
 ========================= */
@@ -1564,6 +1595,12 @@ function bindPageEvents(page){
  if(page==='wars'){
   document.querySelectorAll('[data-end-war]').forEach(b=>b.onclick=()=>endWar(b.dataset.endWar).catch(fail));
   document.querySelectorAll('[data-cancel-mission]').forEach(b=>b.onclick=()=>cancelMission(b.dataset.cancelMission).catch(fail));
+ }
+ if(page==='music'){
+  const file=$('#musicFile'),preview=$('#musicPreview');
+  if(file&&preview)file.onchange=()=>{const selected=file.files?.[0];if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);if(selected){const url=URL.createObjectURL(selected);preview.src=url;preview.dataset.objectUrl=url;preview.style.display='block';}else{preview.removeAttribute('src');preview.style.display='none';}};
+  on('#uploadMusicBtn',uploadGameMusic);
+  document.querySelectorAll('[data-delete-music]').forEach(b=>b.onclick=()=>deleteGameMusic(b.dataset.deleteMusic,b.dataset.musicPath).catch(fail));
  }
  if(page==='settings')on('#saveAdminSettings',saveAdminSettings);
  if(page==='userInfo'){
