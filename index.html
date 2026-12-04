@@ -7387,14 +7387,14 @@ async function sendShopPurchase(){
         /* ساختمان‌ها */
 const buildingCatalog={
 military:[
+{key:"airfield",name:"فرودگاه",price:1700000,power:7,time:1200,desc:"زیرساخت پشتیبانی نیروی هوایی"},
 {key:"barracks",name:"پادگان",price:1500000,power:6,time:1200,desc:"زیرساخت آموزشی نیروهای زمینی"},
-{key:"armor_factory",name:"کارخانه زرهی",price:2000000,power:7,time:1200,desc:"زیرساخت تولید تجهیزات زرهی"},
-{key:"airfield",name:"پایگاه هوایی",price:1700000,power:7,time:1200,desc:"زیرساخت پشتیبانی نیروی هوایی"},
-{key:"aircraft_industry",name:"صنایع هواپیمایی",price:2000000,power:5,time:1200,desc:"زیرساخت تولید تجهیزات هوایی"},
+{key:"missile_depot",name:"انبار موشک",price:2500000,power:8,time:1200,desc:"زیرساخت ذخیره تجهیزات پشتیبانی"},
 {key:"port",name:"بندر",price:1000000,power:6,time:1200,desc:"زیرساخت پشتیبانی دریایی"},
-{key:"shipyard",name:"کارخانه کشتی‌سازی",price:1300000,power:4,time:1200,desc:"زیرساخت ساخت شناورهای بازی"},
+{key:"aircraft_industry",name:"صنایع هواپیمایی",price:2000000,power:5,time:1200,desc:"زیرساخت تولید تجهیزات هوایی"},
+{key:"armor_factory",name:"کارخانه زرهی",price:2000000,power:7,time:1200,desc:"زیرساخت تولید تجهیزات زرهی"},
 {key:"missile_factory",name:"کارخانه موشکی",price:3000000,power:10,time:1200,desc:"زیرساخت پشتیبانی دوربرد در بازی"},
-{key:"missile_depot",name:"انبار موشکی",price:2500000,power:8,time:1200,desc:"زیرساخت ذخیره تجهیزات پشتیبانی"}
+{key:"shipyard",name:"کارخانه کشتی‌سازی",price:1300000,power:4,time:1200,desc:"زیرساخت ساخت شناورهای بازی"}
 ],
 electricity:[
 {key:"coal_plant",name:"نیروگاه زغال‌سنگ",price:500000,power:0,effect:30,time:900,desc:"افزایش ۳۰ واحد ظرفیت برق"},
@@ -9689,6 +9689,59 @@ return;
 #mapPage .globe-controls{position:absolute!important;left:0!important;right:0!important;bottom:14px!important;z-index:10020!important;display:flex!important;justify-content:center!important;margin:0!important;pointer-events:none!important}
 #mapPage .globe-controls .atlas-zoom-controls{pointer-events:auto!important}
 #mapPage .globe-error{z-index:10030!important}
+
+/* Infrastructure military cards: large 2-column layout matching the command-center reference */
+#infrastructurePage #buildingList.building-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;
+ align-items:stretch!important;
+}
+#infrastructurePage #buildingList .building-card{
+ position:relative!important;
+ min-width:0!important;
+ min-height:235px!important;
+ padding:13px!important;
+ border-radius:20px!important;
+ overflow:hidden!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:flex-end!important;
+ background:
+  radial-gradient(circle at 12% 12%,rgba(191,139,255,.25),transparent 42%),
+  linear-gradient(145deg,#321b4b 0%,#21132f 58%,#160d24 100%)!important;
+ border:1px solid rgba(188,139,239,.34)!important;
+ box-shadow:0 9px 22px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08)!important;
+}
+#infrastructurePage #buildingList .building-card:before{
+ content:"";position:absolute;inset:0 0 auto;height:92px;pointer-events:none;
+ background:linear-gradient(180deg,rgba(170,116,226,.20),transparent);
+}
+#infrastructurePage #buildingList .building-name{
+ position:relative;z-index:1;font-size:15px!important;line-height:1.5!important;
+ color:#f5eaff!important;margin:0 0 7px!important;min-height:44px;
+}
+#infrastructurePage #buildingList .building-tag,
+#infrastructurePage #buildingList .building-state{
+ position:relative;z-index:1;font-size:10px!important;
+}
+#infrastructurePage #buildingList .building-info{
+ position:relative;z-index:1;font-size:10px!important;line-height:1.8!important;
+ padding:9px!important;border-radius:12px!important;
+ background:rgba(12,7,23,.42)!important;border:1px solid rgba(213,178,255,.12)!important;
+ overflow-wrap:anywhere;
+}
+#infrastructurePage #buildingList .building-card button{
+ position:relative;z-index:1;width:100%!important;min-height:40px!important;
+ margin-top:10px!important;border-radius:12px!important;font-size:11px!important;
+}
+@media(max-width:370px){
+ #infrastructurePage #buildingList.building-grid{gap:8px!important}
+ #infrastructurePage #buildingList .building-card{padding:9px!important;min-height:225px!important}
+ #infrastructurePage #buildingList .building-name{font-size:13px!important}
+ #infrastructurePage #buildingList .building-info{font-size:9px!important;padding:7px!important}
+}
+
 </style>
 
 </body>
