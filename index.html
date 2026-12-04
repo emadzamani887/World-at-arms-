@@ -5337,7 +5337,25 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 <section id="hqPage" class="page">
 <div class="banner"><h2>ستاد کل فرماندهی</h2><p id="hqSubtitle">فرماندهی نیروهای کشور</p></div>
 <button class="back-button" id="backHQ">← بازگشت به مدیریت کشور</button>
-<div class="tabs">
+<div id="hqCategoryCards" class="hq-category-grid">
+<button type="button" class="hq-category-card active" data-hq-category="air">
+ <span class="hq-category-symbol">✈</span><span class="hq-category-count" id="hqCountAir">۰ واحد</span>
+ <strong>نیروی هوایی</strong><small>فرماندهی و تولید واحدهای هوایی</small>
+</button>
+<button type="button" class="hq-category-card" data-hq-category="armor">
+ <span class="hq-category-symbol">⬟</span><span class="hq-category-count" id="hqCountArmor">۰ واحد</span>
+ <strong>نیروی زرهی</strong><small>فرماندهی و تولید واحدهای زمینی</small>
+</button>
+<button type="button" class="hq-category-card" data-hq-category="navy">
+ <span class="hq-category-symbol">⚓</span><span class="hq-category-count" id="hqCountNavy">۰ واحد</span>
+ <strong>نیروی دریایی</strong><small>فرماندهی و تولید واحدهای دریایی</small>
+</button>
+<button type="button" class="hq-category-card" data-hq-category="support">
+ <span class="hq-category-symbol">◎</span><span class="hq-category-count" id="hqCountSupport">۰ واحد</span>
+ <strong>پشتیبانی دوربرد</strong><small>فرماندهی و تولید پشتیبانی دوربرد</small>
+</button>
+</div>
+<div class="tabs hq-category-tabs" aria-hidden="true">
 <button class="tab active" data-unit-category="air">نیروی هوایی</button>
 <button class="tab" data-unit-category="armor">نیروی زرهی</button>
 <button class="tab" data-unit-category="navy">نیروی دریایی</button>
@@ -7864,8 +7882,21 @@ if(category==="support")return hasBuilding("missile_depot")&&hasBuilding("missil
 return false;
 }
 
+function renderHQCategoryCards(){
+ const owned=state.snapshot?.units||[];
+ const categories=["air","armor","navy","support"];
+ categories.forEach(category=>{
+  const total=owned.filter(x=>units[category]?.some(u=>u.key===x.unit_key)).reduce((sum,x)=>sum+Number(x.quantity||0),0);
+  const el=$("hqCount"+category.charAt(0).toUpperCase()+category.slice(1));
+  if(el)el.textContent=fa(total)+" واحد";
+ });
+ document.querySelectorAll("[data-hq-category]").forEach(card=>card.classList.toggle("active",card.dataset.hqCategory===state.currentUnitCategory));
+}
+document.querySelectorAll("[data-hq-category]").forEach(card=>card.addEventListener("click",()=>renderUnits(card.dataset.hqCategory)));
+
 function renderUnits(category){
 state.currentUnitCategory=category;
+renderHQCategoryCards();
 
 document.querySelectorAll("[data-unit-category]").forEach(t=>{
 t.classList.toggle("active",t.dataset.unitCategory===category);
@@ -9740,6 +9771,54 @@ return;
  #infrastructurePage #buildingList .building-card{padding:9px!important;min-height:225px!important}
  #infrastructurePage #buildingList .building-name{font-size:13px!important}
  #infrastructurePage #buildingList .building-info{font-size:9px!important;padding:7px!important}
+}
+
+
+/* HQ category selector — large two-column cards matching the reference layout */
+#hqPage .hq-category-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;margin:14px 0 16px!important;
+}
+#hqPage .hq-category-card{
+ position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:145px;
+ padding:14px 13px!important;border-radius:22px!important;text-align:right;
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:7px;
+ color:#f6efff!important;border:1px solid rgba(204,166,255,.28)!important;
+ background:linear-gradient(145deg,#321b4b 0%,#251536 58%,#160d24 100%)!important;
+ box-shadow:0 8px 20px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08)!important;
+ cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+#hqPage .hq-category-card:before{
+ content:"";position:absolute;z-index:-1;inset:0;
+ background:radial-gradient(ellipse at 82% 18%,rgba(180,126,255,.28),transparent 48%),linear-gradient(120deg,transparent 35%,rgba(255,255,255,.035));
+}
+#hqPage .hq-category-card:after{
+ content:"";position:absolute;z-index:-1;width:108px;height:108px;left:-18px;top:-20px;
+ border:1px solid rgba(220,190,255,.10);border-radius:50%;
+ box-shadow:0 0 0 12px rgba(220,190,255,.025),0 0 0 25px rgba(220,190,255,.02);
+}
+#hqPage .hq-category-card.active{
+ border-color:#b98aff!important;box-shadow:0 0 0 1px rgba(185,138,255,.25),0 10px 24px rgba(101,53,147,.3)!important;
+ transform:translateY(-2px);
+}
+#hqPage .hq-category-symbol{
+ position:absolute;top:13px;right:13px;width:43px;height:43px;border-radius:15px;
+ display:grid;place-items:center;font-size:23px;color:#dfc4ff;
+ background:rgba(143,94,190,.25);border:1px solid rgba(214,176,255,.25);
+}
+#hqPage .hq-category-count{
+ align-self:flex-start;margin-top:45px;padding:5px 10px;border-radius:18px;
+ background:rgba(255,255,255,.09);color:#d9c6ee;font-size:11px;font-weight:800;
+}
+#hqPage .hq-category-card strong{font-size:16px;line-height:1.35;color:#fff!important}
+#hqPage .hq-category-card small{font-size:10px;line-height:1.6;color:#c5b3d8!important}
+#hqPage .hq-category-tabs{display:none!important}
+@media(max-width:370px){
+ #hqPage .hq-category-grid{gap:9px!important}
+ #hqPage .hq-category-card{min-height:137px;padding:11px!important;border-radius:18px!important}
+ #hqPage .hq-category-card strong{font-size:14px}
+ #hqPage .hq-category-card small{font-size:9px}
+ #hqPage .hq-category-symbol{width:39px;height:39px;top:10px;right:10px}
 }
 
 </style>
