@@ -10167,7 +10167,7 @@ body{
 .waa-music-track-name{font-size:10px;color:#e8f5ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:8px}
 .waa-music-progress{height:22px;position:relative;border-radius:9px;background:transparent;overflow:visible;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-tap-highlight-color:transparent}
 .waa-music-progress::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:9px;background:#ffffff35}
-.waa-music-progress span{position:absolute;left:0;top:9px;display:block;width:0;height:4px;border-radius:9px;background:linear-gradient(90deg,#7cebd2,#92bfff,#e2a8ef);pointer-events:none;box-shadow:0 0 8px #7cebd277}
+.waa-music-progress span{position:absolute;right:0;left:auto;top:9px;display:block;width:0;height:4px;border-radius:9px;background:linear-gradient(90deg,#7cebd2,#92bfff,#e2a8ef);pointer-events:none;box-shadow:0 0 8px #7cebd277}
 .waa-music-source{margin-top:11px;flex-wrap:wrap}
 .waa-music-file,.waa-music-source button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;border:1px solid #a4dce4aa;border-radius:11px;background:#ffffff14;color:#f0fbff;font-size:10px;font-weight:800}
 .waa-music-file input{display:none}
@@ -10219,7 +10219,7 @@ body{
   const track=progress?.closest(".waa-music-progress")||progress?.parentElement;
   if(!track)return;
   const rect=track.getBoundingClientRect();if(!rect.width)return;
-  audio.currentTime=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width))*audio.duration;
+  audio.currentTime=Math.max(0,Math.min(1,(rect.right-e.clientX)/rect.width))*audio.duration;
  };
  const seekBar=progress?.closest(".waa-music-progress")||progress?.parentElement;
  if(seekBar){
