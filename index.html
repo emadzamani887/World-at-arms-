@@ -3709,6 +3709,34 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 @media(max-width:380px){#communicationsPage .private-chat-list{grid-template-columns:1fr}#communicationsPage .private-country-card{gap:7px;padding:10px}#communicationsPage .private-open-button{padding:8px;font-size:10px}}
 
 
+
+/* HQ cards — non-combat WWII-era archival atmosphere */
+#hqPage .hq-category-card{
+ background-color:#172337!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;
+ background-position:center!important;
+}
+#hqPage .hq-category-card:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,rgba(8,16,27,.10) 0%,rgba(8,16,27,.34) 42%,rgba(5,12,23,.91) 100%)!important;
+}
+#hqPage .hq-category-card:after{display:none!important}
+#hqPage .hq-category-symbol{display:none!important}
+#hqPage .hq-category-count{margin-top:0!important;align-self:flex-start}
+#hqPage .hq-category-card:nth-child(1){
+ background-image:url("https://media.sew-eurodrive.com/sew_master/media/sew-eurodrive/unternehmen-neu/ueber-uns/historie-und-zukunft/sew-production-1940s-1920x1080.webp")!important;
+}
+#hqPage .hq-category-card:nth-child(2){
+ background-image:url("https://www.lathes.co.uk/hendeyfactory/img54.jpg")!important;
+}
+#hqPage .hq-category-card:nth-child(3){
+ background-image:url("https://oregonencyclopedia.org/media/uploads/OR_shipbuilding_corp_ship_launching_with_tugs_and_other_boats_orhi_68780_s_-_Copy_-_Copy.jpg")!important;
+}
+#hqPage .hq-category-card:nth-child(4){
+ background-image:url("https://images.squarespace-cdn.com/content/v1/657a2065d0681c30b0ad7b6c/b43ae35a-15ed-4f28-993d-fcc7e3b7cefe/Intercepting-Japanese-Code-1626-800X513.jpg")!important;
+}
+
 </style>
 <style>
 #communicationsPage .comm-bg-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
