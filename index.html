@@ -9387,14 +9387,13 @@ async function initializeWorldGlobe(){
     showGlobeCountry(d.feature.__country);
     globe.pointOfView({lat:d.lat,lng:d.lng,altitude:1.55},700);
    });
-  /* جلوگیری از سیاه‌شدن سطح کره: متریال آبیِ روشن با بافت طبیعی در صورت نبود THREE */
+  /* بافت طبیعی زمین و رنگ‌بندی نزدیک به تصویر مرجع: اقیانوس آبی عمیق، خشکی با رنگ واقعی و بدون ته‌رنگ فیروزه‌ای */
   try{
+   globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-day.jpg");
    if(window.THREE?.MeshPhongMaterial){
-    globe.globeMaterial(new window.THREE.MeshPhongMaterial({color:0x38bdf8,emissive:0x073b5b,shininess:24,specular:0x8be4ff}));
-   }else{
-    globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-day.jpg");
+    globe.globeMaterial(new window.THREE.MeshPhongMaterial({color:0xffffff,emissive:0x07121b,shininess:12,specular:0x354b5d}));
    }
-  }catch(materialError){console.warn("GLOBE MATERIAL FALLBACK",materialError);try{globe.globeImageUrl("https://unpkg.com/three-globe/example/img/earth-day.jpg");}catch(_){}}
+  }catch(materialError){console.warn("GLOBE MATERIAL FALLBACK",materialError);}
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
   globeRuntime.missileRoute=restoreGlobeMissileRoute();
   /* محدودکردن فشار GPU روی گوشی‌های میان‌رده و جلوگیری از رندر بیش‌ازحد پیکسلی */
