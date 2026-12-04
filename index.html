@@ -7962,7 +7962,7 @@ const owned=state.snapshot?.units||[];
 box.innerHTML=units[category].map(u=>{
 const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
 return `
-<article class="unit-card ${u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":""}">
+<article class="unit-card ${u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":""}">
 <div class="unit-name">${escapeHTML(u.name)}</div>
 <div class="unit-info">
 موجودی فعلی: <b>${fa(current)}</b><br>
@@ -9952,6 +9952,24 @@ return;
 #hqPage .unit-card.unit-card-bomber .unit-info b,
 #hqPage .unit-card.unit-card-fighter .unit-name,
 #hqPage .unit-card.unit-card-bomber .unit-name{
+ color:#fff!important;text-shadow:0 1px 4px #000!important;
+}
+</style>
+
+
+<style id="waa-submarine-card-image">
+/* تصویر آپلودشده زیردریایی در پس‌زمینه کارت اصلی همان واحد */
+#hqPage .unit-card.unit-card-submarine{
+ background-color:#172b3b!important;
+ background-image:linear-gradient(180deg,rgba(5,15,25,.04) 0%,rgba(5,15,25,.18) 45%,rgba(5,15,25,.72) 100%),url("https://emadzamani887.github.io/World-at-arms-/assets/ships/IMG_20261204_224354_529.jpg")!important;
+ background-size:cover!important;background-position:center 50%!important;background-repeat:no-repeat!important;
+}
+#hqPage .unit-card.unit-card-submarine .unit-info{
+ background:rgba(5,14,24,.38)!important;border:1px solid rgba(230,239,247,.22)!important;
+ color:#f4f7fa!important;
+}
+#hqPage .unit-card.unit-card-submarine .unit-info b,
+#hqPage .unit-card.unit-card-submarine .unit-name{
  color:#fff!important;text-shadow:0 1px 4px #000!important;
 }
 </style>
