@@ -9210,7 +9210,7 @@ async function initializeWorldGlobe(){
   };
   const normalizeCountryName=value=>canonicalCountryName(value).toLocaleLowerCase("fa").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
   // کاهش جزئیات مرزها برای نمایش روان‌تر روی گوشی؛ شکل کلی کشورها حفظ می‌شود.
-  const simplifyAtlasRing=(ring,tolerance=0.075)=>{
+  const simplifyAtlasRing=(ring,tolerance=(host.clientWidth||900)<700?0.095:0.055)=>{
    if(!Array.isArray(ring)||ring.length<5)return ring;
    const last=ring.length-1,keep=new Uint8Array(ring.length);keep[0]=1;keep[last]=1;
    const stack=[[0,last]],tol2=tolerance*tolerance;
@@ -9273,19 +9273,25 @@ async function initializeWorldGlobe(){
   host.innerHTML="";
   /* رنگ‌های پررنگ‌تر با شفافیت متوسط؛ هر دو بخش اصلی آلمان، از جمله پروس شرقی، از MultiPolygon خود آلمان رسم می‌شوند. */
   const coreCountryColors={
-   "اتحاد جماهیر شوروی":"rgba(239,55,76,0.68)",
-   "آلمان":"rgba(126,157,190,0.66)",
-   "فرانسه":"rgba(54,139,245,0.68)",
-   "بریتانیا":"rgba(231,91,166,0.68)"
+   "اتحاد جماهیر شوروی":"rgba(238,48,66,0.90)",
+   "آلمان":"rgba(112,132,153,0.90)",
+   "فرانسه":"rgba(45,126,235,0.90)",
+   "بریتانیا":"rgba(226,91,157,0.90)",
+   "ایران":"rgba(34,184,167,0.90)",
+   "ایتالیا":"rgba(75,166,104,0.90)",
+   "ژاپن":"rgba(230,105,73,0.90)",
+   "لهستان":"rgba(236,190,72,0.90)",
+   "آمریکا":"rgba(73,132,207,0.90)",
+   "چین":"rgba(210,74,63,0.90)"
   };
   const extraCountryPalette=[
-   "rgba(255,190,76,0.64)","rgba(42,205,164,0.64)","rgba(171,116,255,0.66)",
-   "rgba(255,126,91,0.66)","rgba(51,180,226,0.66)","rgba(213,207,75,0.66)",
-   "rgba(238,111,181,0.66)","rgba(105,202,116,0.66)","rgba(245,157,67,0.66)",
-   "rgba(108,143,255,0.66)","rgba(231,91,105,0.66)","rgba(45,204,194,0.66)",
-   "rgba(202,167,90,0.66)","rgba(164,117,239,0.66)","rgba(245,132,174,0.66)",
-   "rgba(129,192,89,0.66)","rgba(238,133,61,0.66)","rgba(76,173,211,0.66)",
-   "rgba(211,101,128,0.66)","rgba(120,194,153,0.66)","rgba(191,157,104,0.66)"
+   "rgba(246,174,55,0.88)","rgba(36,190,148,0.88)","rgba(151,94,231,0.88)",
+   "rgba(239,105,73,0.88)","rgba(39,160,211,0.88)","rgba(201,184,54,0.88)",
+   "rgba(220,87,158,0.88)","rgba(76,177,91,0.88)","rgba(226,133,45,0.88)",
+   "rgba(76,113,225,0.88)","rgba(207,69,87,0.88)","rgba(29,174,173,0.88)",
+   "rgba(178,136,65,0.88)","rgba(143,91,217,0.88)","rgba(224,111,154,0.88)",
+   "rgba(100,171,67,0.88)","rgba(215,105,49,0.88)","rgba(55,151,192,0.88)",
+   "rgba(194,82,111,0.88)","rgba(81,168,123,0.88)","rgba(171,129,75,0.88)"
   ];
   const colorFor=f=>{
    const name=canonicalCountryName(f?.__faName);
@@ -9311,8 +9317,8 @@ async function initializeWorldGlobe(){
    .polygonsData(features)
    .polygonGeoJsonGeometry(f=>f.geometry)
    .polygonCapColor(f=>colorFor(f))
-   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.24)"))
-   .polygonStrokeColor(()=> "rgba(255,231,184,0.82)")
+   .polygonSideColor(f=>colorFor(f).replace(/,0\.\d+\)$/,",0.62)"))
+   .polygonStrokeColor(()=> "rgba(235,247,255,0.72)")
    .polygonAltitude(f=>globeRuntime.selected===f.__country?0.018:0.006)
    .polygonLabel(f=>"<b>"+escapeHTML(f.__englishName||f.__faName)+"</b><br>Historical border")
    .polygonsTransitionDuration(0)
@@ -9346,7 +9352,7 @@ async function initializeWorldGlobe(){
   globeRuntime.features=features;globeRuntime.countries=countries;globeRuntime.globe=globe;globeRuntime.baseLabels=labels;
   globeRuntime.missileRoute=restoreGlobeMissileRoute();
   /* محدودکردن فشار GPU روی گوشی‌های میان‌رده و جلوگیری از رندر بیش‌ازحد پیکسلی */
-  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(host.clientWidth||900)<700?1:1.15));renderer.shadowMap.enabled=false;renderer.setSize(host.clientWidth||900,host.clientHeight||560,false);renderer.info.autoReset=true;}}catch(e){}
+  try{const renderer=globe.renderer?.();if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(host.clientWidth||900)<700?0.88:1));renderer.shadowMap.enabled=false;renderer.setSize(host.clientWidth||900,host.clientHeight||560,false);renderer.info.autoReset=true;renderer.setClearColor(0x000000,0);}}catch(e){}
   await refreshGlobeForceMarkers();
   globe.controls().autoRotate=false;
   globe.controls().enableDamping=false;
