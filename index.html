@@ -5200,6 +5200,25 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 </div>
 </div>
 
+<section class="waa-music-player" id="waaMusicPlayer" aria-label="پخش‌کننده موسیقی">
+  <div class="waa-music-top">
+    <div class="waa-music-symbol">♪</div>
+    <div class="waa-music-copy"><strong>موسیقی فرماندهی</strong><small id="waaMusicStatus">آهنگ دلخواهت را انتخاب کن</small></div>
+    <span class="waa-music-live">PLAYER</span>
+  </div>
+  <div class="waa-music-controls">
+    <button type="button" id="waaMusicPlay" class="waa-music-play" aria-label="پخش">▶</button>
+    <div class="waa-music-track"><div class="waa-music-track-name" id="waaMusicTrackName">هنوز آهنگی انتخاب نشده</div><div class="waa-music-progress"><span id="waaMusicProgress"></span></div></div>
+    <button type="button" id="waaMusicStop" class="waa-music-stop" aria-label="توقف">■</button>
+  </div>
+  <div class="waa-music-source">
+    <label class="waa-music-file">انتخاب آهنگ از گوشی<input id="waaMusicFile" type="file" accept="audio/*"></label>
+    <input id="waaMusicUrl" type="url" inputmode="url" placeholder="یا لینک مستقیم فایل صوتی">
+    <button type="button" id="waaMusicLoad">بارگذاری لینک</button>
+  </div>
+  <div class="waa-music-volume"><span>صدا</span><input id="waaMusicVolume" type="range" min="0" max="1" step="0.05" value="0.65"></div>
+  <audio id="waaMusicAudio" preload="none"></audio>
+</section>
 <div class="world-news-strip" id="worldNewsTicker" hidden data-open-world-news>
   <span class="world-news-live-dot"></span><span class="world-news-kicker">خبر تازه جهان</span>
   <strong id="worldNewsTickerText">هنوز خبری ثبت نشده است.</strong><span class="world-news-arrow">↗</span>
@@ -10026,6 +10045,124 @@ return;
 #hqPage .unit-card.unit-card-transport .unit-info b,
 #hqPage .unit-card.unit-card-transport .unit-name{color:#fff!important}
 </style>
+
+<style id="waa-vibrant-home-and-music">
+/* Aurora jewel-tone atmosphere: rich color, restrained effects for mobile performance */
+html,body{background:#10182c!important}
+body{
+ background:
+  radial-gradient(ellipse at 8% 8%,rgba(22,196,177,.22),transparent 35%),
+  radial-gradient(ellipse at 92% 18%,rgba(126,83,220,.25),transparent 38%),
+  radial-gradient(ellipse at 55% 100%,rgba(237,112,159,.16),transparent 42%),
+  linear-gradient(145deg,#101d32 0%,#172b42 38%,#25203e 72%,#142b35 100%)!important;
+ background-attachment:fixed!important;
+}
+.container{background:transparent!important}
+#managementPage.page.active{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 0% 12%,rgba(27,205,177,.18),transparent 34%),
+  radial-gradient(ellipse at 100% 32%,rgba(145,104,235,.2),transparent 38%),
+  radial-gradient(ellipse at 55% 100%,rgba(241,139,174,.13),transparent 42%),
+  linear-gradient(150deg,#142a3b 0%,#17263b 44%,#25203d 100%)!important;
+ border:1px solid rgba(167,224,225,.15)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.08),0 14px 36px rgba(2,8,22,.24)!important;
+}
+#managementPage .management-head{
+ border:1px solid rgba(201,247,239,.36)!important;
+ background:linear-gradient(112deg,#0e877f 0%,#247e9d 34%,#6754a3 68%,#b65c87 100%)!important;
+ box-shadow:0 12px 30px rgba(21,164,159,.2),inset 0 1px rgba(255,255,255,.32)!important;
+}
+#managementPage .panel,#managementPage .hq-card{
+ background:linear-gradient(145deg,rgba(35,62,79,.94),rgba(35,39,66,.96))!important;
+ border:1px solid rgba(156,211,219,.24)!important;
+ box-shadow:0 9px 24px rgba(2,9,24,.24),inset 0 1px rgba(255,255,255,.055)!important;
+ color:#f1f7ff!important;
+}
+#managementPage .section-title h3,#managementPage .panel h3,
+#managementPage .hq-card h3{color:#f2eaff!important}
+#managementPage .management-sub,#managementPage .panel small,
+#managementPage .hq-card p{color:#c1d9e8!important}
+#managementPage .stat,#managementPage .mini-stat,
+#managementPage .season,#managementPage .treasury-details,
+#managementPage .daily-income,#managementPage .diamond-balance,
+#managementPage .power-oval{
+ background:linear-gradient(130deg,rgba(28,111,119,.45),rgba(72,73,132,.38))!important;
+ border-color:rgba(143,218,220,.22)!important;color:#effaff!important;
+}
+#managementPage .hq-card{transition:transform .16s ease,border-color .16s ease}
+#managementPage .hq-card:active{transform:scale(.985);border-color:rgba(115,236,215,.7)!important}
+.waa-music-player{
+ position:relative;margin:12px 0 15px;padding:14px;
+ border:1px solid rgba(125,233,221,.4);border-radius:20px;overflow:hidden;
+ background:linear-gradient(125deg,rgba(13,77,91,.97),rgba(42,49,91,.97) 58%,rgba(94,47,93,.96));
+ box-shadow:0 12px 27px rgba(2,9,25,.32),inset 0 1px rgba(255,255,255,.16);
+ color:#f4fbff;
+}
+.waa-music-top,.waa-music-controls,.waa-music-source,.waa-music-volume{display:flex;align-items:center;gap:10px}
+.waa-music-symbol{width:43px;height:43px;display:grid;place-items:center;flex:0 0 43px;border-radius:14px;background:linear-gradient(145deg,#83f0d7,#7bb8f4 55%,#c89af4);color:#132e4a;font-size:30px;font-weight:900;box-shadow:0 4px 14px #0003}
+.waa-music-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.waa-music-copy strong{font-size:13px;color:#fff}
+.waa-music-copy small{font-size:10px;color:#b9dbe9}
+.waa-music-live{margin-right:auto;padding:5px 8px;border:1px solid #6de0ca66;border-radius:20px;color:#8ef0d7;font-size:8px;letter-spacing:1px;font-weight:900}
+.waa-music-controls{margin-top:13px;padding:10px;border-radius:14px;background:#071a2b66;border:1px solid #ffffff16}
+.waa-music-play,.waa-music-stop{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:50%;background:linear-gradient(145deg,#8af0d7,#78b7ed);color:#12334a;font-size:15px;font-weight:900}
+.waa-music-stop{width:32px;height:32px;flex-basis:32px;background:#ffffff16;color:#e8f4ff;border:1px solid #ffffff28;font-size:12px}
+.waa-music-track{flex:1;min-width:0}
+.waa-music-track-name{font-size:10px;color:#e8f5ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:8px}
+.waa-music-progress{height:4px;border-radius:9px;background:#ffffff24;overflow:hidden}
+.waa-music-progress span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#7cebd2,#92bfff,#e2a8ef)}
+.waa-music-source{margin-top:11px;flex-wrap:wrap}
+.waa-music-file,.waa-music-source button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;border:1px solid #a4dce4aa;border-radius:11px;background:#ffffff14;color:#f0fbff;font-size:10px;font-weight:800}
+.waa-music-file input{display:none}
+.waa-music-source input[type=url]{flex:1 1 150px;min-width:0;height:36px;padding:0 10px;border:1px solid #a4dce455;border-radius:10px;background:#071a2b88;color:#fff;font:inherit;font-size:10px}
+.waa-music-source input::placeholder{color:#b4cbd8}
+.waa-music-source button{background:linear-gradient(110deg,#3ebda9,#5d91d0);border-color:#9ae9dd;color:#092e3d}
+.waa-music-volume{margin-top:9px;color:#bcd8e8;font-size:10px}
+.waa-music-volume input{flex:1;accent-color:#76e3d0}
+@media(max-width:380px){.waa-music-player{padding:11px}.waa-music-source{gap:7px}.waa-music-file,.waa-music-source button{font-size:9px;padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){#managementPage .hq-card{transition:none}}
+</style>
+<script id="waa-music-player-logic">
+(()=>{
+ const audio=document.getElementById("waaMusicAudio");
+ if(!audio||audio.dataset.ready)return;audio.dataset.ready="1";
+ const $=id=>document.getElementById(id);
+ const status=$("waaMusicStatus"),name=$("waaMusicTrackName"),play=$("waaMusicPlay"),progress=$("waaMusicProgress");
+ let localUrl=null;
+ const setStatus=t=>{if(status)status.textContent=t};
+ const load=(src,label)=>{
+  if(!src)return;
+  audio.pause();audio.src=src;audio.load();name.textContent=label||"آهنگ انتخاب‌شده";setStatus("آماده پخش");
+  if(play)play.textContent="▶";
+ };
+ $("waaMusicFile")?.addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  if(localUrl)URL.revokeObjectURL(localUrl);
+  localUrl=URL.createObjectURL(file);$("waaMusicUrl").value="";
+  load(localUrl,file.name);
+ });
+ $("waaMusicLoad")?.addEventListener("click",()=>{
+  const src=$("waaMusicUrl").value.trim();
+  if(!/^https?:\/\//i.test(src)){setStatus("لینک مستقیم فایل صوتی وارد کن");return;}
+  try{localStorage.setItem("waa_music_url",src)}catch(_){}
+  load(src,src.split("/").pop().split("?")[0]||"آهنگ آنلاین");
+ });
+ const saved=(()=>{try{return localStorage.getItem("waa_music_url")||""}catch(_){return""}})();
+ if(saved){$("waaMusicUrl").value=saved;load(saved,saved.split("/").pop().split("?")[0]||"آهنگ ذخیره‌شده")}
+ play?.addEventListener("click",async()=>{
+  if(!audio.src){setStatus("اول یک فایل آهنگ انتخاب کن");return}
+  if(audio.paused){try{await audio.play();play.textContent="Ⅱ";setStatus("در حال پخش")}catch(_){setStatus("این لینک پخش نشد؛ فایل صوتی دیگری انتخاب کن")}}
+  else{audio.pause();play.textContent="▶";setStatus("مکث")}
+ });
+ $("waaMusicStop")?.addEventListener("click",()=>{audio.pause();audio.currentTime=0;play.textContent="▶";setStatus("متوقف شد")});
+ $("waaMusicVolume")?.addEventListener("input",e=>audio.volume=Number(e.target.value));
+ audio.volume=.65;
+ audio.addEventListener("timeupdate",()=>{if(audio.duration)progress.style.width=(audio.currentTime/audio.duration*100)+"%"});
+ audio.addEventListener("ended",()=>{play.textContent="▶";setStatus("پخش آهنگ تمام شد")});
+ audio.addEventListener("error",()=>{play.textContent="▶";setStatus("فایل در دسترس نیست یا فرمت پشتیبانی نمی‌شود")});
+})();
+</script>
 
 </body>
 </html>
