@@ -6709,19 +6709,17 @@ async function handlePrivateReport(b){const stateName=b.dataset.reportState;b.di
 (function(){
  const modal=document.getElementById("waaMusicModal"),audio=document.getElementById("waaMusicModalAudio"),list=document.getElementById("waaMusicTrackList"),now=document.getElementById("waaMusicNowTitle"),open=document.getElementById("waaMusicOpen");
  if(!modal||!audio||!list||!open)return;
- let tracks=[],loaded=false,currentId=null,loading=false;
+ let tracks=[],loaded=false,currentId=null,loading=false,repeatEnabled=false;
  const publicUrl=path=>"https://hgaliwladnrtfdkwbtzz.supabase.co/storage/v1/object/public/game-music/"+String(path||"").split("/").map(encodeURIComponent).join("/");
  function show(){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";if(!loaded)loadTracks();}
  function hide(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
  async function loadTracks(){if(loading)return;loading=true;list.innerHTML='<div class="waa-music-empty">در حال دریافت فهرست آهنگ‌ها...</div>';try{const rows=await dbGet("game_music?select=id,title,file_path&is_active=eq.true&order=created_at.desc");tracks=Array.isArray(rows)?rows:[];loaded=true;render();}catch(e){list.innerHTML='<div class="waa-music-empty">دریافت آهنگ‌ها ناموفق بود. دوباره پنجره را باز کن.</div>';console.warn("Music list load failed:",e);}finally{loading=false;}}
- function render(){if(!tracks.length){list.innerHTML='<div class="waa-music-empty">هنوز آهنگی توسط مدیریت منتشر نشده است.</div>';return;}list.innerHTML=tracks.map(t=>{const active=String(t.id)===String(currentId),pct=active&&audio.duration?Math.max(0,Math.min(100,audio.currentTime/audio.duration*100)):0;return '<div class="waa-music-track-row '+(active?"active":"")+'"><button type="button" class="waa-music-track-play" data-track-play="'+escapeHTML(t.id)+'">'+(active&&!audio.paused?"Ⅱ":"▶")+'</button><div class="waa-music-track-meta"><strong>'+escapeHTML(t.title)+'</strong><small>'+(active&&!audio.paused?"در حال پخش":"برای پخش انتخاب کن")+'</small><div class="waa-track-progress" data-track-seek="'+escapeHTML(t.id)+'" role="slider" tabindex="0" aria-label="تغییر زمان آهنگ '+escapeHTML(t.title)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(pct)+'"><span style="width:'+pct+'%"></span></div></div></div>';}).join("");}
+ function render(){if(!tracks.length){list.innerHTML='<div class="waa-music-empty">هنوز آهنگی توسط مدیریت منتشر نشده است.</div>';return;}list.innerHTML=tracks.map(t=>{const active=String(t.id)===String(currentId);return '<div class="waa-music-track-row '+(active?"active":"")+'"><button type="button" class="waa-music-track-play" data-track-play="'+escapeHTML(t.id)+'">'+(active&&!audio.paused?"Ⅱ":"▶")+'</button><div class="waa-music-track-meta"><strong>'+escapeHTML(t.title)+'</strong><small>'+(active&&!audio.paused?"در حال پخش":active?"مکث شده":"برای پخش انتخاب کن")+'</small>'+(active?'<button type="button" class="waa-music-repeat '+(repeatEnabled?"is-on":"")+'" data-music-repeat aria-pressed="'+String(repeatEnabled)+'"><span class="repeat-mark">↻</span> تکرار خودکار: '+(repeatEnabled?"روشن":"خاموش")+'</button>':'')+'</div></div>';}).join("");}
  async function playTrack(id){const t=tracks.find(x=>String(x.id)===String(id));if(!t)return;if(String(currentId)===String(id)&&!audio.paused){audio.pause();render();return;}if(String(currentId)!==String(id)){currentId=String(id);audio.src=publicUrl(t.file_path);audio.load();now.textContent=t.title;}try{await audio.play();render();}catch(e){alert("پخش این فایل ممکن نشد. فرمت فایل را بررسی کن.");console.warn(e);}}
  open.addEventListener("click",show);
- function seekTrack(id,clientX,el){if(String(currentId)!==String(id)||!Number.isFinite(audio.duration)||audio.duration<=0)return;const rect=el.getBoundingClientRect();if(!rect.width)return;const ratio=Math.max(0,Math.min(1,(clientX-rect.left)/rect.width));audio.currentTime=ratio*audio.duration;render();}
- modal.addEventListener("click",e=>{if(e.target.closest("[data-music-close]"))hide();const seek=e.target.closest("[data-track-seek]");if(seek){seekTrack(seek.dataset.trackSeek,e.clientX,seek);return;}const b=e.target.closest("[data-track-play]");if(b)playTrack(b.dataset.trackPlay);});
- modal.addEventListener("keydown",e=>{const seek=e.target.closest("[data-track-seek]");if(!seek||String(currentId)!==String(seek.dataset.trackSeek)||!Number.isFinite(audio.duration))return;let delta=0;if(e.key==="ArrowRight")delta=5;else if(e.key==="ArrowLeft")delta=-5;else if(e.key==="Home")audio.currentTime=0;else if(e.key==="End")audio.currentTime=audio.duration;else return;if(delta){audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+delta));}e.preventDefault();render();});
+ modal.addEventListener("click",e=>{if(e.target.closest("[data-music-close]"))hide();const repeat=e.target.closest("[data-music-repeat]");if(repeat){repeatEnabled=!repeatEnabled;audio.loop=repeatEnabled;render();return;}const b=e.target.closest("[data-track-play]");if(b)playTrack(b.dataset.trackPlay);});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))hide();});
- audio.addEventListener("play",render);audio.addEventListener("pause",render);audio.addEventListener("timeupdate",()=>{if(currentId)render();});audio.addEventListener("ended",()=>{currentId=null;now.textContent="پخش آهنگ تمام شد";render();});
+ audio.addEventListener("play",render);audio.addEventListener("pause",render);audio.addEventListener("timeupdate",()=>{if(currentId)render();});audio.addEventListener("ended",()=>{if(audio.loop)return;currentId=null;now.textContent="پخش آهنگ تمام شد";render();});
 })();
 
 document.addEventListener("click",e=>{
@@ -10298,6 +10296,12 @@ body{
 #shopPage .shop-category-card.shop-diamond-category{background:linear-gradient(145deg,#ffffff 0%,#e6f8ff 38%,#9ed8f3 72%,#719bd1 100%)!important;border:1px solid #d8f6ff!important;color:#174b75!important;box-shadow:0 10px 26px #68bce84a,inset 0 1px 0 #ffffff!important}
 #shopPage .shop-diamond-category small{color:#315f83!important}
 #shopPage .shop-diamond-category .shop-category-icon{filter:drop-shadow(0 3px 9px #ffffff)!important}
+
+/* Remove the actual track seek bar; repeat control replaces it. */
+.waa-track-progress{display:none!important}
+.waa-music-repeat{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 11px;border:1px solid #ffffff35;border-radius:20px;background:#ffffff12;color:#c9dce8;font-size:10px;font-weight:800;cursor:pointer}
+.waa-music-repeat.is-on{background:linear-gradient(110deg,#126d61,#278c9b);border-color:#7cebd2;color:#eafffa;box-shadow:0 0 12px #65e8d055}
+.waa-music-repeat .repeat-mark{font-size:14px;line-height:1}
 </style>
 
 </body>
