@@ -11287,5 +11287,51 @@ html,body{background-attachment:scroll!important}
 }
 </style>
 
+
+<style id="waa-bottom-nav-no-yellow-state">
+/* Strip every inherited gold selected/focus treatment from the main nav icons */
+#bottomNav .nav-item>span,
+#bottomNav .nav-item.active>span,
+#bottomNav .nav-item:focus>span,
+#bottomNav .nav-item:focus-visible>span,
+#bottomNav .nav-item:active>span{
+ -webkit-appearance:none!important;appearance:none!important;
+ background:transparent!important;
+ background-image:none!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+ filter:none!important;
+}
+#bottomNav .nav-item,
+#bottomNav .nav-item:focus,
+#bottomNav .nav-item:focus-visible,
+#bottomNav .nav-item:active{
+ -webkit-appearance:none!important;appearance:none!important;
+ -webkit-tap-highlight-color:transparent!important;
+ outline:0!important;
+ outline-color:transparent!important;
+}
+#bottomNav .nav-item:focus-visible{
+ box-shadow:none!important;
+}
+#bottomNav .nav-item.active,
+#bottomNav .nav-item.active:focus,
+#bottomNav .nav-item.active:focus-visible,
+#bottomNav .nav-item.active:active{
+ background:linear-gradient(145deg,#493064,#2a193e)!important;
+ border:1px solid #7954a0!important;
+ color:#f3e8ff!important;
+ box-shadow:0 0 16px #a45ce044,inset 0 0 12px #a45ce022!important;
+}
+#bottomNav .nav-item.active>span,
+#bottomNav .nav-item.active:focus>span,
+#bottomNav .nav-item.active:focus-visible>span,
+#bottomNav .nav-item.active:active>span{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ color:#e1c4ff!important;
+}
+</style>
+
 </body>
 </html>
