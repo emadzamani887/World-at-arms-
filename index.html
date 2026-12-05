@@ -10809,5 +10809,23 @@ html,body{background-attachment:scroll!important}
  #infrastructurePage .military-compact-card .military-card-meta span{padding:3px 4px!important}
 }
 </style>
+
+<style id="waa-military-building-panel-dark-fix">
+/* حذف کامل زمینه سفید پشت فهرست ساختمان‌های نظامی */
+#infrastructurePage .panel:has(#buildingList){
+ background:linear-gradient(145deg,#171426 0%,#21182f 55%,#2b1d35 100%)!important;
+ border:1px solid #554064!important;
+ border-radius:20px!important;
+ box-shadow:0 10px 28px #08051070,inset 0 1px #ffffff12!important;
+ color:#f6efff!important;
+}
+#infrastructurePage .panel:has(#buildingList) .section-title h3{color:#fff0ff!important}
+#infrastructurePage .panel:has(#buildingList) .section-title small{color:#c3b1d0!important}
+#infrastructurePage .panel:has(#buildingList) .tabs{background:transparent!important}
+#infrastructurePage .panel:has(#buildingList) .notice{background:#30243c!important;border-color:#554064!important;color:#eee2f5!important}
+#infrastructurePage #buildingList{background:transparent!important;border:0!important;box-shadow:none!important}
+#infrastructurePage #buildingList .military-infra-group,
+#infrastructurePage #buildingList .military-infra-cards{background:transparent!important}
+</style>
 </body>
 </html>
