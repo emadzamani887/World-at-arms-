@@ -5636,9 +5636,10 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
   </div>
   <div class="comm-unread-wrap"><div class="comm-unread-sticker is-empty" id="commUnreadSticker"><span>🔔 پیام‌های خوانده‌نشده</span><span class="comm-unread-count" id="commUnreadCount">۰</span></div></div>
   <div class="comm-tabs">
-    <button data-comm-tab="messages"><span class="comm-tab-icon">✉</span><span>پیام خصوصی</span><span class="comm-tab-count hidden" id="commUnreadMessages">۰</span></button>
+    <button class="active" data-comm-tab="messages"><span class="comm-tab-icon">✉</span><span>پیام خصوصی</span><span class="comm-tab-count hidden" id="commUnreadMessages">۰</span></button>
     <button data-comm-tab="news"><span class="comm-tab-icon">▤</span><span>اخبار</span><span class="comm-tab-count hidden" id="commNewsCount">۰</span></button>
-    <button class="active" data-comm-tab="resolutions"><span class="comm-tab-icon">◎</span><span>سازمان ملل</span><span class="comm-tab-count hidden" id="commUnreadResolutions">۰</span></button>
+    <button data-comm-tab="alliances"><span class="comm-tab-icon">♧</span><span>اتحادیه</span></button>
+    <button data-comm-tab="resolutions"><span class="comm-tab-icon">◎</span><span>سازمان ملل</span><span class="comm-tab-count hidden" id="commUnreadResolutions">۰</span></button>
   </div>
   <div class="comm-panel" id="commPaneNews">
     <div id="communicationsNewsList"><div class="comm-news-empty"><span>▤</span><strong>اخبار جهان</strong><p>رویدادهای رسمی و مهم این جهان در اینجا منتشر می‌شوند.</p></div></div>
@@ -5747,11 +5748,11 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 </div>
 
 <nav class="bottom-nav" id="bottomNav" aria-label="منوی اصلی">
-<button class="nav-item" type="button" data-nav="mapPage"><span></span><small>نقشه</small></button>
-<button class="nav-item" type="button" data-nav="worldInfoPage"><span>🌍</span><small>جهان</small></button>
-<button class="nav-item" type="button" data-nav="shopPage"><span>🛒</span><small>فروشگاه</small></button>
-<button class="nav-item active" type="button" data-nav="managementPage"><span>⌂</span><small>خانه</small></button>
-<button class="nav-item" type="button" data-nav="communicationsPage"><span>🏛️</span><small>ارتباطات</small></button>
+<button class="nav-item" type="button" data-nav="communicationsPage" aria-label="ارتباطات"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v12H9l-5 3v-15Z"/></svg></span><small>ارتباطات</small></button>
+<button class="nav-item" type="button" data-nav="mapPage" aria-label="نقشه جهان"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3Z"/></svg></span><small>نقشه جهان</small></button>
+<button class="nav-item" type="button" data-nav="managementPage" aria-label="خانه"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"/></svg></span><small>خانه</small></button>
+<button class="nav-item" type="button" data-nav="infrastructurePage" aria-label="کشور"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h.01M16 10h.01"/></svg></span><small>کشور</small></button>
+<button class="nav-item" type="button" data-nav="shopPage" aria-label="فروشگاه"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><small>فروشگاه</small></button>
 </nav>
 
 <script>
@@ -5830,7 +5831,7 @@ snapshot:null,
 currentView:"loadingPage",
 currentUnitCategory:"air",
 currentAmmoCategory:"air",
-commTab:"resolutions",
+commTab:"messages",
 resolutionBackground:"assembly",
 communicationsData:null,
 currentInfraCategory:"military",
@@ -8545,6 +8546,7 @@ document.addEventListener("click",async event=>{
   event.preventDefault();event.stopImmediatePropagation();
   const target=navButton.dataset.nav;
   if(target==="managementPage"){showPage(target);renderManagement();renderConstructionQueue();return;}
+  if(target==="infrastructurePage"){showPage(target);try{await refreshInfrastructureState();}catch(e){alert("دریافت اطلاعات کشور ناموفق بود:\\n"+errorMessage(e));}return;}
   if(target==="worldInfoPage"){showPage(target);renderWorldInfo();return;}
   if(target==="worldPage"){showPage(target);await loadWorlds();return;}
   if(target==="mapPage"){showPage(target);initializeWorldGlobe();setGlobeVisible(true);return;}
@@ -11009,6 +11011,103 @@ html,body{background-attachment:scroll!important}
 </style>
 
 
+
+
+<style id="waa-communications-reference-exact">
+/* Reference-matched Communications and shared bottom navigation */
+#communicationsPage{
+ background:radial-gradient(ellipse at 50% 0%,#24143b 0%,transparent 48%),linear-gradient(180deg,#090611 0%,#10091c 100%)!important;
+ color:#f4edf9!important;padding:14px 14px 112px!important;border-radius:0!important;
+ min-height:calc(100vh - 60px)!important;
+}
+#communicationsPage .comm-tabs{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;
+ margin:6px 0 17px!important;padding:7px!important;border:1px solid #39264f!important;
+ border-radius:24px!important;background:linear-gradient(145deg,#1d122b,#130d20)!important;
+ box-shadow:0 8px 24px #0007,inset 0 1px #ffffff12!important;
+}
+#communicationsPage .comm-tabs button{
+ min-width:0!important;min-height:94px!important;padding:8px 2px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+ border:1px solid transparent!important;border-radius:19px!important;background:transparent!important;
+ color:#a99bb8!important;font-size:10px!important;line-height:1.45!important;box-shadow:none!important;
+}
+#communicationsPage .comm-tabs button.active{
+ background:linear-gradient(145deg,#493064,#2a193e)!important;border-color:#7954a0!important;
+ color:#ead8ff!important;box-shadow:0 0 18px #a45ce044,inset 0 0 14px #a45ce02b!important;
+}
+#communicationsPage .comm-tab-icon{font-size:25px!important;line-height:1!important;color:#b9a2d2!important}
+#communicationsPage .comm-tabs button.active .comm-tab-icon{color:#d39cff!important}
+#communicationsPage .comm-tabs button{position:relative!important}
+#communicationsPage .comm-tab-count{position:absolute!important;top:3px!important;right:calc(50% - 30px)!important}
+#communicationsPage .comm-panel{display:none!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#f4edf9!important}
+#communicationsPage .comm-panel.active{display:block!important}
+#communicationsPage .private-messages-heading{display:none!important}
+#communicationsPage .private-tabs{
+ display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;
+ margin:10px 0 16px!important;padding:7px!important;border:1px solid #39264f!important;
+ border-radius:24px!important;background:#170f24!important;
+}
+#communicationsPage .private-tabs button{
+ min-height:58px!important;border:1px solid transparent!important;border-radius:17px!important;
+ background:transparent!important;color:#b6a8c6!important;font-size:13px!important;
+}
+#communicationsPage .private-tabs button.active{
+ background:linear-gradient(145deg,#493064,#2a193e)!important;border-color:#7954a0!important;
+ color:#fff!important;box-shadow:0 0 15px #a45ce044!important;
+}
+#communicationsPage .comm-empty,#communicationsPage .comm-news-empty{
+ background:linear-gradient(145deg,#241832,#1a1228)!important;border:1px solid #49345f!important;
+ border-radius:20px!important;color:#d9c9e8!important;
+}
+#communicationsPage .comm-news-empty p{color:#b9a9c8!important}
+#communicationsPage .resolution-create-trigger,#communicationsPage .comm-submit{
+ background:linear-gradient(135deg,#8154b2,#503078)!important;border:1px solid #a77bd0!important;
+ color:#fff!important;border-radius:15px!important;
+}
+#communicationsPage .comm-panel h3{color:#f3eaff!important}
+#communicationsPage .comm-field{background:#1b1327!important;border:1px solid #59416e!important;color:#f5edff!important}
+#communicationsPage .resolution-composer{background:#21162e!important;border-color:#59416e!important;color:#f5edff!important}
+#communicationsPage .resolution-composer p,#communicationsPage .resolution-field-hint{color:#c8b7d9!important}
+#communicationsPage .alliance-card{background:linear-gradient(145deg,#241832,#1a1228)!important;border-color:#59416e!important;color:#f5edff!important}
+#communicationsPage .alliance-card strong{color:#f2e7ff!important}
+#communicationsPage .alliance-card p{color:#c8b7d9!important}
+#bottomNav{
+ position:fixed!important;z-index:900!important;left:20px!important;right:20px!important;bottom:8px!important;
+ display:none;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;
+ padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
+ border:1px solid #654b82!important;border-radius:39px!important;
+ background:linear-gradient(120deg,rgba(42,27,62,.97),rgba(25,17,43,.98))!important;
+ box-shadow:0 -4px 24px #0008,inset 0 1px #ffffff20!important;
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+#bottomNav.visible{display:grid!important}
+#bottomNav .nav-item{
+ min-width:0!important;min-height:70px!important;padding:5px 2px!important;gap:4px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ border:1px solid transparent!important;border-radius:22px!important;background:transparent!important;
+ color:#b8a8ca!important;
+}
+#bottomNav .nav-item>span{
+ width:34px!important;height:34px!important;display:grid!important;place-items:center!important;
+ border:0!important;border-radius:0!important;background:transparent!important;color:#b9a8d0!important;
+}
+#bottomNav .nav-item>span svg{
+ width:29px!important;height:29px!important;fill:none!important;stroke:currentColor!important;
+ stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#bottomNav .nav-item small{font-size:10px!important;line-height:1.25!important;color:#b8a8ca!important;white-space:nowrap!important}
+#bottomNav .nav-item.active{
+ background:linear-gradient(145deg,#493064,#2a193e)!important;border:1px solid #7954a0!important;
+ color:#f3e8ff!important;box-shadow:0 0 16px #a45ce044,inset 0 0 12px #a45ce022!important;
+}
+#bottomNav .nav-item.active>span,#bottomNav .nav-item.active small{color:#e1c4ff!important}
+@media(max-width:390px){
+ #bottomNav{left:12px!important;right:12px!important;padding-left:5px!important;padding-right:5px!important}
+ #bottomNav .nav-item{min-height:66px!important}
+ #bottomNav .nav-item small{font-size:9px!important}
+}
+</style>
 
 </body>
 </html>
