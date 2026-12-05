@@ -7939,6 +7939,12 @@ const renderBuilding=b=>{
  else if(b.noUpgrade)button=`<button class="btn btn-quiet" disabled>ساختمان تک‌مرحله‌ای</button>`;
  else if(level<3)button=`<button class="btn btn-primary" data-upgrade="${b.key}" ${active?"disabled":""}>${active?"در حال عملیات":"ارتقا به سطح "+fa(nextLevel)}</button>`;
  else button=`<button class="btn btn-quiet" disabled>حداکثر سطح ۳</button>`;
+ if(category==="military"){
+  const power=built?powerNow:Number(b.power)||0;
+  const levelTrack=[1,2,3].map(n=>`<span class="military-level-dash ${n<=level?"is-filled":""}"></span>`).join("");
+  const militaryDetails=`<div class="military-card-meta"><span>برق: <b>${fa(power)}</b></span><span>زمان ساخت: <b>${formatDuration(b.time)}</b></span></div>`;
+  return `<article class="building-card military-compact-card"><div class="building-name">${escapeHTML(b.name)}</div><div class="military-level-track" role="img" aria-label="سطح ${fa(level)} از ۳">${levelTrack}</div>${militaryDetails}${button}</article>`;
+ }
  return `<article class="building-card"><div class="building-name">${escapeHTML(b.name)} ${built?`<span class="building-level">سطح ${fa(level)}</span>`:""}</div><span class="building-tag">${built?"ساخته‌شده":active?"در صف ساخت":"قابل ساخت"}</span><div class="building-state">${escapeHTML(stateText)}</div><div class="building-info">${escapeHTML(b.desc)}<br>${details}</div>${button}</article>`;
 };
 if(category==="military"){
@@ -10637,59 +10643,85 @@ html,body{background-attachment:scroll!important}
 
 
 <style id="waa-infrastructure-military-horizontal-final">
-/* چیدمان کاملاً افقی زیرساخت نظامی؛ هر بخش در یک ستون از همان ردیف */
+/* کارت‌های نظامی کوچک، بیضی و عمودی */
 #infrastructurePage #buildingList.building-grid{
- display:flex!important;flex-direction:column!important;gap:14px!important;
+ display:flex!important;flex-direction:column!important;gap:12px!important;
 }
 #infrastructurePage .military-infra-group{
- width:100%!important;min-width:0!important;padding:12px!important;
- border-radius:16px!important;overflow:hidden!important;
+ width:100%!important;min-width:0!important;padding:10px!important;
+ border-radius:17px!important;overflow:hidden!important;
 }
 #infrastructurePage .military-infra-heading{
  display:flex!important;align-items:center!important;gap:8px!important;
- margin:0 1px 10px!important;padding:0 2px 8px!important;
+ margin:0 1px 9px!important;padding:0 2px 8px!important;
 }
 #infrastructurePage .military-infra-cards{
- display:flex!important;flex-direction:column!important;gap:9px!important;
- width:100%!important;min-width:0!important;
+ display:flex!important;flex-direction:column!important;gap:8px!important;
+ width:100%!important;min-width:0!important;overflow:visible!important;
 }
-#infrastructurePage .military-infra-cards .building-card{
+#infrastructurePage .military-infra-cards .military-compact-card{
  display:grid!important;
- grid-template-columns:minmax(105px,1.05fr) minmax(78px,.72fr) minmax(105px,.9fr) minmax(210px,2fr) minmax(112px,.95fr)!important;
- grid-template-areas:"name tag state info button"!important;
- align-items:center!important;justify-content:stretch!important;
- gap:10px!important;width:100%!important;min-width:650px!important;
- min-height:104px!important;height:auto!important;padding:11px 12px!important;
- text-align:right!important;border-radius:13px!important;
+ grid-template-columns:minmax(76px,1fr) 62px minmax(100px,1.15fr) minmax(76px,.82fr)!important;
+ grid-template-areas:"name levels meta action"!important;
+ align-items:center!important;gap:7px!important;
+ width:100%!important;min-width:0!important;min-height:62px!important;
+ height:auto!important;padding:9px 11px!important;box-sizing:border-box!important;
+ border-radius:999px!important;text-align:center!important;
+ background:linear-gradient(115deg,#49466C,#3d395d)!important;
+ border:1px solid #938bb8!important;
+ box-shadow:0 3px 9px #17132935,inset 0 1px #ffffff20!important;
+ color:#f8f5ff!important;
 }
-#infrastructurePage .military-infra-cards .building-name{
+#infrastructurePage .military-compact-card .building-name{
  grid-area:name!important;min-width:0!important;margin:0!important;
- font-size:12px!important;line-height:1.7!important;
+ color:#fff!important;font-size:10px!important;font-weight:900!important;
+ line-height:1.45!important;overflow-wrap:anywhere!important;
 }
-#infrastructurePage .military-infra-cards .building-tag{
- grid-area:tag!important;min-width:0!important;margin:0!important;
- text-align:center!important;line-height:1.7!important;
+#infrastructurePage .military-level-track{
+ grid-area:levels!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;gap:3px!important;direction:ltr!important;
+ min-width:0!important;
 }
-#infrastructurePage .military-infra-cards .building-state{
- grid-area:state!important;min-width:0!important;margin:0!important;
- text-align:center!important;line-height:1.7!important;
+#infrastructurePage .military-level-dash{
+ display:block!important;width:15px!important;height:4px!important;
+ border-radius:8px!important;background:#b9b5ca!important;
+ box-shadow:0 0 0 1px #ffffff18!important;
 }
-#infrastructurePage .military-infra-cards .building-info{
- grid-area:info!important;min-width:0!important;margin:0!important;
- padding:7px 9px!important;font-size:9px!important;line-height:1.75!important;
- overflow-wrap:anywhere!important;
+#infrastructurePage .military-level-dash.is-filled{
+ background:#ff354b!important;
+ box-shadow:0 0 6px #ff354b88!important;
 }
-#infrastructurePage .military-infra-cards .building-card>button{
- grid-area:button!important;align-self:center!important;justify-self:stretch!important;
- width:100%!important;min-width:0!important;min-height:42px!important;
- margin:0!important;padding:8px 7px!important;white-space:normal!important;
- font-size:10px!important;line-height:1.6!important;
+#infrastructurePage .military-card-meta{
+ grid-area:meta!important;display:flex!important;flex-direction:column!important;
+ align-items:flex-start!important;justify-content:center!important;
+ gap:2px!important;min-width:0!important;color:#e5e0f5!important;
+ font-size:8px!important;line-height:1.4!important;text-align:right!important;
 }
-#infrastructurePage .military-infra-cards{overflow-x:auto!important;overscroll-behavior-x:contain!important;scrollbar-width:thin!important}
-#infrastructurePage .military-infra-cards .building-card{box-sizing:border-box!important}
-@media(max-width:700px){
- #infrastructurePage .military-infra-group{padding:9px!important}
- #infrastructurePage .military-infra-cards .building-card{min-width:650px!important}
+#infrastructurePage .military-card-meta span{white-space:nowrap!important}
+#infrastructurePage .military-card-meta b{color:#fff!important;font-size:9px!important}
+#infrastructurePage .military-compact-card>button{
+ grid-area:action!important;align-self:center!important;justify-self:stretch!important;
+ width:100%!important;min-width:0!important;min-height:32px!important;
+ margin:0!important;padding:6px 5px!important;border-radius:999px!important;
+ white-space:normal!important;font-size:8px!important;line-height:1.35!important;
+}
+#infrastructurePage .military-compact-card .btn{
+ background:linear-gradient(110deg,#c9c1ef,#a99bdc)!important;
+ border-color:#d8d0f5!important;color:#292440!important;
+}
+#infrastructurePage .military-compact-card .btn:disabled{
+ background:#5b5677!important;color:#ddd7ee!important;border-color:#77718f!important;
+}
+@media(max-width:390px){
+ #infrastructurePage .military-infra-group{padding:8px!important}
+ #infrastructurePage .military-infra-cards .military-compact-card{
+  grid-template-columns:minmax(67px,.9fr) 48px minmax(83px,1.1fr) minmax(66px,.8fr)!important;
+  gap:5px!important;padding:8px 8px!important;min-height:58px!important;
+ }
+ #infrastructurePage .military-level-dash{width:12px!important}
+ #infrastructurePage .military-card-meta{font-size:7px!important}
+ #infrastructurePage .military-card-meta b{font-size:8px!important}
+ #infrastructurePage .military-compact-card>button{font-size:7px!important}
 }
 </style>
 </body>
