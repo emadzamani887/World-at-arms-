@@ -9827,7 +9827,7 @@ if(
 !state.infraBusy&&
 !state.claiming&&
 !state.purchasing&&
-["managementPage","hqPage","arsenalPage","infrastructurePage","warRoomPage"].includes(state.currentView)
+state.currentView==="managementPage"
 ){
 try{
 await refreshCountryState();
@@ -9840,7 +9840,7 @@ return;
 
 /* صفحه‌های انتخاب جهان و انتخاب کشور به‌صورت خودکار بازخوانی نمی‌شوند.
    دریافت اطلاعات فقط هنگام ورود، بازگشت یا فشردن دکمه به‌روزرسانی انجام می‌شود. */
-},20000);
+},60000);
 
 </script>
 
@@ -10573,6 +10573,34 @@ body{
  });
 })();
 </script>
+
+
+<style id="waa-management-performance-fix">
+/* Mobile home performance: retain the colorful style without costly full-screen compositing. */
+html,body{background-attachment:scroll!important}
+#managementPage.page.active{
+ background:linear-gradient(145deg,#142a3b 0%,#17263b 48%,#25203d 100%)!important;
+ box-shadow:none!important;isolation:auto!important
+}
+#managementPage .management-head,#managementPage .panel,#managementPage .hq-card,
+#managementPage .waa-music-player,#managementPage .world-news-strip{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ box-shadow:0 4px 12px rgba(2,8,22,.2)!important
+}
+#managementPage .management-head:before,#managementPage .management-head:after,
+#managementPage .panel:before,#managementPage .panel:after,
+#managementPage .hq-card:before,#managementPage .hq-card:after{
+ filter:none!important;animation:none!important
+}
+#managementPage .hq-card{transition:none!important;will-change:auto!important}
+#managementPage .hq-card:active{transform:none!important}
+@media(max-width:700px){
+ #managementPage{background-image:linear-gradient(150deg,#142a3b,#17263b 55%,#25203d)!important}
+ #managementPage .panel,#managementPage .hq-card{background:#20364b!important}
+ #managementPage .management-head{background:linear-gradient(112deg,#0e877f,#247e9d 42%,#6754a3 100%)!important}
+}
+#managementPage .world-news-live-dot{animation:none!important}
+</style>
 
 </body>
 </html>
