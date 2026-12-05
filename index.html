@@ -5682,8 +5682,7 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
     <div id="resolutionsList"><div class="comm-empty">در حال دریافت قطعنامه‌ها...</div></div>
   </div>
   <div class="comm-panel" id="commPaneAlliances">
-    <div class="alliance-page-head"><div><h3>اتحادیه‌های جهان</h3><p>هر کشور فقط می‌تواند عضو یک اتحادیه باشد.</p></div><span class="alliance-page-emblem">♧</span></div>
-    <div id="allianceCreatePanel" class="alliance-create-panel">
+    <div id="allianceCreatePanel" class="alliance-create-panel alliance-create-top">
       <button type="button" class="comm-submit alliance-create-action" id="createAlliance">＋ ساخت اتحادیه</button>
     </div>
     <div id="alliancesList"><div class="comm-empty">در حال دریافت اتحادیه‌ها...</div></div>
@@ -11490,6 +11489,29 @@ html,body{background-attachment:scroll!important}
  font-size:15px!important;
  font-weight:900!important;
  box-shadow:0 6px 18px #0005,0 0 18px #a45ce033!important;
+}
+</style>
+
+
+<style id="waa-alliance-top-create-only">
+/* Alliance page: remove intro copy and center the create action at the top */
+#commPaneAlliances .alliance-page-head{display:none!important}
+#commPaneAlliances #allianceCreatePanel.alliance-create-top{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;box-sizing:border-box!important;
+ margin:4px auto 18px!important;padding:12px 0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;
+}
+#commPaneAlliances #allianceCreatePanel.alliance-create-top[hidden]{display:none!important}
+#commPaneAlliances #allianceCreatePanel.alliance-create-top .alliance-create-action{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:190px!important;max-width:90%!important;min-height:50px!important;
+ margin:0 auto!important;padding:12px 24px!important;
+ border:1px solid #a77bd0!important;border-radius:16px!important;
+ background:linear-gradient(135deg,#8154b2,#503078)!important;
+ color:#fff!important;font-size:15px!important;font-weight:900!important;
+ box-shadow:0 6px 18px #0005,0 0 16px #a45ce033!important;
 }
 </style>
 
