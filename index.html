@@ -5351,16 +5351,27 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 <div id="warTargetsList" class="warroom-list"><div class="warroom-empty">در حال دریافت کشورها...</div></div>
 </div>
 <div class="warroom-pane" id="forcesPane">
-<div class="warroom-section-title">استقرار نیروها روی نقشه</div>
-<p class="warroom-help">نوع نیرو و تعداد را در یکی از کارت‌ها انتخاب کن؛ سپس محل استقرار را روی نقشه لمس کن. نشانگر هر محل، تعداد نیروهای مستقر را نمایش می‌دهد.</p>
-<div class="warroom-deploy-grid">
+<div class="warroom-section-title forces-home-title">نیروهای در خانه</div>
+<p class="warroom-help">یکی از پایگاه‌ها را انتخاب کن تا پنل کامل مدیریت و استقرار آن باز شود.</p>
+<div class="forces-home-tiles">
+ <button type="button" class="forces-home-tile ground" data-force-open="capital"><span>🪖</span><strong>نیروی زمینی</strong><small>مدیریت نیروهای زمینی</small></button>
+ <button type="button" class="forces-home-tile air" data-force-open="airfield"><span>✈️</span><strong>فرودگاه</strong><small>مدیریت نیروی هوایی</small></button>
+ <button type="button" class="forces-home-tile navy" data-force-open="port"><span>⚓</span><strong>بندر</strong><small>مدیریت نیروی دریایی</small></button>
+</div>
+<div id="forceDetailPanel" class="force-detail-panel" hidden>
+ <button type="button" id="forceDetailBack" class="force-detail-back">← بازگشت به نیروهای در خانه</button>
+ <div id="forceDetailHeading" class="force-detail-heading"></div>
+ <div id="forceDetailHost"></div>
+ <div id="stationDeployStatus" class="warroom-note" aria-live="polite">برای استقرار، واحد و تعداد را انتخاب کن و سپس محل متناظر را روی نقشه لمس کن.</div>
+</div>
+<div class="forces-away-divider"><span>نیروهای خارج از خانه</span></div>
+<div class="forces-away-placeholder">این بخش در مرحله بعدی تکمیل می‌شود.</div>
+<div class="warroom-deploy-grid" id="warroomDeploySource" hidden>
  <article class="warroom-deploy-card ground"><div class="warroom-deploy-icon">🪖</div><div class="warroom-deploy-title">نیروی زمینی</div><small>استقرار در پایتخت</small><select id="station-unit-capital"><option value="">در حال دریافت نیروها...</option></select><input id="station-count-capital" type="number" min="1" step="1" value="1" aria-label="تعداد نیروی زمینی"><div class="warroom-deploy-info" id="station-info-capital">موجودی آزاد: —</div><button type="button" data-station-map="capital">📍 انتخاب محل روی نقشه</button></article>
  <article class="warroom-deploy-card air"><div class="warroom-deploy-icon">✈️</div><div class="warroom-deploy-title">فرودگاه</div><small>استقرار نیروی هوایی</small><select id="station-unit-airfield"><option value="">در حال دریافت نیروها...</option></select><input id="station-count-airfield" type="number" min="1" step="1" value="1" aria-label="تعداد نیروی هوایی"><div class="warroom-deploy-info" id="station-info-airfield">موجودی آزاد: —</div><button type="button" data-station-map="airfield">📍 انتخاب محل روی نقشه</button></article>
  <article class="warroom-deploy-card navy"><div class="warroom-deploy-icon">⚓</div><div class="warroom-deploy-title">بندر</div><small>استقرار نیروی دریایی</small><select id="station-unit-port"><option value="">در حال دریافت نیروها...</option></select><input id="station-count-port" type="number" min="1" step="1" value="1" aria-label="تعداد نیروی دریایی"><div class="warroom-deploy-info" id="station-info-port">موجودی آزاد: —</div><button type="button" data-station-map="port">📍 انتخاب محل روی نقشه</button></article>
 </div>
-<div id="stationDeployStatus" class="warroom-note" aria-live="polite">برای شروع، یکی از کارت‌ها را انتخاب کن.</div>
-<div class="warroom-section-title" style="margin-top:18px">وضعیت استقرارها</div>
-<div id="stationOverview" class="warroom-list"><div class="warroom-empty">در حال دریافت اطلاعات...</div></div>
+<div id="stationOverview" class="warroom-list hidden"><div class="warroom-empty">در حال دریافت اطلاعات...</div></div>
 </div>
 <div class="warroom-pane" id="battlePane">
 <div class="operation-intro"><span class="operation-eyebrow">COMMAND CENTER</span><h3>⚔️ مرکز عملیات</h3><p>کشور هدف را انتخاب کن، نیرو و مبدأ را مشخص کن و عملیات را ثبت کن. اطلاعات نظامی کشور مقابل نمایش داده نمی‌شود.</p></div>
@@ -10516,6 +10527,52 @@ body{
  #warRoomPage #forcesPane .warroom-deploy-card{grid-template-columns:minmax(0,1fr) 82px!important;padding:12px!important}
 }
 </style>
+
+
+<style id="waa-forces-home-dashboard-v2">
+#warRoomPage #forcesPane .forces-home-title{margin:8px 0 10px!important;font-size:19px!important;color:#ffe5a2!important}
+#warRoomPage #forcesPane .forces-home-tiles{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+#warRoomPage #forcesPane .forces-home-tile{aspect-ratio:1/1;min-width:0;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:17px;border:1px solid #6ca9bd;background:linear-gradient(150deg,#174b62,#182e50);color:#eaf8ff;box-shadow:0 8px 20px #00142170,inset 0 1px #ffffff20;cursor:pointer;transition:transform .18s,filter .18s}
+#warRoomPage #forcesPane .forces-home-tile:active{transform:scale(.97)}
+#warRoomPage #forcesPane .forces-home-tile>span{font-size:30px;line-height:1.2}
+#warRoomPage #forcesPane .forces-home-tile strong{font-size:11px;color:#ffe5a2;text-align:center}
+#warRoomPage #forcesPane .forces-home-tile small{font-size:9px;color:#c5dce9;text-align:center;line-height:1.5}
+#warRoomPage #forcesPane .forces-home-tile.ground{border-color:#d2b16d;background:linear-gradient(145deg,#66502d,#24354c)}
+#warRoomPage #forcesPane .forces-home-tile.air{border-color:#79c8e8;background:linear-gradient(145deg,#175b7b,#1b3558)}
+#warRoomPage #forcesPane .forces-home-tile.navy{border-color:#70d2c4;background:linear-gradient(145deg,#12665f,#193b55)}
+#warRoomPage #forcesPane .force-detail-panel{padding:13px;border:1px solid #6eb6c8;border-radius:20px;background:linear-gradient(145deg,#102f46,#1a3152);box-shadow:0 12px 28px #00132180;margin:12px 0 18px}
+#warRoomPage #forcesPane .force-detail-back{width:100%;padding:10px 12px;margin-bottom:12px;border:1px solid #5e8ca3;border-radius:12px;background:#ffffff0c;color:#d9edf7;font-size:11px;font-weight:800;text-align:right}
+#warRoomPage #forcesPane .force-detail-heading{padding:12px;margin-bottom:12px;border-radius:13px;background:linear-gradient(110deg,#ffffff12,#ffffff06);color:#ffe5a2;font-size:17px;font-weight:900}
+#warRoomPage #forcesPane .force-detail-panel .warroom-deploy-card{width:100%;grid-template-columns:minmax(0,1fr) 100px!important}
+#warRoomPage #forcesPane .force-detail-panel .warroom-deploy-card>small{font-size:11px!important}
+#warRoomPage #forcesPane .forces-away-divider{display:flex;align-items:center;gap:12px;margin:20px 0 10px;color:#ffe5a2;font-size:15px;font-weight:900}
+#warRoomPage #forcesPane .forces-away-divider:before,#warRoomPage #forcesPane .forces-away-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#6ca9bd)}
+#warRoomPage #forcesPane .forces-away-divider:after{background:linear-gradient(90deg,#6ca9bd,transparent)}
+#warRoomPage #forcesPane .forces-away-placeholder{padding:15px;border:1px dashed #527d91;border-radius:13px;background:#0d2b40;color:#a9c8d8;text-align:center;font-size:11px;line-height:1.9}
+@media(max-width:350px){#warRoomPage #forcesPane .forces-home-tiles{gap:6px}#warRoomPage #forcesPane .forces-home-tile{padding:7px 3px}#warRoomPage #forcesPane .forces-home-tile>span{font-size:25px}#warRoomPage #forcesPane .forces-home-tile strong{font-size:10px}}
+</style>
+<script id="waa-forces-home-dashboard-logic">
+(()=>{
+ const root=document.getElementById("forcesPane");if(!root||root.dataset.homeDashboardReady)return;root.dataset.homeDashboardReady="1";
+ const source=root.querySelector("#warroomDeploySource"),panel=root.querySelector("#forceDetailPanel"),host=root.querySelector("#forceDetailHost"),heading=root.querySelector("#forceDetailHeading");
+ const names={capital:"🪖 نیروی زمینی",airfield:"✈️ فرودگاه و نیروی هوایی",port:"⚓ بندر و نیروی دریایی"};
+ const cards={capital:source?.querySelector(".warroom-deploy-card.ground"),airfield:source?.querySelector(".warroom-deploy-card.air"),port:source?.querySelector(".warroom-deploy-card.navy")};
+ root.querySelectorAll("[data-force-open]").forEach(tile=>tile.addEventListener("click",()=>{
+  const key=tile.dataset.forceOpen,card=cards[key];if(!card||!host||!panel)return;
+  host.replaceChildren(card);heading.textContent=names[key]||"مدیریت نیروها";panel.hidden=false;
+  root.querySelector(".forces-home-tiles").hidden=true;
+  root.querySelector(".forces-home-title").hidden=true;
+  root.querySelector(".forces-home-title").nextElementSibling.hidden=true;
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+ }));
+ root.querySelector("#forceDetailBack")?.addEventListener("click",()=>{
+  Object.values(cards).forEach(card=>{if(card)source.appendChild(card)});
+  panel.hidden=true;root.querySelector(".forces-home-tiles").hidden=false;
+  root.querySelector(".forces-home-title").hidden=false;
+  root.querySelector(".forces-home-title").nextElementSibling.hidden=false;
+ });
+})();
+</script>
 
 </body>
 </html>
