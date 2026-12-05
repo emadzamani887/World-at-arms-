@@ -10723,5 +10723,39 @@ html,body{background-attachment:scroll!important}
  #infrastructurePage .military-compact-card>button{font-size:6px!important}
 }
 </style>
+
+<style id="waa-military-card-shape-hard-override">
+/* آخرین لایه‌ی اجباری برای شکل کارت‌های اصلی نظامی */
+#infrastructurePage #buildingList .military-infra-group{
+ padding:0!important;margin:0!important;border:0!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#infrastructurePage #buildingList .military-infra-cards .building-card.military-compact-card{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:7px!important;
+ width:100%!important;height:42px!important;min-height:42px!important;
+ max-height:42px!important;padding:4px 12px!important;margin:0!important;
+ border-radius:9999px!important;box-sizing:border-box!important;overflow:hidden!important;
+}
+#infrastructurePage #buildingList .military-infra-cards .military-compact-card .building-name{
+ flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#infrastructurePage #buildingList .military-infra-cards .military-compact-card .military-level-track{
+ flex:0 0 48px!important;width:48px!important;
+}
+#infrastructurePage #buildingList .military-infra-cards .military-compact-card .military-card-meta{
+ flex:0 0 auto!important;min-width:75px!important;
+}
+#infrastructurePage #buildingList .military-infra-cards .military-compact-card>button{
+ flex:0 0 68px!important;width:68px!important;height:25px!important;
+ min-height:25px!important;max-height:25px!important;
+ padding:2px 4px!important;border-radius:9999px!important;
+}
+#infrastructurePage #buildingList .military-infra-cards{gap:5px!important}
+#infrastructurePage #buildingList .military-infra-heading{
+ margin:2px 3px 5px!important;padding:0 2px 3px!important;
+}
+</style>
 </body>
 </html>
