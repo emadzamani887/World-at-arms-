@@ -7984,8 +7984,12 @@ const renderBuilding=b=>{
  if(category==="military"){
   const power=built?powerNow:Number(b.power)||0;
   const levelTrack=[1,2,3].map(n=>`<span class="military-level-dash ${n<=level?"is-filled":""}"></span>`).join("");
-  const militaryDetails=`<div class="military-card-meta"><span>برق: <b>${fa(power)}</b></span><span>زمان ساخت: <b>${formatDuration(b.time)}</b></span></div>`;
-  return `<article class="building-card military-compact-card"><div class="building-name">${escapeHTML(b.name)}</div><div class="military-level-track" role="img" aria-label="سطح ${fa(level)} از ۳">${levelTrack}</div>${militaryDetails}${button}</article>`;
+  const statusLabel=active?"در حال ساخت":built?"فعال":"آماده ساخت";
+  const actionLabel=!built?"ساخت ساختمان":b.noUpgrade?"ساختمان تک‌مرحله‌ای":level<3?"ارتقا به سطح "+fa(nextLevel):"حداکثر سطح ۳";
+  const actionIcon=!built?"＋":level<3&&!b.noUpgrade?"↗":"✓";
+  const actionButton=button.replace(/>[^<]*<\/button>$/, ` aria-label="${actionLabel}" title="${actionLabel}">${actionIcon}</button>`);
+  const militaryDetails=`<div class="military-card-meta"><span class="military-power">برق <b>${fa(power)}</b></span><span class="military-time">زمان ساخت <b>${formatDuration(b.time)}</b></span></div>`;
+  return `<article class="building-card military-compact-card"><div class="military-status"><strong>${statusLabel}</strong><small>${built?"ساخته‌شده":active?"در صف":"ساخته‌نشده"}</small></div><div class="military-main-info"><div class="building-name">${escapeHTML(b.name)}</div><div class="military-level-row"><span>سطح ${fa(level)}</span><div class="military-level-track" role="img" aria-label="سطح ${fa(level)} از ۳">${levelTrack}</div></div>${militaryDetails}</div>${actionButton}</article>`;
  }
  return `<article class="building-card"><div class="building-name">${escapeHTML(b.name)} ${built?`<span class="building-level">سطح ${fa(level)}</span>`:""}</div><span class="building-tag">${built?"ساخته‌شده":active?"در صف ساخت":"قابل ساخت"}</span><div class="building-state">${escapeHTML(stateText)}</div><div class="building-info">${escapeHTML(b.desc)}<br>${details}</div>${button}</article>`;
 };
@@ -10767,5 +10771,43 @@ html,body{background-attachment:scroll!important}
 </style>
 
 
+
+<style id="waa-military-cards-reference-match">
+/* کارت‌های نظامی مطابق نمونه ارسالی: افقی، جمع‌وجور و گوشه‌گرد */
+#infrastructurePage #buildingList.building-grid{display:flex!important;flex-direction:column!important;gap:12px!important}
+#infrastructurePage #buildingList .military-infra-group{display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#infrastructurePage #buildingList .military-infra-heading{display:flex!important;align-items:center!important;margin:3px 2px 8px!important;padding:0 2px 5px!important;border:0!important;background:transparent!important;font-size:12px!important;font-weight:900!important;color:#eee8ff!important}
+#infrastructurePage #buildingList .military-infra-heading:after{content:""!important;display:block!important;flex:1!important;height:1px!important;margin-right:8px!important;background:linear-gradient(90deg,#776b91,transparent)!important}
+#infrastructurePage #buildingList .military-infra-cards{display:flex!important;flex-direction:column!important;gap:9px!important;width:100%!important}
+#infrastructurePage #buildingList article.building-card.military-compact-card{
+ display:grid!important;grid-template-columns:58px minmax(0,1fr) 44px!important;grid-template-areas:"status info action"!important;
+ align-items:center!important;gap:9px!important;width:100%!important;height:82px!important;min-height:82px!important;max-height:82px!important;
+ margin:0!important;padding:9px 10px!important;box-sizing:border-box!important;overflow:hidden!important;
+ border:1px solid #625078!important;border-radius:21px!important;
+ background:linear-gradient(115deg,#25172f 0%,#332044 52%,#402343 100%)!important;
+ box-shadow:0 5px 14px #0005,inset 0 1px #ffffff12!important;color:#fff!important;text-align:right!important;
+}
+#infrastructurePage .military-compact-card .military-status{grid-area:status;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:58px!important;height:54px!important;min-width:0!important;border:1px solid #754d69!important;border-radius:15px!important;background:linear-gradient(145deg,#4a2946,#34203f)!important;color:#ff8c91!important;text-align:center!important}
+#infrastructurePage .military-compact-card .military-status strong{font-size:12px!important;font-weight:900!important;line-height:1.2!important}
+#infrastructurePage .military-compact-card .military-status small{font-size:7px!important;color:#c5b5cb!important;line-height:1.2!important}
+#infrastructurePage .military-compact-card .military-main-info{grid-area:info;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;gap:4px!important;min-width:0!important}
+#infrastructurePage .military-compact-card .building-name{margin:0!important;color:#fff!important;font-size:11px!important;font-weight:900!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#infrastructurePage .military-compact-card .military-level-row{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;color:#d9cce7!important;font-size:8px!important;white-space:nowrap!important}
+#infrastructurePage .military-compact-card .military-level-track{display:flex!important;align-items:center!important;gap:3px!important;direction:ltr!important}
+#infrastructurePage .military-compact-card .military-level-dash{display:block!important;width:12px!important;height:4px!important;border-radius:8px!important;background:#65566d!important}
+#infrastructurePage .military-compact-card .military-level-dash.is-filled{background:#ff626d!important;box-shadow:0 0 5px #ff626d88!important}
+#infrastructurePage .military-compact-card .military-card-meta{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;min-width:0!important;font-size:7px!important;line-height:1.2!important;color:#d5c7dc!important}
+#infrastructurePage .military-compact-card .military-card-meta span{display:inline-flex!important;align-items:center!important;gap:3px!important;padding:3px 6px!important;border:1px solid #ffffff17!important;border-radius:999px!important;background:#1a1428a8!important;white-space:nowrap!important}
+#infrastructurePage .military-compact-card .military-card-meta b{color:#fff!important;font-size:8px!important}
+#infrastructurePage .military-compact-card>button{grid-area:action!important;display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:48px!important;min-width:40px!important;min-height:48px!important;max-height:48px!important;margin:0!important;padding:0!important;border:1px solid #9a6d9c!important;border-radius:15px!important;background:linear-gradient(145deg,#704b83,#4b3568)!important;color:#fff!important;font-size:20px!important;font-weight:900!important;box-shadow:inset 0 1px #ffffff28!important}
+#infrastructurePage .military-compact-card>button:disabled{opacity:.7!important}
+@media(max-width:390px){
+ #infrastructurePage #buildingList article.building-card.military-compact-card{grid-template-columns:53px minmax(0,1fr) 40px!important;gap:7px!important;padding:8px!important;height:78px!important;min-height:78px!important;max-height:78px!important}
+ #infrastructurePage .military-compact-card .military-status{width:53px!important;height:51px!important}
+ #infrastructurePage .military-compact-card>button{width:37px!important;min-width:37px!important}
+ #infrastructurePage .military-compact-card .military-card-meta{gap:3px!important;font-size:6px!important}
+ #infrastructurePage .military-compact-card .military-card-meta span{padding:3px 4px!important}
+}
+</style>
 </body>
 </html>
