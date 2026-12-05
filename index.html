@@ -10672,5 +10672,42 @@ html,body{background-attachment:scroll!important}
  }
 }
 </style>
+
+<style id="waa-infra-horizontal-row-cards">
+/* همه اجزای هر ساختمان در یک ردیف افقی */
+#infrastructurePage .military-infra-cards .building-card{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(100px,132px)!important;
+ grid-template-areas:
+  "name button"
+  "tag button"
+  "state button"
+  "info button"!important;
+ align-items:center!important;
+ column-gap:12px!important;row-gap:4px!important;
+ min-height:128px!important;height:auto!important;
+ padding:12px!important;
+ text-align:right!important;
+ justify-content:stretch!important;
+}
+#infrastructurePage .military-infra-cards .building-name{grid-area:name!important;min-height:0!important;margin:0!important}
+#infrastructurePage .military-infra-cards .building-tag{grid-area:tag!important;margin:0!important}
+#infrastructurePage .military-infra-cards .building-state{grid-area:state!important;margin:0!important}
+#infrastructurePage .military-infra-cards .building-info{
+ grid-area:info!important;min-width:0!important;margin:0!important;
+ padding:5px 7px!important;font-size:9px!important;line-height:1.6!important;
+}
+#infrastructurePage .military-infra-cards .building-card>button{
+ grid-area:button!important;align-self:center!important;
+ width:100%!important;min-width:0!important;margin:0!important;
+}
+@media(max-width:370px){
+ #infrastructurePage .military-infra-cards .building-card{
+  grid-template-columns:minmax(0,1fr) 92px!important;
+  column-gap:7px!important;padding:9px!important;
+ }
+ #infrastructurePage .military-infra-cards .building-info{font-size:8px!important}
+}
+</style>
 </body>
 </html>
