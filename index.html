@@ -5060,6 +5060,25 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 @media(max-width:420px){.topbar .world-label{left:56px;right:auto!important}.music-header-button{left:10px;right:auto!important;width:38px;height:38px;flex-basis:38px}.waa-music-modal{padding:10px}.waa-music-dialog{max-height:86vh;border-radius:19px}.waa-music-dialog-head{padding:14px}.waa-music-now{padding:12px 14px}.waa-music-track-list{padding:9px}}
 </style>
 
+
+<style id="waa-military-infrastructure-purple-layout">
+/* Compact dark-purple military infrastructure groups */
+#infrastructurePage .panel:has([data-infra-category="military"].active) .section-title h3{color:#49466C}
+#infrastructurePage #buildingList.building-grid{display:flex!important;flex-direction:column!important;gap:12px!important}
+#infrastructurePage .military-infra-group{padding:10px 10px 11px;border:1px solid #625d83;border-radius:15px;background:linear-gradient(145deg,#29263f,#34304f);box-shadow:0 6px 16px #17132926}
+#infrastructurePage .military-infra-heading{display:flex;align-items:center;gap:8px;margin:0 1px 9px;padding:0 2px 8px;border-bottom:1px solid #77719a;color:#eee9ff;font-size:13px;font-weight:900}
+#infrastructurePage .military-infra-heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#77719a55,transparent)}
+#infrastructurePage .military-infra-cards{display:grid;grid-template-columns:1fr;gap:8px}
+#infrastructurePage .military-infra-cards .building-card{padding:10px 11px!important;border:1px solid #77719a!important;border-radius:12px!important;background:linear-gradient(120deg,#49466C,#3d395d)!important;box-shadow:0 4px 10px #17132938,inset 0 1px #ffffff18!important;color:#f4f0ff;min-width:0}
+#infrastructurePage .military-infra-cards .building-name{margin:0 0 4px;color:#fff!important;font-size:13px!important}
+#infrastructurePage .military-infra-cards .building-tag{margin:0 0 3px;color:#d7d0f2!important;font-size:9px!important}
+#infrastructurePage .military-infra-cards .building-state{margin:2px 0 6px;color:#d1cbea!important;font-size:9px!important}
+#infrastructurePage .military-infra-cards .building-info{margin:0;padding:7px 9px;border:1px solid #ffffff20;border-radius:9px;background:#28253d99!important;color:#e5e0f5!important;font-size:10px!important;line-height:1.9!important}
+#infrastructurePage .military-infra-cards .building-info b{color:#fff!important}
+#infrastructurePage .military-infra-cards .building-level{background:#716b99!important;border-color:#a29bc5!important;color:#fff!important}
+#infrastructurePage .military-infra-cards .btn{margin-top:7px!important;padding:8px 10px!important;border-radius:9px!important;background:linear-gradient(110deg,#c9c1ef,#a99bdc)!important;border-color:#d8d0f5!important;color:#292440!important;font-size:10px!important}
+#infrastructurePage .military-infra-cards .btn:disabled{background:#5b5677!important;color:#ddd7ee!important;border-color:#77718f!important}
+</style>
 </head>
 
 <body>
@@ -7894,7 +7913,7 @@ const box=$(state.currentView==="economyPage"?"economyBuildingList":"buildingLis
 if(!box)return;
 if(!list.length){box.className="empty-queue";box.textContent="ساختمانی در این دسته تعریف نشده است.";return;}
 box.className="building-grid";
-box.innerHTML=list.map(b=>{
+const renderBuilding=b=>{
  const built=hasBuilding(b.key),active=hasActiveBuildingOrder(b.key);
  const level=built?getBuildingLevel(b.key):0;
  const multiplier=level===1?1:level===2?1.5:2;
@@ -7921,7 +7940,21 @@ box.innerHTML=list.map(b=>{
  else if(level<3)button=`<button class="btn btn-primary" data-upgrade="${b.key}" ${active?"disabled":""}>${active?"در حال عملیات":"ارتقا به سطح "+fa(nextLevel)}</button>`;
  else button=`<button class="btn btn-quiet" disabled>حداکثر سطح ۳</button>`;
  return `<article class="building-card"><div class="building-name">${escapeHTML(b.name)} ${built?`<span class="building-level">سطح ${fa(level)}</span>`:""}</div><span class="building-tag">${built?"ساخته‌شده":active?"در صف ساخت":"قابل ساخت"}</span><div class="building-state">${escapeHTML(stateText)}</div><div class="building-info">${escapeHTML(b.desc)}<br>${details}</div>${button}</article>`;
-}).join("");
+};
+if(category==="military"){
+ const groups=[
+  {title:"زمینی",icon:"🛡️",keys:["barracks","armor_factory"]},
+  {title:"دریایی",icon:"⚓",keys:["port","shipyard"]},
+  {title:"هوایی",icon:"✈️",keys:["airfield","aircraft_industry"]},
+  {title:"موشکی",icon:"🚀",keys:["missile_depot","missile_factory"]}
+ ];
+ box.innerHTML=groups.map(group=>{
+  const items=group.keys.map(key=>list.find(item=>item.key===key)).filter(Boolean);
+  return `<section class="military-infra-group"><h4 class="military-infra-heading"><span>${group.icon}</span>${group.title}</h4><div class="military-infra-cards">${items.map(renderBuilding).join("")}</div></section>`;
+ }).join("");
+}else{
+ box.innerHTML=list.map(renderBuilding).join("");
+}
 box.querySelectorAll("[data-build]").forEach(btn=>btn.addEventListener("click",()=>buildInfrastructure(btn.dataset.build)));
 box.querySelectorAll("[data-upgrade]").forEach(btn=>btn.addEventListener("click",()=>upgradeInfrastructure(btn.dataset.upgrade)));
 }
