@@ -5427,7 +5427,7 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 
 <div class="panel">
 <div class="section-title"><h3>لیست ساخت</h3><small>ACTIVE CONSTRUCTION</small></div>
-<div id="constructionQueue"><div id="constructionOrders" class="empty-queue">در حال دریافت پروژه‌های زیرساختی...</div><div id="productionOrders" class="empty-queue" style="margin-top:10px">در حال دریافت سفارش‌های تولید...</div></div>
+<div id="constructionQueue"><div id="constructionOrders" class="empty-queue">در حال دریافت پروژه‌های زیرساختی...</div></div>
 </div>
 
 <div class="hq-grid">
@@ -11238,6 +11238,52 @@ html,body{background-attachment:scroll!important}
 #managementPage #constructionOrders.empty-queue{
  background:linear-gradient(145deg,#241832,#1a1228)!important;
  border:1px solid #49345f!important;border-radius:17px!important;color:#cbb9db!important;
+}
+</style>
+
+
+<style id="waa-home-construction-purple-fix">
+/* Construction list: remove leftover green styling and use the same purple glass palette */
+#managementPage #constructionQueue,
+#managementPage #constructionOrders,
+#managementPage #constructionOrders.empty-queue,
+#managementPage #constructionOrders.construction-list{
+ background:transparent!important;
+ color:#f1e7fa!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+#managementPage #constructionOrders.empty-queue{
+ background:linear-gradient(145deg,#241832,#1a1228)!important;
+ border:1px solid #49345f!important;
+ border-radius:18px!important;
+ color:#cdbbdc!important;
+ padding:16px!important;
+}
+#managementPage #constructionOrders .construction-pill{
+ background:linear-gradient(145deg,#291b39,#1b1229)!important;
+ border:1px solid #59416e!important;
+ border-radius:18px!important;
+ color:#f3eafa!important;
+ box-shadow:0 6px 16px #0005,inset 0 1px #ffffff0c!important;
+}
+#managementPage #constructionOrders .construction-pill *,
+#managementPage #constructionOrders .construction-name{
+ color:#f0e5f8!important;
+}
+#managementPage #constructionOrders .construction-meta{
+ color:#c3b0d3!important;
+}
+#managementPage #constructionOrders .construction-time{
+ color:#d9c1ef!important;
+}
+#managementPage #constructionOrders .construction-symbol{
+ background:linear-gradient(145deg,#68458a,#38234f)!important;
+ border-color:#8c68ad!important;
+ box-shadow:none!important;
+}
+#managementPage #constructionOrders .construction-cost{
+ color:#e4caff!important;
 }
 </style>
 
