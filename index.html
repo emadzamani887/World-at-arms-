@@ -8382,17 +8382,25 @@ function renderQueue(){
 const box=$("productionOrders");
 if(!box)return;
 const raw=state.snapshot?.orders??state.snapshot?.production_orders??state.snapshot?.country?.orders??state.snapshot?.data?.orders??[];
-const orders=Array.isArray(raw)?raw:[];
+const allOrders=Array.isArray(raw)?raw:[];
+const terminalStatuses=["completed","complete","done","finished","cancelled","canceled","failed","rejected"];
+const orders=allOrders.filter(o=>{
+const status=String(o.status||o.state||"").trim().toLowerCase();
+if(terminalStatuses.includes(status))return false;
+const end=new Date(o.completes_at||o.completion_at||"").getTime();
+const remaining=Number.isFinite(end)?Math.max(0,Math.ceil((end-Date.now())/1000)):Math.max(0,Number(o.remaining_seconds||o.time_remaining||0));
+return ["queued","pending","waiting","producing","in_progress","processing","started","active","building"].includes(status)||remaining>0||(!status&&Boolean(o.id||o.order_id));
+});
 if(!orders.length){
-box.innerHTML='<div class="empty-queue">هنوز هیچ سفارشی در صف تولید نیست.</div>';
+box.innerHTML='<div class="empty-queue">هنوز سفارشی در حال تولید نیست.</div>';
 return;
 }
 box.innerHTML=orders.map(o=>{
 const status=String(o.status||o.state||"").trim().toLowerCase();
 const end=new Date(o.completes_at||o.completion_at||"").getTime();
 const remaining=Number.isFinite(end)?Math.max(0,Math.ceil((end-Date.now())/1000)):Math.max(0,Number(o.remaining_seconds||o.time_remaining||0));
-const completed=["completed","complete","done","finished"].includes(status);
-const cancelled=["cancelled","canceled"].includes(status);
+const completed=false;
+const cancelled=false;
 const queued=["queued","pending","waiting"].includes(status);
 const active=["queued","pending","waiting","producing","in_progress","processing","started","active","building"].includes(status);
 const start=new Date(o.starts_at||o.start_at||"").getTime();
@@ -11193,6 +11201,44 @@ html,body{background-attachment:scroll!important}
  border:1px solid #7954a0!important;color:#f4eaff!important;
 }
 #managementPage .vip-corner-badge{background:#493064!important;border-color:#9c75bd!important;color:#f5eaff!important}
+</style>
+
+
+<style id="waa-construction-purple-cleanup">
+/* Purple glass styling for active construction and production rows */
+#managementPage #constructionOrders.construction-list,
+#managementPage #productionOrders{display:flex;flex-direction:column;gap:8px}
+#managementPage .construction-pill,
+#managementPage .order-pill{
+ background:linear-gradient(145deg,#2c1d3d,#1b1229)!important;
+ border:1px solid #63477c!important;
+ box-shadow:0 5px 16px #0005,inset 0 1px #ffffff12!important;
+ color:#f0e5f8!important;
+}
+#managementPage .construction-symbol{
+ background:linear-gradient(145deg,#493064,#2a193e)!important;
+ border:1px solid #7954a0!important;color:#e8cfff!important;
+}
+#managementPage .construction-name,
+#managementPage .order-pill-name{color:#f4eaff!important}
+#managementPage .construction-meta,
+#managementPage .order-pill-meta,
+#managementPage .order-pill-status,
+#managementPage .order-pill-status span{color:#c6b5d6!important}
+#managementPage .construction-time{color:#e2c9fa!important}
+#managementPage .construction-cost,
+#managementPage .order-pill-cost{color:#e2c9fa!important}
+#managementPage .construction-pill .btn-gold,
+#managementPage .order-pill .btn-gold{
+ background:linear-gradient(135deg,#8154b2,#503078)!important;
+ border:1px solid #a77bd0!important;color:#fff!important;
+}
+#managementPage .order-pill .btn-danger{background:#45243b!important;border-color:#80506e!important;color:#ffe8f5!important}
+#managementPage #productionOrders .empty-queue,
+#managementPage #constructionOrders.empty-queue{
+ background:linear-gradient(145deg,#241832,#1a1228)!important;
+ border:1px solid #49345f!important;border-radius:17px!important;color:#cbb9db!important;
+}
 </style>
 
 </body>
