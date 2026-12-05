@@ -6756,6 +6756,7 @@ function communicationsFlagMarkup(country,cls){
 }
 function renderCommunications(){
  const data=state.communicationsData||{};
+ const hasMembership=Boolean(data.my_alliance_id);
  const resolutionsBox=$("resolutionsList");
  const resolutions=data.resolutions||[];
  if(resolutionsBox)resolutionsBox.innerHTML=resolutions.length?resolutions.map(r=>{
@@ -6847,7 +6848,7 @@ async function loadCommunications(){
   state.communicationsData=result;
    renderCommunications();
    updateCommunicationsUnread();
-   await loadPrivateMessages();
+   loadPrivateMessages().catch(e=>console.warn("PRIVATE MESSAGES",e));
   if(state.commTab==="resolutions")markCommunicationsRead("resolutions");
  }catch(e){
   const msg='<div class="comm-empty">'+escapeHTML(errorMessage(e))+'</div>';
@@ -6860,7 +6861,22 @@ let privateSelectedRecipientId=null,privateSelectedChatId=null;
 function selectPrivateTab(tab){state.privateTab=tab;document.querySelectorAll("[data-private-tab]").forEach(b=>b.classList.toggle("active",b.dataset.privateTab===tab));$("privatePaneMessages")?.classList.toggle("active",tab==="messages");$("privatePaneChats")?.classList.toggle("active",tab==="chats");if(tab==="chats")renderPrivateChats();}
 function privateOtherCountry(m){return String(m.sender_country_id)===String(state.myCountry?.id)?m.recipient:m.sender;}
 function privateDate(v){try{return new Date(v).toLocaleString("fa-IR",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});}catch{return "";}}
-async function loadPrivateMessages(){if(!state.myCountry?.id)return;const box=$("privateCountryList");if(box)box.innerHTML='<div class="comm-empty">در حال دریافت کشورهای فعال...</div>';const r=await communicationsApi("private_state");if(r?.success!==true)throw new Error(r?.error||"دریافت پیام‌های خصوصی ناموفق بود.");privateMessagesData=r;renderPrivateMessages();}
+async function loadPrivateMessages(){
+ if(!state.myCountry?.id)return;
+ const box=$("privateCountryList");
+ if(box)box.innerHTML='<div class="comm-empty">در حال دریافت پیام‌ها...</div>';
+ try{
+  const r=await communicationsApi("private_state");
+  if(r?.success!==true)throw new Error(r?.error||"دریافت پیام‌های خصوصی ناموفق بود.");
+  privateMessagesData={active_countries:Array.isArray(r.active_countries)?r.active_countries:[],sent_country_ids:Array.isArray(r.sent_country_ids)?r.sent_country_ids:[],private_messages:Array.isArray(r.private_messages)?r.private_messages:[]};
+  renderPrivateMessages();
+ }catch(e){
+  console.error("PRIVATE MESSAGES LOAD FAILED",e);
+  if(box)box.innerHTML='<div class="comm-empty">دریافت پیام‌ها ناموفق بود: '+escapeHTML(errorMessage(e))+' <button type="button" class="private-retry-button" id="privateRetryLoad">تلاش دوباره</button></div>';
+  const list=$("privateChatList");
+  if(list)list.innerHTML='<div class="comm-empty">گفت‌وگوها بارگذاری نشدند. برای دریافت دوباره تلاش کن.</div>';
+ }
+}
 function renderPrivateMessages(){const d=privateMessagesData||{},sent=new Set((d.sent_country_ids||[]).map(String)),countries=(d.active_countries||[]).filter(c=>!sent.has(String(c.id))),box=$("privateCountryList");if(box)box.innerHTML=countries.length?countries.map(c=>'<button type="button" class="private-country-card" data-private-new="'+escapeHTML(c.id)+'">'+communicationsFlagMarkup(c,"private-country-flag")+'<span class="private-country-meta"><strong>'+escapeHTML(c.name||"کشور")+'</strong><small>'+escapeHTML(c.ruler||"فرمانده فعال")+'</small></span><span class="private-open-button">ورود به چت ←</span></button>').join(""):'<div class="comm-empty">کشور فعال دیگری برای شروع مکاتبه وجود ندارد.</div>';const n=$("privateNewCount");if(n)n.textContent=fa(countries.length);renderPrivateChats();}
 function renderPrivateChats(){const ms=privateMessagesData.private_messages||[],mine=String(state.myCountry?.id||""),map=new Map();for(const m of ms){const c=privateOtherCountry(m);if(!c?.id)continue;const id=String(c.id),x=map.get(id)||{country:c,last:m};x.last=m;map.set(id,x);}const chats=[...map.entries()].sort((a,b)=>new Date(b[1].last.created_at)-new Date(a[1].last.created_at)),list=$("privateChatList");if(list)list.innerHTML=chats.length?chats.map(([id,x])=>'<button type="button" class="private-chat-item '+(privateSelectedChatId===id?"active":"")+'" data-private-chat="'+escapeHTML(id)+'"><span class="private-country-flag">'+escapeHTML(x.country.flag_emoji||"🏳️")+'</span><span class="private-chat-meta"><strong>'+escapeHTML(x.country.name||"کشور")+'</strong><small class="private-last-message">'+(String(x.last.sender_country_id)===mine?"شما: ":"")+escapeHTML(x.last.message_text||"")+'</small></span></button>').join(""):'<div class="comm-empty">هنوز گفت‌وگویی ندارید. از تب پیام شروع کن.</div>';const count=$("privateChatCount");if(count)count.textContent=fa(chats.length);if(privateSelectedChatId)renderPrivateChat(privateSelectedChatId);}
 function renderPrivateChat(otherId){document.body.classList.add("private-chat-fullscreen");privateSelectedChatId=String(otherId);const mine=String(state.myCountry.id),ms=(privateMessagesData.private_messages||[]).filter(m=>(String(m.sender_country_id)===mine&&String(m.recipient_country_id)===privateSelectedChatId)||(String(m.recipient_country_id)===mine&&String(m.sender_country_id)===privateSelectedChatId)),last=ms[ms.length-1],c=last?privateOtherCountry(last):(privateMessagesData.active_countries||[]).find(x=>String(x.id)===privateSelectedChatId)||null,w=$("privateChatWindow");if(!w)return;if(!c){w.innerHTML='<div class="private-chat-placeholder">گفت‌وگو پیدا نشد.</div>';return;}const flag=communicationsFlagMarkup(c,"private-chat-flag");w.innerHTML='<div class="private-chat-title"><button type="button" class="private-chat-back" id="privateChatBack">‹ بازگشت</button>'+flag+'<span class="private-chat-title-name">'+escapeHTML(c.name||"گفت‌وگو")+'</span><small>مکاتبه خصوصی</small></div><div class="private-chat-messages" id="privateChatMessages">'+(ms.length?ms.map(m=>{const out=String(m.sender_country_id)===mine,done=!!m.reported_at,pending=!!m.report_pending_at,report=out?"":'<button type="button" class="private-report-button '+(done?"done":pending?"pending":"")+'" data-private-report="'+escapeHTML(m.id)+'" data-report-state="'+(done?"done":pending?"pending":"new")+'" '+(done?"disabled":"")+'>'+(done?"✓ گزارش ثبت شد":pending?"تأیید گزارش":"گزارش")+'</button>';return '<div class="private-message-bubble '+(out?"outgoing":"incoming")+'">'+escapeHTML(m.message_text)+'<small class="private-message-time">'+(out?"ارسالی":"دریافتی")+' • '+privateDate(m.created_at)+'</small>'+report+'</div>';}).join(""):'<div class="private-chat-first-message"><span>✦</span><strong>گفت‌وگو با '+escapeHTML(c.name||"این کشور")+' آغاز شد</strong><small>اولین پیام خود را در کادر پایین بنویسید.</small></div>')+'</div><div class="private-chat-compose"><textarea id="privateChatText" rows="2" maxlength="2000" placeholder="پیام خود را بنویس..."></textarea><button type="button" class="private-send-button" data-private-send-chat="'+escapeHTML(privateSelectedChatId)+'">ارسال ↗</button></div>';const el=$("privateChatMessages");if(el)el.scrollTop=el.scrollHeight;document.querySelectorAll("[data-private-chat]").forEach(b=>b.classList.toggle("active",b.dataset.privateChat===privateSelectedChatId));$("privateChatLayout")?.classList.add("is-open");}
@@ -8567,6 +8583,7 @@ $("resolutionGalleryInput")?.addEventListener("change",async()=>{
 });
 $("submitResolution").addEventListener("click",submitResolution);
 $("createAlliance").addEventListener("click",createAlliance);
+$("privateCountryList")?.addEventListener("click",event=>{if(event.target.closest("#privateRetryLoad"))loadPrivateMessages();});
 $("alliancesList")?.addEventListener("click",event=>{
  const enter=event.target.closest("[data-enter-alliance]");if(enter){openAllianceChat(enter.dataset.enterAlliance);return;}
  const leave=event.target.closest("[data-leave-alliance]");if(leave){leave.disabled=true;leaveAlliance(leave.dataset.leaveAlliance).finally(()=>{if(leave.isConnected)leave.disabled=false;});return;}
