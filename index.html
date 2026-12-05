@@ -10643,67 +10643,67 @@ html,body{background-attachment:scroll!important}
 
 
 <style id="waa-infrastructure-military-horizontal-final">
-/* کارت‌های نظامی کوچک، بیضی و عمودی */
+/* حذف قاب بزرگ گروه‌ها؛ فقط کارت‌های بیضی و کوتاه باقی بمانند */
 #infrastructurePage #buildingList.building-grid{
- display:flex!important;flex-direction:column!important;gap:12px!important;
+ display:flex!important;flex-direction:column!important;gap:7px!important;
 }
 #infrastructurePage .military-infra-group{
- width:100%!important;min-width:0!important;padding:10px!important;
- border-radius:17px!important;overflow:hidden!important;
+ display:block!important;width:100%!important;min-width:0!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;overflow:visible!important;
 }
 #infrastructurePage .military-infra-heading{
- display:flex!important;align-items:center!important;gap:8px!important;
- margin:0 1px 9px!important;padding:0 2px 8px!important;
+ display:flex!important;align-items:center!important;gap:7px!important;
+ margin:0 3px 6px!important;padding:0 2px 4px!important;
+ border:0!important;background:transparent!important;
+ font-size:11px!important;line-height:1.3!important;
 }
+#infrastructurePage .military-infra-heading:after{display:none!important}
 #infrastructurePage .military-infra-cards{
- display:flex!important;flex-direction:column!important;gap:8px!important;
+ display:flex!important;flex-direction:column!important;gap:6px!important;
  width:100%!important;min-width:0!important;overflow:visible!important;
 }
 #infrastructurePage .military-infra-cards .military-compact-card{
  display:grid!important;
- grid-template-columns:minmax(76px,1fr) 62px minmax(100px,1.15fr) minmax(76px,.82fr)!important;
+ grid-template-columns:minmax(65px,1fr) 52px minmax(88px,1.1fr) minmax(68px,.82fr)!important;
  grid-template-areas:"name levels meta action"!important;
- align-items:center!important;gap:7px!important;
- width:100%!important;min-width:0!important;min-height:62px!important;
- height:auto!important;padding:9px 11px!important;box-sizing:border-box!important;
- border-radius:999px!important;text-align:center!important;
+ align-items:center!important;gap:6px!important;
+ width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;
+ max-height:48px!important;padding:5px 10px!important;box-sizing:border-box!important;
+ border-radius:999px!important;text-align:center!important;overflow:hidden!important;
  background:linear-gradient(115deg,#49466C,#3d395d)!important;
  border:1px solid #938bb8!important;
- box-shadow:0 3px 9px #17132935,inset 0 1px #ffffff20!important;
- color:#f8f5ff!important;
+ box-shadow:0 2px 6px #17132930,inset 0 1px #ffffff20!important;color:#f8f5ff!important;
 }
 #infrastructurePage .military-compact-card .building-name{
  grid-area:name!important;min-width:0!important;margin:0!important;
- color:#fff!important;font-size:10px!important;font-weight:900!important;
- line-height:1.45!important;overflow-wrap:anywhere!important;
+ color:#fff!important;font-size:9px!important;font-weight:900!important;
+ line-height:1.25!important;overflow-wrap:anywhere!important;
 }
 #infrastructurePage .military-level-track{
  grid-area:levels!important;display:flex!important;align-items:center!important;
- justify-content:center!important;gap:3px!important;direction:ltr!important;
- min-width:0!important;
+ justify-content:center!important;gap:3px!important;direction:ltr!important;min-width:0!important;
 }
 #infrastructurePage .military-level-dash{
- display:block!important;width:15px!important;height:4px!important;
+ display:block!important;width:13px!important;height:4px!important;
  border-radius:8px!important;background:#b9b5ca!important;
- box-shadow:0 0 0 1px #ffffff18!important;
 }
 #infrastructurePage .military-level-dash.is-filled{
- background:#ff354b!important;
- box-shadow:0 0 6px #ff354b88!important;
+ background:#ff354b!important;box-shadow:0 0 5px #ff354b88!important;
 }
 #infrastructurePage .military-card-meta{
  grid-area:meta!important;display:flex!important;flex-direction:column!important;
- align-items:flex-start!important;justify-content:center!important;
- gap:2px!important;min-width:0!important;color:#e5e0f5!important;
- font-size:8px!important;line-height:1.4!important;text-align:right!important;
+ align-items:flex-start!important;justify-content:center!important;gap:1px!important;
+ min-width:0!important;color:#e5e0f5!important;font-size:7px!important;
+ line-height:1.2!important;text-align:right!important;
 }
 #infrastructurePage .military-card-meta span{white-space:nowrap!important}
-#infrastructurePage .military-card-meta b{color:#fff!important;font-size:9px!important}
+#infrastructurePage .military-card-meta b{color:#fff!important;font-size:8px!important}
 #infrastructurePage .military-compact-card>button{
  grid-area:action!important;align-self:center!important;justify-self:stretch!important;
- width:100%!important;min-width:0!important;min-height:32px!important;
- margin:0!important;padding:6px 5px!important;border-radius:999px!important;
- white-space:normal!important;font-size:8px!important;line-height:1.35!important;
+ width:100%!important;min-width:0!important;height:27px!important;min-height:27px!important;
+ max-height:27px!important;margin:0!important;padding:3px 4px!important;
+ border-radius:999px!important;white-space:nowrap!important;font-size:7px!important;line-height:1.2!important;
 }
 #infrastructurePage .military-compact-card .btn{
  background:linear-gradient(110deg,#c9c1ef,#a99bdc)!important;
@@ -10713,15 +10713,14 @@ html,body{background-attachment:scroll!important}
  background:#5b5677!important;color:#ddd7ee!important;border-color:#77718f!important;
 }
 @media(max-width:390px){
- #infrastructurePage .military-infra-group{padding:8px!important}
  #infrastructurePage .military-infra-cards .military-compact-card{
-  grid-template-columns:minmax(67px,.9fr) 48px minmax(83px,1.1fr) minmax(66px,.8fr)!important;
-  gap:5px!important;padding:8px 8px!important;min-height:58px!important;
+  grid-template-columns:minmax(58px,.9fr) 43px minmax(78px,1.1fr) minmax(61px,.8fr)!important;
+  gap:4px!important;padding:4px 8px!important;height:45px!important;min-height:45px!important;max-height:45px!important;
  }
- #infrastructurePage .military-level-dash{width:12px!important}
- #infrastructurePage .military-card-meta{font-size:7px!important}
- #infrastructurePage .military-card-meta b{font-size:8px!important}
- #infrastructurePage .military-compact-card>button{font-size:7px!important}
+ #infrastructurePage .military-level-dash{width:11px!important}
+ #infrastructurePage .military-card-meta{font-size:6px!important}
+ #infrastructurePage .military-card-meta b{font-size:7px!important}
+ #infrastructurePage .military-compact-card>button{font-size:6px!important}
 }
 </style>
 </body>
