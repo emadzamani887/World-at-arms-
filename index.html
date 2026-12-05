@@ -11109,6 +11109,24 @@ html,body{background-attachment:scroll!important}
  #bottomNav .nav-item{min-height:66px!important}
  #bottomNav .nav-item small{font-size:9px!important}
 }
+/* Remove the global gold keyboard/tap focus ring from bottom navigation only */
+#bottomNav .nav-item,
+#bottomNav .nav-item:focus,
+#bottomNav .nav-item:focus-visible,
+#bottomNav .nav-item:active,
+#bottomNav .nav-item>span,
+#bottomNav .nav-item>span:focus,
+#bottomNav .nav-item>span:active{
+ -webkit-tap-highlight-color:transparent!important;
+ outline:0!important;outline-color:transparent!important;outline-offset:0!important;
+}
+#bottomNav .nav-item:focus-visible{box-shadow:none!important}
+#bottomNav .nav-item.active:focus,
+#bottomNav .nav-item.active:focus-visible,
+#bottomNav .nav-item.active:active{
+ outline:0!important;outline-color:transparent!important;
+ box-shadow:0 0 16px #a45ce044,inset 0 0 12px #a45ce022!important;
+}
 </style>
 
 </body>
