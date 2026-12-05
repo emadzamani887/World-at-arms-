@@ -7981,7 +7981,7 @@ const renderBuilding=b=>{
  else if(b.noUpgrade)button=`<button class="btn btn-quiet" disabled>ساختمان تک‌مرحله‌ای</button>`;
  else if(level<3)button=`<button class="btn btn-primary" data-upgrade="${b.key}" ${active?"disabled":""}>${active?"در حال عملیات":"ارتقا به سطح "+fa(nextLevel)}</button>`;
  else button=`<button class="btn btn-quiet" disabled>حداکثر سطح ۳</button>`;
- if(category==="military"){
+ if(true){
   const power=built?powerNow:Number(b.power)||0;
   const levelTrack=[1,2,3].map(n=>`<span class="military-level-dash ${n<=level?"is-filled":""}"></span>`).join("");
   const statusLabel=active?"در حال ساخت":built?"فعال":"آماده ساخت";
@@ -10932,5 +10932,33 @@ html,body{background-attachment:scroll!important}
  #infrastructurePage .military-compact-card .military-card-meta b{font-size:7px!important}
 }
 </style>
+
+<style id="waa-all-infrastructure-oval-cards-and-home-grid">
+#infrastructurePage #buildingList.building-grid,#economyPage #economyBuildingList.building-grid{display:flex!important;flex-direction:column!important;gap:7px!important}
+#infrastructurePage #buildingList article.building-card.military-compact-card,#economyPage #economyBuildingList article.building-card.military-compact-card{display:grid!important;grid-template-columns:58px minmax(0,1fr) 38px!important;grid-template-areas:"status info action"!important;align-items:center!important;gap:8px!important;width:100%!important;height:64px!important;min-height:64px!important;max-height:64px!important;margin:0!important;padding:5px 9px!important;box-sizing:border-box!important;border-radius:999px!important;overflow:hidden!important;background:linear-gradient(110deg,#253b56 0%,#3a355c 55%,#59405d 100%)!important;border:1px solid #8277a6!important;box-shadow:0 3px 9px #080b1b44,inset 0 1px #ffffff20!important;color:#fff!important}
+#infrastructurePage .military-compact-card .military-status,#economyPage .military-compact-card .military-status{grid-area:status!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:56px!important;height:48px!important;min-width:0!important;border-radius:999px!important;background:#ffffff16!important;border:1px solid #ffffff2b!important;color:#ffe0a6!important}
+#infrastructurePage .military-compact-card .military-status strong,#economyPage .military-compact-card .military-status strong{font-size:9px!important;line-height:1.2!important}
+#infrastructurePage .military-compact-card .military-status small,#economyPage .military-compact-card .military-status small{font-size:6px!important;color:#e3dcef!important}
+#infrastructurePage .military-compact-card .military-main-info,#economyPage .military-compact-card .military-main-info{grid-area:info!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;min-width:0!important}
+#infrastructurePage .military-compact-card .building-name,#economyPage .military-compact-card .building-name{margin:0!important;color:#fff!important;font-size:10px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#infrastructurePage .military-compact-card .military-level-row,#economyPage .military-compact-card .military-level-row{display:flex!important;align-items:center!important;gap:6px!important;color:#e4def1!important;font-size:7px!important;line-height:1!important}
+#infrastructurePage .military-compact-card .military-level-track,#economyPage .military-compact-card .military-level-track{display:flex!important;align-items:center!important;gap:3px!important;direction:ltr!important}
+#infrastructurePage .military-compact-card .military-level-dash,#economyPage .military-compact-card .military-level-dash{display:block!important;width:12px!important;height:4px!important;border-radius:8px!important;background:#81778e!important}
+#infrastructurePage .military-compact-card .military-level-dash.is-filled,#economyPage .military-compact-card .military-level-dash.is-filled{background:#ffca66!important;box-shadow:0 0 5px #ffca6688!important}
+#infrastructurePage .military-compact-card .military-card-meta,#economyPage .military-compact-card .military-card-meta{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;min-width:0!important;overflow:hidden!important;color:#e5dff0!important;font-size:6px!important;line-height:1!important}
+#infrastructurePage .military-compact-card .military-card-meta span,#economyPage .military-compact-card .military-card-meta span{padding:2px 5px!important;border-radius:999px!important;background:#171d32a8!important;border:1px solid #ffffff20!important;white-space:nowrap!important}
+#infrastructurePage .military-compact-card .military-card-meta b,#economyPage .military-compact-card .military-card-meta b{color:#fff!important;font-size:7px!important}
+#infrastructurePage .military-compact-card>button,#economyPage .military-compact-card>button{grid-area:action!important;display:flex!important;align-items:center!important;justify-content:center!important;width:34px!important;min-width:34px!important;height:38px!important;min-height:38px!important;max-height:38px!important;margin:0!important;padding:0!important;border-radius:999px!important;background:linear-gradient(145deg,#b9dfff,#e9b9d6)!important;border:1px solid #f3d9ef!important;color:#344565!important;font-size:17px!important;font-weight:900!important}
+#infrastructurePage #buildingList .military-infra-group{display:contents!important}
+#infrastructurePage #buildingList .military-infra-heading{margin:8px 2px 5px!important;color:#e8ddfa!important}
+#infrastructurePage #buildingList .military-infra-cards{display:flex!important;flex-direction:column!important;gap:7px!important}
+#managementPage .hq-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:2px 0 13px!important}
+#managementPage .hq-grid .hq-card{min-width:0!important;min-height:104px!important;height:104px!important;padding:10px 6px!important;border-radius:17px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important}
+#managementPage .hq-grid .hq-card h3{font-size:10px!important;line-height:1.35!important;margin:0 0 3px!important}
+#managementPage .hq-grid .hq-card p{font-size:7px!important;line-height:1.35!important;margin:0!important}
+#managementPage .hq-grid .hq-icon{display:none!important}
+@media(max-width:390px){#managementPage .hq-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}#managementPage .hq-grid .hq-card{height:94px!important;min-height:94px!important;padding:8px 5px!important}#managementPage .hq-grid .hq-card h3{font-size:9px!important}#managementPage .hq-grid .hq-card p{font-size:6px!important}#infrastructurePage #buildingList article.building-card.military-compact-card,#economyPage #economyBuildingList article.building-card.military-compact-card{grid-template-columns:50px minmax(0,1fr) 32px!important;gap:6px!important;height:60px!important;min-height:60px!important;max-height:60px!important;padding:4px 7px!important}#infrastructurePage .military-compact-card .military-status,#economyPage .military-compact-card .military-status{width:48px!important;height:44px!important}#infrastructurePage .military-compact-card>button,#economyPage .military-compact-card>button{width:30px!important;min-width:30px!important;height:34px!important;min-height:34px!important}}
+</style>
+
 </body>
 </html>
