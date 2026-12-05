@@ -11333,5 +11333,43 @@ html,body{background-attachment:scroll!important}
 }
 </style>
 
+
+<style id="waa-communications-flag-overflow-fix">
+/* Keep country flag images inside their tiny inline flag slots */
+#commPaneAlliances .alliance-founder-flag,
+#commPaneAlliances .alliance-member-flag{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:20px!important;height:15px!important;min-width:20px!important;min-height:15px!important;
+ max-width:20px!important;max-height:15px!important;overflow:hidden!important;
+ vertical-align:middle!important;flex:0 0 20px!important;
+}
+#commPaneAlliances .alliance-founder-flag img,
+#commPaneAlliances .alliance-member-flag img{
+ display:block!important;width:20px!important;height:15px!important;
+ min-width:20px!important;min-height:15px!important;max-width:20px!important;max-height:15px!important;
+ object-fit:cover!important;border-radius:3px!important;
+}
+#communicationsPage .resolution-byline .flag,
+#communicationsPage .resolution-voter .voter-flag{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:30px!important;height:22px!important;min-width:30px!important;min-height:22px!important;
+ max-width:30px!important;max-height:22px!important;overflow:hidden!important;flex:0 0 30px!important;
+}
+#communicationsPage .resolution-voter .voter-flag{
+ width:19px!important;height:14px!important;min-width:19px!important;min-height:14px!important;
+ max-width:19px!important;max-height:14px!important;flex-basis:19px!important;
+}
+#communicationsPage .resolution-byline .flag img,
+#communicationsPage .resolution-voter .voter-flag img{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
+ object-fit:cover!important;border-radius:3px!important;
+}
+#commPaneAlliances img,
+#commPaneResolutions img{
+ max-width:100%!important;
+}
+</style>
+
 </body>
 </html>
