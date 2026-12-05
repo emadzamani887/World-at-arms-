@@ -5121,6 +5121,68 @@ body.private-chat-fullscreen #bottomNav{position:fixed!important;left:0!importan
 #infrastructurePage #buildingList .military-infra-cards,
 #infrastructurePage #buildingList article.building-card{box-shadow:none!important}
 </style>
+
+
+<style id="waa-infrastructure-six-category-grid-and-oval-cards">
+/* Six main infrastructure categories: three across, two rows */
+#infrastructurePage .panel .tabs:has([data-infra-category]){
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:9px!important;
+ overflow:visible!important;
+ padding:7px 2px 12px!important;
+}
+#infrastructurePage .panel .tabs [data-infra-category]{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;min-height:42px!important;padding:8px 5px!important;
+ border-radius:999px!important;white-space:nowrap!important;
+ font-size:11px!important;font-weight:900!important;
+}
+#infrastructurePage #buildingList article.building-card.military-compact-card{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:7px!important;
+ width:100%!important;min-width:0!important;height:46px!important;
+ min-height:46px!important;max-height:46px!important;
+ margin:0!important;padding:4px 11px!important;border-radius:999px!important;
+ overflow:hidden!important;
+}
+#infrastructurePage #buildingList article.building-card.military-compact-card .military-status{
+ flex:0 0 auto!important;min-width:0!important;
+}
+#infrastructurePage #buildingList article.building-card.military-compact-card .military-main-info{
+ flex:1 1 auto!important;min-width:0!important;
+ display:flex!important;align-items:center!important;gap:7px!important;
+}
+#infrastructurePage #buildingList article.building-card.military-compact-card .building-name{
+ flex:1 1 auto!important;min-width:0!important;margin:0!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ font-size:10px!important;
+}
+#infrastructurePage #buildingList article.building-card.military-compact-card .military-level-row{
+ flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:4px!important;
+ font-size:8px!important;white-space:nowrap!important;
+}
+#infrastructurePage #buildingList article.building-card.military-compact-card .military-level-track{
+ display:flex!important;gap:2px!important;direction:ltr!important;
+}
+#infrastructurePage #buildingList article.building-card.military-compact-card .military-level-dash{
+ width:8px!important;height:3px!important;border-radius:5px!important;
+}
+#infrastructurePage #buildingList article.building-card.military-compact-card .military-card-meta{
+ display:none!important;
+}
+#infrastructurePage #buildingList article.building-card.military-compact-card>button{
+ flex:0 0 auto!important;width:auto!important;min-width:55px!important;
+ height:28px!important;min-height:28px!important;max-height:28px!important;
+ padding:3px 8px!important;border-radius:999px!important;font-size:8px!important;
+}
+@media(max-width:390px){
+ #infrastructurePage .panel .tabs [data-infra-category]{font-size:10px!important;min-height:39px!important}
+ #infrastructurePage #buildingList article.building-card.military-compact-card{gap:5px!important;padding:4px 8px!important}
+ #infrastructurePage #buildingList article.building-card.military-compact-card .building-name{font-size:9px!important}
+ #infrastructurePage #buildingList article.building-card.military-compact-card>button{min-width:48px!important;font-size:7px!important}
+}
+</style>
 </head>
 
 <body>
@@ -7981,7 +8043,7 @@ const renderBuilding=b=>{
  else if(b.noUpgrade)button=`<button class="btn btn-quiet" disabled>ساختمان تک‌مرحله‌ای</button>`;
  else if(level<3)button=`<button class="btn btn-primary" data-upgrade="${b.key}" ${active?"disabled":""}>${active?"در حال عملیات":"ارتقا به سطح "+fa(nextLevel)}</button>`;
  else button=`<button class="btn btn-quiet" disabled>حداکثر سطح ۳</button>`;
- if(category==="military"){
+ if(category!=="economy"){
   const power=built?powerNow:Number(b.power)||0;
   const levelTrack=[1,2,3].map(n=>`<span class="military-level-dash ${n<=level?"is-filled":""}"></span>`).join("");
   const statusLabel=active?"در حال ساخت":built?"فعال":"آماده ساخت";
