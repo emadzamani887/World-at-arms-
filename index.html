@@ -25745,5 +25745,61 @@ html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > 
 }
 </style>
 
+
+<style id="waa-five-lower-cards-no-zoom">
+/* Final override: show the complete artwork in all five lower cards, without cropping or zoom. */
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  aspect-ratio:1.24 / 1!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  box-sizing:border-box!important;
+  background:#102b42!important;
+  background-image:none!important;
+}
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > img,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > img,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > img,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > img {
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important;
+  clip-path:none!important;
+  z-index:0!important;
+  border:0!important;
+  border-radius:inherit!important;
+  background:#102b42!important;
+  pointer-events:none!important;
+}
+@media(max-width:520px){
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
+    aspect-ratio:1.12 / 1!important;
+  }
+}
+</style>
+
 </body>
 </html>
