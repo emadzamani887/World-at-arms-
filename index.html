@@ -25569,5 +25569,88 @@ html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > 
   color:#fff!important;text-align:right!important;text-shadow:0 2px 7px #000!important;
 }
 </style>
+
+<style id="waa-home-cards-market-test">
+/* یکسان‌سازی قاب‌های صفحه اصلی؛ تصاویر مستقل و بدون اسپرایت */
+html body #hqPage .hq-grid.home-feature-grid>.home-feature-card{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:1.24 / 1!important;
+  margin:0!important;
+  padding:12px!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  box-sizing:border-box!important;
+  border-radius:19px!important;
+  border:1px solid rgba(111,205,245,.62)!important;
+  background:#102b42!important;
+  background-image:none!important;
+  box-shadow:0 5px 16px rgba(5,25,45,.22),inset 0 0 0 1px rgba(255,255,255,.08)!important;
+}
+html body #hqPage .hq-grid.home-feature-grid>.home-feature-card>img.waa-direct-card-photo,
+html body #hqPage .hq-grid.home-feature-grid>.home-feature-card>img.waa-honor-card-photo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  transform:none!important;
+  z-index:0!important;
+  border:0!important;
+  border-radius:inherit!important;
+  background:transparent!important;
+  pointer-events:none!important;
+}
+html body #hqPage .hq-grid.home-feature-grid>.home-feature-card>.waa-direct-card-shade,
+html body #hqPage .hq-grid.home-feature-grid>.home-feature-card>.waa-honor-card-shade{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(3,14,27,.02) 28%,rgba(3,14,27,.72) 100%)!important;
+}
+html body #hqPage .hq-grid.home-feature-grid>.home-feature-card>h3{
+  position:relative!important;
+  z-index:2!important;
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  color:#fff!important;
+  font-size:clamp(13px,3.6vw,17px)!important;
+  line-height:1.35!important;
+  font-weight:900!important;
+  text-align:right!important;
+  text-shadow:0 2px 7px rgba(0,0,0,.95)!important;
+}
+html body #hqPage .hq-grid.home-feature-grid>.home-card-6{
+  background:#102b42!important;
+  background-image:none!important;
+}
+html body #hqPage .hq-grid.home-feature-grid>.home-card-6>img.waa-direct-card-photo{
+  object-fit:cover!important;
+  object-position:center center!important;
+}
+@media(max-width:520px){
+  html body #hqPage .hq-grid.home-feature-grid{gap:10px!important}
+  html body #hqPage .hq-grid.home-feature-grid>.home-feature-card{
+    aspect-ratio:1.12 / 1!important;
+    border-radius:16px!important;
+    padding:10px!important;
+  }
+}
+</style>
 </body>
 </html>
