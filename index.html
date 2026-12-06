@@ -3818,6 +3818,21 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 .hq-grid .country-decisions{background-image:url("https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85")!important}
 @media(max-width:520px){.hq-grid .country-feature-card{min-height:155px!important}}
 
+
+/* Country hub layout: only the requested seven tiles, matching the reference composition. */
+.hq-grid.country-hub-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:11px!important;
+  margin:2px 0 13px!important;
+  align-items:stretch!important;
+}
+.hq-grid.country-hub-grid .country-feature-group-title{grid-column:1/-1!important}
+.hq-grid.country-hub-grid .country-central-bank{grid-column:1/-1!important;min-height:180px!important}
+@media(max-width:520px){
+ .hq-grid.country-hub-grid .country-feature-card{min-height:155px!important}
+ .hq-grid.country-hub-grid .country-central-bank{min-height:180px!important}
+}
 </style>
 <style>
 #communicationsPage .comm-bg-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
@@ -19339,34 +19354,32 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 </div>
 </section>
 
-<section id="countryPage" class="page">
+<section id="countryHubPage" class="page">
 <div class="banner"><h2>کشور</h2><p>مرکز مدیریت زیرساخت، اقتصاد و امور ملی</p></div>
-<div class="home-feature-section-title home-feature-general">کشور</div>
-<div class="country-feature-group-title">اقتصادی</div>
-<div class="hq-card home-feature-card country-feature-card" id="openInfrastructure">
-  <h3>زیرساخت</h3><p>منابع، ساختمان‌ها و توسعه ملی</p>
-</div>
-<div class="hq-card home-feature-card country-feature-card" id="openEconomy">
-  <h3>اقتصاد</h3><p>درآمد و مدیریت اقتصاد ملی</p>
-</div>
-<div class="hq-card home-feature-card country-feature-card country-central-bank">
-  <h3>بانک مرکزی</h3><p>وام و تراکنش‌های مالی</p>
-</div>
-<div class="country-feature-group-title">سیاسی</div>
-<div class="hq-card home-feature-card country-feature-card country-domestic">
-  <h3>سیاست داخلی</h3><p>ایدئولوژی، قوانین و اداره کشور</p>
-</div>
-<div class="hq-card home-feature-card country-feature-card country-foreign">
-  <h3>وزارت خارجه</h3><p>پیمان‌ها و روابط بین‌الملل</p>
-</div>
-<div class="hq-card home-feature-card country-feature-card country-crisis">
-  <h3>بحران‌های جهانی</h3><p>رویدادها و تصمیمات اضطراری</p>
-</div>
-<div class="hq-card home-feature-card country-feature-card country-decisions">
-  <h3>دفتر تصمیمات</h3><p>تصمیم‌ها و سیاست‌های کشور</p>
-</div>
-
-
+<div class="hq-grid country-hub-grid">
+  <div class="country-feature-group-title">اقتصادی</div>
+  <div class="hq-card home-feature-card country-feature-card" id="openInfrastructure">
+    <h3>زیرساخت</h3><p>منابع، ساختمان‌ها و توسعه ملی</p>
+  </div>
+  <div class="hq-card home-feature-card country-feature-card" id="openEconomy">
+    <h3>اقتصاد</h3><p>درآمد و مدیریت اقتصاد ملی</p>
+  </div>
+  <div class="hq-card home-feature-card country-feature-card country-central-bank">
+    <h3>بانک مرکزی</h3><p>وام و تراکنش‌های مالی</p>
+  </div>
+  <div class="country-feature-group-title">سیاسی</div>
+  <div class="hq-card home-feature-card country-feature-card country-domestic">
+    <h3>سیاست داخلی</h3><p>ایدئولوژی، قوانین و اداره کشور</p>
+  </div>
+  <div class="hq-card home-feature-card country-feature-card country-foreign">
+    <h3>وزارت خارجه</h3><p>پیمان‌ها و روابط بین‌الملل</p>
+  </div>
+  <div class="hq-card home-feature-card country-feature-card country-crisis">
+    <h3>بحران‌های اقتصادی</h3><p>رویدادها و تصمیمات اضطراری</p>
+  </div>
+  <div class="hq-card home-feature-card country-feature-card country-decisions">
+    <h3>دفتر تصمیمات</h3><p>تصمیم‌ها و سیاست‌های کشور</p>
+  </div>
 </div>
 </section>
 
@@ -19588,7 +19601,7 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <button class="nav-item" type="button" data-nav="communicationsPage" aria-label="ارتباطات"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v12H9l-5 3v-15Z"/></svg></span><small>ارتباطات</small></button>
 <button class="nav-item" type="button" data-nav="mapPage" aria-label="نقشه جهان"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3Z"/></svg></span><small>نقشه جهان</small></button>
 <button class="nav-item" type="button" data-nav="managementPage" aria-label="خانه"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"/></svg></span><small>خانه</small></button>
-<button class="nav-item" type="button" data-nav="countryPage" aria-label="کشور"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h.01M16 10h.01"/></svg></span><small>کشور</small></button>
+<button class="nav-item" type="button" data-nav="countryHubPage" aria-label="کشور"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h.01M16 10h.01"/></svg></span><small>کشور</small></button>
 <button class="nav-item" type="button" data-nav="shopPage" aria-label="فروشگاه"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><small>فروشگاه</small></button>
 </nav>
 
@@ -19741,7 +19754,7 @@ const nav=$("bottomNav");
 if(nav){
 const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage","warRoomPage","checkoutPage"].includes(id);
 nav.classList.toggle("visible",shouldShow);
-const homePages=["managementPage","infrastructurePage","economyPage","hqPage","arsenalPage","communicationsPage","diplomacyPage"];
+const homePages=["managementPage","countryHubPage","infrastructurePage","economyPage","hqPage","arsenalPage","communicationsPage","diplomacyPage"];
 nav.querySelectorAll("[data-nav]").forEach(button=>{
 const target=button.dataset.nav;
 const active=target===id||(target==="managementPage"&&homePages.includes(id));
