@@ -25661,5 +25661,36 @@ html body #hqPage .hq-grid.home-feature-grid > .home-card-6 > img.waa-direct-car
 }
 </style>
 </style>
+
+<style id="waa-home-cards-no-crop-final">
+/* Final override: show the complete uploaded photo in all five affected cards */
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
+  overflow:hidden!important;
+  background:#102b42!important;
+  background-image:none!important;
+}
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > img.waa-direct-card-photo,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > img.waa-direct-card-photo,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img.waa-direct-card-photo,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > img.waa-direct-card-photo,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > img.waa-honor-card-photo {
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important;
+  clip-path:none!important;
+  background:#102b42!important;
+}
+</style>
+
 </body>
 </html>
