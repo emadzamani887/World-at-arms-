@@ -25506,11 +25506,21 @@ html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > 
 </style>
 
 <style id="waa-market-image-fit-fix">
-/* بازار جهانی: نمایش کامل تصویر بدون برش */
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img.waa-direct-card-photo{
-  object-fit:contain!important;
-  object-position:center center!important;
+/* بازار جهانی: کل قاب تصویر بدون برش یا زوم اجباری */
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6{
+  overflow:hidden!important;
   background:#171322!important;
+}
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img.waa-direct-card-photo{
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:fill!important;
+  object-position:center!important;
+  transform:none!important;
+  clip-path:none!important;
 }
 </style>
 </body>
