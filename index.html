@@ -22468,6 +22468,7 @@ document.addEventListener("click",async event=>{
   event.preventDefault();event.stopImmediatePropagation();
   const target=navButton.dataset.nav;
   if(target==="managementPage"){showPage(target);renderManagement();renderConstructionQueue();return;}
+  if(target==="countryHubPage"){showPage(target);return;}
   if(target==="infrastructurePage"){showPage(target);try{await refreshInfrastructureState();}catch(e){alert("دریافت اطلاعات کشور ناموفق بود:\\n"+errorMessage(e));}return;}
   if(target==="worldInfoPage"){showPage(target);renderWorldInfo();return;}
   if(target==="worldPage"){showPage(target);await loadWorlds();return;}
