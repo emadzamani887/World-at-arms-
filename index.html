@@ -25871,5 +25871,21 @@ html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > 
 }
 </style>
 
+
+<script id="waa-remove-broken-home-cards">
+/* Remove the five broken lower home cards; keep the three working cards untouched. */
+(function(){
+  function removeBrokenCards(){
+    document.querySelectorAll('#hqPage .hq-grid.home-feature-grid > .home-card-4, #hqPage .hq-grid.home-feature-grid > .home-card-5, #hqPage .hq-grid.home-feature-grid > .home-card-6, #hqPage .hq-grid.home-feature-grid > .home-card-7, #hqPage .hq-grid.home-feature-grid > .home-card-8')
+      .forEach(function(card){ card.remove(); });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', removeBrokenCards, {once:true});
+  } else {
+    removeBrokenCards();
+  }
+})();
+</script>
+
 </body>
 </html>
