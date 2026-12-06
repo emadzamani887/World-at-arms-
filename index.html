@@ -3780,6 +3780,44 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 .hq-grid.home-feature-grid>.home-card-7{background-position:center,50% center!important}
 .hq-grid.home-feature-grid>.home-card-8{background-position:center,100% center!important}
 
+
+/* COUNTRY HUB — image cards inspired by the supplied WWII reference */
+.country-feature-group-title{
+ grid-column:1/-1;color:#e8d8a8;font-size:13px;font-weight:900;
+ text-align:right;padding:8px 3px 1px;margin-top:3px;
+}
+.hq-grid .country-feature-card{
+ position:relative;isolation:isolate;overflow:hidden;min-height:170px!important;
+ padding:0 12px 16px!important;display:flex!important;flex-direction:column;
+ justify-content:flex-end!important;align-items:flex-start!important;
+ text-align:right!important;background-color:#172337!important;
+ background-size:cover!important;background-position:center!important;
+ background-repeat:no-repeat!important;border:1px solid rgba(147,196,226,.42)!important;
+ box-shadow:0 10px 24px rgba(0,0,0,.38)!important;
+}
+.hq-grid .country-feature-card:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,rgba(5,12,24,.04) 5%,rgba(5,12,24,.88) 100%);
+}
+.hq-grid .country-feature-card h3{
+ color:#fff!important;font-size:17px!important;font-weight:900!important;
+ margin:0!important;text-shadow:0 2px 8px #000!important;
+}
+.hq-grid .country-feature-card p{
+ color:#e4eaf5!important;font-size:11px!important;margin:4px 0 0!important;
+ text-shadow:0 2px 7px #000!important;
+}
+.hq-grid .country-feature-card#openInfrastructure{background-image:url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85")!important}
+.hq-grid .country-feature-card#openEconomy{background-image:url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85")!important}
+.hq-grid .country-central-bank{background-image:url("https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=1200&q=85")!important}
+.hq-grid .country-industry{background-image:url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85")!important}
+.hq-grid .country-market{background-image:url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1200&q=85")!important}
+.hq-grid .country-domestic{background-image:url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=85")!important}
+.hq-grid .country-foreign{background-image:url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=85")!important}
+.hq-grid .country-crisis{background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85")!important}
+.hq-grid .country-decisions{background-image:url("https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85")!important}
+@media(max-width:520px){.hq-grid .country-feature-card{min-height:155px!important}}
+
 </style>
 <style>
 #communicationsPage .comm-bg-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
@@ -19225,16 +19263,35 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
   <span class="waa-direct-card-shade waa-honor-card-shade" aria-hidden="true"></span>
   <h3>تالار افتخار</h3>
 </div>
-<div class="home-feature-section-title home-feature-general">اقتصاد و زیرساخت</div>
-<div class="hq-card home-feature-card" id="openInfrastructure">
-  <span class="hq-icon" aria-hidden="true"></span>
-  <h3>زیرساخت</h3>
-  <p>منابع، ساختمان‌ها و توسعه ملی</p>
+<div class="home-feature-section-title home-feature-general">کشور</div>
+<div class="country-feature-group-title">اقتصادی</div>
+<div class="hq-card home-feature-card country-feature-card" id="openInfrastructure">
+  <h3>زیرساخت</h3><p>منابع، ساختمان‌ها و توسعه ملی</p>
 </div>
-<div class="hq-card home-feature-card" id="openEconomy">
-  <span class="hq-icon" aria-hidden="true"></span>
-  <h3>اقتصاد</h3>
-  <p>درآمد، خزانه و ساختمان‌های اقتصادی</p>
+<div class="hq-card home-feature-card country-feature-card" id="openEconomy">
+  <h3>اقتصاد</h3><p>درآمد و مدیریت اقتصاد ملی</p>
+</div>
+<div class="hq-card home-feature-card country-feature-card country-central-bank">
+  <h3>بانک مرکزی</h3><p>وام و تراکنش‌های مالی</p>
+</div>
+<div class="hq-card home-feature-card country-feature-card country-industry">
+  <h3>صنعت</h3><p>توسعه صنایع و تولیدات</p>
+</div>
+<div class="hq-card home-feature-card country-feature-card country-market">
+  <h3>بازار جهانی</h3><p>تجارت با کشورهای جهان</p>
+</div>
+<div class="country-feature-group-title">سیاسی</div>
+<div class="hq-card home-feature-card country-feature-card country-domestic">
+  <h3>سیاست داخلی</h3><p>ایدئولوژی، قوانین و اداره کشور</p>
+</div>
+<div class="hq-card home-feature-card country-feature-card country-foreign">
+  <h3>وزارت خارجه</h3><p>پیمان‌ها و روابط بین‌الملل</p>
+</div>
+<div class="hq-card home-feature-card country-feature-card country-crisis">
+  <h3>بحران‌های جهانی</h3><p>رویدادها و تصمیمات اضطراری</p>
+</div>
+<div class="hq-card home-feature-card country-feature-card country-decisions">
+  <h3>دفتر تصمیمات</h3><p>تصمیم‌ها و سیاست‌های کشور</p>
 </div>
 
 
