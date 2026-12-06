@@ -25592,9 +25592,9 @@ html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > 
 }
 </style>
 
-<style id="waa-home-cards-market-test">
-/* یکسان‌سازی قاب‌های صفحه اصلی؛ تصاویر مستقل و بدون اسپرایت */
-html body #hqPage .hq-grid.home-feature-grid>.home-feature-card{
+<style id="waa-home-cards-single-source-fix">
+/* One consistent frame and image rule for every home dashboard card. */
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card{
   position:relative!important;
   display:flex!important;
   flex-direction:column!important;
@@ -25611,109 +25611,10 @@ html body #hqPage .hq-grid.home-feature-grid>.home-feature-card{
   isolation:isolate!important;
   box-sizing:border-box!important;
   border-radius:19px!important;
-  border:1px solid rgba(111,205,245,.62)!important;
-  background:#102b42!important;
-  background-image:none!important;
-  box-shadow:0 5px 16px rgba(5,25,45,.22),inset 0 0 0 1px rgba(255,255,255,.08)!important;
-}
-html body #hqPage .hq-grid.home-feature-grid>.home-feature-card>img.waa-direct-card-photo,
-html body #hqPage .hq-grid.home-feature-grid>.home-feature-card>img.waa-honor-card-photo{
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:none!important;
-  max-height:none!important;
-  object-fit:cover!important;
-  object-position:center center!important;
-  transform:none!important;
-  z-index:0!important;
-  border:0!important;
-  border-radius:inherit!important;
-  background:transparent!important;
-  pointer-events:none!important;
-}
-html body #hqPage .hq-grid.home-feature-grid>.home-feature-card>.waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid>.home-feature-card>.waa-honor-card-shade{
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  z-index:1!important;
-  pointer-events:none!important;
-  background:linear-gradient(180deg,rgba(3,14,27,.02) 28%,rgba(3,14,27,.72) 100%)!important;
-}
-html body #hqPage .hq-grid.home-feature-grid>.home-feature-card>h3{
-  position:relative!important;
-  z-index:2!important;
-  display:block!important;
-  width:100%!important;
-  margin:0!important;
-  padding:0!important;
-  color:#fff!important;
-  font-size:clamp(13px,3.6vw,17px)!important;
-  line-height:1.35!important;
-  font-weight:900!important;
-  text-align:right!important;
-  text-shadow:0 2px 7px rgba(0,0,0,.95)!important;
-}
-html body #hqPage .hq-grid.home-feature-grid>.home-card-6{
-  background:#102b42!important;
+  background-color:#102b42!important;
   background-image:none!important;
 }
-html body #hqPage .hq-grid.home-feature-grid>.home-card-6>img.waa-direct-card-photo{
-  object-fit:cover!important;
-  object-position:center center!important;
-}
-@media(max-width:520px){
-  html body #hqPage .hq-grid.home-feature-grid{gap:10px!important}
-  html body #hqPage .hq-grid.home-feature-grid>.home-feature-card{
-    aspect-ratio:1.12 / 1!important;
-    border-radius:16px!important;
-    padding:10px!important;
-  }
-}
-
-<style id="waa-market-card-final-source-fix">
-/* بازار جهانی: استفاده از فایل آپلودشده و نمایش کامل تصویر */
-html body #hqPage .hq-grid.home-feature-grid > .home-card-6 > img.waa-direct-card-photo{
-  object-fit:contain!important;
-  object-position:center center!important;
-  background:#102b42!important;
-}
-</style>
-</style>
-
-<style id="waa-home-cards-match-healthy-final">
-/* Match the healthy top dashboard cards: same landscape frame and edge-to-edge photo */
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
-  position:relative!important;
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:flex-end!important;
-  align-items:stretch!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:auto!important;
-  aspect-ratio:1.24 / 1!important;
-  padding:12px!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  box-sizing:border-box!important;
-  border-radius:19px!important;
-  background:#102b42!important;
-  background-image:none!important;
-}
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > img {
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card > img{
   position:absolute!important;
   inset:0!important;
   display:block!important;
@@ -25731,237 +25632,17 @@ html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > 
   background:transparent!important;
   pointer-events:none!important;
 }
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > .waa-honor-card-shade {
-  position:absolute!important;
-  inset:0!important;
-  z-index:1!important;
-  pointer-events:none!important;
-}
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > h3 {
-  position:relative!important;
-  z-index:2!important;
-  width:100%!important;
-  margin:0!important;
-  color:#fff!important;
-  text-align:right!important;
-  text-shadow:0 2px 7px rgba(0,0,0,.95)!important;
-}
-@media(max-width:520px){
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
-    aspect-ratio:1.12 / 1!important;
-    padding:10px!important;
-    border-radius:16px!important;
-  }
-}
-</style>
-
-
-<style id="waa-five-lower-cards-no-zoom">
-/* Final override: show the complete artwork in all five lower cards, without cropping or zoom. */
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
-  position:relative!important;
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:flex-end!important;
-  align-items:stretch!important;
-  width:100%!important;
-  min-width:0!important;
-  height:auto!important;
-  aspect-ratio:1.24 / 1!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  box-sizing:border-box!important;
-  background:#102b42!important;
-  background-image:none!important;
-}
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > img {
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:none!important;
-  max-height:none!important;
-  object-fit:contain!important;
-  object-position:center center!important;
-  transform:none!important;
-  clip-path:none!important;
-  z-index:0!important;
-  border:0!important;
-  border-radius:inherit!important;
-  background:#102b42!important;
-  pointer-events:none!important;
-}
-@media(max-width:520px){
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
-    aspect-ratio:1.12 / 1!important;
-  }
-}
-</style>
-
-
-<style id="waa-lower-cards-copy-working-top-cards">
-/* Same image rendering method as the working War Room, HQ and Intelligence cards */
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
-  position:relative!important;
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:flex-end!important;
-  align-items:stretch!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  background:#171322!important;
-  background-image:none!important;
-}
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > img {
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:none!important;
-  max-height:none!important;
-  object-fit:cover!important;
-  object-position:center center!important;
-  transform:none!important;
-  clip-path:none!important;
-  z-index:0!important;
-  border:0!important;
-  border-radius:inherit!important;
-  background:transparent!important;
-  pointer-events:none!important;
-}
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > .waa-honor-card-shade {
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card > .waa-direct-card-shade,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card > .waa-honor-card-shade,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card > .waa-intel-card-shade{
   position:absolute!important;
   inset:0!important;
   display:block!important;
   z-index:1!important;
   pointer-events:none!important;
-  background:linear-gradient(180deg,rgba(8,7,15,.02) 8%,rgba(8,7,15,.76) 100%)!important;
+  background:linear-gradient(180deg,rgba(8,12,22,.02) 42%,rgba(8,12,22,.78) 100%)!important;
 }
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > h3 {
-  position:relative!important;
-  z-index:2!important;
-  display:block!important;
-  width:100%!important;
-  margin:auto 0 0!important;
-  padding:0!important;
-  align-self:stretch!important;
-  color:#fff!important;
-  text-align:right!important;
-  text-shadow:0 2px 7px #000!important;
-}
-</style>
-
-
-
-<style id="waa-home-cards-rebuilt-final">
-/* Rebuilt lower home cards: one shared, stable layout for all five images. */
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
-  position:relative!important;
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:flex-end!important;
-  align-items:stretch!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:auto!important;
-  aspect-ratio:1.24 / 1!important;
-  margin:0!important;
-  padding:12px!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  box-sizing:border-box!important;
-  border:1px solid rgba(210,220,239,.5)!important;
-  border-radius:19px!important;
-  background:#102b42!important;
-  background-image:none!important;
-  box-shadow:0 6px 16px rgba(20,35,55,.22)!important;
-}
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > img,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > img {
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:none!important;
-  max-height:none!important;
-  object-fit:contain!important;
-  object-position:center center!important;
-  transform:none!important;
-  clip-path:none!important;
-  z-index:0!important;
-  border:0!important;
-  border-radius:inherit!important;
-  background:#102b42!important;
-  pointer-events:none!important;
-}
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > .waa-direct-card-shade,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > .waa-direct-card-shade {
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  z-index:1!important;
-  pointer-events:none!important;
-  background:linear-gradient(180deg,rgba(8,12,22,0) 48%,rgba(8,12,22,.78) 100%)!important;
-}
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > h3,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > h3 {
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card > h3{
   position:relative!important;
   z-index:2!important;
   display:block!important;
@@ -25976,11 +25657,8 @@ html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > 
   text-shadow:0 2px 7px rgba(0,0,0,.98)!important;
 }
 @media(max-width:520px){
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
-  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
+  html body #hqPage .hq-grid.home-feature-grid{gap:10px!important}
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card{
     aspect-ratio:1.24 / 1!important;
     padding:10px!important;
     border-radius:17px!important;
