@@ -25662,33 +25662,86 @@ html body #hqPage .hq-grid.home-feature-grid > .home-card-6 > img.waa-direct-car
 </style>
 </style>
 
-<style id="waa-home-cards-no-crop-final">
-/* Final override: show the complete uploaded photo in all five affected cards */
+<style id="waa-home-cards-match-healthy-final">
+/* Match the healthy top dashboard cards: same landscape frame and edge-to-edge photo */
 html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
 html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
 html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
 html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
 html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:1.24 / 1!important;
+  padding:12px!important;
   overflow:hidden!important;
+  isolation:isolate!important;
+  box-sizing:border-box!important;
+  border-radius:19px!important;
   background:#102b42!important;
   background-image:none!important;
 }
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > img.waa-direct-card-photo,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > img.waa-direct-card-photo,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img.waa-direct-card-photo,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > img.waa-direct-card-photo,
-html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > img.waa-honor-card-photo {
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > img,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > img,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > img,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > img {
   position:absolute!important;
   inset:0!important;
+  display:block!important;
   width:100%!important;
   height:100%!important;
   max-width:none!important;
   max-height:none!important;
-  object-fit:contain!important;
+  object-fit:cover!important;
   object-position:center center!important;
   transform:none!important;
   clip-path:none!important;
-  background:#102b42!important;
+  z-index:0!important;
+  border:0!important;
+  border-radius:inherit!important;
+  background:transparent!important;
+  pointer-events:none!important;
+}
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > .waa-direct-card-shade,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > .waa-direct-card-shade,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > .waa-direct-card-shade,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > .waa-direct-card-shade,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > .waa-honor-card-shade {
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > h3,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > h3,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > h3,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7 > h3,
+html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 > h3 {
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  margin:0!important;
+  color:#fff!important;
+  text-align:right!important;
+  text-shadow:0 2px 7px rgba(0,0,0,.95)!important;
+}
+@media(max-width:520px){
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-4,
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-5,
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6,
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-7,
+  html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-8 {
+    aspect-ratio:1.12 / 1!important;
+    padding:10px!important;
+    border-radius:16px!important;
+  }
 }
 </style>
 
