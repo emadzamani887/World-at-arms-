@@ -25453,5 +25453,39 @@ html body #hqPage .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > 
 }
 </style>
 
+
+<style id="waa-three-home-images-hard-override">
+/* Final override: render the three uploaded files as the actual card backgrounds.
+   This is intentionally last so no legacy sprite rule can cover them. */
+html body .hq-grid.home-feature-grid > .home-feature-card.home-card-4{
+  background-color:#171322!important;
+  background-image:linear-gradient(180deg,rgba(8,7,15,.03) 8%,rgba(8,7,15,.62) 100%),url("./assets/grok_1796514999861.png?v=20261206c")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% 100%,cover!important;
+}
+html body .hq-grid.home-feature-grid > .home-feature-card.home-card-5{
+  background-color:#171322!important;
+  background-image:linear-gradient(180deg,rgba(8,7,15,.03) 8%,rgba(8,7,15,.62) 100%),url("./grok_1796514995214.png?v=20261206c")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% 100%,cover!important;
+}
+html body .hq-grid.home-feature-grid > .home-feature-card.home-card-6{
+  background-color:#171322!important;
+  background-image:linear-gradient(180deg,rgba(8,7,15,.03) 8%,rgba(8,7,15,.62) 100%),url("./assets/grok_1796514997692.png?v=20261206c")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% 100%,cover!important;
+}
+html body .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > img.waa-direct-card-photo,
+html body .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > img.waa-direct-card-photo,
+html body .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > img.waa-direct-card-photo,
+html body .hq-grid.home-feature-grid > .home-feature-card.home-card-4 > .waa-direct-card-shade,
+html body .hq-grid.home-feature-grid > .home-feature-card.home-card-5 > .waa-direct-card-shade,
+html body .hq-grid.home-feature-grid > .home-feature-card.home-card-6 > .waa-direct-card-shade{
+  display:none!important;
+}
+</style>
 </body>
 </html>
