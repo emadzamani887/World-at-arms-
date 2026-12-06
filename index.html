@@ -25935,5 +25935,59 @@ html body #hqPage .hq-grid.home-feature-grid > .market-card-redesign > h3{positi
 #countryPage .country-feature-group-title{grid-column:1/-1;color:#e8d8a8;font-size:13px;font-weight:900;text-align:right;padding:8px 3px 1px}
 @media(max-width:520px){#countryPage .hq-grid .country-feature-card{min-height:155px!important}}
 </style>
+
+<style id="country-hub-mobile-width-fix-20261206">
+/* Fix horizontal overflow in the Country hub on Telegram mobile webviews. */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+body{min-width:0!important}
+#countryHubPage{
+  display:none;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  overflow-x:clip!important;
+}
+#countryHubPage.active{display:block!important}
+#countryHubPage .banner{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  margin-inline:0!important;
+}
+#countryHubPage .country-hub-grid{
+  display:grid!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  margin-inline:0!important;
+}
+#countryHubPage .country-hub-grid > *{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#countryHubPage .country-hub-grid > .country-feature-card{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  grid-column:auto!important;
+  min-height:155px!important;
+}
+#countryHubPage .country-hub-grid > .country-feature-group-title{grid-column:1/-1!important}
+#countryHubPage .country-hub-grid > .country-central-bank{
+  grid-column:1/-1!important;
+  width:100%!important;
+  min-height:165px!important;
+}
+@media(max-width:520px){
+  #countryHubPage{padding-inline:0!important}
+  #countryHubPage .country-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #countryHubPage .country-hub-grid > .country-feature-card{min-height:145px!important;padding:0 10px 13px!important}
+  #countryHubPage .country-hub-grid > .country-central-bank{min-height:155px!important}
+  #countryHubPage .banner{padding:14px!important}
+}
+</style>
+
 </body>
 </html>
