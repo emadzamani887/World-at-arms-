@@ -697,17 +697,18 @@ async function renderPage(page){
  }
  if(page==='worlds'){
   html=panel('ساخت جهان','<div class="grid2"><div class="field"><label>نام جهان</label><input id="newWorldName" placeholder="مثلاً Europe 1936"></div><div class="field"><label>توضیحات</label><input id="newWorldDesc" placeholder="توضیحات جهان"></div></div><button class="btn primary" id="createWorld">+ ساخت جهان</button>');
-  html+=panel('فهرست جهان‌ها',tableHTML(['جهان','توضیحات','وضعیت','کشورها','عملیات'],
-   worlds.map(w=>`<tr><td>${esc(w.name)}</td><td>${esc(w.description)}</td><td>${pill(w.status)}</td><td>${fa(countries.filter(c=>c.world_id===w.id).length)}</td><td><div class="actions">
+  html+=panel('فهرست جهان‌ها',tableHTML(['جهان','دسترسی','وضعیت بازی','نمایش در فهرست','کشورها','عملیات'],
+   worlds.map(w=>`<tr><td>${esc(w.name)}</td><td>${pill(w.status)}</td><td>${w.game_state==='active'?'🟢 فعال':w.game_state==='finished'?'🏁 پایان‌یافته':'🕓 در انتظار شروع'}</td><td>${w.is_listed?'نمایش داده می‌شود':'مخفی'}</td><td>${fa(countries.filter(c=>c.world_id===w.id).length)}</td><td><div class="actions">
    <button class="btn small" data-edit-world="${w.id}">ویرایش</button>
-   <button class="btn small gold" data-toggle-world="${w.id}">${w.status==='active'?'غیرفعال‌سازی':'فعال‌سازی'}</button>
+   ${w.game_state==='waiting'?'<button class="btn small gold" data-activate-world="'+w.id+'">فعال‌سازی ورلد</button>':w.game_state==='active'?'<span class="muted">بازی در حال اجرا</span>':'<span class="muted">بازی تمام شده</span>'}
+   <button class="btn small" data-toggle-world-listing="${w.id}">${w.is_listed?'پنهان کردن از لیست ورلدها':'نمایش در لیست ورلدها'}</button>
    <button class="btn small" data-reset-world="${w.id}">ریست همه کشورها</button>
    <button class="btn small danger" data-delete-world="${w.id}">حذف جهان</button>
    </div></td></tr>`)));
  }
  if(page==='worlds'){
   const {data:cal,error:calError}=await db.from('world_calendar').select('*');if(calError)throw calError;
-  html+=panel('تقویم و سال هر جهان',tableHTML(['جهان','سال بازی','فصل','پایان فصل','عملیات'],(cal||[]).map(x=>`<tr><td>${esc(worldName(x.world_id))}</td><td>${fa(x.game_year)}</td><td>${esc(x.season)}</td><td>${date(x.season_ends_at)}</td><td><button class="btn small" data-edit-calendar="${x.world_id}">تغییر سال و فصل</button></td></tr>`)));
+  html+=panel('تقویم و سال هر جهان',tableHTML(['جهان','وضعیت','سال بازی','فصل','پایان فصل','عملیات'],(cal||[]).map(x=>{const w=worlds.find(y=>y.id===x.world_id);return `<tr><td>${esc(worldName(x.world_id))}</td><td>${w?.game_state==='active'?'فعال':w?.game_state==='finished'?'پایان‌یافته':'در انتظار شروع'}</td><td>${fa(x.game_year)}</td><td>${esc(x.season)}</td><td>${w?.game_state==='active'?date(x.season_ends_at):'پس از فعال‌سازی'}</td><td><button class="btn small" data-edit-calendar="${x.world_id}">تنظیم سال و فصل</button></td></tr>`})));
  }
  if(page==='countries'){
   const activeCountries=countries.filter(c=>c.player_telegram_id);
@@ -944,7 +945,7 @@ async function logAction(type,description,worldId=null,countryId=null){
 async function createWorld(){
  const name=$('#newWorldName').value.trim(),description=$('#newWorldDesc').value.trim();
  if(!name)return toast('نام جهان را وارد کن.');
- const {data,error}=await db.from('worlds').insert({name,description,status:'active'}).select().single();
+ const {data,error}=await db.from('worlds').insert({name,description,status:'active',game_state:'waiting',is_listed:true}).select().single();
  if(error)throw error;
  await logAction('world_created','جهان '+name+' ساخته شد.',data.id);
  toast('جهان ساخته شد.');await renderPage('worlds');
@@ -960,12 +961,26 @@ async function editWorld(id){
   }catch(e){fail(e)}
  };
 }
-async function toggleWorld(id){
+async function activateWorld(id){
  const w=worlds.find(x=>x.id===id);if(!w)return;
- const status=w.status==='active'?'inactive':'active';
- if(!ask(`وضعیت جهان ${w.name} به ${status} تغییر کند؟`))return;
- const {error}=await db.from('worlds').update({status}).eq('id',id);
- if(error)throw error;await logAction('world_status','وضعیت جهان تغییر کرد: '+status,id);toast('وضعیت تغییر کرد');await renderPage('worlds');
+ if(w.game_state==='active')return toast('این ورلد قبلاً فعال شده و تایمرش ادامه دارد.');
+ if(w.game_state==='finished')return toast('این ورلد به پایان رسیده است؛ برای شروع مجدد باید ریست شود.');
+ if(!ask(`ورلد «${w.name}» فعال شود؟ با این کار تقویم از بهار ۱۹۳۶ شروع می‌شود و تایمر ۲۴ ساعته آغاز خواهد شد.`))return;
+ const {data,error}=await db.rpc('waa_admin_activate_world',{p_world_id:id});
+ if(error)throw error;
+ if(data?.success!==true)throw new Error('فعال‌سازی ورلد تأیید نشد.');
+ await logAction('world_activated','ورلد '+w.name+' فعال شد و تقویم از بهار ۱۹۳۶ آغاز شد.',id);
+ toast('ورلد فعال شد؛ تایمر فصل از سرور آغاز شد.');
+ await renderPage('worlds');
+}
+async function toggleWorldListing(id){
+ const w=worlds.find(x=>x.id===id);if(!w)return;
+ const next=!w.is_listed;
+ const {error}=await db.from('worlds').update({is_listed:next}).eq('id',id);
+ if(error)throw error;
+ await logAction('world_listing',`نمایش ورلد ${w.name} در فهرست ${next?'فعال':'مخفی'} شد.`,id);
+ toast(next?'ورلد دوباره در فهرست نمایش داده می‌شود.':'ورلد از فهرست بازیکنان پنهان شد.');
+ await renderPage('worlds');
 }
 async function resetWorld(id){
  const w=worlds.find(x=>x.id===id);if(!w)return;
@@ -1464,9 +1479,9 @@ async function deleteResolution(id){
 async function editWorldCalendar(worldId){
  const {data,error}=await db.from('world_calendar').select('*').eq('world_id',worldId).maybeSingle();if(error)throw error;
  if(!data)return toast('برای این جهان تقویم ثبت نشده است.');
- modal('تنظیم تقویم جهان',`<div class="field"><label>سال بازی</label><input id="calYear" type="number" min="1939" value="${data.game_year}"></div><div class="field"><label>فصل</label><select id="calSeason"><option>بهار</option><option>تابستان</option><option>پاییز</option><option>زمستان</option></select></div>`);
+ modal('تنظیم تقویم جهان',`<div class="field"><label>سال بازی</label><input id="calYear" type="number" min="1936" value="${data.game_year}"></div><div class="field"><label>فصل</label><select id="calSeason"><option>بهار</option><option>تابستان</option><option>پاییز</option><option>زمستان</option></select></div>`);
  $('#calSeason').value=data.season;
- $('#modalSave').onclick=async()=>{const year=Number($('#calYear').value),season=$('#calSeason').value;if(!Number.isInteger(year)||year<1939)return toast('سال باید ۱۹۳۹ یا بیشتر باشد.');const {error}=await db.from('world_calendar').update({game_year:year,season,updated_at:new Date().toISOString()}).eq('world_id',worldId);if(error)throw error;await logAction('calendar_updated',`تقویم جهان به سال ${year} و فصل ${season} تغییر کرد.`,worldId);closeModal();toast('تقویم جهان به‌روزرسانی شد.');await renderPage('worlds')};
+ $('#modalSave').onclick=async()=>{const year=Number($('#calYear').value),season=$('#calSeason').value;if(!Number.isInteger(year)||year<1936||year>1945)return toast('سال باید بین ۱۹۳۶ تا ۱۹۴۵ باشد.');const {error}=await db.from('world_calendar').update({game_year:year,season,updated_at:new Date().toISOString()}).eq('world_id',worldId);if(error)throw error;await logAction('calendar_updated',`تقویم جهان به سال ${year} و فصل ${season} تغییر کرد.`,worldId);closeModal();toast('تقویم جهان به‌روزرسانی شد.');await renderPage('worlds')};
 }
 async function showPlayerDetail(id){
  const c=countries.find(x=>x.id===id);if(!c)return;
@@ -1549,7 +1564,8 @@ function bindPageEvents(page){
   on('#createWorld',createWorld);
   document.querySelectorAll('[data-edit-calendar]').forEach(b=>b.onclick=()=>editWorldCalendar(b.dataset.editCalendar).catch(fail));
   document.querySelectorAll('[data-edit-world]').forEach(b=>b.onclick=()=>editWorld(b.dataset.editWorld));
-  document.querySelectorAll('[data-toggle-world]').forEach(b=>b.onclick=()=>toggleWorld(b.dataset.toggleWorld).catch(fail));
+  document.querySelectorAll('[data-activate-world]').forEach(b=>b.onclick=()=>activateWorld(b.dataset.activateWorld).catch(fail));
+   document.querySelectorAll('[data-toggle-world-listing]').forEach(b=>b.onclick=()=>toggleWorldListing(b.dataset.toggleWorldListing).catch(fail));
   document.querySelectorAll('[data-reset-world]').forEach(b=>b.onclick=()=>resetWorld(b.dataset.resetWorld).catch(fail));
   document.querySelectorAll('[data-delete-world]').forEach(b=>b.onclick=()=>deleteWorld(b.dataset.deleteWorld).catch(fail));
  }
