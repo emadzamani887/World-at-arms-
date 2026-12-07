@@ -5486,6 +5486,33 @@ html body #countryHubPage .hq-grid.country-hub-grid > .hq-card.country-feature-c
 .topbar #worldLeaderFlag{left:60px!important;right:auto!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;place-items:center!important;}
 .topbar #worldLeaderFlag img{display:block!important;width:28px!important;height:28px!important;object-fit:contain!important;}
 </style>
+
+<style id="waa-restore-home-music-ranking">
+/* Restore the music player and first-place country flag on the home screen. */
+body:has(#managementPage.active) .topbar{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  min-height:66px!important;
+  margin-bottom:15px!important;
+  overflow:visible!important;
+}
+body:has(#managementPage.active) .topbar #waaMusicOpen,
+body:has(#managementPage.active) .topbar #worldLeaderFlag{
+  display:grid!important;visibility:visible!important;opacity:1!important;
+  pointer-events:auto!important;position:absolute!important;top:50%!important;
+  transform:translateY(-50%)!important;z-index:30!important;
+}
+body:has(#managementPage.active) .topbar #waaMusicOpen{
+  left:12px!important;right:auto!important;width:40px!important;height:40px!important;
+  min-width:40px!important;place-items:center!important;
+}
+body:has(#managementPage.active) .topbar #worldLeaderFlag{
+  left:60px!important;right:auto!important;width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;place-items:center!important;
+}
+</style>
 </head>
 
 <body>
