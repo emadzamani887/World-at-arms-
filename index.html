@@ -28875,22 +28875,31 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 </style>
 
 <style id="waa-home-country-power-gap-hard-fix-20261209">
-/* Pull the three-stat strip upward so it sits immediately below the country card. */
-#managementPage .home-country-card{
+/* Remove the hidden minimum-height left on the country-card wrapper by the old layout. */
+#managementPage > .home-country-card{
   display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  margin-top:12px!important;
   margin-bottom:0!important;
-  padding-bottom:0!important;
+  padding:0!important;
 }
-#managementPage .home-power-strip{
+#managementPage > .home-country-card > .home-country-photo-card{
+  display:flex!important;
+  margin:0!important;
+}
+#managementPage > .home-power-strip{
   position:relative!important;
-  margin-top:-14px!important;
-  margin-bottom:20px!important;
+  margin-top:4px!important;
 }
 @media(max-width:520px){
-  #managementPage .home-country-card{margin-bottom:0!important}
-  #managementPage .home-power-strip{
-    margin-top:-14px!important;
-    margin-bottom:17px!important;
+  #managementPage > .home-country-card{
+    height:auto!important;
+    min-height:0!important;
+    margin-bottom:0!important;
+  }
+  #managementPage > .home-power-strip{
+    margin-top:4px!important;
   }
 }
 </style>
