@@ -30,7 +30,12 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
-        return await fetch(request, { cache: "no-cache" });
+        const response = await fetch(request, { cache: "no-cache" });
+        if (response && response.ok) {
+          const cache = await caches.open(WAA_CACHE_NAME);
+          cache.put(request, response.clone()).catch(() => {});
+        }
+        return response;
       } catch (_) {
         const cached = await caches.match(request);
         if (cached) return cached;
