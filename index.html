@@ -3587,14 +3587,21 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
 #communicationsPage .resolution-create-trigger{min-height:64px;border:1px solid #f0d48b!important;border-radius:18px!important;background:radial-gradient(ellipse at 15% 0%,#ffffff25,transparent 55%),linear-gradient(112deg,#302044 0%,#694b75 48%,#b18a4b 100%)!important;color:#fff4d5!important;font-size:17px!important;box-shadow:0 10px 24px #0007,inset 0 1px #ffffff45!important}
 #communicationsPage .resolution-create-trigger:before{content:"✦  🏛️";font-size:19px;color:#f6dfa2}
 #communicationsPage .resolution-create-trigger:after{inset:5px;border:1px solid #ffffff35;border-radius:13px}
-#communicationsPage .comm-news-item{margin:10px 0;padding:14px;border:1px solid #6b547e;border-right:3px solid #d4b36c;border-radius:15px;background:linear-gradient(145deg,#2b203b,#1b1529);box-shadow:0 7px 18px #0004}
-#communicationsPage .comm-news-item-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-#communicationsPage .comm-news-item-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#d7b86d22;border:1px solid #b18a4b;color:#f0d58f;font-size:17px}
-#communicationsPage .comm-news-item-label{color:#e5ca8a;font-size:10px;font-weight:900}
-#communicationsPage .comm-news-item-top small{margin-right:auto;color:#b9abc9;font-size:9px}
-#communicationsPage .comm-news-item>strong{display:block;color:#f3dda2;font-size:14px;line-height:1.8}
-#communicationsPage .comm-news-item p{margin:7px 0 12px;color:#ddd2e8;font-size:12px;line-height:1.9}
-#communicationsPage .comm-news-open-resolution{width:100%;padding:10px;border:1px solid #b18a4b;border-radius:11px;background:linear-gradient(110deg,#3b2b4d,#72563d);color:#ffebba;font-size:12px;font-weight:900}
+/* NEWS CARDS — compact horizontal layout matching the supplied reference */
+#communicationsPage #communicationsNewsList{display:flex;flex-direction:column;gap:8px}
+#communicationsPage .comm-news-item{
+ display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;column-gap:10px;
+ min-height:82px;margin:0;padding:10px 12px;border:1px solid #59416d;border-right:3px solid #d4b36c;
+ border-radius:16px;background:linear-gradient(110deg,#21172f,#171020 72%);box-shadow:0 5px 14px #0004;
+}
+#communicationsPage .comm-news-item-top{grid-column:2;grid-row:1;display:flex;align-items:center;gap:7px;min-width:0;margin:0 0 3px}
+#communicationsPage .comm-news-item-icon{grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#d7b86d20;border:1px solid #8e713f;color:#f0d58f;font-size:17px}
+#communicationsPage .comm-news-item-label{color:#d9bd80;font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#communicationsPage .comm-news-item-top small{margin-right:auto;color:#a99bb8;font-size:9px;white-space:nowrap}
+#communicationsPage .comm-news-item>strong{grid-column:2;grid-row:2;display:block;min-width:0;color:#f4e8c9;font-size:13px;font-weight:900;line-height:1.65;overflow-wrap:anywhere}
+#communicationsPage .comm-news-item p{grid-column:2;margin:5px 0 0;color:#c9bdd5;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+#communicationsPage .comm-news-open-resolution{grid-column:1 / -1;width:100%;margin-top:9px;padding:8px;border:1px solid #8e713f;border-radius:10px;background:linear-gradient(110deg,#332442,#59432f);color:#ffebba;font-size:11px;font-weight:900}
+@media(max-width:380px){#communicationsPage .comm-news-item{grid-template-columns:32px minmax(0,1fr);min-height:76px;padding:9px;column-gap:8px}#communicationsPage .comm-news-item-icon{width:31px;height:31px;font-size:15px}#communicationsPage .comm-news-item-label{font-size:10px}#communicationsPage .comm-news-item>strong{font-size:12px}}
 @media(max-width:350px){#communicationsPage .resolution-vote-actions{gap:4px!important}#communicationsPage .resolution-vote-btn{font-size:10px!important}}
 
 
@@ -20774,8 +20781,10 @@ function renderCommunications(){
    const type=String(item.event_type||""),isResolution=type==="world_news_resolution",isWar=type==="world_news_war";
    const date=item.created_at?new Date(item.created_at).toLocaleString("fa-IR"):"";
    const icon=isResolution?"📜":isWar?"🕊":"📰",label=isResolution?"خبر رسمی • شورای جهانی":isWar?"خبر دیپلماسی • جهان":"خبر فوری • رویداد جهانی";
+   const description=String(item.description||"رویداد تازه‌ای در جهان ثبت شد.");
+   const title=String(item.title||label);
    const action=isResolution?'<button type="button" class="comm-news-open-resolution" data-news-resolution="'+escapeHTML(item.id)+'">مشاهده قطعنامه ←</button>':"";
-   return '<article class="comm-news-item"><div class="comm-news-item-top"><span class="comm-news-item-icon">'+icon+'</span><span class="comm-news-item-label">'+label+'</span><small>'+escapeHTML(date)+'</small></div><strong>'+escapeHTML(item.description||"رویداد تازه‌ای در جهان ثبت شد.")+'</strong>'+action+'</article>';
+   return '<article class="comm-news-item"><span class="comm-news-item-icon">'+icon+'</span><div class="comm-news-item-top"><span class="comm-news-item-label">'+escapeHTML(title)+'</span><small>'+escapeHTML(date)+'</small></div><strong>'+escapeHTML(description)+'</strong>'+action+'</article>';
   }).join(""):'<div class="comm-news-empty"><span>▤</span><strong>هنوز خبر تازه‌ای نیست</strong><p>با ثبت رویدادهای مهم جهان، خبر آن در این بخش و ربات تلگرام منتشر می‌شود.</p></div>';
   newsBox.querySelectorAll("[data-news-resolution]").forEach(button=>button.addEventListener("click",()=>{
    selectCommunicationTab("resolutions");
