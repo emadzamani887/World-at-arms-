@@ -5729,6 +5729,27 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 }
 </style>
 
+<style id="waa-payment-card-pro-20261209">
+.waa-payment-card-pro{position:relative!important;isolation:isolate;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;overflow:hidden;padding:17px!important;border:1px solid #78dff0!important;border-radius:22px!important;text-align:right!important;background:linear-gradient(135deg,#f2fdff 0%,#d9f6ff 42%,#fcecff 100%)!important;color:#17466d!important;box-shadow:0 12px 28px #276d9b25,inset 0 1px #fff!important}
+.waa-payment-card-pro:before{content:"";position:absolute;z-index:-1;inset:-60% -30%;background:linear-gradient(112deg,transparent 38%,#ffffffa8 49%,transparent 60%);transform:translateX(-70%) rotate(8deg);animation:waaCardShimmer 5s ease-in-out infinite;pointer-events:none}
+.waa-payment-card-pro:after{content:"";position:absolute;z-index:-1;width:170px;height:170px;left:-65px;bottom:-105px;border-radius:50%;background:radial-gradient(circle,#8eeaff88,transparent 70%);pointer-events:none}
+.waa-pro-glow{position:absolute;z-index:-1;right:-55px;top:-75px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#a7eaffaa,transparent 68%);pointer-events:none}
+.waa-pro-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #80cfe455}
+.waa-pro-chip{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#168eea,#625bdc 65%,#a65fca);color:white;font-size:21px;font-weight:1000;box-shadow:0 7px 15px #377bc444,inset 0 1px #ffffff80}
+.waa-pro-top>div{display:flex;flex-direction:column;gap:3px;min-width:0}.waa-pro-top strong{font-size:14px;font-weight:950;color:#174b7d}.waa-pro-top small{font-size:8px;letter-spacing:.8px;color:#5686a9;font-weight:900;direction:ltr;text-align:right}
+.waa-pro-verified{margin-right:auto;white-space:nowrap;padding:6px 8px;border:1px solid #8adcc5;border-radius:20px;background:#e4fff5;color:#16866e;font-size:9px;font-weight:900}
+.waa-pro-number-label{font-size:11px;font-weight:900;color:#4d7b9b;margin-top:1px}
+.waa-pro-number{width:100%;padding:17px 8px;border:1px solid #7bcce9;border-radius:15px;background:linear-gradient(115deg,#ffffffed,#eafaff);box-shadow:inset 0 2px 8px #2c83ad12,0 5px 13px #4185a51c;color:#164b82;text-align:center;font-size:clamp(19px,5.3vw,25px);font-weight:1000;letter-spacing:1.15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.waa-pro-recipient{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border:1px solid #a8dbe5;border-radius:13px;background:#ffffffa8;color:#60849c;font-size:11px}
+.waa-pro-recipient strong{color:#174b7d;font-size:14px;font-weight:950}
+.waa-payment-card-pro .btn.waa-pro-copy{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px;width:100%;min-height:49px;margin:0!important;padding:10px 15px!important;border:1px solid #347ce1!important;border-radius:14px!important;background:linear-gradient(105deg,#168eea,#5266dc 58%,#8759c9)!important;color:#fff!important;font-size:12px!important;font-weight:950!important;box-shadow:0 8px 17px #476cbd40,inset 0 1px #ffffff65!important;transition:transform .2s,filter .2s}
+.waa-payment-card-pro .btn.waa-pro-copy:active{transform:scale(.975);filter:brightness(1.12)}
+.waa-pro-copy>span:last-child{display:grid;place-items:center;width:25px;height:25px;border:1px solid #ffffff70;border-radius:8px;background:#ffffff22;font-size:15px}
+.waa-pro-foot{display:flex;justify-content:space-between;align-items:center;color:#7193aa;font-size:9px;font-weight:800}.waa-pro-dots{color:#65b8d5;letter-spacing:2px}
+@keyframes waaCardShimmer{0%,55%{transform:translateX(-75%) rotate(8deg)}85%,100%{transform:translateX(75%) rotate(8deg)}}
+@media(max-width:380px){.waa-payment-card-pro{padding:13px!important;gap:10px!important}.waa-pro-number{font-size:18px;padding:15px 4px;letter-spacing:.55px}.waa-pro-top strong{font-size:13px}.waa-pro-verified{font-size:8px;padding:5px 6px}}
+@media(prefers-reduced-motion:reduce){.waa-payment-card-pro:before{animation:none}}
+</style>
 </head>
 
 <body>
@@ -19918,18 +19939,14 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <div class="checkout-order-summary"><div class="checkout-order-status"><span class="checkout-status-dot"></span> در انتظار پرداخت و ارسال رسید</div><div class="checkout-amount-box"><small>مبلغ قابل پرداخت</small><strong id="countryCheckoutAmount">— تومان</strong></div><div class="checkout-order-meta"><div><small>شماره سفارش</small><strong id="countryCheckoutOrder">WW-00000</strong></div><div><small>شروع سفارش</small><strong id="countryCheckoutStartedAt">—</strong></div></div></div>
 <div class="checkout-coupon"><div class="checkout-coupon-title"><span>🏷️ کد تخفیف داری؟</span><small>اعمال تخفیف</small></div><div class="checkout-coupon-row"><input id="countryDiscountCode" class="field" type="text" maxlength="40" placeholder="کد تخفیف را وارد کن" autocomplete="off"><button type="button" id="countryApplyDiscount" class="checkout-coupon-button">اعمال کد</button></div><small class="checkout-coupon-hint">بخش کد تخفیف به‌زودی فعال می‌شود.</small></div>
 <div class="checkout-step-title"><span>۱</span><div><strong>واریز به کارت</strong><small>مبلغ سفارش را به اطلاعات زیر واریز کن</small></div></div>
-<div class="checkout-payment-grid"><div class="checkout-payment-card country-card-payment waa-bank-card">
- <div class="waa-bank-card-heading"><span class="waa-bank-card-symbol">▣</span><div><strong>اطلاعات کارت بانکی</strong><small>WORLD AT ARMS • SECURE PAYMENT</small></div><span class="waa-bank-card-check">✓</span></div>
- <div class="waa-bank-card-body">
-  <div class="waa-bank-visual" aria-hidden="true"><div class="waa-bank-building"><span></span><span></span><span></span></div><div class="waa-bank-chip"></div><div class="waa-bank-card-lines"></div><div class="waa-bank-card-mark">W</div></div>
-  <div class="waa-bank-details">
-   <div class="waa-bank-number-label">شماره کارت</div>
-   <div class="checkout-card-number waa-card-number"><strong dir="ltr">6219861957120990</strong></div>
-   <div class="waa-bank-recipient"><span>نام گیرنده</span><strong>احسان طبخی</strong></div>
-  </div>
- </div>
- <button type="button" class="btn waa-copy-card" id="copyCountryCard"><span>کپی شماره کارت</span><span class="waa-copy-icon">▣</span></button>
-</div></div>
+<div class="checkout-payment-grid"><section class="checkout-payment-card waa-payment-card-pro" aria-label="اطلاعات کارت بانکی">
+ <div class="waa-pro-glow"></div><div class="waa-pro-top"><span class="waa-pro-chip">W</span><div><strong>درگاه پرداخت رسمی</strong><small>WORLD AT ARMS · SECURE TRANSFER</small></div><span class="waa-pro-verified">✓ تأییدشده</span></div>
+ <div class="waa-pro-number-label">شماره کارت مقصد</div>
+ <div class="waa-pro-number" dir="ltr">6219&nbsp;8619&nbsp;5712&nbsp;0990</div>
+ <div class="waa-pro-recipient"><span>گیرنده وجه</span><strong>احسان طبخی</strong></div>
+ <button type="button" class="btn waa-pro-copy" id="copyCountryCard"><span>کپی شماره کارت</span><span aria-hidden="true">▣</span></button>
+ <div class="waa-pro-foot"><span>پرداخت امن بازی</span><span class="waa-pro-dots">● ● ●</span></div>
+</section></div>
 <div class="checkout-instructions">مبلغ دقیق سفارش را به کارت مقصد واریز کن؛ سپس تصویر رسید یا شماره پیگیری پرداخت را در همین صفحه ارسال کن.</div>
 <div class="checkout-step-title"><span>۲</span><div><strong>ارسال رسید</strong><small>یکی از روش‌های زیر را انتخاب کن</small></div></div>
 <div class="checkout-receipt-method"><button type="button" class="active" data-receipt-target="receiptImage">ارسال تصویر</button><button type="button" data-receipt-target="receiptText">ارسال متن</button></div>
@@ -19942,18 +19959,14 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <div class="checkout-order-summary"><div class="checkout-order-status"><span class="checkout-status-dot"></span> در انتظار پرداخت و ارسال رسید</div><div class="checkout-amount-box"><small>مبلغ قابل پرداخت</small><strong id="shopCheckoutAmount">— تومان</strong></div><div class="checkout-order-meta"><div><small>شماره سفارش</small><strong id="shopCheckoutOrder">WW-00000</strong></div><div><small>شروع سفارش</small><strong id="shopCheckoutStartedAt">—</strong></div></div></div>
 <div class="checkout-coupon"><div class="checkout-coupon-title"><span>🏷️ کد تخفیف داری؟</span><small>اعمال تخفیف</small></div><div class="checkout-coupon-row"><input id="shopDiscountCode" class="field" type="text" maxlength="40" placeholder="کد تخفیف را وارد کن" autocomplete="off"><button type="button" id="shopApplyDiscount" class="checkout-coupon-button">اعمال کد</button></div><small class="checkout-coupon-hint">بخش کد تخفیف به‌زودی فعال می‌شود.</small></div>
 <div class="checkout-step-title"><span>۱</span><div><strong>واریز به کارت</strong><small>مبلغ سفارش را به اطلاعات زیر واریز کن</small></div></div>
-<div class="checkout-payment-grid"><div class="checkout-payment-card shop-card-payment waa-bank-card">
- <div class="waa-bank-card-heading"><span class="waa-bank-card-symbol">▣</span><div><strong>اطلاعات کارت بانکی</strong><small>WORLD AT ARMS • SECURE PAYMENT</small></div><span class="waa-bank-card-check">✓</span></div>
- <div class="waa-bank-card-body">
-  <div class="waa-bank-visual" aria-hidden="true"><div class="waa-bank-building"><span></span><span></span><span></span></div><div class="waa-bank-chip"></div><div class="waa-bank-card-lines"></div><div class="waa-bank-card-mark">W</div></div>
-  <div class="waa-bank-details">
-   <div class="waa-bank-number-label">شماره کارت</div>
-   <div class="checkout-card-number waa-card-number"><strong dir="ltr">6219861957120990</strong></div>
-   <div class="waa-bank-recipient"><span>نام گیرنده</span><strong>احسان طبخی</strong></div>
-  </div>
- </div>
- <button type="button" class="btn waa-copy-card" id="copyShopCard"><span>کپی شماره کارت</span><span class="waa-copy-icon">▣</span></button>
-</div></div>
+<div class="checkout-payment-grid"><section class="checkout-payment-card waa-payment-card-pro" aria-label="اطلاعات کارت بانکی">
+ <div class="waa-pro-glow"></div><div class="waa-pro-top"><span class="waa-pro-chip">W</span><div><strong>درگاه پرداخت رسمی</strong><small>WORLD AT ARMS · SECURE TRANSFER</small></div><span class="waa-pro-verified">✓ تأییدشده</span></div>
+ <div class="waa-pro-number-label">شماره کارت مقصد</div>
+ <div class="waa-pro-number" dir="ltr">6219&nbsp;8619&nbsp;5712&nbsp;0990</div>
+ <div class="waa-pro-recipient"><span>گیرنده وجه</span><strong>احسان طبخی</strong></div>
+ <button type="button" class="btn waa-pro-copy" id="copyShopCard"><span>کپی شماره کارت</span><span aria-hidden="true">▣</span></button>
+ <div class="waa-pro-foot"><span>پرداخت امن بازی</span><span class="waa-pro-dots">● ● ●</span></div>
+</section></div>
 <div class="checkout-instructions">مبلغ دقیق سفارش را به کارت مقصد واریز کن؛ سپس تصویر رسید یا شماره پیگیری پرداخت را در همین صفحه ارسال کن.</div>
 <div class="checkout-step-title"><span>۲</span><div><strong>ارسال رسید</strong><small>یکی از روش‌های زیر را انتخاب کن</small></div></div>
 <div class="checkout-receipt-method"><button type="button" class="active" data-receipt-target="shopReceiptImage">ارسال تصویر</button><button type="button" data-receipt-target="shopReceiptText">ارسال متن</button></div>
