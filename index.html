@@ -20844,7 +20844,7 @@ function renderCommunications(){
    : (hasMembership ? '<button type="button" class="alliance-join-button" disabled>برای عضویت ابتدا خارج شوید</button>' : '<button type="button" class="alliance-join-button" data-join-alliance="'+escapeHTML(a.id)+'">＋ عضویت در اتحادیه</button>');
   return '<article class="alliance-card '+(isMine?"alliance-card-mine":"alliance-card-other")+'"><div class="alliance-card-top"><span class="alliance-card-symbol">'+(isMine?"♧":"⚑")+'</span><div class="alliance-card-title"><strong>'+escapeHTML(a.name)+'</strong><small>'+(isMine?"عضو اتحادیه هستید":"اتحادیه دیگر")+'</small></div><span class="alliance-card-lock">'+(isMine?"✓ عضو":"اتحادیه عمومی")+'</span></div><p>'+escapeHTML(a.description||"بدون توضیحات")+'</p><div class="alliance-card-meta"><span>👑 مالک: '+communicationsFlagMarkup(founder,"alliance-founder-flag")+' '+escapeHTML(founder.name||"—")+'</span><span>👥 '+fa(a.member_count||0)+' عضو</span></div><div class="alliance-members-list">'+(memberChips(a)||'<span class="alliance-no-members">فهرست اعضا در دسترس نیست</span>')+'</div>'+actions+'</article>';
  };
- if(allianceBox)allianceBox.innerHTML=(myAlliance?'<div class="alliance-section-heading"><strong>اتحادیه من</strong><small>عضویت فعال شما</small></div>'+allianceCard(myAlliance,true):'<div class="alliance-no-membership"><strong>هنوز عضو اتحادیه‌ای نیستید</strong><p>برای عضویت، اتحادیه خودتان را تأسیس کنید.</p></div>')+(otherAlliances.length?'<div class="alliance-section-heading alliance-other-heading"><strong>اتحادیه‌های دیگر</strong><small>'+fa(otherAlliances.length)+' اتحادیه</small></div>'+otherAlliances.map(a=>allianceCard(a,false)).join(""):'<div class="alliance-empty-other">اتحادیه دیگری در این جهان ثبت نشده است.</div>');
+ if(allianceBox)allianceBox.innerHTML='<div class="alliance-section-heading alliance-world-heading"><strong>اتحادیه‌های جهان</strong><small>'+fa(alliances.length)+' اتحادیه</small></div><p class="alliance-world-note">نام و اعضا عمومی است؛ پیام‌ها فقط برای اعضاست.</p>'+(myAlliance?allianceCard(myAlliance,true):"")+(otherAlliances.length?otherAlliances.map(a=>allianceCard(a,false)).join(""):'<div class="alliance-no-membership"><strong>هنوز اتحادیه‌ای ساخته نشده</strong><p>اولین اتحادیه را تو بساز.</p></div>');
  const createPanel=$("allianceCreatePanel");
  if(createPanel)createPanel.hidden=hasMembership;
  const create=$("createAlliance");
@@ -26775,6 +26775,168 @@ body:has(#communicationsPage.active) #bottomNav .nav-item.active,body:has(#commu
     font-size:34px!important;
   }
   #commPaneAlliances #createAlliance:after{font-size:12px!important;line-height:1.8!important}
+}
+</style>
+
+
+<style id="waa-communications-reference-screen">
+/* Communications page rebuilt to match the supplied purple alliance reference */
+body:has(#communicationsPage.active){
+  background:#05020a!important;color:#f4edf9!important;
+  padding:12px 0 112px!important;
+}
+body:has(#communicationsPage.active) .container{max-width:100%!important;width:100%!important}
+body:has(#communicationsPage.active) #communicationsPage{
+  display:block!important;min-height:calc(100vh - 180px)!important;
+  margin:0!important;padding:8px 26px 125px!important;border:0!important;
+  border-radius:0!important;color:#f4edf9!important;
+  background:radial-gradient(ellipse at 50% 0%,#21102f 0%,#0a0611 42%,#05020a 78%)!important;
+  box-shadow:none!important;
+}
+body:has(#communicationsPage.active) #communicationsPage>.comm-back,
+body:has(#communicationsPage.active) #communicationsPage>.comm-hero,
+body:has(#communicationsPage.active) #communicationsPage>.comm-unread-wrap{display:none!important}
+body:has(#communicationsPage.active) #communicationsPage .comm-tabs{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  direction:rtl!important;gap:4px!important;width:100%!important;
+  min-height:112px!important;margin:12px 0 20px!important;padding:7px!important;
+  border:1px solid #554064!important;border-radius:30px!important;
+  background:linear-gradient(120deg,#1b1027,#100a18 60%,#1a1025)!important;
+  box-shadow:inset 0 1px #ffffff12,0 8px 22px #0005!important;
+}
+body:has(#communicationsPage.active) #communicationsPage .comm-tabs button{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:8px!important;min-width:0!important;
+  min-height:96px!important;padding:8px 2px!important;
+  border:1px solid transparent!important;border-radius:23px!important;
+  background:transparent!important;color:#b9a9c7!important;
+  font-size:12px!important;font-weight:600!important;line-height:1.4!important;
+  box-shadow:none!important;
+}
+body:has(#communicationsPage.active) #communicationsPage .comm-tabs button.active{
+  border-color:#8156a5!important;
+  background:linear-gradient(145deg,#39204f,#281638)!important;
+  color:#e7c7ff!important;box-shadow:0 0 22px #a55ce633,inset 0 1px #ffffff20!important;
+}
+body:has(#communicationsPage.active) #communicationsPage .comm-tab-icon{display:grid!important;place-items:center!important}
+body:has(#communicationsPage.active) #communicationsPage .comm-tab-icon svg{
+  width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+body:has(#communicationsPage.active) #communicationsPage .comm-panel{
+  display:none!important;padding:0!important;margin:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+body:has(#communicationsPage.active) #communicationsPage .comm-panel.active#commPaneAlliances{display:block!important}
+body:has(#communicationsPage.active) #communicationsPage #commPaneAlliances .alliance-create-panel{
+  display:block!important;width:100%!important;margin:0 0 30px!important;padding:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #createAlliance{
+  display:grid!important;grid-template-columns:72px minmax(0,1fr) 20px!important;
+  grid-template-rows:1fr!important;direction:rtl!important;align-items:center!important;
+  column-gap:14px!important;width:100%!important;height:140px!important;min-height:140px!important;
+  box-sizing:border-box!important;margin:0!important;padding:16px 18px!important;
+  border:1px solid #694986!important;border-radius:27px!important;
+  background:linear-gradient(115deg,#291638,#1b1029 75%)!important;
+  color:#f4eafa!important;font-size:0!important;text-align:right!important;
+  box-shadow:0 8px 24px #0006,inset 0 1px #ffffff12!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #createAlliance:before{
+  content:"＋"!important;grid-column:1!important;grid-row:1!important;
+  display:grid!important;place-items:center!important;justify-self:start!important;
+  width:72px!important;height:72px!important;min-width:72px!important;
+  border-radius:22px!important;background:linear-gradient(145deg,#d49aff,#9148d2)!important;
+  color:#170b22!important;font-size:39px!important;font-weight:400!important;
+  box-shadow:0 7px 20px #9d5bd966!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
+  content:"ساخت اتحادیه جدید\Aاتحادیه خودت را بساز و کشورها را دعوت کن"!important;
+  display:block!important;grid-column:2!important;grid-row:1!important;
+  width:100%!important;min-width:0!important;white-space:pre-line!important;
+  color:#f4eafa!important;font-size:14px!important;font-weight:900!important;
+  line-height:1.9!important;text-align:right!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #createAlliance:disabled:after{content:"کشور شما عضو اتحادیه است"!important}
+body:has(#communicationsPage.active) #communicationsPage #createAlliance:before{grid-column:3!important;justify-self:end!important}
+body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{grid-column:2!important}
+body:has(#communicationsPage.active) #communicationsPage #alliancesList .alliance-section-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;margin:26px 0 8px!important;padding:0!important;
+  color:#f7efff!important;border:0!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #alliancesList .alliance-section-heading strong{
+  color:#f7efff!important;font-size:17px!important;font-weight:900!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #alliancesList .alliance-section-heading small{
+  color:#c49be3!important;font-size:12px!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #alliancesList .alliance-world-note{
+  margin:0 0 20px!important;color:#a99bb5!important;font-size:12px!important;line-height:1.8!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #alliancesList .alliance-no-membership{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:7px!important;min-height:230px!important;
+  margin:0!important;padding:24px 12px!important;border:1px dashed #3d3049!important;
+  border-radius:25px!important;background:#08050d!important;color:#eee4f7!important;
+  text-align:center!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #alliancesList .alliance-no-membership:before{
+  content:"◎"!important;display:block!important;margin:0 0 5px!important;
+  color:#b889dc!important;font-size:43px!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #alliancesList .alliance-no-membership strong{
+  color:#f2eafa!important;font-size:15px!important;font-weight:900!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #alliancesList .alliance-no-membership p{
+  margin:0!important;color:#a99bb5!important;font-size:12px!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #alliancesList .alliance-card{
+  margin:0 0 12px!important;padding:14px!important;border:1px solid #65477f!important;
+  border-radius:19px!important;background:linear-gradient(145deg,#291a39,#171020)!important;
+  color:#f4eafa!important;box-shadow:0 7px 20px #0005!important;
+}
+body:has(#communicationsPage.active) #bottomNav{
+  position:fixed!important;z-index:100!important;left:20px!important;right:20px!important;
+  bottom:12px!important;width:auto!important;max-width:760px!important;margin:0 auto!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:0!important;padding:5px!important;min-height:94px!important;
+  border:1px solid #664a80!important;border-radius:36px!important;
+  background:linear-gradient(120deg,#241333ed,#120b1ded 60%,#21122fed)!important;
+  box-shadow:0 8px 26px #0009,inset 0 1px #ffffff20!important;
+  backdrop-filter:blur(16px)!important;
+}
+body:has(#communicationsPage.active) #bottomNav .nav-item{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:4px!important;min-width:0!important;
+  min-height:82px!important;padding:6px 2px!important;border:1px solid transparent!important;
+  border-radius:25px!important;background:transparent!important;color:#bba9cc!important;
+}
+body:has(#communicationsPage.active) #bottomNav .nav-item span svg{
+  width:27px!important;height:27px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+body:has(#communicationsPage.active) #bottomNav .nav-item small{
+  color:inherit!important;font-size:11px!important;font-weight:600!important;
+}
+body:has(#communicationsPage.active) #bottomNav [data-nav="managementPage"]{
+  border-color:#684a88!important;background:linear-gradient(145deg,#44245f,#2b183e)!important;
+  color:#f7edff!important;box-shadow:0 0 18px #a45ce633,inset 0 1px #ffffff20!important;
+}
+@media(max-width:390px){
+ body:has(#communicationsPage.active) #communicationsPage{padding:8px 20px 115px!important}
+ body:has(#communicationsPage.active) #communicationsPage .comm-tabs{min-height:100px!important;margin:10px 0 17px!important}
+ body:has(#communicationsPage.active) #communicationsPage .comm-tabs button{min-height:84px!important;font-size:10px!important}
+ body:has(#communicationsPage.active) #communicationsPage #createAlliance{
+   grid-template-columns:64px minmax(0,1fr) 16px!important;column-gap:9px!important;
+   height:126px!important;min-height:126px!important;padding:12px!important;
+ }
+ body:has(#communicationsPage.active) #communicationsPage #createAlliance:before{
+   width:62px!important;height:62px!important;min-width:62px!important;font-size:34px!important;
+ }
+ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{font-size:12px!important;line-height:1.8!important}
+ body:has(#communicationsPage.active) #bottomNav{left:14px!important;right:14px!important;min-height:86px!important;bottom:9px!important}
+ body:has(#communicationsPage.active) #bottomNav .nav-item{min-height:74px!important}
 }
 </style>
 
