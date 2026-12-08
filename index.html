@@ -27663,3 +27663,27 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 
 </body>
 </html>
+
+
+/* FIX: keep the current-season label clear of the VIP badge */
+#managementPage .management-head.home-country-photo-card .home-country-photo-top{
+  position:relative!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-photo-top .treasury-season-pill{
+  position:absolute!important;
+  left:82px!important;
+  right:auto!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  margin:0!important;
+  max-width:calc(100% - 170px)!important;
+  z-index:3!important;
+}
+@media(max-width:520px){
+  #managementPage .management-head.home-country-photo-card .home-country-photo-top .treasury-season-pill{
+    left:76px!important;
+    max-width:calc(100% - 155px)!important;
+    padding:4px 7px!important;
+    font-size:9px!important;
+  }
+}
