@@ -45,19 +45,17 @@ self.addEventListener("fetch", event => {
 
   if (!WAA_ASSET_PATTERN.test(url.pathname) && !url.pathname.includes("/assets/")) return;
 
-  event.respondWith((async () => {
-    const cache = await caches.open(WAA_CACHE_NAME);
-    const cached = await cache.match(request);
-    const refresh = fetch(request, { cache: "no-cache" }).then(response => {
+  const cachePromise = caches.open(WAA_CACHE_NAME);
+  const cachedPromise = cachePromise.then(cache => cache.match(request));
+  const refreshPromise = cachePromise.then(cache =>
+    fetch(request, { cache: "no-cache" }).then(response => {
       if (response && response.ok && (response.type === "basic" || response.type === "cors")) {
         cache.put(request, response.clone()).catch(() => {});
       }
       return response;
-    });
-    if (cached) {
-      event.waitUntil(refresh.catch(() => {}));
-      return cached;
-    }
-    return refresh;
-  })());
+    })
+  );
+  // Extend the event lifetime synchronously while refreshing the cached asset.
+  event.waitUntil(refreshPromise.catch(() => {}));
+  event.respondWith(cachedPromise.then(cached => cached || refreshPromise));
 });
