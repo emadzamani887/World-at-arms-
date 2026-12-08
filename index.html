@@ -24132,7 +24132,7 @@ __waaShowStartupError("ورود به بازی ناموفق بود",errorMessage(
 }
 }
 /* راه‌اندازی پس از آماده‌شدن تمام توابع و اتصال رویدادها */
-void init();
+(function(){const cacheScript=document.createElement("script");cacheScript.src="./cache-system.js?v=1";cacheScript.onload=()=>void init();cacheScript.onerror=()=>void init();document.head.appendChild(cacheScript);})();
 
 function updateQueueCountdowns(){
 document.querySelectorAll("[data-countdown-end]").forEach(el=>{
