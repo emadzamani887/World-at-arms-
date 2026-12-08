@@ -19550,7 +19550,7 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
     <div id="communicationsNewsList"><div class="comm-news-empty"><span>▤</span><strong>اخبار جهان</strong><p>رویدادهای رسمی و مهم این جهان در اینجا منتشر می‌شوند.</p></div></div>
   </div>
   <div class="comm-panel active" id="commPaneResolutions">
-    <button type="button" class="resolution-create-trigger" id="openResolutionComposer">＋ ثبت قطعنامه</button>
+    <div class="resolution-action-row"><button type="button" class="resolution-help-button" id="resolutionHelpButton" title="قطعنامه، بیانیه رسمی کشور شماست که پس از ثبت برای سایر کشورها نمایش داده می‌شود.">؟</button><button type="button" class="resolution-create-trigger" id="openResolutionComposer">ثبت قطعنامه</button></div>
     <div class="resolution-composer" id="resolutionComposer" hidden>
       <div class="resolution-composer-head">
         <div class="resolution-composer-heading">
@@ -26325,6 +26325,86 @@ body:has(#communicationsPage.active) #bottomNav .nav-item.active,body:has(#commu
  #communicationsPage .comm-tabs button{min-height:82px!important;font-size:10px!important}
  #communicationsPage .comm-tab-icon{font-size:23px!important}
 }
+
+/* COMMUNICATIONS — match supplied mobile reference */
+#communicationsPage .comm-tabs{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:5px!important;
+ margin:6px 0 20px!important;
+ padding:7px!important;
+ min-height:110px;
+ align-items:stretch;
+ background:#160e21!important;
+ border:1px solid #392747!important;
+ border-radius:27px!important;
+ box-shadow:0 8px 22px #0007!important;
+}
+#communicationsPage .comm-tabs button{
+ min-width:0!important;
+ min-height:94px!important;
+ padding:8px 2px!important;
+ border:1px solid transparent!important;
+ border-radius:21px!important;
+ background:transparent!important;
+ color:#a99bb8!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:9px!important;
+ font-size:12px!important;
+ line-height:1.5!important;
+ box-shadow:none!important;
+ white-space:nowrap;
+}
+#communicationsPage .comm-tabs button.active{
+ background:linear-gradient(145deg,#39204f,#281638)!important;
+ border-color:#68458b!important;
+ color:#d9b8ff!important;
+ box-shadow:0 0 18px #9b54d744,inset 0 0 14px #9b54d722!important;
+}
+#communicationsPage .comm-tab-icon{font-size:27px!important;line-height:1!important;color:#b9a2d2!important}
+#communicationsPage .comm-tabs button.active .comm-tab-icon{color:#c78aff!important}
+#communicationsPage .resolution-action-row{
+ display:flex;align-items:center;gap:14px;
+ margin:0 0 25px;padding:12px 13px;
+ border:1px solid #392747;border-radius:26px;
+ background:#160e21;box-shadow:0 7px 20px #0006;
+}
+#communicationsPage .resolution-help-button{
+ flex:0 0 68px;width:68px;height:68px;
+ border:1px solid #49345d;border-radius:22px;
+ background:#21152f;color:#c9a6ed;
+ font-size:24px;font-weight:800;
+ box-shadow:inset 0 0 12px #9b54d722;
+}
+#communicationsPage .resolution-create-trigger{
+ flex:1;min-width:0;height:68px;margin:0!important;
+ padding:12px 14px!important;border:0!important;
+ border-radius:22px!important;
+ background:linear-gradient(110deg,#16d8e6,#00b8c9)!important;
+ color:#062d36!important;font-size:17px!important;font-weight:900;
+ box-shadow:0 0 22px #00d9e955!important;
+}
+#communicationsPage #commPaneResolutions>.divider,
+#communicationsPage #commPaneResolutions>h3{display:none!important}
+#communicationsPage #resolutionsList>.comm-empty{
+ width:min(292px,88%);min-height:124px;
+ margin:0 auto!important;padding:20px!important;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;
+ border:1px dashed #49345d!important;border-radius:27px!important;
+ background:#100b19!important;color:#aaa0b7!important;
+ font-size:16px!important;line-height:1.9;
+}
+@media(max-width:390px){
+ #communicationsPage .comm-tabs{gap:3px!important;padding:6px!important}
+ #communicationsPage .comm-tabs button{font-size:10px!important}
+ #communicationsPage .comm-tab-icon{font-size:24px!important}
+ #communicationsPage .resolution-help-button{flex-basis:60px;width:60px}
+}
+
 </style>
 
 </body>
