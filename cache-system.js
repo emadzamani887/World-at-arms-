@@ -59,8 +59,8 @@
     await new Promise((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, "readwrite");
       tx.objectStore(STORE_NAME).put({ key, value, updatedAt: Date.now() });
-      tx.oncomplete = resolve;
-      tx.onerror = () => reject(tx.error || new Error("Cache write failed"));
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error || new Error("Cache write failed")); };
       tx.onabort = () => reject(tx.error || new Error("Cache write aborted"));
     });
     const count = await new Promise((resolve, reject) => {
