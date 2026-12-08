@@ -20238,7 +20238,7 @@ setText("countryName",d.name||state.myCountry?.name||"کشور شما");
 const countryVipBadge=$("countryVipBadge");if(countryVipBadge)countryVipBadge.hidden=!(state.premiumActiveUntil&&new Date(state.premiumActiveUntil).getTime()>Date.now());
 renderCountryHeritage({...state.myCountry,...d});
 setText("countryWorld",d.world_name||state.activeWorld?.name||"جهان شما");
-setText("politicalSystem",d.political_system||"نامشخص");$("politicalSystem")?.closest(".home-country-government")?.classList.toggle("is-unselected",!String(d.political_system||"").trim()||String(d.political_system).trim()==="نامشخص"||String(d.political_system).trim()==="انتخاب نشده");
+setText("politicalSystem",d.political_system&&String(d.political_system).trim()!=="نامشخص"&&String(d.political_system).trim()!=="انتخاب نشده"?String(d.political_system).trim():"نظام حکومتی");$("politicalSystem")?.closest(".home-country-government")?.classList.toggle("is-unselected",!d.political_system||!String(d.political_system).trim()||String(d.political_system).trim()==="نامشخص"||String(d.political_system).trim()==="انتخاب نشده");
 renderGovernmentPage();
 setText("mapWorldName",d.world_name||"WorldInWar 1936");
 setText("mapCountryName",d.name||state.myCountry?.name||"نقشه راهبردی");
@@ -28207,6 +28207,80 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
     padding:11px 14px 10px!important;
     grid-template-rows:58px 26px minmax(0,1fr)!important;
     row-gap:4px!important;
+  }
+}
+</style>
+
+
+<style id="waa-government-pill-match-world-20261208">
+/* The government selector is a true pill, matching the World pill's surface and dimensions. */
+#managementPage .management-head.home-country-photo-card .home-country-government{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:inline-flex!important;
+  flex:0 0 34%!important;
+  width:34%!important;
+  min-width:0!important;
+  max-width:34%!important;
+  height:28px!important;
+  min-height:28px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  border:1px solid rgba(172,150,201,.28)!important;
+  border-radius:999px!important;
+  outline:none!important;
+  background:rgba(25,19,38,.94)!important;
+  color:#f4effb!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.42)!important;
+  backdrop-filter:blur(5px)!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  line-height:1!important;
+  direction:rtl!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-government .government-caption{
+  display:none!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-government strong{
+  display:block!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#f4effb!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  text-shadow:none!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-government.is-unselected strong{
+  display:block!important;
+  color:#f4effb!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-government.is-unselected .government-caption::after{
+  content:none!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-government:hover{
+  background:rgba(25,19,38,.98)!important;
+  border:1px solid rgba(172,150,201,.38)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.42)!important;
+  filter:brightness(1.12)!important;
+}
+@media(max-width:520px){
+  #managementPage .management-head.home-country-photo-card .home-country-government{
+    height:28px!important;
+    min-height:28px!important;
+    padding:0 7px!important;
+    font-size:11px!important;
+  }
+  #managementPage .management-head.home-country-photo-card .home-country-government strong{
+    font-size:11px!important;
   }
 }
 </style>
