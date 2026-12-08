@@ -6035,10 +6035,10 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
   </div>
 </div>
 
-<div class="power-oval home-power-strip">
-  <div class="power-oval-item"><strong id="manpower">۰</strong><span>نیروی انسانی</span></div>
-  <div class="power-oval-item"><strong id="managementElectricity">۰</strong><span>برق آزاد</span></div>
-  <div class="power-oval-item"><strong id="armyPower">۰</strong><span>قدرت نظامی</span></div>
+<div class="power-oval home-power-strip home-power-inline">
+  <div class="home-power-cell"><strong id="manpower">۰</strong><span>نیروی انسانی</span></div>
+  <div class="home-power-cell"><strong id="managementElectricity">۰</strong><span>برق آزاد</span></div>
+  <div class="home-power-cell"><strong id="armyPower">۰</strong><span>قدرت نظامی</span></div>
 </div>
 
 <div class="hidden" aria-hidden="true">
@@ -28920,6 +28920,46 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 }
 #managementPage .home-power-strip .power-oval-item:last-child{
   border-left:0!important;
+}
+</style>
+
+
+<style id="waa-home-power-flat-20261209">
+/* Three plain information columns inside one shared oval — no inner cards. */
+#managementPage .home-power-inline{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:center!important;
+ gap:0!important;
+}
+#managementPage .home-power-inline > .home-power-cell{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-width:0!important;
+ width:auto!important;
+ height:100%!important;
+ margin:0!important;
+ padding:2px 5px!important;
+ background:none!important;
+ background-color:transparent!important;
+ background-image:none!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ outline:0!important;
+}
+#managementPage .home-power-inline > .home-power-cell:not(:last-child){
+ border-left:1px solid rgba(210,190,235,.28)!important;
+}
+#managementPage .home-power-inline > .home-power-cell strong{
+ display:block!important;
+ background:none!important;border:0!important;box-shadow:none!important;
+}
+#managementPage .home-power-inline > .home-power-cell span{
+ display:block!important;
+ background:none!important;border:0!important;box-shadow:none!important;
 }
 </style>
 
