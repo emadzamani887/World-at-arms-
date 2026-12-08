@@ -26731,5 +26731,52 @@ body:has(#communicationsPage.active) #bottomNav .nav-item.active,body:has(#commu
 }
 </style>
 
+
+<style id="waa-alliance-layout-overflow-fix">
+/* Fix narrow pseudo-text column: use explicit grid tracks */
+#commPaneAlliances #allianceCreatePanel.alliance-create-top{
+  display:block!important;width:100%!important;min-width:0!important;
+  margin:4px 0 18px!important;padding:0!important;
+}
+#commPaneAlliances #createAlliance{
+  display:grid!important;
+  grid-template-columns:82px minmax(0,1fr)!important;
+  grid-template-rows:1fr!important;
+  direction:rtl!important;
+  align-items:center!important;justify-content:initial!important;
+  column-gap:14px!important;
+  box-sizing:border-box!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:132px!important;min-height:132px!important;
+  padding:15px 17px!important;margin:0!important;
+  overflow:hidden!important;
+}
+#commPaneAlliances #createAlliance:before{
+  grid-column:1!important;grid-row:1!important;
+  justify-self:start!important;align-self:center!important;
+  width:76px!important;height:76px!important;min-width:76px!important;
+  flex:none!important;
+}
+#commPaneAlliances #createAlliance:after{
+  grid-column:2!important;grid-row:1!important;
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;flex:none!important;
+  white-space:pre-line!important;overflow-wrap:normal!important;word-break:normal!important;
+  font-size:14px!important;line-height:1.8!important;
+}
+@media(max-width:390px){
+  #commPaneAlliances #createAlliance{
+    grid-template-columns:68px minmax(0,1fr)!important;
+    column-gap:10px!important;height:118px!important;min-height:118px!important;
+    padding:12px!important;
+  }
+  #commPaneAlliances #createAlliance:before{
+    width:64px!important;height:64px!important;min-width:64px!important;
+    font-size:34px!important;
+  }
+  #commPaneAlliances #createAlliance:after{font-size:12px!important;line-height:1.8!important}
+}
+</style>
+
 </body>
 </html>
