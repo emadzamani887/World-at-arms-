@@ -5660,6 +5660,28 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 @media(max-width:480px){.checkout-shell.waa-unified-checkout{padding:10px 9px 20px;border-radius:21px}.checkout-panel{padding:11px}.checkout-amount-box strong{font-size:23px}.checkout-payment-card strong{font-size:17px}}
 
 </style>
+<style id="premium-card-number-style">
+#checkoutPage .checkout-payment-card.country-card-payment,
+#checkoutPage .checkout-payment-card.shop-card-payment{
+ position:relative;overflow:hidden;gap:10px;padding:16px 15px 14px!important;
+ min-height:0!important;border:1px solid #a68ac5!important;border-radius:20px!important;
+ background:radial-gradient(circle at 88% 5%,#8a68ad55,transparent 36%),linear-gradient(135deg,#594078 0%,#3b2854 48%,#261b3b 100%)!important;
+ box-shadow:0 12px 26px #0a06164d,inset 0 1px #ffffff30!important;
+}
+#checkoutPage .checkout-card-topline{display:flex;align-items:center;gap:9px;width:100%;margin-bottom:3px}
+#checkoutPage .checkout-card-chip{display:grid;place-items:center;width:34px;height:26px;border:1px solid #e6d3a66e;border-radius:7px;background:linear-gradient(135deg,#e9d8a8,#aa8c58);color:#40304b;font-size:17px}
+#checkoutPage .checkout-card-caption{color:#e6d9f1;font-size:10px;font-weight:800}
+#checkoutPage .checkout-card-brand{margin-right:auto;color:#d4c2e5;font-size:8px;font-weight:900;letter-spacing:1.5px}
+#checkoutPage .checkout-payment-card>small{align-self:flex-start;color:#cdbbdd!important;font-size:10px!important}
+#checkoutPage .checkout-card-number{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;padding:16px 11px;border:1px solid #d5c1e77a;border-radius:15px;background:linear-gradient(115deg,#251b37d9,#49365f);box-shadow:inset 0 1px 5px #09051155,0 4px 12px #10091d35}
+#checkoutPage .checkout-card-number strong{display:block;flex:1;min-width:0;color:#fff!important;font-size:clamp(16px,4.7vw,21px)!important;font-weight:900;letter-spacing:1.2px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #0006}
+#checkoutPage .checkout-card-number>span{color:#e7d2f3;font-size:10px;letter-spacing:2px}
+#checkoutPage .checkout-payment-card .checkout-recipient-line{width:100%;padding:10px 2px 2px;border-top:1px solid #ffffff25;color:#d1c1df;font-size:10px}
+#checkoutPage .checkout-payment-card .checkout-recipient-line b{color:#fff;font-size:13px}
+#checkoutPage .checkout-payment-card .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:43px;margin-top:1px;border:1px solid #bba1d3!important;border-radius:13px!important;background:linear-gradient(110deg,#8b6bab,#6e508e)!important;color:#fff!important;font-size:11px!important;font-weight:900;box-shadow:0 5px 13px #130a1f55}
+#checkoutPage .checkout-payment-card .btn span:last-child{font-size:17px}
+@media(max-width:380px){#checkoutPage .checkout-card-number{padding:14px 7px}#checkoutPage .checkout-card-number strong{font-size:15px!important;letter-spacing:.7px}}
+</style>
 </head>
 
 <body>
@@ -19849,7 +19871,7 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <div class="checkout-order-summary"><div class="checkout-order-status"><span class="checkout-status-dot"></span> در انتظار پرداخت و ارسال رسید</div><div class="checkout-amount-box"><small>مبلغ قابل پرداخت</small><strong id="countryCheckoutAmount">— تومان</strong></div><div class="checkout-order-meta"><div><small>شماره سفارش</small><strong id="countryCheckoutOrder">WW-00000</strong></div><div><small>شروع سفارش</small><strong id="countryCheckoutStartedAt">—</strong></div></div></div>
 <div class="checkout-coupon"><div class="checkout-coupon-title"><span>🏷️ کد تخفیف داری؟</span><small>اعمال تخفیف</small></div><div class="checkout-coupon-row"><input id="countryDiscountCode" class="field" type="text" maxlength="40" placeholder="کد تخفیف را وارد کن" autocomplete="off"><button type="button" id="countryApplyDiscount" class="checkout-coupon-button">اعمال کد</button></div><small class="checkout-coupon-hint">بخش کد تخفیف به‌زودی فعال می‌شود.</small></div>
 <div class="checkout-step-title"><span>۱</span><div><strong>واریز به کارت</strong><small>مبلغ سفارش را به اطلاعات زیر واریز کن</small></div></div>
-<div class="checkout-payment-grid"><div class="checkout-payment-card country-card-payment"><small>شماره کارت مقصد</small><strong dir="ltr">6219861957120990</strong><div class="checkout-recipient-line"><span>نام صاحب کارت</span><b>طبخی</b></div><button type="button" class="btn btn-small" id="copyCountryCard">کپی شماره کارت ⧉</button></div></div>
+<div class="checkout-payment-grid"><div class="checkout-payment-card country-card-payment"><div class="checkout-card-topline"><span class="checkout-card-chip">▦</span><span class="checkout-card-caption">اطلاعات کارت مقصد</span><span class="checkout-card-brand">BANK CARD</span></div><small>شماره کارت</small><div class="checkout-card-number"><strong dir="ltr">6219861957120990</strong><span>••••</span></div><div class="checkout-recipient-line"><span>نام صاحب کارت</span><b>طبخی</b></div><button type="button" class="btn btn-small" id="copyCountryCard"><span>کپی شماره کارت</span><span>⧉</span></button></div></div>
 <div class="checkout-instructions">مبلغ دقیق سفارش را به کارت مقصد واریز کن؛ سپس تصویر رسید یا شماره پیگیری پرداخت را در همین صفحه ارسال کن.</div>
 <div class="checkout-step-title"><span>۲</span><div><strong>ارسال رسید</strong><small>یکی از روش‌های زیر را انتخاب کن</small></div></div>
 <div class="checkout-receipt-method"><button type="button" class="active" data-receipt-target="receiptImage">ارسال تصویر</button><button type="button" data-receipt-target="receiptText">ارسال متن</button></div>
@@ -19862,7 +19884,7 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <div class="checkout-order-summary"><div class="checkout-order-status"><span class="checkout-status-dot"></span> در انتظار پرداخت و ارسال رسید</div><div class="checkout-amount-box"><small>مبلغ قابل پرداخت</small><strong id="shopCheckoutAmount">— تومان</strong></div><div class="checkout-order-meta"><div><small>شماره سفارش</small><strong id="shopCheckoutOrder">WW-00000</strong></div><div><small>شروع سفارش</small><strong id="shopCheckoutStartedAt">—</strong></div></div></div>
 <div class="checkout-coupon"><div class="checkout-coupon-title"><span>🏷️ کد تخفیف داری؟</span><small>اعمال تخفیف</small></div><div class="checkout-coupon-row"><input id="shopDiscountCode" class="field" type="text" maxlength="40" placeholder="کد تخفیف را وارد کن" autocomplete="off"><button type="button" id="shopApplyDiscount" class="checkout-coupon-button">اعمال کد</button></div><small class="checkout-coupon-hint">بخش کد تخفیف به‌زودی فعال می‌شود.</small></div>
 <div class="checkout-step-title"><span>۱</span><div><strong>واریز به کارت</strong><small>مبلغ سفارش را به اطلاعات زیر واریز کن</small></div></div>
-<div class="checkout-payment-grid"><div class="checkout-payment-card shop-card-payment"><small>شماره کارت مقصد</small><strong dir="ltr">6219861957120990</strong><div class="checkout-recipient-line"><span>نام صاحب کارت</span><b>طبخی</b></div><button type="button" class="btn btn-small" id="copyShopCard">کپی شماره کارت ⧉</button></div></div>
+<div class="checkout-payment-grid"><div class="checkout-payment-card shop-card-payment"><div class="checkout-card-topline"><span class="checkout-card-chip">▦</span><span class="checkout-card-caption">اطلاعات کارت مقصد</span><span class="checkout-card-brand">BANK CARD</span></div><small>شماره کارت</small><div class="checkout-card-number"><strong dir="ltr">6219861957120990</strong><span>••••</span></div><div class="checkout-recipient-line"><span>نام صاحب کارت</span><b>طبخی</b></div><button type="button" class="btn btn-small" id="copyShopCard"><span>کپی شماره کارت</span><span>⧉</span></button></div></div>
 <div class="checkout-instructions">مبلغ دقیق سفارش را به کارت مقصد واریز کن؛ سپس تصویر رسید یا شماره پیگیری پرداخت را در همین صفحه ارسال کن.</div>
 <div class="checkout-step-title"><span>۲</span><div><strong>ارسال رسید</strong><small>یکی از روش‌های زیر را انتخاب کن</small></div></div>
 <div class="checkout-receipt-method"><button type="button" class="active" data-receipt-target="shopReceiptImage">ارسال تصویر</button><button type="button" data-receipt-target="shopReceiptText">ارسال متن</button></div>
