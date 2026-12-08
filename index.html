@@ -1110,10 +1110,10 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.7)}
 .comm-bg-custom{background-size:cover;background-position:center}
 .comm-gallery-note{font-size:10px;color:#8a7958;margin-top:-5px;margin-bottom:8px}
 .comm-bg-choice{min-height:82px;border:2px solid transparent;border-radius:11px;background-size:cover;background-position:center;position:relative;overflow:hidden;color:white;font-weight:800;text-shadow:0 2px 4px #000;padding:8px;text-align:right}
-.comm-bg-choice:after{content:"";position:absolute;inset:0;background:#06131b55;pointer-events:none}
+.comm-bg-choice img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;z-index:0}.comm-bg-choice:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06131b18,#06131b88);pointer-events:none;z-index:1}
 .comm-bg-choice span{position:relative;z-index:1}
 .comm-bg-choice.active{border-color:#d4ad57;box-shadow:0 0 0 2px #d4ad5744}
-.resolution-card{position:relative;display:block;width:100%;box-sizing:border-box;min-height:340px;aspect-ratio:3/4;overflow:hidden;border:1px solid #b9aa89;border-radius:18px;margin:12px 0;padding:16px;background-size:100% 100%;background-position:center;background-repeat:no-repeat;color:#fff;isolation:isolate;background-color:#263746}
+.resolution-card{position:relative;display:block;width:100%;box-sizing:border-box;min-height:340px;aspect-ratio:3/4;overflow:hidden;border:1px solid #b9aa89;border-radius:18px;margin:12px 0;padding:16px;background-size:contain;background-position:center;background-repeat:no-repeat;color:#fff;isolation:isolate;background-color:#172936}
 .resolution-card[data-background-key="assembly"]{background-image:radial-gradient(ellipse at 18% 18%,#d7bd7a99 0,transparent 42%),linear-gradient(135deg,#203b4c 0%,#496b70 48%,#b49a66 100%)}
 .resolution-card[data-background-key="montreux"]{background-image:radial-gradient(ellipse at 82% 18%,#e6d3ad88 0,transparent 40%),linear-gradient(135deg,#263a4d 0%,#687d86 48%,#9c785c 100%)}
 .resolution-card[data-background-key="parchment"]{background-image:radial-gradient(ellipse at 50% 0%,#fff0c088 0,transparent 48%),linear-gradient(135deg,#756047 0%,#b59a6b 50%,#594b3b 100%)}
