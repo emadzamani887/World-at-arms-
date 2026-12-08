@@ -20777,21 +20777,54 @@ function renderCommunications(){
  }
  const newsBox=$("communicationsNewsList"),news=data.news||[];
  if(newsBox){
-  newsBox.innerHTML=news.length?news.map(item=>{
-   const type=String(item.event_type||""),isResolution=type==="world_news_resolution",isWar=type==="world_news_war";
-   const date=item.created_at?new Date(item.created_at).toLocaleString("fa-IR"):"";
-   const icon=isResolution?"📜":isWar?"🕊":"📰",label=isResolution?"خبر رسمی • شورای جهانی":isWar?"خبر دیپلماسی • جهان":"خبر فوری • رویداد جهانی";
-   const description=String(item.description||"رویداد تازه‌ای در جهان ثبت شد.");
-   const title=String(item.title||label);
-   const action=isResolution?'<button type="button" class="comm-news-open-resolution" data-news-resolution="'+escapeHTML(item.id)+'">مشاهده قطعنامه ←</button>':"";
-   return '<article class="comm-news-item"><span class="comm-news-item-icon">'+icon+'</span><div class="comm-news-item-top"><span class="comm-news-item-label">'+escapeHTML(title)+'</span><small>'+escapeHTML(date)+'</small></div><strong>'+escapeHTML(description)+'</strong>'+action+'</article>';
-  }).join(""):'<div class="comm-news-empty"><span>▤</span><strong>هنوز خبر تازه‌ای نیست</strong><p>با ثبت رویدادهای مهم جهان، خبر آن در این بخش و ربات تلگرام منتشر می‌شود.</p></div>';
-  newsBox.querySelectorAll("[data-news-resolution]").forEach(button=>button.addEventListener("click",()=>{
-   selectCommunicationTab("resolutions");
-   const cards=Array.from($("resolutionsList")?.querySelectorAll(".resolution-card")||[]);
-   const card=cards.find(item=>item.outerHTML.includes(button.dataset.newsResolution));
-   if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+  const categoryOf=item=>{
+   const type=String(item.event_type||"").toLowerCase(),text=(String(item.title||"")+" "+String(item.description||"")).toLowerCase();
+   if(/war|military|battle|attack|جنگ|نظامی|ارتش|حمله/.test(type+" "+text))return "military";
+   if(/econom|finance|resource|اقتصاد|مالی|منابع|تولید/.test(type+" "+text))return "economy";
+   if(/trade|commerce|تجارت|بازرگانی/.test(type+" "+text))return "trade";
+   return "diplomacy";
+  };
+  const categories=[["all","همه","☰"],["military","نظامی","⛨"],["economy","اقتصاد","ⓢ"],["trade","تجارت","⇄"],["diplomacy","دیپلماسی","⚖"]];
+  newsBox.innerHTML='<div class="news-reference-tools"><button type="button" class="news-country-filter" id="newsCountryFilter">جستجو و فیلتر کشور <span>▽</span></button><input id="newsCountrySearch" class="news-country-search" type="search" placeholder="نام کشور یا عبارت خبر..." aria-label="جستجو در اخبار" hidden><div class="news-category-row" id="newsCategoryRow">'+categories.map(([key,label,icon])=>'<button type="button" class="news-category-chip '+(key==="all"?"active":"")+'" data-news-category="'+key+'"><span>'+icon+'</span>'+label+'</button>').join("")+'</div><div class="news-count-line"><span id="newsVisibleCount">'+fa(news.length)+' خبر</span><strong>اخبار جهان</strong></div></div><div class="news-reference-list" id="newsReferenceList"></div>';
+  const list=newsBox.querySelector("#newsReferenceList"),search=newsBox.querySelector("#newsCountrySearch");
+  let activeCategory="all",query="";
+  const drawNews=()=>{
+   const filtered=news.filter(item=>{
+    const category=categoryOf(item),haystack=[item.title,item.description,item.country_name,item.country,item.event_type].map(x=>String(x||"")).join(" ").toLocaleLowerCase("fa");
+    return (activeCategory==="all"||category===activeCategory)&&(!query||haystack.includes(query));
+   });
+   newsBox.querySelector("#newsVisibleCount").textContent=fa(filtered.length)+" خبر";
+   list.innerHTML=filtered.length?filtered.map(item=>{
+    const type=String(item.event_type||""),isResolution=type==="world_news_resolution",isWar=type==="world_news_war";
+    const label=isResolution?"عمومی":isWar?"نظامی":"عمومی";
+    const description=String(item.description||"رویداد تازه‌ای در جهان ثبت شد.");
+    const title=String(item.title||"خبر جهان");
+    const action=isResolution?'<button type="button" class="comm-news-open-resolution" data-news-resolution="'+escapeHTML(item.id)+'">مشاهده قطعنامه ←</button>':"";
+    return '<article class="comm-news-item"><button type="button" class="comm-news-speak" aria-label="پخش متن خبر" data-news-speak="'+escapeHTML(item.id)+'">◖))</button><div class="comm-news-content"><strong class="comm-news-title">'+escapeHTML(title)+'</strong><p>'+escapeHTML(description)+'</p><span class="comm-news-public-tag">'+label+'</span>'+action+'</div></article>';
+   }).join(""):'<div class="comm-news-empty"><span>▤</span><strong>خبری پیدا نشد</strong><p>فیلتر یا عبارت جستجو را تغییر بده.</p></div>';
+   list.querySelectorAll("[data-news-resolution]").forEach(button=>button.addEventListener("click",()=>{
+    selectCommunicationTab("resolutions");
+    const cards=Array.from($("resolutionsList")?.querySelectorAll(".resolution-card")||[]);
+    const card=cards.find(item=>item.outerHTML.includes(button.dataset.newsResolution));
+    if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+   }));
+   list.querySelectorAll("[data-news-speak]").forEach(button=>button.addEventListener("click",()=>{
+    if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance)return;
+    const item=news.find(x=>String(x.id)===button.dataset.newsSpeak);if(!item)return;
+    window.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(String(item.title||"")+" . "+String(item.description||""));
+    utterance.lang="fa-IR";window.speechSynthesis.speak(utterance);
+   }));
+  };
+  newsBox.querySelectorAll("[data-news-category]").forEach(button=>button.addEventListener("click",()=>{
+   activeCategory=button.dataset.newsCategory;
+   newsBox.querySelectorAll("[data-news-category]").forEach(x=>x.classList.toggle("active",x===button));drawNews();
   }));
+  search.addEventListener("input",()=>{query=search.value.trim().toLocaleLowerCase("fa");drawNews();});
+  newsBox.querySelector("#newsCountryFilter").addEventListener("click",()=>{
+   search.hidden=!search.hidden;if(!search.hidden)search.focus();else{search.value="";query="";drawNews();}
+  });
+  drawNews();
  }
  renderWorldNewsTicker(news);
  const warningsBox=$("adminMessagesList"),warnings=data.warnings||[];
@@ -26563,6 +26596,57 @@ body:has(#communicationsPage.active) #bottomNav .nav-item.active,body:has(#commu
   #communicationsPage .resolution-create-trigger{min-height:36px!important;height:36px!important;font-size:11px!important}
 }
 
+</style>
+
+
+<style id="communications-three-tabs-reference">
+/* Pixel-oriented layout matching the supplied Communications screenshots */
+#communicationsPage{background:#08050e!important;color:#f1eafa!important;padding:8px 14px 112px!important}
+#communicationsPage .comm-tabs{margin:6px 0 18px!important;min-height:110px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:7px!important;gap:4px!important;border-radius:25px!important;background:linear-gradient(145deg,#1c1229,#130c1c)!important;border-color:#38264a!important}
+#communicationsPage .comm-tabs button{min-height:94px!important;gap:8px!important;font-size:11px!important}
+#communicationsPage .comm-panel{padding:0!important}
+#communicationsPage #commPaneNews .news-reference-tools{margin:0!important}
+#communicationsPage .news-country-filter{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;margin:0 0 14px auto;padding:13px 17px;border:1px solid #49345d;border-radius:17px;background:linear-gradient(145deg,#21152f,#160e21);color:#e8d9f6;font:800 13px inherit;box-shadow:0 6px 16px #0005}
+#communicationsPage .news-country-filter span{font-size:16px;color:#c5a6e2}
+#communicationsPage .news-country-search{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:12px 14px;border:1px solid #604477;border-radius:14px;background:#160e21;color:#f4eafa;font:inherit;outline:none}
+#communicationsPage .news-country-search[hidden]{display:none!important}
+#communicationsPage .news-category-row{display:flex;flex-direction:row;gap:8px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:1px 0 8px;scrollbar-width:none;direction:rtl}
+#communicationsPage .news-category-row::-webkit-scrollbar{display:none}
+#communicationsPage .news-category-chip{flex:0 0 auto;min-height:43px;padding:0 14px;border:1px solid #382747;border-radius:999px;background:#171020;color:#bbaacb;font:700 12px inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#communicationsPage .news-category-chip span{font-size:14px}
+#communicationsPage .news-category-chip.active{background:linear-gradient(135deg,#3b2451,#241633);border-color:#76509a;color:#e5c7ff;box-shadow:0 0 15px #9d65cb35}
+#communicationsPage .news-count-line{display:flex;align-items:center;justify-content:space-between;margin:5px 3px 13px;color:#b9a9c8;font-size:12px}
+#communicationsPage .news-count-line strong{font-size:15px;color:#f0e5f8}
+#communicationsPage .news-reference-list{display:flex;flex-direction:column;gap:12px;border-top:1px solid #21192a;padding-top:13px}
+#communicationsPage .comm-news-item{direction:rtl;display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;align-items:center!important;gap:12px!important;min-height:162px!important;padding:17px 15px!important;margin:0!important;border:1px solid #49345d!important;border-right:4px solid #a77bd0!important;border-radius:24px!important;background:linear-gradient(135deg,#251832 0%,#1a1025 72%,#21142e 100%)!important;box-shadow:0 8px 22px #0006!important}
+#communicationsPage .comm-news-speak{grid-column:1;grid-row:1;align-self:start;width:54px;height:64px;border:1px solid #76578d;border-radius:20px;background:#30213e;color:#cbb3df;font-size:21px}
+#communicationsPage .comm-news-content{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:right;gap:8px}
+#communicationsPage .comm-news-title{display:block;width:100%;font-size:17px!important;line-height:1.6;color:#f5edf9!important}
+#communicationsPage .comm-news-content p{margin:0;color:#c9bbd5;font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+#communicationsPage .comm-news-public-tag{display:inline-flex;margin-top:3px;padding:5px 12px;border:1px solid #71557f;border-radius:11px;background:#30213c;color:#cbb5d9;font-size:10px}
+#communicationsPage .comm-news-open-resolution{grid-column:auto!important;width:100%!important}
+#communicationsPage .comm-news-empty{min-height:150px!important}
+#communicationsPage #commPaneAlliances .alliance-create-panel{margin:0 0 28px!important;padding:0!important;border:0!important;background:transparent!important}
+#communicationsPage #createAlliance{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:138px!important;padding:18px 20px!important;border:1px solid #65477f!important;border-radius:26px!important;background:linear-gradient(125deg,#241632,#1b1028 72%)!important;color:#f4eafa!important;text-align:right!important;font-size:0!important;box-shadow:0 8px 24px #0006!important}
+#communicationsPage #createAlliance:before{content:"＋";order:0;display:grid;place-items:center;width:82px;height:82px;flex:0 0 82px;border-radius:24px;background:linear-gradient(145deg,#c58aff,#8543c4);color:#180b25;font-size:42px;font-weight:400;box-shadow:0 8px 20px #8e52bd55}
+#communicationsPage #createAlliance:after{content:"ساخت اتحادیه جدید\Aاتحادیه خودت را بساز و کشورها را دعوت کن";order:1;white-space:pre-line;flex:1;color:#f1e7fa;font-size:15px;font-weight:900;line-height:2;text-align:right}
+#communicationsPage #createAlliance:disabled:after{content:"عضو اتحادیه هستید"}
+#communicationsPage #alliancesList .alliance-section-heading{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px;color:#f0e6f8}
+#communicationsPage #alliancesList .alliance-no-membership{margin-top:12px;padding:36px 15px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #3b2b49;border-radius:24px;background:#0d0813;color:#b9a9c8}
+#communicationsPage #alliancesList .alliance-no-membership:before{content:"◎";font-size:36px;color:#a986c4;margin-bottom:12px}
+#communicationsPage .private-messages-heading{display:none!important}
+#communicationsPage .private-tabs{margin:10px 0 16px!important;min-height:80px!important;padding:6px!important}
+#communicationsPage .private-tabs button{min-height:68px!important;font-size:14px!important}
+#communicationsPage .bug-report-card{min-height:122px!important;border-radius:25px!important}
+@media(max-width:380px){
+ #communicationsPage{padding-inline:12px!important}
+ #communicationsPage .comm-tabs button{min-height:88px!important;font-size:10px!important}
+ #communicationsPage .comm-news-item{grid-template-columns:48px minmax(0,1fr)!important;min-height:150px!important;padding:14px 12px!important;gap:9px!important}
+ #communicationsPage .comm-news-speak{width:48px;height:58px}
+ #communicationsPage .comm-news-title{font-size:15px!important}
+ #communicationsPage #createAlliance{min-height:125px!important;padding:14px!important}
+ #communicationsPage #createAlliance:before{width:70px;height:70px;flex-basis:70px}
+}
 </style>
 
 </body>
