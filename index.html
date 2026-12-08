@@ -28022,5 +28022,194 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 }
 </style>
 
+
+<style id="waa-country-card-world-government-position-fix-20261208">
+/* Keep the World and Government controls in the same horizontal positions as the first supplied card image.
+   A three-row grid prevents the metadata row from colliding with the treasury amount. */
+#managementPage .management-head.home-country-photo-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:58px 26px minmax(0,1fr)!important;
+  row-gap:4px!important;
+  align-content:stretch!important;
+  justify-content:stretch!important;
+  box-sizing:border-box!important;
+}
+#managementPage .management-head.home-country-photo-card > .home-country-photo-top{
+  grid-row:1!important;
+  grid-column:1!important;
+  display:flex!important;
+  flex:initial!important;
+  width:100%!important;
+  height:58px!important;
+  min-height:58px!important;
+  max-height:58px!important;
+  margin:0!important;
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+}
+#managementPage .management-head.home-country-photo-card > .home-country-meta-row{
+  grid-row:2!important;
+  grid-column:1!important;
+  display:flex!important;
+  flex:initial!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  direction:ltr!important;
+  width:100%!important;
+  height:26px!important;
+  min-height:26px!important;
+  max-height:26px!important;
+  margin:0!important;
+  padding:0 0 0 25%!important;
+  gap:6%!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-world-pill{
+  display:inline-flex!important;
+  flex:0 0 34%!important;
+  width:34%!important;
+  min-width:0!important;
+  max-width:34%!important;
+  height:28px!important;
+  min-height:28px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  border-radius:999px!important;
+  background:rgba(25,19,38,.94)!important;
+  border:1px solid rgba(172,150,201,.28)!important;
+  color:#f4effb!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  line-height:1!important;
+  direction:ltr!important;
+  white-space:nowrap!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.42)!important;
+}
+#managementPage .management-head.home-country-photo-card .home-world-icon{
+  flex:0 0 auto!important;
+  color:#d5c4ed!important;
+  font-size:15px!important;
+  line-height:1!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-world-pill #countryWorld{
+  min-width:0!important;
+  color:#f4effb!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-government{
+  display:inline-flex!important;
+  flex:0 0 28%!important;
+  width:28%!important;
+  min-width:0!important;
+  max-width:28%!important;
+  height:28px!important;
+  min-height:28px!important;
+  margin:0!important;
+  padding:0 2px!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:3px!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:none!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#b38de1!important;
+  font-size:11px!important;
+  font-weight:850!important;
+  line-height:1.2!important;
+  text-align:right!important;
+  direction:rtl!important;
+  white-space:nowrap!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-government .government-caption{
+  color:#b38de1!important;
+  font-size:11px!important;
+  font-weight:850!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.6)!important;
+  white-space:nowrap!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-government strong{
+  color:#d2b9f1!important;
+  font-size:10px!important;
+  font-weight:850!important;
+  max-width:42%!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.6)!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-government.is-unselected strong{
+  display:none!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-government.is-unselected .government-caption::after{
+  content:" +"!important;
+  color:#b38de1!important;
+}
+#managementPage .management-head.home-country-photo-card > .home-country-photo-bottom{
+  grid-row:3!important;
+  grid-column:1!important;
+  display:flex!important;
+  flex:initial!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0 0 1px!important;
+  box-sizing:border-box!important;
+}
+#managementPage .management-head.home-country-photo-card .home-country-treasury{
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:right!important;
+}
+#managementPage .management-head.home-country-photo-card .treasury-balance{
+  font-size:clamp(28px,7.8vw,34px)!important;
+  line-height:1.05!important;
+  margin:0!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+}
+#managementPage .management-head.home-country-photo-card .home-treasury-accent{
+  margin-top:2px!important;
+  height:4px!important;
+}
+#managementPage .management-head.home-country-photo-card .treasury-details{
+  gap:6px!important;
+  margin-top:4px!important;
+}
+#managementPage .management-head.home-country-photo-card .daily-income,
+#managementPage .management-head.home-country-photo-card .diamond-balance{
+  height:23px!important;
+  min-height:23px!important;
+  padding:2px 8px!important;
+}
+@media(max-width:520px){
+  #managementPage .management-head.home-country-photo-card{
+    height:181px!important;
+    min-height:181px!important;
+    max-height:181px!important;
+    padding:11px 14px 10px!important;
+    grid-template-rows:58px 26px minmax(0,1fr)!important;
+    row-gap:4px!important;
+  }
+}
+</style>
+
 </body>
 </html>
