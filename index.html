@@ -3865,6 +3865,46 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
  .hq-grid.country-hub-grid .country-feature-card{min-height:155px!important}
  .hq-grid.country-hub-grid .country-central-bank{min-height:180px!important}
 }
+
+/* GOVERNMENT / NATIONAL POLICY PAGE — purple glass layout */
+#governmentPage{min-height:calc(100vh - 105px);padding:10px 0 26px;background:radial-gradient(ellipse at 50% 0%,#4b2d62 0%,transparent 48%),linear-gradient(160deg,#10091b,#1c1029 55%,#10091b)!important;border-radius:22px;color:#eee5f7}
+#governmentPage .gov-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 10px 13px;padding:15px 16px;border:1px solid #765889;border-radius:17px;background:linear-gradient(125deg,#382647,#21172f 62%,#30213f);box-shadow:0 8px 22px #0005,inset 0 1px #ffffff12}
+#governmentPage .gov-head h2{margin:0;color:#f0d58f;font-size:18px}#governmentPage .gov-head p{margin:4px 0 0;color:#cbbbd9;font-size:10px}
+#governmentPage .gov-panel{margin:0 10px 13px;padding:14px;border:1px solid #765889;border-radius:18px;background:linear-gradient(145deg,#2b1d3d,#1d152b);box-shadow:0 7px 22px #0004,inset 0 1px #ffffff0a}
+#governmentPage .gov-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 12px;color:#f0d58f;font-size:15px;font-weight:900}
+#governmentPage .gov-section-title small{font-size:9px;color:#b9a7ca}
+#governmentPage .gov-current{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;border:1px solid #80618e;border-radius:14px;background:linear-gradient(120deg,#382747,#24182f);color:#e8dff1}
+#governmentPage .gov-current strong{color:#f0d58f;font-size:15px}#governmentPage .gov-current span{color:#cbbbd9;font-size:10px}
+#governmentPage .gov-system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#governmentPage .gov-system-card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:13px 11px 12px;border:1px solid #80618e;border-radius:22px;background:linear-gradient(150deg,#49305d 0%,#30203f 58%,#24172f 100%);box-shadow:0 7px 18px #0005,inset 0 2px #c59be044;color:#eee5f7;text-align:right}
+#governmentPage .gov-system-card.selected{border:1px solid #e0bd68;box-shadow:0 0 0 1px #e0bd6855,0 0 17px #d8b66a24,inset 0 2px #e5c77966}
+#governmentPage .gov-system-top{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:12px}
+#governmentPage .gov-system-name{font-size:15px;font-weight:900;color:#fff}
+#governmentPage .gov-system-symbol{width:45px;height:45px;flex:0 0 45px;display:grid;place-items:center;border-radius:17px;background:#ffffff12;border:1px solid #ffffff20;font-size:24px}
+#governmentPage .gov-system-desc{min-height:56px;margin:0 0 11px;color:#cbbbd9;font-size:10px;line-height:2}
+#governmentPage .gov-effects{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 13px}
+#governmentPage .gov-effect{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 9px;border-radius:999px;border:1px solid #80618e;background:#3a294c;color:#bdebd9;font-size:10px;line-height:1.5;white-space:nowrap}
+#governmentPage .gov-effect.negative{border-color:#9b566d;background:#4b293f;color:#f0a9ba}
+#governmentPage .gov-effect.power{border-color:#8c6aaa;background:#49345e;color:#e4c9ff}
+#governmentPage .gov-choose{width:100%;min-height:47px;margin-top:auto;border:1px solid #f0d58f;border-radius:13px;background:linear-gradient(110deg,#e8c66f,#bd8d4e);color:#251a2d;font-size:12px;font-weight:900}
+#governmentPage .gov-system-card.selected .gov-choose{background:linear-gradient(110deg,#b18a4b,#e5c779)}
+#governmentPage .gov-law-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#governmentPage .gov-law-card{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:82px;padding:12px;border:1px solid #765889;border-radius:16px;background:linear-gradient(145deg,#382747,#24182f);color:#e8dff1;text-align:right}
+#governmentPage .gov-law-card strong{display:block;color:#f0d58f;font-size:12px}#governmentPage .gov-law-card small{display:block;margin-top:4px;color:#bfaed0;font-size:9px}
+#governmentPage .gov-law-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:#4b345e;border:1px solid #80618e;font-size:19px;color:#e4c985;flex:0 0 39px}
+#governmentPage .gov-religion-button{width:100%;margin-top:10px;padding:13px;border:1px solid #80618e;border-radius:14px;background:linear-gradient(120deg,#49345b,#2b1d3d);color:#f0d58f;font-weight:900}
+#governmentPage .gov-note{margin-top:10px;color:#bbaaca;font-size:9px;line-height:1.9}
+#governmentPage .gov-back{margin:0 10px 12px}
+@media(max-width:360px){#governmentPage .gov-system-grid{gap:7px}#governmentPage .gov-system-card{padding:10px 8px;border-radius:18px}#governmentPage .gov-system-name{font-size:13px}#governmentPage .gov-effect{font-size:9px;padding:4px 7px}}
+
+#managementPage .gov-home-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+#managementPage .gov-home-action{display:flex;align-items:center;gap:11px;width:100%;padding:11px 13px;border:1px solid #765889;border-radius:16px;background:linear-gradient(120deg,#382747,#24182f);color:#e8dff1;text-align:right}
+#managementPage .gov-home-action>span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+#managementPage .gov-home-action strong{font-size:13px;color:#f0d58f}#managementPage .gov-home-action small{font-size:9px;color:#cbbbd9}
+#managementPage .gov-home-action>b{font-size:22px;color:#e4c985}
+#managementPage .gov-home-action-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#49345e;border:1px solid #80618e;color:#f0d58f;font-size:21px}
+#managementPage .gov-home-action-icon.religion{color:#d5b9ef}
+
 </style>
 <style>
 #communicationsPage .comm-bg-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
@@ -5782,6 +5822,10 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 
 <div class="divider"></div>
 <div class="stock-line"><span>فرمانروا</span><strong id="ruler">—</strong></div>
+<div class="gov-home-actions">
+<button type="button" class="gov-home-action" onclick="showPage('governmentPage')"><span class="gov-home-action-icon">♛</span><span><strong>نظام حکومتی</strong><small id="homePoliticalSystem">انتخاب نظام کشور</small></span><b>›</b></button>
+<button type="button" class="gov-home-action" onclick="openReligionChooser()"><span class="gov-home-action-icon religion">✦</span><span><strong>انتخاب دین</strong><small id="homeReligionLabel">هنوز انتخاب نشده</small></span><b>›</b></button>
+</div>
 </div>
 
 <div class="panel">
@@ -19380,6 +19424,34 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 </div>
 </section>
 
+<section id="governmentPage" class="page">
+<button type="button" class="back-button gov-back" onclick="showPage('managementPage')">← بازگشت به خانه</button>
+<div class="gov-head"><div><h2>حکومت و سیاست کشور</h2><p>نظام حکومتی، قوانین داخلی و سیاست‌های ملی</p></div><span style="font-size:28px;color:#e4c985">♛</span></div>
+<div class="gov-panel">
+<div class="gov-section-title"><span>نظام حکومتی فعلی</span><small>GOVERNMENT</small></div>
+<div class="gov-current"><span>نظام انتخاب‌شده</span><strong id="govCurrentSystem">انتخاب نشده</strong></div>
+<div class="gov-note">اولین انتخاب نظام رایگان است. هر بار تغییر نظام پس از انتخاب اولیه، ۳,۰۰۰,۰۰۰ دلار هزینه دارد.</div>
+</div>
+<div class="gov-panel">
+<div class="gov-section-title"><span>انتخاب نظام حکومتی</span><small>انتخاب رایگان اولیه</small></div>
+<div class="gov-system-grid" id="govSystemGrid">
+<article class="gov-system-card" data-system-card="سلطنت"><div class="gov-system-top"><strong class="gov-system-name">سلطنت</strong><span class="gov-system-symbol" style="color:#f0d58f">♛</span></div><p class="gov-system-desc">حکومتی باثبات با ارتش وفادار؛ دفاع قوی و درآمد متعادل</p><div class="gov-effects"><span class="gov-effect">٪۳+ درآمد</span><span class="gov-effect">٪۱+ نیروی انسانی</span><span class="gov-effect">٪۴+ دفاع</span><span class="gov-effect power">+۱۲ قدرت سیاسی/روز</span></div><button class="gov-choose" type="button" onclick="choosePoliticalSystem('سلطنت')">انتخاب رایگان</button></article>
+<article class="gov-system-card" data-system-card="دموکراسی"><div class="gov-system-top"><strong class="gov-system-name">دموکراسی</strong><span class="gov-system-symbol" style="color:#7dc5f2">▣</span></div><p class="gov-system-desc">مردم راضی‌ترند و اقتصاد پررونق است؛ اما بسیج نیرو دشوارتر می‌شود</p><div class="gov-effects"><span class="gov-effect">٪۶+ درآمد</span><span class="gov-effect negative">٪۴− نیروی انسانی</span><span class="gov-effect">٪۲+ دفاع</span><span class="gov-effect negative">٪۱۰− حمایت جنگ</span><span class="gov-effect power">+۱۲ قدرت سیاسی/روز</span></div><button class="gov-choose" type="button" onclick="choosePoliticalSystem('دموکراسی')">انتخاب رایگان</button></article>
+<article class="gov-system-card" data-system-card="کمونیسم"><div class="gov-system-top"><strong class="gov-system-name">کمونیسم</strong><span class="gov-system-symbol" style="color:#f0789a">☆</span></div><p class="gov-system-desc">اقتصاد دولتی و بسیج گسترده؛ نیروی انسانی و دفاع بالا، درآمد کمتر</p><div class="gov-effects"><span class="gov-effect negative">٪۲− درآمد</span><span class="gov-effect">٪۶+ نیروی انسانی</span><span class="gov-effect">٪۱+ حمله</span><span class="gov-effect">٪۴+ دفاع</span><span class="gov-effect">٪۱۰+ حمایت جنگ</span><span class="gov-effect power">+۱۸ قدرت سیاسی/روز</span></div><button class="gov-choose" type="button" onclick="choosePoliticalSystem('کمونیسم')">انتخاب رایگان</button></article>
+<article class="gov-system-card" data-system-card="فاشیسم"><div class="gov-system-top"><strong class="gov-system-name">فاشیسم</strong><span class="gov-system-symbol" style="color:#ed9a76">⚑</span></div><p class="gov-system-desc">نظامی‌گری افراطی و تمرکز قدرت؛ نیروی انسانی و قدرت حمله بالا با هزینه اقتصادی</p><div class="gov-effects"><span class="gov-effect negative">٪۳− درآمد</span><span class="gov-effect">٪۸+ نیروی انسانی</span><span class="gov-effect">٪۵+ حمله</span><span class="gov-effect">٪۲۰+ حمایت جنگ</span><span class="gov-effect power">+۲۴ قدرت سیاسی/روز</span></div><button class="gov-choose" type="button" onclick="choosePoliticalSystem('فاشیسم')">انتخاب رایگان</button></article>
+</div>
+</div>
+<div class="gov-panel">
+<div class="gov-section-title"><span>قوانین داخلی کشور</span><small>COMING SOON</small></div>
+<div class="gov-law-grid">
+<button type="button" class="gov-law-card" onclick="showPolicyComingSoon('قانون سربازی')"><span><strong>قانون سربازی</strong><small>مدیریت خدمت و نیروی انسانی</small></span><span class="gov-law-icon">⚔</span></button>
+<button type="button" class="gov-law-card" onclick="showPolicyComingSoon('قانون اقتصاد')"><span><strong>قانون اقتصاد</strong><small>سیاست مالی و تولید کشور</small></span><span class="gov-law-icon">▤</span></button>
+</div>
+<button type="button" class="gov-religion-button" onclick="openReligionChooser()">✦ انتخاب دین کشور</button>
+<div class="gov-note">قوانین سربازی و اقتصاد فعلاً فقط جایگاه نمایشی دارند و جزئیات و اثرات آن‌ها در مرحله بعد تنظیم می‌شود. بخش انتخاب دین نیز فعلاً بدون اعمال اثرات بازی است.</div>
+</div>
+</section>
+
 <section id="warRoomPage" class="page">
 <div class="warroom-space">
 <div class="warroom-heading"><div class="warroom-kicker">WorldInWar • 1939</div><h2>🌍 اتاق جنگ</h2><p>مرکز فرماندهی و مدیریت وضعیت کشور</p></div>
@@ -19863,6 +19935,44 @@ function beginCheckout(type){const now=Date.now(),old=getPendingCheckout();const
 function exitCheckoutPage(){const x=getPendingCheckout();if(x){if(x.type==="shop")x.receiptText=$("shopReceiptText").value||"";else x.receiptText=$("receiptText").value||"";savePendingCheckout(x);}showPage(checkoutReturnPage||"shopPage");refreshPendingCheckoutNotice();}
 async function resumePendingCheckout(){const x=getPendingCheckout();if(!x)return refreshPendingCheckoutNotice();if(x.type==="shop"){const p=SHOP_PACKAGES[x.kind]?.find(v=>v.code===x.packageCode);if(!p)return alert("اطلاعات بسته پیدا نشد؛ خرید را دوباره انتخاب کن.");state.shopKind=x.kind;state.shopPackage=p;setText("shopPurchaseTitle",x.kind==="diamonds"?"💎 درخواست خرید الماس":x.kind==="premium"?"👑 درخواست خرید پرمیوم":"💵 درخواست خرید پول");setText("shopPurchaseInfo",p.name+" | مبلغ: "+fa(p.price)+" تومان");setText("shopCheckoutTitle",(x.kind==="diamonds"?"💎":x.kind==="premium"?"👑":"💵")+" خرید "+p.name+" | "+fa(p.price)+" تومان");$("shopReceiptText").value=x.receiptText||"";beginCheckout("shop");}else{if(!state.countries?.length)await loadCountries();const v=state.countries.find(v=>String(v.id)===String(x.countryId));if(!v)return alert("کشور انتخابی پیدا نشد؛ دوباره فهرست کشورها را باز کن.");state.purchaseCountryId=x.countryId;setText("purchaseCountryName","کشور انتخابی: "+v.name+" | مبلغ: "+fa(v.price||0)+" تومان");setText("countryCheckoutTitle","🏳️ خرید کشور "+v.name);$("receiptText").value=x.receiptText||"";beginCheckout("country");}}
 
+function politicalSystemCost(){return 3000000;}
+async function choosePoliticalSystem(system){
+ const allowed=["سلطنت","دموکراسی","کمونیسم","فاشیسم"];
+ if(!allowed.includes(system)||!state.myCountry?.id)return;
+ const current=String(getCountryData().political_system||state.myCountry.political_system||"نامشخص");
+ if(current===system){alert("این نظام هم‌اکنون انتخاب شده است.");return;}
+ const first=["","نامشخص"].includes(current);
+ const cost=first?0:politicalSystemCost();
+ const balance=Number(getCountryData().balance??state.myCountry.balance??0);
+ if(!first&&balance<cost){alert("برای تغییر نظام حکومتی حداقل ۳,۰۰۰,۰۰۰ دلار در خزانه لازم است.");return;}
+ const promptText=first?"نظام حکومتی "+system+" به‌صورت رایگان انتخاب شود؟":"نظام حکومتی به "+system+" تغییر کند؟\nهزینه: ۳,۰۰۰,۰۰۰ دلار";
+ if(!confirm(promptText))return;
+ const buttons=document.querySelectorAll("#govSystemGrid .gov-choose");
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  const result=await countryCommand("set_political_system",{political_system:system});
+  if(result?.success!==true)throw new Error(result?.error||"ثبت نظام حکومتی تأیید نشد.");
+  if(result.country){state.myCountry={...state.myCountry,...result.country};state.snapshot={...(state.snapshot||{}),country:{...(state.snapshot?.country||{}),...result.country}};}
+  await refreshCountryState();
+  renderGovernmentPage();
+  alert(first?"نظام حکومتی با موفقیت انتخاب شد.":"نظام حکومتی تغییر کرد و ۳ میلیون دلار از خزانه کسر شد.");
+ }catch(e){console.error("POLITICAL SYSTEM",e);alert("تغییر نظام حکومتی انجام نشد:\n"+errorMessage(e));}
+ finally{buttons.forEach(b=>b.disabled=false);}
+}
+function renderGovernmentPage(){
+ const d=getCountryData(),system=String(d.political_system||state.myCountry?.political_system||"نامشخص");
+ setText("govCurrentSystem",system==="نامشخص"?"انتخاب نشده":system);
+ setText("homePoliticalSystem",system==="نامشخص"?"انتخاب نظام کشور":system);
+ document.querySelectorAll("#govSystemGrid [data-system-card]").forEach(card=>{
+  const selected=card.dataset.systemCard===system;
+  card.classList.toggle("selected",selected);
+  const b=card.querySelector(".gov-choose");
+  if(b)b.textContent=selected?"نظام فعلی شما":system==="نامشخص"?"انتخاب رایگان":"تغییر نظام • ۳ میلیون دلار";
+ });
+}
+function openReligionChooser(){alert("بخش انتخاب دین اضافه شده است؛ فهرست ادیان و اثرات آن را در مرحله بعد طبق قوانین بازی تنظیم می‌کنیم.");}
+function showPolicyComingSoon(title){alert("بخش «"+title+"» اضافه شده است؛ جزئیات و قوانین آن را در مرحله بعد تنظیم می‌کنیم.");}
+
 function showPage(id){
 document.querySelectorAll(".page").forEach(p=>{
 p.classList.toggle("active",p.id===id);
@@ -19874,7 +19984,7 @@ const nav=$("bottomNav");
 if(nav){
 const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage","warRoomPage","checkoutPage"].includes(id);
 nav.classList.toggle("visible",shouldShow);
-const homePages=["managementPage","countryHubPage","infrastructurePage","economyPage","hqPage","arsenalPage","communicationsPage","diplomacyPage"];
+const homePages=["managementPage","governmentPage","countryHubPage","infrastructurePage","economyPage","hqPage","arsenalPage","communicationsPage","diplomacyPage"];
 nav.querySelectorAll("[data-nav]").forEach(button=>{
 const target=button.dataset.nav;
 const active=target===id||(target==="managementPage"&&homePages.includes(id));
@@ -20069,6 +20179,7 @@ state.myCountry={...state.myCountry,...result.country};
 }
 
 if(state.currentView==="managementPage")renderManagement();
+if(state.currentView==="governmentPage")renderGovernmentPage();
 /* فقط بخش فعال را دوباره‌سازی کن؛ ساخت دوباره فهرست‌های سنگینِ صفحات مخفی باعث لگ می‌شد. */
 if(state.currentView==="warRoomPage")renderWarRoom();
 if(state.currentView==="hqPage")renderUnits(state.currentUnitCategory);
@@ -20109,6 +20220,7 @@ const countryVipBadge=$("countryVipBadge");if(countryVipBadge)countryVipBadge.hi
 renderCountryHeritage({...state.myCountry,...d});
 setText("countryWorld",d.world_name||state.activeWorld?.name||"جهان شما");
 setText("politicalSystem",d.political_system||"نامشخص");
+renderGovernmentPage();
 setText("mapWorldName",d.world_name||"WorldInWar 1936");
 setText("mapCountryName",d.name||state.myCountry?.name||"نقشه راهبردی");
 setText("mapSubtitle",`نقشه راهبردی جهان • ${d.world_name||"جهان شما"}`);
