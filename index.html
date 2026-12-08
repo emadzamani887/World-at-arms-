@@ -28558,12 +28558,54 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 #checkoutPage .checkout-step-title strong{display:block;color:#f2d995!important;font-size:12px}
 #checkoutPage .checkout-step-title small{display:block;margin-top:2px;color:#b9a9c8!important;font-size:9px}
 #checkoutPage .checkout-payment-grid{display:grid;grid-template-columns:1fr;gap:9px;margin:0}
-#checkoutPage .checkout-payment-card{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:14px;border:1px solid #806294!important;border-radius:15px!important;background:linear-gradient(140deg,#403052,#2b203d)!important;text-align:right}
-#checkoutPage .checkout-payment-card>small{color:#c7b5d7!important;font-size:10px}
-#checkoutPage .checkout-payment-card>strong{color:#fff!important;font-size:20px;letter-spacing:1px;text-align:center}
-#checkoutPage .checkout-recipient-line{display:flex;justify-content:space-between;align-items:center;padding-top:7px;border-top:1px solid #715985;color:#c4b4d2;font-size:10px}
-#checkoutPage .checkout-recipient-line b{color:#f3dfaa;font-size:12px}
-#checkoutPage .checkout-payment-card .btn{align-self:stretch;min-height:39px;border:1px solid #9a7ab5!important;border-radius:10px;background:#513b68!important;color:#fff!important;font-size:11px;font-weight:800}
+#checkoutPage .checkout-payment-card.country-card-payment,
+#checkoutPage .checkout-payment-card.shop-card-payment{
+ display:flex;flex-direction:column;align-items:stretch;gap:12px!important;
+ padding:19px 16px 16px!important;min-height:0!important;
+ border:1px solid #b69bcf!important;border-radius:23px!important;
+ background:radial-gradient(circle at 88% 0%,#a27bc64a,transparent 38%),linear-gradient(145deg,#543c70 0%,#3a2852 54%,#251a38 100%)!important;
+ box-shadow:0 13px 30px #09051166,inset 0 1px #ffffff35!important;text-align:right;
+}
+#checkoutPage .checkout-card-topline{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:2px}
+#checkoutPage .checkout-card-chip{display:grid;place-items:center;flex:0 0 37px;width:37px;height:29px;border:1px solid #ead8aa88;border-radius:8px;background:linear-gradient(135deg,#f1dfb2,#a88954);color:#40304b;font-size:18px}
+#checkoutPage .checkout-card-caption{color:#f1e4fa!important;font-size:11px;font-weight:900}
+#checkoutPage .checkout-card-brand{margin-right:auto;color:#dfcdea!important;font-size:9px;font-weight:900;letter-spacing:1.6px}
+#checkoutPage .checkout-payment-card>small{align-self:flex-start;color:#dfd0ea!important;font-size:11px;font-weight:800}
+#checkoutPage .checkout-card-number{
+ display:flex;align-items:center;justify-content:center;position:relative;
+ width:100%;min-height:88px;padding:19px 10px!important;
+ border:1.5px solid #e4c995!important;border-radius:18px!important;
+ background:radial-gradient(ellipse at 50% 0%,#735889 0%,transparent 72%),linear-gradient(120deg,#21172f 0%,#38264b 50%,#21172f 100%)!important;
+ box-shadow:inset 0 2px 8px #08051088,inset 0 1px #ffffff25,0 6px 15px #10091d66!important;
+}
+#checkoutPage .checkout-card-number strong{
+ display:block;width:100%;min-width:0;color:#fff!important;
+ font-size:clamp(18px,5.8vw,25px)!important;font-weight:950;
+ letter-spacing:1.35px!important;text-align:center;white-space:nowrap;
+ font-variant-numeric:tabular-nums;text-shadow:0 2px 10px #0009;
+}
+#checkoutPage .checkout-card-number>span{display:none!important}
+#checkoutPage .checkout-recipient-line{
+ display:flex;justify-content:space-between;align-items:center;width:100%;
+ padding:11px 2px 2px;border-top:1px solid #ffffff30;
+ color:#dfd0ea!important;font-size:11px;
+}
+#checkoutPage .checkout-recipient-line b{color:#fff!important;font-size:14px;font-weight:900}
+#checkoutPage .checkout-payment-card .btn{
+ display:flex;align-items:center;justify-content:center;gap:10px;align-self:stretch;
+ width:100%;min-height:49px;margin-top:1px;padding:11px 14px;
+ border:1px solid #d5bae8!important;border-radius:14px!important;
+ background:linear-gradient(110deg,#9b79bb,#765495)!important;
+ color:#fff!important;font-size:12px;font-weight:900;
+ box-shadow:0 6px 16px #10091d66,inset 0 1px #ffffff35!important;
+}
+#checkoutPage .checkout-payment-card .btn span:last-child{font-size:19px}
+@media(max-width:380px){
+ #checkoutPage .checkout-payment-card.country-card-payment,
+ #checkoutPage .checkout-payment-card.shop-card-payment{padding:16px 12px 14px!important;border-radius:20px!important}
+ #checkoutPage .checkout-card-number{min-height:78px;padding:16px 6px!important}
+ #checkoutPage .checkout-card-number strong{font-size:clamp(17px,5.6vw,21px)!important;letter-spacing:.8px!important}
+}
 #checkoutPage .checkout-instructions{margin:11px 0;padding:11px 12px;border:1px solid #5b486e;border-radius:12px;background:#21182f;color:#cbbbd9;font-size:10px;line-height:1.9}
 #checkoutPage .form-label{display:block;margin:12px 0 7px;color:#d9c8e8!important;font-size:11px;font-weight:800}
 #checkoutPage .checkout-panel .field,#checkoutPage .checkout-panel .receipt{width:100%;min-height:45px;padding:11px 12px;border:1px solid #604a78!important;border-radius:11px;background:#171122!important;color:#f8f2ff!important;font-size:12px}
