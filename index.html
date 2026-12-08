@@ -5783,12 +5783,12 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
   <strong id="worldNewsTickerText">هنوز خبری ثبت نشده است.</strong><span class="world-news-arrow">↗</span>
 </div>
 
-<!-- کارت یکپارچه کشور و خزانه؛ اطلاعات خزانه درون کارت اصلی کشور نمایش داده می‌شود -->
-<div class="panel country-status-panel home-country-card">
-  <span id="countryVipBadge" class="vip-corner-badge" hidden>VIP</span>
-  <div class="home-country-card-top">
-    <div class="treasury-season-pill" id="treasurySeasonStatus">فصل جاری • بهار ۱۹۳۹</div>
-    <div class="management-head">
+<!-- کارت اصلی تصویری کشور؛ تصویر تاریخی روی خود management-head حفظ می‌شود -->
+<div class="home-country-card">
+  <div class="management-head home-country-photo-card">
+    <span id="countryVipBadge" class="vip-corner-badge" hidden>VIP</span>
+    <div class="home-country-photo-top">
+      <div class="treasury-season-pill" id="treasurySeasonStatus">فصل جاری • بهار ۱۹۳۹</div>
       <div class="management-top">
         <div class="management-flag" id="countryFlag">🏳️</div>
         <div class="home-country-identity">
@@ -5798,16 +5798,18 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
           <div class="owner-status">● مالکیت کشور تأیید شده</div>
         </div>
       </div>
-      <div class="home-country-government" id="politicalSystem">نظام سیاسی</div>
     </div>
-  </div>
 
-  <div class="home-country-treasury">
-    <div class="treasury-label">موجودی خزانه</div>
-    <div class="treasury-balance money" id="balance">$0</div>
-    <div class="treasury-details">
-      <div class="daily-income"><span>درآمد / روز</span><strong class="money" id="dailyIncome">$0</strong></div>
-      <div class="diamond-balance"><span class="diamond-icon" aria-hidden="true">💎</span><strong id="diamonds">۰</strong></div>
+    <div class="home-country-photo-bottom">
+      <div class="home-country-government" id="politicalSystem">نظام سیاسی</div>
+      <div class="home-country-treasury">
+        <div class="treasury-label">موجودی خزانه</div>
+        <div class="treasury-balance money" id="balance">$0</div>
+        <div class="treasury-details">
+          <div class="daily-income"><span>درآمد / روز</span><strong class="money" id="dailyIncome">$0</strong></div>
+          <div class="diamond-balance"><span class="diamond-icon" aria-hidden="true">💎</span><strong id="diamonds">۰</strong></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -27220,6 +27222,143 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
   #managementPage .home-country-card .treasury-season-pill{font-size:9px;padding:6px 9px}
   #managementPage .home-country-card .management-flag{width:46px;height:46px;flex-basis:46px}
   #managementPage .home-country-treasury .treasury-balance{font-size:30px}
+}
+
+
+
+/* FIX: keep the original dynamic historical country photo as the full card */
+#managementPage .home-country-card{
+  margin:12px 0 12px!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  overflow:visible!important;
+}
+#managementPage .management-head.home-country-photo-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+  width:100%!important;min-height:315px!important;height:auto!important;
+  box-sizing:border-box!important;padding:22px 18px 17px!important;
+  margin:0!important;border-radius:29px!important;
+  background-color:#253b49!important;background-size:cover!important;background-position:center!important;
+  border:1px solid rgba(218,194,132,.72)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.18)!important;
+}
+#managementPage .management-head.home-country-photo-card .heritage-backdrop{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  display:block!important;object-fit:cover!important;object-position:center!important;
+  border-radius:inherit!important;z-index:0!important;
+}
+#managementPage .management-head.home-country-photo-card:after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(8,15,28,.2) 0%,rgba(8,15,28,.06) 34%,rgba(8,12,24,.82) 100%)!important;
+}
+#managementPage .home-country-photo-top,
+#managementPage .home-country-photo-bottom{
+  position:relative!important;z-index:2!important;width:100%!important;
+}
+#managementPage .home-country-photo-top{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  gap:10px!important;
+}
+#managementPage .home-country-photo-top .management-top{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  gap:12px!important;min-width:0!important;max-width:72%!important;
+}
+#managementPage .home-country-photo-card .management-flag{
+  width:66px!important;height:66px!important;flex:0 0 66px!important;
+  border:2px solid #e4c879!important;box-shadow:0 5px 16px #0009!important;
+}
+#managementPage .home-country-photo-card .home-country-identity{
+  min-width:0!important;text-align:right!important;
+}
+#managementPage .home-country-photo-card .eyebrow{
+  font-size:9px!important;letter-spacing:1.5px!important;color:#e3d2a4!important;
+  text-shadow:0 2px 6px #000!important;
+}
+#managementPage .home-country-photo-card .management-name{
+  font-size:23px!important;line-height:1.35!important;color:#fff!important;
+  text-shadow:0 2px 9px #000!important;
+}
+#managementPage .home-country-photo-card .management-sub{
+  font-size:11px!important;color:#f0e5d1!important;text-shadow:0 2px 6px #000!important;
+}
+#managementPage .home-country-photo-card .owner-status{
+  display:inline-flex!important;margin-top:6px!important;padding:4px 8px!important;
+  border-radius:30px!important;background:#102d258c!important;
+  color:#e0f3dc!important;border:1px solid #d5f3d366!important;
+  font-size:9px!important;text-shadow:0 1px 5px #000!important;
+}
+#managementPage .home-country-photo-card .treasury-season-pill{
+  flex:0 0 auto!important;max-width:48%!important;white-space:normal!important;
+  padding:8px 11px!important;border-radius:999px!important;
+  background:rgba(20,18,31,.72)!important;border:1px solid #e5d2a66b!important;
+  color:#fff5df!important;font-size:10px!important;font-weight:800!important;
+  text-align:center!important;backdrop-filter:blur(5px);
+}
+#managementPage .home-country-photo-bottom{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:6px!important;margin-top:28px!important;
+}
+#managementPage .home-country-photo-card .home-country-government{
+  align-self:flex-end!important;width:max-content!important;max-width:100%!important;
+  margin:0 0 2px!important;padding:5px 10px!important;border-radius:30px!important;
+  background:rgba(22,16,35,.58)!important;color:#f1d49a!important;
+  font-size:11px!important;text-align:right!important;
+}
+#managementPage .home-country-photo-card .home-country-treasury{
+  width:100%!important;margin:0!important;text-align:right!important;
+}
+#managementPage .home-country-photo-card .treasury-label{
+  color:#fff1d6!important;font-size:12px!important;font-weight:800!important;
+  text-shadow:0 2px 7px #000!important;
+}
+#managementPage .home-country-photo-card .treasury-balance{
+  color:#fff!important;font-size:clamp(29px,7.2vw,43px)!important;
+  font-weight:950!important;line-height:1.25!important;letter-spacing:.1px!important;
+  text-shadow:0 3px 12px #000c!important;overflow-wrap:anywhere!important;
+}
+#managementPage .home-country-photo-card .treasury-details{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex-wrap:wrap!important;gap:8px!important;margin-top:8px!important;
+}
+#managementPage .home-country-photo-card .daily-income,
+#managementPage .home-country-photo-card .diamond-balance{
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  padding:7px 12px!important;border-radius:999px!important;
+  background:rgba(18,19,32,.78)!important;border:1px solid #e3d5bb55!important;
+  color:#fff!important;font-size:10px!important;backdrop-filter:blur(4px);
+}
+#managementPage .home-country-photo-card .daily-income strong,
+#managementPage .home-country-photo-card .diamond-balance #diamonds{
+  color:#fff!important;font-size:11px!important;font-weight:900!important;
+}
+#managementPage .home-country-photo-card .diamond-icon{font-size:14px!important}
+#managementPage .home-power-strip{
+  margin:10px 0 15px!important;padding:13px 8px!important;border-radius:20px!important;
+  background:linear-gradient(110deg,#171222,#21182e)!important;
+  border:1px solid #554366!important;box-shadow:0 5px 16px #0005!important;
+}
+#managementPage .home-power-strip .power-oval-item strong{color:#fff!important;font-size:17px!important}
+#managementPage .home-power-strip .power-oval-item span{color:#c6b7d8!important;font-size:9px!important}
+#managementPage .home-government-compact{
+  margin:0 0 13px!important;padding:8px 12px!important;border-radius:15px!important;
+  background:rgba(35,26,48,.8)!important;border:1px solid #59466b!important;
+}
+#managementPage .home-government-compact .stock-line{color:#e9def5!important}
+#managementPage .home-government-compact .gov-home-action{
+  background:rgba(83,65,108,.38)!important;border-color:#6a567f!important;color:#f5edff!important;
+}
+#managementPage .home-government-compact .gov-home-action strong{color:#fff!important}
+#managementPage .home-government-compact .gov-home-action small{color:#d2c2e7!important}
+@media(max-width:390px){
+ #managementPage .management-head.home-country-photo-card{
+   min-height:300px!important;padding:18px 13px 14px!important;border-radius:25px!important;
+ }
+ #managementPage .home-country-photo-top .management-top{gap:8px!important;max-width:75%!important}
+ #managementPage .home-country-photo-card .management-flag{width:55px!important;height:55px!important;flex-basis:55px!important}
+ #managementPage .home-country-photo-card .management-name{font-size:20px!important}
+ #managementPage .home-country-photo-card .treasury-season-pill{font-size:9px!important;padding:7px 8px!important}
+ #managementPage .home-country-photo-card .treasury-balance{font-size:29px!important}
 }
 
 </style>
