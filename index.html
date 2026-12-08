@@ -28904,62 +28904,80 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 }
 </style>
 
-<style id="waa-home-power-remove-inner-cards-20261209">
-/* Keep all three home stats directly inside the single outer oval. */
-#managementPage .home-power-strip .power-oval-item{
+<style id="waa-home-power-flat-final-20261209">
+/* One outer oval only: the three values are plain columns, not separate cards. */
+#managementPage .power-oval.home-power-strip.home-power-inline{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:0!important;
+}
+#managementPage .power-oval.home-power-strip.home-power-inline > .home-power-cell{
+  all:unset!important;
+  display:flex!important;
+  box-sizing:border-box!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  width:100%!important;
+  height:100%!important;
+  margin:0!important;
+  padding:2px 5px!important;
+  direction:inherit!important;
+  color:inherit!important;
+  font:inherit!important;
   background:transparent!important;
   background-image:none!important;
   border:0!important;
   border-radius:0!important;
   box-shadow:none!important;
   outline:0!important;
-  padding:2px 5px!important;
+  transform:none!important;
 }
-#managementPage .home-power-strip .power-oval-item:not(:last-child){
-  border-left:1px solid rgba(210,190,235,.28)!important;
+#managementPage .power-oval.home-power-strip.home-power-inline > .home-power-cell::before,
+#managementPage .power-oval.home-power-strip.home-power-inline > .home-power-cell::after{
+  content:none!important;
+  display:none!important;
 }
-#managementPage .home-power-strip .power-oval-item:last-child{
-  border-left:0!important;
+#managementPage .power-oval.home-power-strip.home-power-inline > .home-power-cell:not(:last-child){
+  border-left:1px solid rgba(210,190,235,.30)!important;
 }
-</style>
-
-
-<style id="waa-home-power-flat-20261209">
-/* Three plain information columns inside one shared oval — no inner cards. */
-#managementPage .home-power-inline{
- display:grid!important;
- grid-template-columns:repeat(3,minmax(0,1fr))!important;
- align-items:center!important;
- gap:0!important;
+#managementPage .power-oval.home-power-strip.home-power-inline > .home-power-cell > strong{
+  all:unset!important;
+  display:block!important;
+  color:#fff!important;
+  font-size:clamp(14px,3.8vw,19px)!important;
+  font-weight:900!important;
+  line-height:1.25!important;
+  white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;
+  text-align:center!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
 }
-#managementPage .home-power-inline > .home-power-cell{
- display:flex!important;
- flex-direction:column!important;
- align-items:center!important;
- justify-content:center!important;
- min-width:0!important;
- width:auto!important;
- height:100%!important;
- margin:0!important;
- padding:2px 5px!important;
- background:none!important;
- background-color:transparent!important;
- background-image:none!important;
- border:0!important;
- border-radius:0!important;
- box-shadow:none!important;
- outline:0!important;
+#managementPage .power-oval.home-power-strip.home-power-inline > .home-power-cell > span{
+  all:unset!important;
+  display:block!important;
+  color:#c6b7d8!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  line-height:1.3!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
 }
-#managementPage .home-power-inline > .home-power-cell:not(:last-child){
- border-left:1px solid rgba(210,190,235,.28)!important;
-}
-#managementPage .home-power-inline > .home-power-cell strong{
- display:block!important;
- background:none!important;border:0!important;box-shadow:none!important;
-}
-#managementPage .home-power-inline > .home-power-cell span{
- display:block!important;
- background:none!important;border:0!important;box-shadow:none!important;
+#managementPage .power-oval.home-power-strip.home-power-inline > .home-power-cell > strong::before,
+#managementPage .power-oval.home-power-strip.home-power-inline > .home-power-cell > strong::after,
+#managementPage .power-oval.home-power-strip.home-power-inline > .home-power-cell > span::before,
+#managementPage .power-oval.home-power-strip.home-power-inline > .home-power-cell > span::after{
+  content:none!important;
+  display:none!important;
 }
 </style>
 
