@@ -26487,122 +26487,47 @@ body:has(#communicationsPage.active) #bottomNav .nav-item.active,body:has(#commu
 #communicationsPage .comm-tab-icon svg{display:block!important;width:27px!important;height:27px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 #communicationsPage .resolution-create-trigger:before,
 #communicationsPage .resolution-create-trigger:after{content:none!important;display:none!important}
+
+/* Communications — compact proportions matched to the supplied mobile reference */
+#communicationsPage .comm-tabs{
+  min-height:63px!important;height:63px!important;padding:4px!important;gap:3px!important;
+  margin:5px 0 11px!important;border-radius:16px!important;
+}
+#communicationsPage .comm-tabs button{
+  min-height:53px!important;height:53px!important;padding:4px 2px!important;gap:4px!important;
+  border-radius:12px!important;font-size:9px!important;line-height:1.25!important;
+}
+#communicationsPage .comm-tabs .comm-tab-icon{width:17px!important;height:17px!important;font-size:16px!important}
+#communicationsPage .comm-tabs .comm-tab-icon svg{width:16px!important;height:16px!important;stroke-width:1.7!important}
+#communicationsPage .comm-tabs .comm-tab-count{
+  top:1px!important;right:calc(50% - 19px)!important;min-width:13px!important;height:13px!important;font-size:8px!important;
+}
+#communicationsPage .resolution-action-row{
+  grid-template-columns:38px minmax(0,1fr)!important;gap:8px!important;padding:7px!important;
+  margin:0 0 14px!important;border-radius:16px!important;
+}
+#communicationsPage .resolution-help-button{
+  width:38px!important;height:38px!important;min-width:38px!important;border-radius:13px!important;font-size:16px!important;
+}
+#communicationsPage .resolution-create-trigger{
+  min-height:38px!important;height:38px!important;padding:5px 8px!important;border-radius:14px!important;
+  font-size:12px!important;line-height:1.2!important;
+}
+#communicationsPage #resolutionsList{gap:7px!important}
+#communicationsPage #resolutionsList>.comm-empty{
+  width:min(167px,88%)!important;min-height:70px!important;padding:10px 8px!important;
+  border-radius:16px!important;font-size:10px!important;line-height:1.6!important;
+}
+#communicationsPage .resolution-card{padding:11px 9px!important;border-radius:14px!important}
+@media(max-width:390px){
+  #communicationsPage .comm-tabs{min-height:60px!important;height:60px!important}
+  #communicationsPage .comm-tabs button{min-height:50px!important;height:50px!important}
+  #communicationsPage .resolution-action-row{grid-template-columns:36px minmax(0,1fr)!important;gap:7px!important}
+  #communicationsPage .resolution-help-button{width:36px!important;height:36px!important;min-width:36px!important}
+  #communicationsPage .resolution-create-trigger{min-height:36px!important;height:36px!important;font-size:11px!important}
+}
+
 </style>
 
 </body>
 </html>
-
-/* FINAL COMMUNICATIONS LAYOUT — reference screenshot 2026-12-08 */
-#communicationsPage .comm-tabs{
-  display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  align-items:stretch!important;
-  gap:5px!important;
-  padding:6px!important;
-  margin:8px 0 20px!important;
-  min-height:108px!important;
-  border:1px solid #342642!important;
-  border-radius:27px!important;
-  background:linear-gradient(145deg,#171020 0%,#100b18 100%)!important;
-  box-shadow:0 7px 22px #0008,inset 0 1px 0 #ffffff0b!important;
-}
-#communicationsPage .comm-tabs button{
-  position:relative!important;
-  min-width:0!important;
-  min-height:94px!important;
-  padding:9px 3px!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:9px!important;
-  border:1px solid transparent!important;
-  border-radius:19px!important;
-  background:transparent!important;
-  color:#a99db5!important;
-  font-size:12px!important;
-  font-weight:700!important;
-  line-height:1.45!important;
-  box-shadow:none!important;
-}
-#communicationsPage .comm-tabs button.active{
-  background:linear-gradient(145deg,#3b2454 0%,#251632 100%)!important;
-  border:1px solid #68488a!important;
-  color:#d5a5ff!important;
-  box-shadow:0 0 20px #9d5bd344,inset 0 0 16px #a66bd322!important;
-}
-#communicationsPage .comm-tabs .comm-tab-icon{
-  width:29px!important;height:29px!important;
-  display:grid!important;place-items:center!important;
-  color:#a99bb8!important;font-size:25px!important;line-height:1!important;
-}
-#communicationsPage .comm-tabs .comm-tab-icon svg{
-  width:27px!important;height:27px!important;
-  fill:none!important;stroke:currentColor!important;
-  stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
-}
-#communicationsPage .comm-tabs button.active .comm-tab-icon{color:#bd83f4!important}
-#communicationsPage .comm-tabs .comm-tab-count{
-  position:absolute!important;top:3px!important;right:calc(50% - 31px)!important;
-  min-width:18px!important;height:18px!important;padding:0 4px!important;
-  border-radius:20px!important;font-size:10px!important;
-}
-#communicationsPage #commPaneResolutions{
-  padding:0!important;background:transparent!important;border:0!important;
-  box-shadow:none!important;
-}
-#communicationsPage .resolution-action-row{
-  display:grid!important;grid-template-columns:66px minmax(0,1fr)!important;
-  gap:14px!important;align-items:center!important;
-  padding:12px!important;margin:0 0 25px!important;
-  border:1px solid #30213e!important;border-radius:27px!important;
-  background:linear-gradient(145deg,#171020,#100b18)!important;
-  box-shadow:0 7px 20px #0007,inset 0 1px 0 #ffffff0b!important;
-}
-#communicationsPage .resolution-help-button{
-  width:66px!important;height:66px!important;min-width:66px!important;
-  padding:0!important;border:1px solid #49345f!important;border-radius:23px!important;
-  background:linear-gradient(145deg,#21162f,#171020)!important;
-  color:#c59ae9!important;font-size:25px!important;font-weight:800!important;
-  box-shadow:0 3px 12px #0005,inset 0 1px #ffffff12!important;
-}
-#communicationsPage .resolution-create-trigger{
-  position:relative!important;width:100%!important;min-width:0!important;
-  min-height:66px!important;margin:0!important;padding:12px 14px!important;
-  border:1px solid #35e5ed!important;border-radius:23px!important;
-  background:linear-gradient(105deg,#13dce5 0%,#00bdca 100%)!important;
-  color:#062b35!important;font-size:17px!important;font-weight:900!important;
-  box-shadow:0 0 19px #00d9e955,inset 0 1px #ffffff66!important;
-}
-#communicationsPage .resolution-create-trigger:before,
-#communicationsPage .resolution-create-trigger:after{content:none!important;display:none!important}
-#communicationsPage #resolutionsList{
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  gap:12px!important;width:100%!important;
-}
-#communicationsPage #resolutionsList>.comm-empty{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:min(100%,294px)!important;min-height:124px!important;box-sizing:border-box!important;
-  margin:0 auto!important;padding:20px 15px!important;
-  border:1px dashed #44334f!important;border-radius:29px!important;
-  background:linear-gradient(145deg,#100b18,#0d0914)!important;
-  color:#a99bb7!important;text-align:center!important;
-  font-size:16px!important;font-weight:500!important;line-height:1.9!important;
-  box-shadow:none!important;
-}
-#communicationsPage #commPaneResolutions>.divider{display:none!important}
-#communicationsPage #commPaneResolutions>h3{
-  margin:0 0 12px!important;color:#c9b5dc!important;font-size:14px!important;
-}
-#communicationsPage .resolution-card{
-  min-height:0!important;height:auto!important;display:block!important;
-  padding:20px 16px!important;border-radius:23px!important;
-}
-@media(max-width:390px){
-  #communicationsPage .comm-tabs{min-height:102px!important;padding:5px!important;gap:3px!important}
-  #communicationsPage .comm-tabs button{min-height:90px!important;font-size:10px!important;gap:7px!important}
-  #communicationsPage .resolution-action-row{grid-template-columns:58px minmax(0,1fr)!important;gap:12px!important;padding:10px!important}
-  #communicationsPage .resolution-help-button{width:58px!important;height:66px!important;min-width:58px!important}
-  #communicationsPage .resolution-create-trigger{min-height:66px!important;font-size:16px!important}
-}
-
