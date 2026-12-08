@@ -28303,62 +28303,63 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 
 
 <style id="waa-country-meta-pills-match-income-diamonds-20261208">
-/* Match World and Government controls to the exact dimensions of the Daily Income and Diamonds cards. */
+/* Keep World and Government compact: exactly the same 23px control height as income and diamonds. */
 #managementPage .management-head.home-country-photo-card{
-  min-height:217px!important;
-  grid-template-rows:58px 62px minmax(0,1fr)!important;
+  min-height:181px!important;
+  grid-template-rows:58px 26px minmax(0,1fr)!important;
   row-gap:4px!important;
 }
 #managementPage .management-head.home-country-photo-card > .home-country-meta-row{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  grid-template-rows:62px!important;
-  align-items:stretch!important;
-  justify-content:stretch!important;
+  display:flex!important;
+  flex:0 0 26px!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
   direction:ltr!important;
   width:100%!important;
-  height:62px!important;
-  min-height:62px!important;
-  max-height:62px!important;
+  height:26px!important;
+  min-height:26px!important;
+  max-height:26px!important;
   margin:0!important;
   padding:0!important;
-  gap:9px!important;
+  gap:6px!important;
   box-sizing:border-box!important;
 }
 #managementPage .management-head.home-country-photo-card .home-country-world-pill,
 #managementPage .management-head.home-country-photo-card .home-country-government{
-  display:flex!important;
-  flex:initial!important;
-  width:100%!important;
+  display:inline-flex!important;
+  flex:0 1 auto!important;
+  width:auto!important;
   min-width:0!important;
-  max-width:none!important;
-  height:62px!important;
-  min-height:62px!important;
-  max-height:62px!important;
+  max-width:48%!important;
+  height:23px!important;
+  min-height:23px!important;
+  max-height:23px!important;
   margin:0!important;
-  padding:8px 10px!important;
+  padding:2px 8px!important;
   box-sizing:border-box!important;
   align-items:center!important;
   justify-content:center!important;
-  border-radius:12px!important;
+  border-radius:999px!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
 }
 #managementPage .management-head.home-country-photo-card .home-country-world-pill{
-  gap:7px!important;
-  font-size:12px!important;
+  gap:5px!important;
+  font-size:9px!important;
 }
 #managementPage .management-head.home-country-photo-card .home-world-icon{
-  font-size:18px!important;
+  font-size:13px!important;
 }
 #managementPage .management-head.home-country-photo-card .home-country-world-pill #countryWorld{
   min-width:0!important;
   overflow:hidden!important;
   text-overflow:ellipsis!important;
   white-space:nowrap!important;
-  font-size:12px!important;
+  font-size:9px!important;
 }
 #managementPage .management-head.home-country-photo-card .home-country-government{
-  gap:4px!important;
-  white-space:normal!important;
+  gap:3px!important;
+  font-size:9px!important;
   text-align:center!important;
 }
 #managementPage .management-head.home-country-photo-card .home-country-government strong{
@@ -28366,14 +28367,14 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
   overflow:hidden!important;
   text-overflow:ellipsis!important;
   white-space:nowrap!important;
-  font-size:12px!important;
+  font-size:9px!important;
 }
 @media(max-width:520px){
   #managementPage .management-head.home-country-photo-card{
-    height:217px!important;
-    min-height:217px!important;
-    max-height:217px!important;
-    grid-template-rows:58px 62px minmax(0,1fr)!important;
+    height:181px!important;
+    min-height:181px!important;
+    max-height:181px!important;
+    grid-template-rows:58px 26px minmax(0,1fr)!important;
     row-gap:4px!important;
   }
 }
