@@ -19430,6 +19430,7 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <div class="gov-panel">
 <div class="gov-section-title"><span>نظام حکومتی فعلی</span><small>GOVERNMENT</small></div>
 <div class="gov-current"><span>نظام انتخاب‌شده</span><strong id="govCurrentSystem">انتخاب نشده</strong></div>
+<div class="gov-current" style="margin-top:8px"><span>قدرت سیاسی کشور</span><strong id="govPowerValue">۰</strong></div>
 <div class="gov-note">اولین انتخاب نظام رایگان است. هر بار تغییر نظام پس از انتخاب اولیه، ۳,۰۰۰,۰۰۰ دلار هزینه دارد.</div>
 </div>
 <div class="gov-panel">
@@ -19962,6 +19963,7 @@ async function choosePoliticalSystem(system){
 function renderGovernmentPage(){
  const d=getCountryData(),system=String(d.political_system||state.myCountry?.political_system||"نامشخص");
  setText("govCurrentSystem",system==="نامشخص"?"انتخاب نشده":system);
+ setText("govPowerValue",fa(d.political_power??0));
  setText("homePoliticalSystem",system==="نامشخص"?"انتخاب نظام کشور":system);
  document.querySelectorAll("#govSystemGrid [data-system-card]").forEach(card=>{
   const selected=card.dataset.systemCard===system;
@@ -20227,7 +20229,8 @@ setText("mapSubtitle",`نقشه راهبردی جهان • ${d.world_name||"ج�
 setText("shopDiamonds",fa(getDiamondBalance()));
 
 setText("balance",money(d.balance));
-setText("dailyIncome",money(d.daily_income));
+const incomeModifier={سلطنت:0.03,دموکراسی:0.06,کمونیسم:-0.02,فاشیسم:-0.03}[d.political_system]||0;
+setText("dailyIncome",money(Math.floor(Number(d.daily_income||0)*(1+incomeModifier))));
 setText("diamonds",fa(getDiamondBalance()));
 setText("manpower",fa(d.manpower));
 setText("armyPower",fa(d.army_power));
