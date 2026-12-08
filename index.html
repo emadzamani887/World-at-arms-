@@ -28857,6 +28857,21 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
  }
 }
 
+
+/* FINAL OVERRIDE: bring the three-stat panel directly under the country card */
+#managementPage .home-country-card{
+  margin-top:12px!important;
+  margin-bottom:0!important;
+}
+#managementPage .home-power-strip{
+  margin-top:0!important;
+  margin-bottom:20px!important;
+}
+@media(max-width:520px){
+  #managementPage .home-country-card{margin-bottom:0!important}
+  #managementPage .home-power-strip{margin-top:0!important}
+}
+
 </style>
 </body>
 </html>
