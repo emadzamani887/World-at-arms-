@@ -26940,5 +26940,54 @@ body:has(#communicationsPage.active) #bottomNav [data-nav="managementPage"]{
 }
 </style>
 
+
+<style id="waa-alliance-create-button-exact-reference">
+/* Match the supplied alliance-create button dimensions and proportions */
+body:has(#communicationsPage.active) #communicationsPage #createAlliance{
+  display:grid!important;
+  grid-template-columns:82px minmax(0,1fr) 20px!important;
+  grid-template-rows:1fr!important;
+  align-items:center!important;
+  column-gap:14px!important;
+  width:100%!important;
+  height:140px!important;
+  min-height:140px!important;
+  max-height:140px!important;
+  padding:16px 18px!important;
+  box-sizing:border-box!important;
+  border-radius:27px!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #createAlliance:before{
+  width:82px!important;
+  height:82px!important;
+  min-width:82px!important;
+  border-radius:24px!important;
+  font-size:42px!important;
+}
+body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
+  font-size:14px!important;
+  line-height:1.9!important;
+}
+@media(max-width:390px){
+  body:has(#communicationsPage.active) #communicationsPage #createAlliance{
+    grid-template-columns:82px minmax(0,1fr) 20px!important;
+    column-gap:10px!important;
+    height:140px!important;
+    min-height:140px!important;
+    max-height:140px!important;
+    padding:16px 14px!important;
+  }
+  body:has(#communicationsPage.active) #communicationsPage #createAlliance:before{
+    width:76px!important;
+    height:76px!important;
+    min-width:76px!important;
+    font-size:39px!important;
+  }
+  body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
+    font-size:13px!important;
+  }
+}
+</style>
+
 </body>
 </html>
