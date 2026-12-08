@@ -5513,6 +5513,14 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
   min-width:40px!important;min-height:40px!important;place-items:center!important;
 }
 </style>
+<style id="resolution-photo-fit-fix">
+#communicationsPage .comm-bg-options#resolutionCountryBackgroundOptions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#communicationsPage #resolutionCountryBackgroundOptions .comm-bg-choice{position:relative!important;display:block!important;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:3/4!important;padding:0!important;overflow:hidden!important;border-radius:13px!important;background:#15101d!important}
+#communicationsPage #resolutionCountryBackgroundOptions .comm-bg-choice img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important}
+#communicationsPage #resolutionCountryBackgroundOptions .comm-bg-choice[hidden]{display:none!important}
+#communicationsPage .resolution-card{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;border-radius:18px!important;overflow:hidden!important}
+@media(max-width:360px){#communicationsPage .comm-bg-options#resolutionCountryBackgroundOptions{gap:6px!important}}
+</style>
 </head>
 
 <body>
@@ -20647,56 +20655,75 @@ function resolutionCountrySlug(name){
 }
 function historicalResolutionUrl(filename){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(filename);}
 function getResolutionBackgroundUrl(key){
- if(resolutionBackgrounds[key])return resolutionBackgrounds[key];
- const m=String(key||"").match(/^hist_([a-z0-9_]+)_([1234])$/);
+ const value=String(key||"");
+ if(resolutionBackgrounds[value])return resolutionBackgrounds[value];
+ if(/^https:\/\/upload\.wikimedia\.org\//i.test(value)||/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//i.test(value))return value;
+ const m=value.match(/^hist_([a-z0-9_]+)_([1-4])$/);
  if(!m)return resolutionBackgrounds.assembly;
  const country=Object.keys(resolutionCountryPhotoSets).find(n=>resolutionCountrySlug(n)===m[1]);
  const photo=country&&resolutionCountryPhotoSets[country][Number(m[2])-1];
  return photo?historicalResolutionUrl(photo[1]):resolutionBackgrounds.assembly;
 }
-async function loadHistoricalResolutionPhotos(host,photos,country){
- const images=[...host.querySelectorAll("[data-resolution-bg] img")];
- await Promise.all(photos.map(async(photo,i)=>{
-  const img=images[i];if(!img)return;
-  try{
-   const params=new URLSearchParams({action:"query",generator:"search",gsrsearch:photo[0]+" "+country,gsrnamespace:"6",gsrlimit:"1",prop:"imageinfo",iiprop:"url",iiurlwidth:"900",format:"json",origin:"*"});
-   const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
-   if(!response.ok)throw new Error("Commons request failed");
-   const data=await response.json();
-   const page=Object.values(data.query?.pages||{})[0];
-   const imageUrl=page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url||historicalResolutionUrl(photo[1]);
-   if(img.isConnected)img.src=imageUrl;
-  }catch(_){
-   if(img.isConnected)img.src=historicalResolutionUrl(photo[1]);
-  }
-  img.onerror=()=>{img.style.display="none";img.parentNode?.classList.add("image-unavailable");};
- }));
+async function loadHistoricalResolutionPhotos(host,country){
+ const english={
+  "ایران":"Iran","آلمان":"Germany","آمریکا":"United States","اتحاد جماهیر شوروی":"Soviet Union",
+  "اتریش":"Austria","اسپانیا":"Spain","ایتالیا":"Italy","بریتانیا":"United Kingdom","بلژیک":"Belgium",
+  "بلغارستان":"Bulgaria","ترکیه":"Turkey","چکسلواکی":"Czechoslovakia","چین":"China","دانمارک":"Denmark",
+  "رومانی":"Romania","ژاپن":"Japan","فرانسه":"France","فنلاند":"Finland","کانادا":"Canada",
+  "لهستان":"Poland","مجارستان":"Hungary","نروژ":"Norway","هلند":"Netherlands","یوگسلاوی":"Yugoslavia","یونان":"Greece"
+ };
+ const query=(english[country]||country)+" historic landmarks architecture monuments landscape";
+ try{
+  const params=new URLSearchParams({action:"query",generator:"search",gsrsearch:query,gsrnamespace:"6",gsrlimit:"15",prop:"imageinfo",iiprop:"url",iiurlwidth:"1000",format:"json",origin:"*"});
+  const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
+  if(!response.ok)throw new Error("Commons request failed");
+  const data=await response.json();
+  const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
+  const buttons=[...host.querySelectorAll("[data-resolution-bg]")];
+  pages.slice(0,15).forEach((page,i)=>{
+   const button=buttons[i],info=page.imageinfo?.[0],img=button?.querySelector("img");
+   const url=info?.thumburl||info?.url;
+   if(!button||!img||!url||!/^https:\/\/upload\.wikimedia\.org\//i.test(url))return;
+   img.src=url;img.alt=String(page.title||"تصویر تاریخی").replace(/^File:/,"");
+   button.title=img.alt;button.setAttribute("aria-label",img.alt);
+   button.dataset.imageUrl=url;
+  });
+  buttons.forEach(button=>{if(!button.dataset.imageUrl)button.hidden=true;});
+ }catch(error){
+  host.querySelectorAll("[data-resolution-bg]").forEach((button,i)=>{
+   if(i>=4)button.hidden=true;
+   else{
+    const photo=resolutionCountryPhotoSets[country]?.[i],img=button.querySelector("img");
+    if(photo&&img){const url=historicalResolutionUrl(photo[1]);img.src=url;button.dataset.imageUrl=url;}
+   }
+  });
+ }
 }
 function renderResolutionCountryBackgrounds(){
  const host=$("resolutionCountryBackgroundOptions");
  if(!host)return;
  const ownName=String(state.myCountry?.name||getCountryData()?.name||"").trim();
  const country=Object.keys(resolutionCountryPhotoSets).find(n=>normalizeResolutionCountry(n)===normalizeResolutionCountry(ownName));
- const photos=country?resolutionCountryPhotoSets[country]:[];
- const slug=country?resolutionCountrySlug(country):"";
- if(photos.length<4){
-  host.innerHTML='<div class="resolution-country-no-photos">برای این کشور هنوز مجموعهٔ چهارعکسی آماده نشده است.</div>';
+ if(!country){
+  host.innerHTML='<div class="resolution-country-no-photos">گالری تاریخی این کشور در دسترس نیست.</div>';
   return;
  }
- const keys=photos.slice(0,4).map((photo,i)=>"hist_"+slug+"_"+(i+1));
- const selected=keys.includes(state.resolutionBackground)?state.resolutionBackground:keys[0];
- state.resolutionBackground=selected;
- host.innerHTML=photos.slice(0,4).map((photo,i)=>{
-  const key=keys[i];
-  return '<button type="button" class="comm-bg-choice" data-resolution-bg="'+key+'" aria-label="'+escapeHTML(photo[0])+'" title="'+escapeHTML(photo[0])+'"><img alt="'+escapeHTML(photo[0])+'" loading="eager" referrerpolicy="no-referrer"></button>';
+ const slug=resolutionCountrySlug(country);
+ const selected=String(state.resolutionBackground||"");
+ host.innerHTML=Array.from({length:15},(_,i)=>{
+  const key="hist_"+slug+"_"+(i+1);
+  return '<button type="button" class="comm-bg-choice" data-resolution-bg="'+key+'" aria-label="تصویر تاریخی '+(i+1)+'"><img alt="در حال بارگذاری تصویر تاریخی" loading="lazy" referrerpolicy="no-referrer"></button>';
  }).join("");
- loadHistoricalResolutionPhotos(host,photos.slice(0,4),country);
+ loadHistoricalResolutionPhotos(host,country);
  host.querySelectorAll("[data-resolution-bg]").forEach(button=>button.addEventListener("click",()=>{
-  state.resolutionBackground=button.dataset.resolutionBg;
+  const url=button.dataset.imageUrl;
+  if(!url)return;
+  state.resolutionBackground=url;
   host.querySelectorAll("[data-resolution-bg]").forEach(item=>item.classList.toggle("active",item===button));
   $("customResolutionBgChoice")?.classList.remove("active");
  }));
- host.querySelector('[data-resolution-bg="'+selected+'"]')?.classList.add("active");
+ const current=host.querySelector('[data-resolution-bg="'+selected+'"]');
+ if(current)current.classList.add("active");
 }
 function communicationsFlagMarkup(country,cls){
  const name=String(country?.name||"کشور").trim();
@@ -20711,7 +20738,7 @@ function renderCommunications(){
  const resolutionsBox=$("resolutionsList");
  const resolutions=data.resolutions||[];
  if(resolutionsBox)resolutionsBox.innerHTML=resolutions.length?resolutions.map(r=>{
-  const customBg=typeof r.background_key==="string"&&r.background_key.startsWith("data:image/jpeg;base64,");
+  const customBg=typeof r.background_key==="string"&&(r.background_key.startsWith("data:image/jpeg;base64,")||/^https:\/\/upload\.wikimedia\.org\//i.test(r.background_key));
   const bgKey=String(r.background_key||"assembly");
   const country=r.country||{},votes=r.votes||[];
 
@@ -20731,7 +20758,7 @@ function renderCommunications(){
   resolutionsBox.querySelectorAll(".resolution-card[data-background-key]").forEach(card=>{if(!card.hasAttribute("data-custom-background")){const key=card.dataset.backgroundKey;if(key&&!key.startsWith("data:image/"))card.style.setProperty("background-image",'url("'+getResolutionBackgroundUrl(key)+'")',"important");}});
   resolutionsBox.querySelectorAll(".resolution-card[data-custom-background]").forEach(card=>{
    const item=resolutions.find(x=>String(x.id)===card.dataset.resolutionId);
-   if(item&&typeof item.background_key==="string"&&item.background_key.startsWith("data:image/jpeg;base64,"))card.style.setProperty("background-image",'url("'+item.background_key+'")',"important");
+   if(item&&typeof item.background_key==="string"&&(item.background_key.startsWith("data:image/jpeg;base64,")||/^https:\/\/upload\.wikimedia\.org\//i.test(item.background_key)))card.style.setProperty("background-image",'url("'+item.background_key+'")',"important");
   });
   resolutionsBox.querySelectorAll("[data-resolution-vote]").forEach(b=>b.addEventListener("click",()=>castResolutionVote(b.dataset.resolutionVote,b.dataset.vote,b)));
   resolutionsBox.querySelectorAll("[data-vote-expand]").forEach(b=>b.addEventListener("click",()=>{
