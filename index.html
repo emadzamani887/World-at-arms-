@@ -26215,5 +26215,117 @@ body:has(#communicationsPage.active) #bottomNav{background:linear-gradient(145de
 body:has(#communicationsPage.active) #bottomNav .nav-item{color:#bba8ce!important}
 body:has(#communicationsPage.active) #bottomNav .nav-item.active,body:has(#communicationsPage.active) #bottomNav .nav-item[aria-current="page"]{color:#e6c6ff!important}
 </style>
+
+<style id="communications-reference-2026">
+/* Communications UI — faithful dark violet mobile reference */
+#communicationsPage{
+ background:#08050e!important;color:#f2eaf8!important;
+ padding:12px 12px 112px!important;border:0!important;border-radius:0!important;
+ min-height:calc(100vh - 70px)!important;
+}
+#communicationsPage .comm-back,#communicationsPage .comm-hero,#communicationsPage .comm-unread-wrap{display:none!important}
+#communicationsPage .comm-tabs{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:5px!important;margin:6px 0 18px!important;padding:7px!important;
+ background:#130d1d!important;border:1px solid #30213e!important;border-radius:22px!important;
+ box-shadow:0 8px 24px #0008!important;
+}
+#communicationsPage .comm-tabs button{
+ position:relative!important;min-width:0!important;min-height:88px!important;padding:10px 2px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+ border:1px solid transparent!important;border-radius:16px!important;
+ background:transparent!important;color:#a99bb8!important;box-shadow:none!important;
+ font-size:11px!important;font-weight:600!important;line-height:1.5!important;
+}
+#communicationsPage .comm-tabs button.active{
+ background:linear-gradient(145deg,#39204f,#241432)!important;
+ border-color:#674486!important;color:#d9b8ff!important;
+ box-shadow:0 0 20px #a35bdb38,inset 0 0 15px #a35bdb20!important;
+}
+#communicationsPage .comm-tab-icon{font-size:25px!important;line-height:1!important;color:#aaa0b8!important}
+#communicationsPage .comm-tabs button.active .comm-tab-icon{color:#bd83f4!important}
+#communicationsPage .comm-tab-count{top:3px!important;right:calc(50% - 34px)!important}
+#communicationsPage .comm-panel{display:none!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#f2eafa!important}
+#communicationsPage .comm-panel.active{display:block!important}
+#communicationsPage .comm-panel h3{color:#f4eafa!important}
+#communicationsPage .private-messages-heading{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ padding:17px!important;margin:0 0 12px!important;border:1px solid #3d2a50!important;
+ border-radius:22px!important;background:linear-gradient(135deg,#21142f,#160e20)!important;
+}
+#communicationsPage .private-messages-heading h3{margin:4px 0!important;color:#f5ecfb!important;font-size:19px!important}
+#communicationsPage .private-kicker{color:#a98bc3!important;font-size:9px!important;letter-spacing:1px!important}
+#communicationsPage .private-heading-icon{
+ width:54px!important;height:54px!important;display:grid!important;place-items:center!important;
+ border-radius:50%!important;background:#39244e!important;border:1px solid #8059a0!important;
+ color:#d5aaff!important;font-size:24px!important;
+}
+#communicationsPage .private-tabs{
+ display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;
+ padding:6px!important;margin:0 0 14px!important;border-radius:18px!important;
+ background:#160e21!important;border:1px solid #392749!important;
+}
+#communicationsPage .private-tabs button{
+ min-height:54px!important;border:1px solid transparent!important;border-radius:14px!important;
+ background:transparent!important;color:#aa9ab8!important;font-weight:800!important;
+}
+#communicationsPage .private-tabs button.active{
+ background:linear-gradient(135deg,#49305f,#2b1a3e)!important;
+ border-color:#8056a3!important;color:#f1ddff!important;
+ box-shadow:0 0 16px #a35bdb30!important;
+}
+#communicationsPage .bug-report-entry{margin:12px 0!important}
+#communicationsPage .bug-report-card{
+ width:100%!important;min-height:88px!important;display:flex!important;align-items:center!important;gap:12px!important;
+ padding:14px!important;border:1px solid #76562e!important;border-radius:22px!important;
+ background:linear-gradient(110deg,#211710,#17101a)!important;color:#f3e7d2!important;
+ box-shadow:0 7px 20px #0005!important;text-align:right!important;
+}
+#communicationsPage .bug-report-card-icon{
+ flex:0 0 54px!important;width:54px!important;height:54px!important;display:grid!important;place-items:center!important;
+ border-radius:50%!important;background:#49321b!important;border:1px solid #a77a3b!important;color:#f3ca7e!important;font-size:23px!important;
+}
+#communicationsPage .bug-report-card-copy{flex:1!important;display:flex!important;flex-direction:column!important;gap:5px!important}
+#communicationsPage .bug-report-card-copy strong{color:#f6e8d2!important;font-size:16px!important}
+#communicationsPage .bug-report-card-copy small{color:#c6b6a2!important;font-size:11px!important}
+#communicationsPage .bug-report-card-tag{padding:6px 9px!important;border-radius:10px!important;background:#3a291b!important;border:1px solid #76552d!important;color:#e9c27d!important;font-size:10px!important}
+#communicationsPage .private-list-caption{display:flex!important;justify-content:space-between!important;align-items:center!important;margin:18px 4px 10px!important;color:#cbbbd8!important;font-size:12px!important}
+#communicationsPage .private-list-caption strong{color:#f3eafa!important;font-size:15px!important}
+#communicationsPage .private-country-card,#communicationsPage .private-chat-card,
+#communicationsPage .alliance-card,#communicationsPage .news-card{
+ background:linear-gradient(135deg,#24172f,#171020)!important;border:1px solid #49345d!important;
+ border-radius:21px!important;color:#eee4f5!important;box-shadow:0 7px 20px #0005!important;
+}
+#communicationsPage .comm-empty,#communicationsPage .comm-news-empty{
+ min-height:150px!important;background:#100b17!important;border:1px dashed #3b2b49!important;
+ border-radius:22px!important;color:#b8a9c5!important;
+}
+#communicationsPage .comm-news-empty>span{color:#b98be0!important}
+#communicationsPage .comm-news-empty strong{color:#f4eafa!important}
+#communicationsPage .resolution-create-trigger{
+ width:100%!important;min-height:68px!important;margin:0 0 18px!important;padding:16px!important;
+ border:0!important;border-radius:22px!important;background:linear-gradient(110deg,#12d4e4,#00b7c8)!important;
+ color:#062a32!important;font-size:16px!important;font-weight:900!important;
+ box-shadow:0 0 22px #00d9e944!important;
+}
+#communicationsPage .resolution-composer{
+ background:linear-gradient(145deg,#21152e,#140d1e)!important;border:1px solid #513767!important;
+ border-radius:22px!important;color:#f2eafa!important;
+}
+#communicationsPage .comm-field{background:#100a17!important;border:1px solid #49365b!important;color:#fff!important}
+#communicationsPage .comm-submit{background:linear-gradient(110deg,#12d4e4,#00b7c8)!important;color:#062a32!important}
+#communicationsPage .resolution-card{border:1px solid #49345d!important;border-radius:22px!important}
+#communicationsPage .divider{background:#33243f!important}
+#communicationsPage .bug-support-panel{margin-top:10px!important;padding:12px!important;background:#140d1e!important;border:1px solid #49345d!important;border-radius:20px!important}
+#communicationsPage .bug-thread-message{border-radius:16px!important}
+#communicationsPage button:focus-visible{outline:2px solid #bd83f4!important;outline-offset:2px!important}
+@media(max-width:390px){
+ #communicationsPage{padding-left:9px!important;padding-right:9px!important}
+ #communicationsPage .comm-tabs{gap:3px!important;padding:5px!important}
+ #communicationsPage .comm-tabs button{min-height:82px!important;font-size:10px!important}
+ #communicationsPage .comm-tab-icon{font-size:23px!important}
+}
+</style>
+
 </body>
 </html>
