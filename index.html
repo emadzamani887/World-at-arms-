@@ -5789,9 +5789,11 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 <!-- کارت اصلی تصویری کشور؛ تصویر تاریخی روی خود management-head حفظ می‌شود -->
 <div class="home-country-card">
   <div class="management-head home-country-photo-card">
-    <span id="countryVipBadge" class="vip-corner-badge" hidden>VIP</span>
     <div class="home-country-photo-top">
-      <div class="treasury-season-pill" id="treasurySeasonStatus">در انتظار شروع</div>
+      <div class="home-country-top-left">
+        <div class="treasury-season-pill" id="treasurySeasonStatus">در انتظار شروع</div>
+        <span id="countryVipBadge" class="vip-corner-badge" hidden>VIP</span>
+      </div>
       <div class="management-top">
         <div class="management-flag" id="countryFlag">🏳️</div>
         <div class="home-country-identity">
@@ -5805,10 +5807,10 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
         <span class="home-world-icon" aria-hidden="true">◎</span>
         <span id="countryWorld">جهان شما</span>
       </div>
-      <div class="home-country-government">
+      <button type="button" class="home-country-government" onclick="showPage('governmentPage')" aria-label="باز کردن صفحه نظام حکومتی">
         <span class="government-caption">نظام حکومتی</span>
         <strong id="politicalSystem">نامشخص</strong>
-      </div>
+      </button>
     </div>
 
     <div class="home-country-photo-bottom">
@@ -27661,29 +27663,107 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 
 </style>
 
-</body>
-</html>
 
-
-/* FIX: keep the current-season label clear of the VIP badge */
-#managementPage .management-head.home-country-photo-card .home-country-photo-top{
-  position:relative!important;
+<style id="waa-home-country-card-controls-fix">
+/* Keep the season status and VIP badge stacked at the upper-left of the country card. */
+#managementPage .home-country-photo-top{
+  flex:0 0 56px!important;
+  height:56px!important;
+  min-height:56px!important;
+  align-items:flex-start!important;
 }
-#managementPage .management-head.home-country-photo-card .home-country-photo-top .treasury-season-pill{
-  position:absolute!important;
-  left:82px!important;
-  right:auto!important;
-  top:50%!important;
-  transform:translateY(-50%)!important;
+#managementPage .home-country-top-left{
+  display:flex!important;
+  flex:0 1 52%!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+  min-width:0!important;
+  max-width:52%!important;
+  order:0!important;
+}
+#managementPage .home-country-top-left .treasury-season-pill{
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  display:inline-flex!important;
+  width:max-content!important;
+  max-width:100%!important;
+  min-height:25px!important;
   margin:0!important;
-  max-width:calc(100% - 170px)!important;
+  padding:4px 9px!important;
+  white-space:nowrap!important;
+}
+#managementPage .home-country-top-left .vip-corner-badge:not([hidden]){
+  position:static!important;
+  inset:auto!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  min-width:52px!important;
+  height:23px!important;
+  margin:0!important;
+  padding:3px 11px!important;
+  border:1.5px solid #c9952e!important;
+  border-radius:8px!important;
+  background:linear-gradient(135deg,#fff3bf,#e7b94f 55%,#c88a25)!important;
+  color:#55380a!important;
+  font-size:10px!important;
+  font-weight:1000!important;
+  letter-spacing:1px!important;
+  box-shadow:0 2px 9px #b9852d66,inset 0 1px #fff9!important;
   z-index:3!important;
 }
+#managementPage .home-country-top-left .vip-corner-badge[hidden]{
+  display:none!important;
+}
+#managementPage .home-country-photo-card .home-country-government{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:5px!important;
+  cursor:pointer!important;
+  font:inherit!important;
+  line-height:1.35!important;
+  border:1px solid rgba(185,151,226,.2)!important;
+  outline:none!important;
+  box-shadow:0 2px 7px #0004!important;
+}
+#managementPage .home-country-photo-card .home-country-government:hover{
+  filter:brightness(1.13)!important;
+  transform:translateY(-1px)!important;
+}
+#managementPage .home-country-photo-card .home-country-government:focus-visible{
+  outline:2px solid #d8b66a!important;
+  outline-offset:2px!important;
+}
 @media(max-width:520px){
-  #managementPage .management-head.home-country-photo-card .home-country-photo-top .treasury-season-pill{
-    left:76px!important;
-    max-width:calc(100% - 155px)!important;
-    padding:4px 7px!important;
+  #managementPage .home-country-photo-top{
+    flex:0 0 56px!important;
+    height:56px!important;
+    min-height:56px!important;
+  }
+  #managementPage .home-country-top-left{
+    max-width:52%!important;
+    gap:5px!important;
+  }
+  #managementPage .home-country-top-left .treasury-season-pill{
+    min-height:23px!important;
+    padding:3px 8px!important;
+    font-size:9px!important;
+  }
+  #managementPage .home-country-top-left .vip-corner-badge:not([hidden]){
+    height:21px!important;
+    min-width:48px!important;
+    padding:2px 9px!important;
     font-size:9px!important;
   }
 }
+</style>
+
+</body>
+</html>
