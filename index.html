@@ -5778,55 +5778,56 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 </section>
 
 <section id="managementPage" class="page">
-<div class="management-head">
-<div class="management-top">
-<div class="management-flag" id="countryFlag">🏳️</div>
-<div>
-<div class="eyebrow">NATIONAL COMMAND CENTER</div>
-<div class="management-name" id="countryName">کشور شما</div>
-<div class="management-sub" id="countryWorld">جهان شما</div>
-<div class="owner-status">● مالکیت کشور تأیید شده</div>
-</div>
-</div>
-</div>
-
-
 <div class="world-news-strip" id="worldNewsTicker" hidden data-open-world-news>
   <span class="world-news-live-dot"></span><span class="world-news-kicker">خبر تازه جهان</span>
   <strong id="worldNewsTickerText">هنوز خبری ثبت نشده است.</strong><span class="world-news-arrow">↗</span>
 </div>
 
-<div class="panel country-status-panel">
-<span id="countryVipBadge" class="vip-corner-badge" hidden>VIP</span>
-<div class="section-title"><h3>وضعیت کشور</h3><small id="politicalSystem">نظام سیاسی</small></div>
-<div class="treasury-summary">
-<div class="treasury-main">
-<div class="treasury-label">موجودی خزانه</div>
-<div class="treasury-season-pill" id="treasurySeasonStatus">فصل جاری • بهار ۱۹۳۹</div>
-<div class="treasury-balance money" id="balance">$0</div>
-<div class="treasury-details">
-<div class="daily-income"><span>درآمد روزانه</span><strong class="money" id="dailyIncome">$0</strong></div>
-<div class="diamond-balance"><span class="diamond-icon" aria-hidden="true">💎</span><strong id="diamonds">۰</strong></div>
-</div>
-</div>
+<!-- کارت یکپارچه کشور و خزانه؛ اطلاعات خزانه درون کارت اصلی کشور نمایش داده می‌شود -->
+<div class="panel country-status-panel home-country-card">
+  <span id="countryVipBadge" class="vip-corner-badge" hidden>VIP</span>
+  <div class="home-country-card-top">
+    <div class="treasury-season-pill" id="treasurySeasonStatus">فصل جاری • بهار ۱۹۳۹</div>
+    <div class="management-head">
+      <div class="management-top">
+        <div class="management-flag" id="countryFlag">🏳️</div>
+        <div class="home-country-identity">
+          <div class="eyebrow">NATIONAL COMMAND CENTER</div>
+          <div class="management-name" id="countryName">کشور شما</div>
+          <div class="management-sub" id="countryWorld">جهان شما</div>
+          <div class="owner-status">● مالکیت کشور تأیید شده</div>
+        </div>
+      </div>
+      <div class="home-country-government" id="politicalSystem">نظام سیاسی</div>
+    </div>
+  </div>
+
+  <div class="home-country-treasury">
+    <div class="treasury-label">موجودی خزانه</div>
+    <div class="treasury-balance money" id="balance">$0</div>
+    <div class="treasury-details">
+      <div class="daily-income"><span>درآمد / روز</span><strong class="money" id="dailyIncome">$0</strong></div>
+      <div class="diamond-balance"><span class="diamond-icon" aria-hidden="true">💎</span><strong id="diamonds">۰</strong></div>
+    </div>
+  </div>
 </div>
 
-<div class="power-oval">
-<div class="power-oval-item"><strong id="manpower">۰</strong><span>نیروی انسانی</span></div>
-<div class="power-oval-item"><strong id="armyPower">۰</strong><span>قدرت نظامی</span></div>
-<div class="power-oval-item"><strong id="managementElectricity">۰</strong><span>برق موجود</span></div>
+<div class="power-oval home-power-strip">
+  <div class="power-oval-item"><strong id="manpower">۰</strong><span>نیروی انسانی</span></div>
+  <div class="power-oval-item"><strong id="managementElectricity">۰</strong><span>برق آزاد</span></div>
+  <div class="power-oval-item"><strong id="armyPower">۰</strong><span>قدرت نظامی</span></div>
 </div>
 
 <div class="hidden" aria-hidden="true">
-<span id="gameYear">۱۹۳۹</span><span id="seasonLabel">بهار</span><span id="seasonTimer">--:--:--</span>
+  <span id="gameYear">۱۹۳۹</span><span id="seasonLabel">بهار</span><span id="seasonTimer">--:--:--</span>
 </div>
 
-<div class="divider"></div>
-<div class="stock-line"><span>فرمانروا</span><strong id="ruler">—</strong></div>
-<div class="gov-home-actions">
-<button type="button" class="gov-home-action" onclick="showPage('governmentPage')"><span class="gov-home-action-icon">♛</span><span><strong>نظام حکومتی</strong><small id="homePoliticalSystem">انتخاب نظام کشور</small></span><b>›</b></button>
-<button type="button" class="gov-home-action" onclick="openReligionChooser()"><span class="gov-home-action-icon religion">✦</span><span><strong>انتخاب دین</strong><small id="homeReligionLabel">هنوز انتخاب نشده</small></span><b>›</b></button>
-</div>
+<div class="home-government-compact">
+  <div class="stock-line"><span>فرمانروا</span><strong id="ruler">—</strong></div>
+  <div class="gov-home-actions">
+    <button type="button" class="gov-home-action" onclick="showPage('governmentPage')"><span class="gov-home-action-icon">♛</span><span><strong>نظام حکومتی</strong><small id="homePoliticalSystem">انتخاب نظام کشور</small></span><b>›</b></button>
+    <button type="button" class="gov-home-action" onclick="openReligionChooser()"><span class="gov-home-action-icon religion">✦</span><span><strong>انتخاب دین</strong><small id="homeReligionLabel">هنوز انتخاب نشده</small></span><b>›</b></button>
+  </div>
 </div>
 
 <div class="panel">
@@ -27131,6 +27132,96 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
     font-size:13px!important;
   }
 }
+
+
+/* HOME COUNTRY + TREASURY — single card layout matching the supplied reference */
+#managementPage .home-country-card{
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate;
+  margin:12px 0 10px!important;
+  padding:18px 17px 15px!important;
+  min-height:270px;
+  border-radius:27px!important;
+  border:1px solid rgba(198,180,230,.38)!important;
+  color:#f8f3ff!important;
+  background:
+    linear-gradient(110deg,rgba(13,10,27,.56),rgba(22,12,39,.73)),
+    radial-gradient(ellipse at 12% 18%,rgba(112,91,153,.48),transparent 48%),
+    linear-gradient(135deg,#3b3155 0%,#20172e 56%,#332343 100%)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.12)!important;
+}
+#managementPage .home-country-card:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 48%,rgba(5,3,14,.34));
+}
+#managementPage .home-country-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#managementPage .home-country-card .treasury-season-pill{
+  order:0;flex:0 0 auto;margin:2px 0 0;padding:7px 12px;border-radius:999px;
+  background:rgba(35,28,52,.78)!important;border:1px solid rgba(220,205,245,.22)!important;
+  color:#eee4ff!important;font-size:10px;font-weight:800;white-space:nowrap;
+}
+#managementPage .home-country-card .management-head{
+  flex:1;min-width:0;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#managementPage .home-country-card .management-top{justify-content:flex-end;gap:10px}
+#managementPage .home-country-card .management-flag{
+  width:52px;height:52px;flex:0 0 52px;border:2px solid rgba(228,211,255,.75);
+  box-shadow:0 3px 12px #0008;
+}
+#managementPage .home-country-card .home-country-identity{text-align:right;min-width:0}
+#managementPage .home-country-card .eyebrow{font-size:8px;letter-spacing:1px;color:#c8b7e9}
+#managementPage .home-country-card .management-name{font-size:17px;font-weight:900;color:#fff;line-height:1.5}
+#managementPage .home-country-card .management-sub{font-size:10px;color:#d6c8ed}
+#managementPage .home-country-card .owner-status{font-size:9px;color:#d7c7ec}
+#managementPage .home-country-government{
+  margin:10px 0 0 auto;width:max-content;max-width:100%;
+  color:#c7a8ef;font-size:11px;font-weight:900;text-align:right;
+}
+#managementPage .home-country-treasury{
+  position:relative;z-index:1;margin:8px 0 0;text-align:right;
+}
+#managementPage .home-country-treasury .treasury-label{color:#e2d6f2;font-size:11px}
+#managementPage .home-country-treasury .treasury-balance{
+  color:#fff!important;font-size:clamp(29px,7vw,43px);font-weight:950;
+  line-height:1.28;letter-spacing:.2px;text-shadow:0 3px 12px #0008;
+  overflow-wrap:anywhere;
+}
+#managementPage .home-country-treasury .treasury-details{
+  justify-content:flex-start;gap:9px;margin-top:8px;
+}
+#managementPage .home-country-treasury .daily-income,
+#managementPage .home-country-treasury .diamond-balance{
+  padding:7px 11px;border-radius:999px;
+  background:rgba(24,18,40,.72)!important;border:1px solid rgba(219,201,245,.2)!important;
+  color:#e7dcf6!important;font-size:10px;
+}
+#managementPage .home-country-treasury .daily-income strong,
+#managementPage .home-country-treasury .diamond-balance #diamonds{color:#fff!important;font-size:11px}
+#managementPage .home-country-treasury .diamond-icon{font-size:13px}
+#managementPage .home-power-strip{
+  margin:10px 0 15px!important;padding:13px 8px!important;border-radius:20px!important;
+  background:linear-gradient(110deg,#171222,#21182e)!important;
+  border:1px solid #554366!important;box-shadow:0 5px 16px #0005!important;
+}
+#managementPage .home-power-strip .power-oval-item strong{color:#fff!important;font-size:17px}
+#managementPage .home-power-strip .power-oval-item span{color:#c6b7d8!important;font-size:9px}
+#managementPage .home-government-compact{margin:0 0 13px;padding:8px 12px;border-radius:15px;background:rgba(35,26,48,.8);border:1px solid #59466b}
+#managementPage .home-government-compact .stock-line{color:#e9def5}
+#managementPage .home-government-compact .gov-home-action{background:rgba(83,65,108,.38);border-color:#6a567f;color:#f5edff}
+#managementPage .home-government-compact .gov-home-action strong{color:#fff}
+#managementPage .home-government-compact .gov-home-action small{color:#d2c2e7}
+#managementPage .home-country-card .section-title{display:none!important}
+#managementPage .home-country-card .treasury-summary{margin:0!important}
+#managementPage .home-country-card .treasury-main{display:none!important}
+@media(max-width:390px){
+  #managementPage .home-country-card{padding:15px 13px 13px!important;min-height:250px}
+  #managementPage .home-country-card .treasury-season-pill{font-size:9px;padding:6px 9px}
+  #managementPage .home-country-card .management-flag{width:46px;height:46px;flex-basis:46px}
+  #managementPage .home-country-treasury .treasury-balance{font-size:30px}
+}
+
 </style>
 
 </body>
