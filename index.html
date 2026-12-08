@@ -5749,6 +5749,51 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 @keyframes waaCardShimmer{0%,55%{transform:translateX(-75%) rotate(8deg)}85%,100%{transform:translateX(75%) rotate(8deg)}}
 @media(max-width:380px){.waa-payment-card-pro{padding:13px!important;gap:10px!important}.waa-pro-number{font-size:18px;padding:15px 4px;letter-spacing:.55px}.waa-pro-top strong{font-size:13px}.waa-pro-verified{font-size:8px;padding:5px 6px}}
 @media(prefers-reduced-motion:reduce){.waa-payment-card-pro:before{animation:none}}
+
+/* کارت بانکی افقی و عریض؛ جایگزین چیدمان عمودی قبلی */
+.waa-payment-card-pro{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"head head" "label label" "number number" "recipient copy" "foot foot"!important;
+ align-items:center!important;
+ gap:9px 12px!important;
+ min-height:0!important;
+ padding:15px 17px!important;
+ border-radius:20px!important;
+}
+.waa-payment-card-pro .waa-pro-glow{grid-area:head;pointer-events:none}
+.waa-payment-card-pro .waa-pro-top{grid-area:head;width:100%;padding-bottom:9px;min-width:0}
+.waa-payment-card-pro .waa-pro-number-label{grid-area:label;margin:0!important}
+.waa-payment-card-pro .waa-pro-number{
+ grid-area:number;
+ min-height:64px;
+ display:flex;align-items:center;justify-content:center;
+ padding:12px 8px!important;
+ font-size:clamp(21px,6vw,29px)!important;
+ letter-spacing:1.35px!important;
+ border-radius:14px!important;
+}
+.waa-payment-card-pro .waa-pro-recipient{
+ grid-area:recipient;
+ min-width:0;
+ min-height:47px;
+ padding:9px 11px!important;
+}
+.waa-payment-card-pro .waa-pro-recipient strong{font-size:13px!important;white-space:nowrap}
+.waa-payment-card-pro .btn.waa-pro-copy{
+ grid-area:copy;
+ min-width:0;
+ min-height:47px!important;
+ height:47px;
+}
+.waa-payment-card-pro .waa-pro-foot{grid-area:foot;width:100%;padding-top:1px}
+@media(max-width:380px){
+ .waa-payment-card-pro{padding:12px!important;gap:8px!important}
+ .waa-payment-card-pro .waa-pro-number{min-height:58px;font-size:19px!important;letter-spacing:.55px!important}
+ .waa-payment-card-pro .waa-pro-recipient{padding:8px!important;font-size:10px}
+ .waa-payment-card-pro .waa-pro-recipient strong{font-size:12px!important}
+ .waa-payment-card-pro .waa-pro-copy{font-size:11px!important}
+}
 </style>
 </head>
 
