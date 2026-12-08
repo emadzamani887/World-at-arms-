@@ -5597,6 +5597,69 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 @media(max-width:360px){#communicationsPage .comm-bg-options#resolutionCountryBackgroundOptions{gap:6px!important}}
 </style>
 
+<style>
+
+/* Unified purchase checkout — reference-matched purple payment flow */
+.checkout-shell.waa-unified-checkout{max-width:430px;margin:8px auto 22px;padding:13px 12px 24px;border:1px solid #49315f;border-radius:25px;background:radial-gradient(ellipse at 50% -8%,#402057 0%,transparent 42%),linear-gradient(160deg,#160f25 0%,#21132f 55%,#130d20 100%);box-shadow:0 18px 48px #10091d55;color:#f6efff}
+.checkout-heading{display:grid;grid-template-columns:1fr;gap:8px;margin:0 3px 13px}
+.checkout-heading>div{order:0}
+.checkout-heading h2{font-size:21px;color:#fff4ff;margin:3px 0}
+.checkout-heading .checkout-subtitle{margin:3px 0 0;color:#b9a7cb;font-size:10px;line-height:1.9}
+.checkout-heading .btn{order:1;justify-self:start;padding:7px 12px;border-radius:12px;background:#281936!important;border:1px solid #604477!important;color:#e8d7f4!important;font-size:10px}
+.checkout-eyebrow{color:#c3a6dd;font-size:9px;letter-spacing:1.2px}
+.checkout-panel{padding:13px;border-radius:20px;border:1px solid #56356e;background:linear-gradient(155deg,#321b49 0%,#261638 58%,#20132f 100%);box-shadow:inset 0 1px #ffffff12,0 10px 24px #09051135}
+.checkout-payment-nav{height:48px;display:flex;align-items:center;gap:10px;padding:0 13px;margin:0 0 13px;border:1px solid #5b3b76;border-radius:15px;background:linear-gradient(110deg,#2c1b40,#38204d);color:#f5eaff}
+.checkout-payment-nav-icon{width:26px;height:26px;display:grid;place-items:center;border-radius:9px;background:#153e50;color:#55eaff;font-size:17px}
+.checkout-payment-nav strong{font-size:13px}
+.checkout-payment-nav-arrow{margin-right:auto;font-size:24px;color:#c9b2df}
+.checkout-package-title{margin:0 0 12px;text-align:center;color:#fff4ff;font-size:16px;font-weight:900;line-height:1.8}
+.checkout-order-summary{padding:13px;border-radius:17px;border:1px solid #67457c;background:linear-gradient(145deg,#412354,#2c193d);box-shadow:inset 0 1px #ffffff12}
+.checkout-order-status{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 auto 12px;padding:6px 12px;width:max-content;max-width:100%;border-radius:999px;background:#59406a;color:#f6d477;font-size:10px;font-weight:800}
+.checkout-status-dot{width:7px;height:7px;border-radius:50%;background:#ffc95f;box-shadow:0 0 9px #ffc95f99}
+.checkout-amount-box{padding:13px 10px 11px;text-align:center;border-radius:14px;border:1px solid #75517b;background:linear-gradient(120deg,#38223f,#4a2d4d)}
+.checkout-amount-box small{display:block;color:#d0bdd8;font-size:10px}
+.checkout-amount-box strong{display:block;margin-top:3px;color:#ffd45e;font-size:25px;font-weight:900;letter-spacing:.3px}
+.checkout-order-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.checkout-order-meta>div{padding:9px 8px;border-radius:12px;background:#2a193b;text-align:center;min-width:0}
+.checkout-order-meta small{display:block;color:#bba9ca;font-size:9px}
+.checkout-order-meta strong{display:block;margin-top:4px;color:#fff1ff;font-size:12px;overflow-wrap:anywhere}
+.checkout-coupon{margin:12px 0;padding:12px;border:1px solid #624276;border-radius:16px;background:linear-gradient(145deg,#382148,#29183b)}
+.checkout-coupon-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;color:#fff1ff;font-size:12px;font-weight:900}
+.checkout-coupon-title small{color:#d9b8f1;font-size:9px}
+.checkout-coupon-row{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:7px}
+.checkout-coupon-row .field{min-width:0;height:43px;padding:0 12px;border-radius:12px;background:#180f26!important;border:1px solid #65477c!important;color:#fff!important;font-size:11px}
+.checkout-coupon-row .field::placeholder{color:#9e8eae}
+.checkout-coupon-button{border:1px solid #c9a1f0;border-radius:12px;background:linear-gradient(145deg,#c99af1,#a978d6);color:#29163c;font-size:10px;font-weight:900}
+.checkout-coupon-hint{display:block;margin-top:8px;color:#a994ba;font-size:9px;line-height:1.8}
+.checkout-timer-card{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 12px;padding:11px 13px;border-radius:14px;border:1px solid #76517d;background:linear-gradient(110deg,#38213e,#4a2b4d);color:#e8d9ef;font-size:10px}
+.checkout-timer-card strong{font-size:21px;color:#ffd45e;font-variant-numeric:tabular-nums}
+.checkout-instructions{margin:10px 0 14px;padding:11px 12px;border:1px solid #644675;border-radius:13px;background:#2b1a3b;color:#d9cbe5;font-size:10px;line-height:2;text-align:center}
+.checkout-step-title{display:flex;align-items:center;gap:10px;margin:16px 0 10px}
+.checkout-step-title>span{width:27px;height:27px;display:grid;place-items:center;flex:0 0 27px;border-radius:50%;background:#b88ae1;color:#251331;font-weight:900;font-size:12px}
+.checkout-step-title strong{display:block;color:#fff2ff;font-size:13px}
+.checkout-step-title small{display:block;margin-top:2px;color:#b9a8c9;font-size:9px}
+.checkout-payment-grid{display:grid;grid-template-columns:1fr;gap:9px;margin:10px 0}
+.checkout-payment-card{align-items:stretch;padding:15px 13px;border-radius:17px;border:1px solid #79558e;background:linear-gradient(145deg,#49305d,#30203f);text-align:right}
+.checkout-payment-card small{color:#c7b5d7;font-size:10px}
+.checkout-payment-card strong{align-self:center;color:#fff2ff;font-size:19px;letter-spacing:1.2px;white-space:nowrap}
+.checkout-recipient-line{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #ffffff18;color:#bfaed0;font-size:10px}
+.checkout-recipient-line b{color:#fff1ff;font-size:12px}
+.checkout-payment-card .btn{align-self:stretch;margin-top:3px;padding:10px;border-radius:12px!important;background:#49315f!important;border:1px solid #8a65a4!important;color:#f6eaff!important;font-size:10px}
+.checkout-panel .form-label{display:block;margin:11px 0 7px;color:#e3d3ee;font-size:10px}
+.checkout-panel .field,.checkout-panel .receipt{width:100%;min-height:44px;padding:11px 12px;border-radius:12px;background:#190f28!important;border:1px solid #624477!important;color:#fff!important;font-size:11px}
+.checkout-panel .field::placeholder,.checkout-panel .receipt::placeholder{color:#9f8caf}
+.checkout-panel input[type=file]{padding:10px;border:1px dashed #84649a!important;background:#241533!important;color:#d8c6e7!important}
+.checkout-panel input[type=file]::file-selector-button{margin-left:9px;padding:8px 11px;border:1px solid #9c79b6;border-radius:9px;background:#4b3260;color:#fff;font-family:inherit;font-size:10px}
+.checkout-receipt-method{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.checkout-receipt-method button{padding:11px 8px;border:1px solid #67477e;border-radius:12px;background:#241532;color:#d9c8e8;font-size:10px;font-weight:800}
+.checkout-receipt-method button.active{border-color:#a98ac4;background:linear-gradient(110deg,#51376a,#674780);color:#fff;box-shadow:inset 0 0 0 1px #ffffff12}
+.checkout-panel .notice{margin:11px 0;padding:10px;border-radius:12px;border:1px solid #634779;background:#2b1a3a;color:#cbb9da;font-size:9px;line-height:1.9}
+.checkout-finalize{width:100%;margin-top:12px;padding:14px;border:0;border-radius:14px;background:linear-gradient(105deg,#05d9e7,#00b9d1);color:#082a36;font-weight:900;font-size:13px;box-shadow:0 7px 20px #00d9e755}
+.checkout-finalize:disabled{opacity:.55}
+.checkout-back-button{width:100%;margin-top:8px;padding:11px;border:1px solid #674477;border-radius:13px;background:#251632;color:#e6d7ef;font-size:11px;font-weight:800}
+@media(max-width:480px){.checkout-shell.waa-unified-checkout{padding:10px 9px 20px;border-radius:21px}.checkout-panel{padding:11px}.checkout-amount-box strong{font-size:23px}.checkout-payment-card strong{font-size:17px}}
+
+</style>
 </head>
 
 <body>
@@ -19781,27 +19844,31 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <div class="checkout-heading"><button type="button" class="btn btn-quiet" id="exitCheckoutPage">← خروج از پرداخت</button><div><div class="checkout-eyebrow">WORLDINWAR • SECURE CHECKOUT</div><h2>تکمیل خرید</h2><p class="checkout-subtitle">پرداخت امن و ثبت سفارش در World at Arms 1936</p></div></div>
 <div class="checkout-timer-card"><span>⏳ زمان باقی‌مانده برای ارسال رسید</span><strong id="checkoutTimer">۳۰:۰۰</strong></div>
 <div id="countryCheckoutPanel" class="checkout-panel hidden">
+<div class="checkout-payment-nav"><span class="checkout-payment-nav-icon">▣</span><strong>پرداخت سفارش</strong><span class="checkout-payment-nav-arrow">›</span></div>
 <div class="checkout-package-title" id="countryCheckoutTitle">🏳️ خرید کشور ویژه</div>
-<div class="checkout-order-summary"><div class="checkout-order-status"><span class="checkout-status-dot"></span> در انتظار پرداخت و ارسال رسید</div><div class="checkout-amount-box"><small>مبلغ قابل پرداخت</small><strong id="countryCheckoutAmount">— تومان</strong></div><div class="checkout-order-meta"><div><small>شماره سفارش</small><strong id="countryCheckoutOrder">WW-00000</strong></div><div><small>نوع سفارش</small><strong>خرید کشور</strong></div></div></div>
+<div class="checkout-order-summary"><div class="checkout-order-status"><span class="checkout-status-dot"></span> در انتظار پرداخت و ارسال رسید</div><div class="checkout-amount-box"><small>مبلغ قابل پرداخت</small><strong id="countryCheckoutAmount">— تومان</strong></div><div class="checkout-order-meta"><div><small>شماره سفارش</small><strong id="countryCheckoutOrder">WW-00000</strong></div><div><small>شروع سفارش</small><strong id="countryCheckoutStartedAt">—</strong></div></div></div>
 <div class="checkout-coupon"><div class="checkout-coupon-title"><span>🏷️ کد تخفیف داری؟</span><small>اعمال تخفیف</small></div><div class="checkout-coupon-row"><input id="countryDiscountCode" class="field" type="text" maxlength="40" placeholder="کد تخفیف را وارد کن" autocomplete="off"><button type="button" id="countryApplyDiscount" class="checkout-coupon-button">اعمال کد</button></div><small class="checkout-coupon-hint">بخش کد تخفیف به‌زودی فعال می‌شود.</small></div>
 <div class="checkout-step-title"><span>۱</span><div><strong>واریز به کارت</strong><small>مبلغ سفارش را به اطلاعات زیر واریز کن</small></div></div>
 <div class="checkout-payment-grid"><div class="checkout-payment-card country-card-payment"><small>شماره کارت مقصد</small><strong dir="ltr">6219861957120990</strong><div class="checkout-recipient-line"><span>نام صاحب کارت</span><b>طبخی</b></div><button type="button" class="btn btn-small" id="copyCountryCard">کپی شماره کارت ⧉</button></div></div>
 <div class="checkout-instructions">مبلغ دقیق سفارش را به کارت مقصد واریز کن؛ سپس تصویر رسید یا شماره پیگیری پرداخت را در همین صفحه ارسال کن.</div>
-<div class="checkout-step-title"><span>۲</span><div><strong>ارسال رسید</strong><small>تصویر رسید یا اطلاعات پرداخت را ثبت کن</small></div></div>
+<div class="checkout-step-title"><span>۲</span><div><strong>ارسال رسید</strong><small>یکی از روش‌های زیر را انتخاب کن</small></div></div>
+<div class="checkout-receipt-method"><button type="button" class="active" data-receipt-target="receiptImage">ارسال تصویر</button><button type="button" data-receipt-target="receiptText">ارسال متن</button></div>
 <label class="form-label" for="receiptImage">تصویر رسید (اختیاری)</label><input class="field" id="receiptImage" type="file" accept="image/*"><div id="receiptImagePreview" class="notice hidden"></div>
 <label class="form-label" for="receiptText">نام و نام خانوادگی واریزکننده / شماره پیگیری</label><textarea class="receipt" id="receiptText" maxlength="1500" placeholder="نام و نام خانوادگی واریزکننده یا شماره پیگیری پرداخت را وارد کن..."></textarea>
-<div class="notice">پس از ثبت، درخواست خرید برای مدیریت ارسال می‌شود و پس از بررسی، نتیجه از طریق ربات اطلاع‌رسانی خواهد شد.</div><button type="button" class="checkout-finalize" id="sendPurchase">نهایی‌کردن خرید و ارسال رسید</button></div>
+<div class="notice">پس از ثبت، درخواست خرید برای مدیریت ارسال می‌شود و پس از بررسی، نتیجه از طریق ربات اطلاع‌رسانی خواهد شد.</div><button type="button" class="checkout-finalize" id="sendPurchase">ارسال رسید و ثبت سفارش</button><button type="button" class="checkout-back-button">بازگشت</button></div>
 <div id="shopCheckoutPanel" class="checkout-panel hidden">
+<div class="checkout-payment-nav"><span class="checkout-payment-nav-icon">▣</span><strong>پرداخت سفارش</strong><span class="checkout-payment-nav-arrow">›</span></div>
 <div class="checkout-package-title" id="shopCheckoutTitle">💎 خرید بسته فروشگاه</div>
-<div class="checkout-order-summary"><div class="checkout-order-status"><span class="checkout-status-dot"></span> در انتظار پرداخت و ارسال رسید</div><div class="checkout-amount-box"><small>مبلغ قابل پرداخت</small><strong id="shopCheckoutAmount">— تومان</strong></div><div class="checkout-order-meta"><div><small>شماره سفارش</small><strong id="shopCheckoutOrder">WW-00000</strong></div><div><small>نوع سفارش</small><strong id="shopCheckoutKind">خرید فروشگاه</strong></div></div></div>
+<div class="checkout-order-summary"><div class="checkout-order-status"><span class="checkout-status-dot"></span> در انتظار پرداخت و ارسال رسید</div><div class="checkout-amount-box"><small>مبلغ قابل پرداخت</small><strong id="shopCheckoutAmount">— تومان</strong></div><div class="checkout-order-meta"><div><small>شماره سفارش</small><strong id="shopCheckoutOrder">WW-00000</strong></div><div><small>شروع سفارش</small><strong id="shopCheckoutStartedAt">—</strong></div></div></div>
 <div class="checkout-coupon"><div class="checkout-coupon-title"><span>🏷️ کد تخفیف داری؟</span><small>اعمال تخفیف</small></div><div class="checkout-coupon-row"><input id="shopDiscountCode" class="field" type="text" maxlength="40" placeholder="کد تخفیف را وارد کن" autocomplete="off"><button type="button" id="shopApplyDiscount" class="checkout-coupon-button">اعمال کد</button></div><small class="checkout-coupon-hint">بخش کد تخفیف به‌زودی فعال می‌شود.</small></div>
 <div class="checkout-step-title"><span>۱</span><div><strong>واریز به کارت</strong><small>مبلغ سفارش را به اطلاعات زیر واریز کن</small></div></div>
 <div class="checkout-payment-grid"><div class="checkout-payment-card shop-card-payment"><small>شماره کارت مقصد</small><strong dir="ltr">6219861957120990</strong><div class="checkout-recipient-line"><span>نام صاحب کارت</span><b>طبخی</b></div><button type="button" class="btn btn-small" id="copyShopCard">کپی شماره کارت ⧉</button></div></div>
 <div class="checkout-instructions">مبلغ دقیق سفارش را به کارت مقصد واریز کن؛ سپس تصویر رسید یا شماره پیگیری پرداخت را در همین صفحه ارسال کن.</div>
-<div class="checkout-step-title"><span>۲</span><div><strong>ارسال رسید</strong><small>تصویر رسید یا اطلاعات پرداخت را ثبت کن</small></div></div>
+<div class="checkout-step-title"><span>۲</span><div><strong>ارسال رسید</strong><small>یکی از روش‌های زیر را انتخاب کن</small></div></div>
+<div class="checkout-receipt-method"><button type="button" class="active" data-receipt-target="shopReceiptImage">ارسال تصویر</button><button type="button" data-receipt-target="shopReceiptText">ارسال متن</button></div>
 <label class="form-label" for="shopReceiptImage">تصویر رسید (اختیاری)</label><input class="field" id="shopReceiptImage" type="file" accept="image/*"><div id="shopReceiptImagePreview" class="notice hidden"></div>
 <label class="form-label" for="shopReceiptText">نام و نام خانوادگی واریزکننده / شماره پیگیری</label><textarea class="receipt" id="shopReceiptText" maxlength="1500" placeholder="نام و نام خانوادگی واریزکننده یا شماره پیگیری پرداخت را وارد کن..."></textarea>
-<div class="notice">پس از ثبت، درخواست خرید برای مدیریت ارسال می‌شود و پس از بررسی، نتیجه از طریق ربات اطلاع‌رسانی خواهد شد.</div><button type="button" class="checkout-finalize" id="sendShopPurchase">نهایی‌کردن خرید و ارسال رسید</button></div>
+<div class="notice">پس از ثبت، درخواست خرید برای مدیریت ارسال می‌شود و پس از بررسی، نتیجه از طریق ربات اطلاع‌رسانی خواهد شد.</div><button type="button" class="checkout-finalize" id="sendShopPurchase">ارسال رسید و ثبت سفارش</button><button type="button" class="checkout-back-button">بازگشت</button></div>
 </div></section><footer>WorldInWar © 2026 • STRATEGIC COMMAND NETWORK</footer>
 </div>
 
@@ -19969,7 +20036,7 @@ function beginCheckout(type){
  const amount=type==="shop"?Number(state.shopPackage?.price||0):Number(country?.price||0);
  const label=type==="shop"?(state.shopPackage?.name||"خرید فروشگاه"):(country?.name?("خرید کشور "+country.name):"خرید کشور ویژه");
  const x=matches?old:{type:type,kind:state.shopKind||null,packageCode:state.shopPackage?.code||null,countryId:state.purchaseCountryId||null,worldId:state.myCountry?.world_id||state.activeWorld?.id||null,label:label,expiresAt:now+1800000,receiptText:""};
- x.label=label;x.amount=amount;
+ x.label=label;x.amount=amount;if(!x.startedAt)x.startedAt=now;
  if(!x.orderCode)x.orderCode="WW-"+String(Math.floor(10000+Math.random()*90000));
  savePendingCheckout(x);
  checkoutReturnPage=type==="shop"?"shopPage":"countryPage";
@@ -19981,16 +20048,21 @@ function beginCheckout(type){
   setText("shopCheckoutTitle",icon+" خرید "+(state.shopPackage?.name||"بسته"));
   setText("shopCheckoutAmount",fa(amount)+" تومان");
   setText("shopCheckoutOrder",x.orderCode);
-  setText("shopCheckoutKind",state.shopKind==="diamonds"?"خرید الماس":state.shopKind==="premium"?"حساب پرمیوم":"خرید پول");
+  setText("shopCheckoutStartedAt",new Date(x.startedAt).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}));
   $("shopReceiptText").value=x.receiptText||"";
   $("shopDiscountCode").value=x.discountCode||"";
  }else{
   setText("countryCheckoutTitle","🏳️ خرید کشور "+(country?.name||"ویژه"));
   setText("countryCheckoutAmount",fa(amount)+" تومان");
   setText("countryCheckoutOrder",x.orderCode);
+  setText("countryCheckoutStartedAt",new Date(x.startedAt).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}));
   $("receiptText").value=x.receiptText||"";
   $("countryDiscountCode").value=x.discountCode||"";
  }
+ const activeCheckoutPanel=type==="shop"?$("shopCheckoutPanel"):$("countryCheckoutPanel");
+ const checkoutTimerCard=$("checkoutTimer")?.closest(".checkout-timer-card");
+ const couponCard=activeCheckoutPanel?.querySelector(".checkout-coupon");
+ if(checkoutTimerCard&&couponCard)couponCard.insertAdjacentElement("afterend",checkoutTimerCard);
  showPage("checkoutPage");updateCheckoutTimer();refreshPendingCheckoutNotice();
 }
 function exitCheckoutPage(){const x=getPendingCheckout();if(x){if(x.type==="shop")x.receiptText=$("shopReceiptText").value||"";else x.receiptText=$("receiptText").value||"";savePendingCheckout(x);}showPage(checkoutReturnPage||"shopPage");refreshPendingCheckoutNotice();}
@@ -23020,6 +23092,8 @@ $("sendPurchase").addEventListener("click",sendPurchase);
 $("beginCountryCheckout").addEventListener("click",()=>beginCheckout("country"));
 $("beginShopCheckout").addEventListener("click",()=>beginCheckout("shop"));
 $("exitCheckoutPage").addEventListener("click",exitCheckoutPage);
+document.querySelectorAll(".checkout-back-button").forEach(b=>b.addEventListener("click",exitCheckoutPage));
+document.querySelectorAll(".checkout-receipt-method button").forEach(b=>b.addEventListener("click",()=>{const group=b.parentElement;group.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));const target=$(b.dataset.receiptTarget);if(target){target.focus({preventScroll:true});target.scrollIntoView({behavior:"smooth",block:"center"});}}));
 $("countryApplyDiscount")?.addEventListener("click",()=>alert("بخش کد تخفیف به‌زودی فعال می‌شود."));
 $("shopApplyDiscount")?.addEventListener("click",()=>alert("بخش کد تخفیف به‌زودی فعال می‌شود."));
 $("countryDiscountCode")?.addEventListener("input",()=>{const x=getPendingCheckout();if(x?.type==="country"){x.discountCode=$("countryDiscountCode").value;savePendingCheckout(x);}});
