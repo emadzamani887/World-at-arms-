@@ -27361,6 +27361,65 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
  #managementPage .home-country-photo-card .treasury-balance{font-size:29px!important}
 }
 
+
+/* HOME PAGE — align country card and layout to the supplied reference */
+#managementPage{padding-top:2px!important}
+#managementPage .home-country-card{width:100%!important;max-width:none!important;margin:12px 0!important;padding:0!important}
+#managementPage .management-head.home-country-photo-card{
+ width:100%!important;height:320px!important;min-height:320px!important;max-height:320px!important;
+ box-sizing:border-box!important;padding:15px 16px 13px!important;margin:0!important;
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:0!important;
+ border-radius:29px!important;overflow:hidden!important
+}
+#managementPage .home-country-photo-top{flex:0 0 auto!important;min-height:60px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:8px!important}
+#managementPage .home-country-photo-top .management-top{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;max-width:74%!important;min-width:0!important}
+#managementPage .home-country-photo-card .management-flag,#managementPage .home-country-photo-card #countryFlag{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:56px!important;height:56px!important;min-width:56px!important;flex:0 0 56px!important;
+ border-radius:50%!important;overflow:hidden!important;transform:none!important;
+ background:rgba(255,255,255,.92)!important;border:2px solid #e4c879!important;box-shadow:0 4px 12px #0008!important
+}
+#managementPage .home-country-photo-card .management-flag img,#managementPage .home-country-photo-card #countryFlag img{
+ position:static!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;object-fit:cover!important;border-radius:50%!important;transform:none!important
+}
+#managementPage .home-country-photo-card .home-country-identity{min-width:0!important;text-align:right!important}
+#managementPage .home-country-photo-card .management-name{font-size:22px!important;line-height:1.35!important}
+#managementPage .home-country-photo-card .treasury-season-pill{max-width:46%!important;padding:7px 10px!important;font-size:10px!important;white-space:nowrap!important}
+#managementPage .home-country-photo-bottom{
+ flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+ justify-content:flex-end!important;align-items:stretch!important;gap:4px!important;margin:0!important;padding-top:8px!important
+}
+#managementPage .home-country-photo-card .home-country-government{align-self:flex-end!important;margin:0 0 1px!important;padding:4px 9px!important;font-size:10px!important}
+#managementPage .home-country-photo-card .home-country-treasury{width:100%!important;margin:0!important;text-align:right!important}
+#managementPage .home-country-photo-card .treasury-label{font-size:11px!important;line-height:1.4!important}
+#managementPage .home-country-photo-card .treasury-balance{font-size:clamp(28px,6.8vw,42px)!important;line-height:1.18!important;white-space:nowrap!important;overflow:visible!important}
+#managementPage .home-country-photo-card .treasury-details{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:7px!important;margin-top:7px!important}
+#managementPage .home-country-photo-card .daily-income,#managementPage .home-country-photo-card .diamond-balance{min-height:34px!important;padding:6px 10px!important;white-space:nowrap!important;font-size:10px!important}
+#managementPage .home-power-strip{
+ min-height:94px!important;height:94px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:0!important;margin:10px 0 25px!important;padding:9px 5px!important;border-radius:22px!important
+}
+#managementPage .home-power-strip .power-oval-item{min-width:0!important;justify-content:center!important}
+#managementPage .home-power-strip .power-oval-item strong{font-size:clamp(14px,3.8vw,19px)!important;line-height:1.35!important;white-space:nowrap!important}
+#managementPage .home-power-strip .power-oval-item span{font-size:10px!important;white-space:nowrap!important}
+#managementPage .home-feature-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;margin-top:8px!important}
+#managementPage .home-feature-card{min-width:0!important;min-height:190px!important;height:190px!important;border-radius:26px!important}
+#managementPage #bottomNav{position:fixed!important;left:20px!important;right:20px!important;bottom:10px!important;z-index:100!important;width:auto!important;max-width:760px!important;margin:0 auto!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;border-radius:36px!important;min-height:94px!important}
+@media(max-width:390px){
+ #managementPage .management-head.home-country-photo-card{height:300px!important;min-height:300px!important;max-height:300px!important;padding:13px 12px 11px!important;border-radius:25px!important}
+ #managementPage .home-country-photo-top .management-top{max-width:76%!important;gap:7px!important}
+ #managementPage .home-country-photo-card .management-flag,#managementPage .home-country-photo-card #countryFlag{width:49px!important;height:49px!important;min-width:49px!important;flex-basis:49px!important}
+ #managementPage .home-country-photo-card .management-name{font-size:19px!important}
+ #managementPage .home-country-photo-card .treasury-season-pill{max-width:45%!important;font-size:9px!important;padding:6px 7px!important}
+ #managementPage .home-country-photo-card .treasury-balance{font-size:clamp(25px,6.4vw,31px)!important}
+ #managementPage .home-country-photo-card .daily-income,#managementPage .home-country-photo-card .diamond-balance{padding:5px 7px!important;font-size:9px!important}
+ #managementPage .home-power-strip{height:88px!important;min-height:88px!important}
+ #managementPage .home-power-strip .power-oval-item strong{font-size:14px!important}
+ #managementPage .home-feature-card{height:170px!important;min-height:170px!important}
+ #managementPage #bottomNav{left:14px!important;right:14px!important;bottom:9px!important;min-height:86px!important}
+}
+
 </style>
 
 </body>
