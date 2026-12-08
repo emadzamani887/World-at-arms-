@@ -19595,7 +19595,17 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
   <div class="comm-panel" id="commPaneMessages">
 <div class="private-messages-heading"><div><span class="private-kicker">WORLDINWAR • PRIVATE CHANNEL</span><h3>پیام خصوصی کشورها</h3><p>مکاتبه مستقیم میان فرماندهان فعال همین جهان</p></div><span class="private-heading-icon">✉</span></div>
 <div class="private-tabs"><button type="button" class="active" data-private-tab="messages">✉ پیام <small id="privateNewCount">۰</small></button><button type="button" data-private-tab="chats">◷ چت <small id="privateChatCount">۰</small></button></div>
-<div id="privatePaneMessages" class="private-pane active"><div class="private-list-caption"><strong>کشورهای فعال</strong><span>برای شروع مکاتبه انتخاب کن</span></div><div id="privateCountryList"><div class="comm-empty">در حال دریافت کشورهای فعال...</div></div>
+<div id="privatePaneMessages" class="private-pane active">
+<div class="bug-report-entry">
+  <button type="button" id="bugSupportToggle" class="bug-report-card">
+    <span class="bug-report-card-icon">⚑</span>
+    <span class="bug-report-card-copy"><strong>گزارش باگ</strong><small>با عکس و توضیح کامل برای مدیریت بفرستید</small></span>
+    <span class="bug-report-card-tag">پشتیبانی</span>
+  </button>
+</div>
+<div id="bugSupportPanel" class="bug-support-panel" hidden>
+  <div id="bugSupportContent"><div class="bug-support-loading">در حال دریافت گزارش‌ها...</div></div>
+</div><div class="private-list-caption"><strong>کشورهای فعال</strong><span>برای شروع مکاتبه انتخاب کن</span></div><div id="privateCountryList"><div class="comm-empty">در حال دریافت کشورهای فعال...</div></div>
 </div>
 <div id="privatePaneChats" class="private-pane"><div class="private-chat-layout" id="privateChatLayout"><div id="privateChatList" class="private-chat-list"><div class="comm-empty">هنوز گفت‌وگویی ندارید.</div></div><div id="privateChatWindow" class="private-chat-window"><div class="private-chat-placeholder"><span>✉</span><strong>گفت‌وگو را انتخاب کن</strong><small>پیام‌های ردوبدل‌شده اینجا نمایش داده می‌شوند.</small></div></div></div></div>
 </div></section>
@@ -19703,6 +19713,7 @@ const INFRA_URL=`${SUPABASE_URL}/functions/v1/infrastructure-command`;
 const WAR_URL=`${SUPABASE_URL}/functions/v1/war-command`;
 const STATION_URL=`${SUPABASE_URL}/functions/v1/unit-station-command`;
 const COMM_URL=`${SUPABASE_URL}/functions/v1/communications-command`;
+const BUG_SUPPORT_URL=`${SUPABASE_URL}/functions/v1/bug-support`;
 
 const tg=window.Telegram?.WebApp??null;
 if(tg){tg.ready();tg.expand();}
@@ -20823,6 +20834,68 @@ function renderPrivateChat(otherId){document.body.classList.add("private-chat-fu
 async function startPrivateMessage(id){const c=(privateMessagesData.active_countries||[]).find(x=>String(x.id)===String(id));if(!c)return;privateSelectedRecipientId=String(id);privateSelectedChatId=String(id);selectPrivateTab("chats");renderPrivateChats();renderPrivateChat(id);$("privateChatWindow")?.scrollIntoView({behavior:"smooth",block:"start"});}
 async function sendPrivateMessage(id,value){const message=String(value||"").trim();if(!message){alert("متن پیام را بنویس.");return;}const r=await communicationsApi("send_private_message",{recipient_country_id:id,message_text:message});if(r?.success!==true)throw new Error(r?.error||"ارسال پیام ناموفق بود.");privateSelectedChatId=String(id);privateSelectedRecipientId=null;await loadPrivateMessages();selectPrivateTab("chats");renderPrivateChat(id);}
 async function handlePrivateReport(b){const stateName=b.dataset.reportState;b.disabled=true;try{const r=await communicationsApi(stateName==="pending"?"confirm_private_report":"prepare_private_report",{message_id:b.dataset.privateReport});if(r?.success!==true)throw new Error(r?.error||"ثبت گزارش ناموفق بود.");await loadPrivateMessages();if(privateSelectedChatId)renderPrivateChat(privateSelectedChatId);if(stateName==="pending")alert("گزارش پیام برای بررسی مدیریت ثبت شد.");}catch(e){alert(errorMessage(e));b.disabled=false;}}
+
+/* گزارش باگ: گفت‌وگوی دوطرفه بازیکن و مدیریت */
+let bugSupportState={reports:[],messages:[],selectedReportId:null};
+let bugSupportPoll=null;
+async function bugSupportApi(action,extra={}){
+ return postFunction(BUG_SUPPORT_URL,{initData:getTelegramInitData(),country_id:state.myCountry?.id,action,...extra});
+}
+function bugEscape(value){return escapeHTML(String(value??""));}
+function renderBugSupport(){
+ const host=$("bugSupportContent");if(!host)return;
+ const reports=bugSupportState.reports||[],selected=reports.find(r=>String(r.id)===String(bugSupportState.selectedReportId));
+ if(selected){
+  const messages=(bugSupportState.messages||[]).filter(m=>String(m.report_id)===String(selected.id));
+  host.innerHTML='<div class="bug-support-head"><button type="button" class="bug-support-back" id="bugSupportBack">‹ بازگشت</button><div><strong>گزارش #'+bugEscape(selected.id.slice(0,8))+'</strong><small>'+bugEscape(selected.country_name||"گزارش شما")+' • '+(selected.status==="answered"?"پاسخ مدیریت":"در انتظار بررسی")+'</small></div></div><div class="bug-thread">'+(messages.length?messages.map(m=>'<article class="bug-thread-message '+(m.sender_role==="admin"?"admin":"player")+'"><strong>'+(m.sender_role==="admin"?"مدیریت":"شما")+'</strong>'+(m.message_text?'<p>'+bugEscape(m.message_text)+'</p>':"")+(m.media_url?'<a href="'+bugEscape(m.media_url)+'" target="_blank" rel="noopener"><img src="'+bugEscape(m.media_url)+'" alt="تصویر پیوست گزارش"></a>':"")+'<small>'+bugEscape(privateDate(m.created_at))+'</small></article>').join(""):'<div class="bug-support-empty">هنوز پیامی در این گزارش ثبت نشده است.</div>')+'</div><div class="bug-compose"><textarea id="bugReplyText" rows="3" maxlength="2000" placeholder="پیام یا توضیح تکمیلی را بنویس..."></textarea><label class="bug-file-label" for="bugReplyFile">＋ افزودن عکس</label><input id="bugReplyFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><span id="bugReplyFileName" class="bug-file-name">بدون تصویر</span><button type="button" id="bugReplySend" class="bug-send-button">ارسال پیام</button></div>';
+ }else{
+  host.innerHTML='<div class="bug-support-head"><div><strong>گزارش‌های من</strong><small>هر گزارش یک گفت‌وگوی جداگانه با مدیریت دارد</small></div></div><div class="bug-compose bug-new-compose"><label>شرح مشکل</label><textarea id="bugNewText" rows="4" maxlength="2000" placeholder="مشکل را توضیح بده؛ بگو در کدام بخش و چه زمانی رخ داد..."></textarea><label class="bug-file-label" for="bugNewFile">＋ افزودن عکس از مشکل</label><input id="bugNewFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><span id="bugNewFileName" class="bug-file-name">بدون تصویر</span><button type="button" id="bugNewSend" class="bug-send-button">ارسال گزارش به مدیریت</button></div><div class="bug-report-list">'+(reports.length?reports.map(r=>'<button type="button" class="bug-report-item" data-bug-open="'+bugEscape(r.id)+'"><span><strong>گزارش #'+bugEscape(r.id.slice(0,8))+'</strong><small>'+bugEscape(privateDate(r.last_message_at||r.created_at))+'</small></span><em class="'+(r.status==="answered"?"answered":"")+'">'+(r.status==="answered"?"پاسخ جدید":"در حال بررسی")+'</em></button>').join(""):'<div class="bug-support-empty">هنوز گزارشی ارسال نکرده‌ای.</div>')+'</div>';
+ }
+}
+async function loadBugSupport(){
+ const host=$("bugSupportContent");if(host&&!bugSupportState.reports.length)host.innerHTML='<div class="bug-support-loading">در حال دریافت گزارش‌ها...</div>';
+ const r=await bugSupportApi("state");
+ if(r?.success!==true)throw new Error(r?.error||"دریافت گزارش‌ها ناموفق بود.");
+ bugSupportState.reports=Array.isArray(r.reports)?r.reports:[];
+ bugSupportState.messages=Array.isArray(r.messages)?r.messages:[];
+ if(bugSupportState.selectedReportId&&!bugSupportState.reports.some(x=>String(x.id)===String(bugSupportState.selectedReportId)))bugSupportState.selectedReportId=null;
+ renderBugSupport();
+}
+async function bugImagePayload(inputId){
+ const file=$(inputId)?.files?.[0];if(!file)return {};
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("فرمت تصویر باید JPG، PNG یا WEBP باشد.");
+ if(file.size>5*1024*1024)throw new Error("حداکثر حجم تصویر ۵ مگابایت است.");
+ const bytes=new Uint8Array(await file.arrayBuffer());let binary="";
+ for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+ return {image_base64:btoa(binary),image_mime_type:file.type};
+}
+async function sendBugSupportMessage(isNew){
+ const button=$(isNew?"bugNewSend":"bugReplySend");if(button)button.disabled=true;
+ try{
+  const text=String($(isNew?"bugNewText":"bugReplyText")?.value||"").trim();
+  const image=await bugImagePayload(isNew?"bugNewFile":"bugReplyFile");
+  if(!text&&!image.image_base64)throw new Error("متن یا تصویر گزارش را وارد کن.");
+  const extra={message_text:text,...image};
+  if(!isNew)extra.report_id=bugSupportState.selectedReportId;
+  const r=await bugSupportApi(isNew?"create":"reply",extra);
+  if(r?.success!==true)throw new Error(r?.error||"ارسال گزارش ناموفق بود.");
+  if(isNew)bugSupportState.selectedReportId=r.report_id;
+  await loadBugSupport();
+  alert(r.admin_notified?"گزارش با موفقیت برای مدیریت ارسال شد.":"گزارش ثبت شد؛ ارسال اعلان تلگرام ناموفق بود.");
+ }catch(e){alert(errorMessage(e));if(button)button.disabled=false;}
+}
+document.addEventListener("click",async event=>{
+ const toggle=event.target.closest("#bugSupportToggle");
+ if(toggle){const panel=$("bugSupportPanel");if(!panel)return;panel.hidden=!panel.hidden;if(!panel.hidden){try{await loadBugSupport();}catch(e){$("bugSupportContent").innerHTML='<div class="bug-support-empty">'+bugEscape(errorMessage(e))+'</div>';}if(bugSupportPoll)clearInterval(bugSupportPoll);bugSupportPoll=setInterval(()=>{if(!$("bugSupportPanel")?.hidden)loadBugSupport().catch(()=>{});},12000);}else if(bugSupportPoll){clearInterval(bugSupportPoll);bugSupportPoll=null;}return;}
+ const open=event.target.closest("[data-bug-open]");if(open){bugSupportState.selectedReportId=open.dataset.bugOpen;renderBugSupport();return;}
+ if(event.target.closest("#bugSupportBack")){bugSupportState.selectedReportId=null;renderBugSupport();return;}
+ if(event.target.closest("#bugNewSend")){await sendBugSupportMessage(true);return;}
+ if(event.target.closest("#bugReplySend")){await sendBugSupportMessage(false);return;}
+});
+document.addEventListener("change",event=>{
+ if(event.target.id==="bugNewFile")setText("bugNewFileName",event.target.files?.[0]?.name||"بدون تصویر");
+ if(event.target.id==="bugReplyFile")setText("bugReplyFileName",event.target.files?.[0]?.name||"بدون تصویر");
+});
 // Public playback for tracks published by administrators only.
 (function(){
  const modal=document.getElementById("waaMusicModal"),audio=document.getElementById("waaMusicModalAudio"),list=document.getElementById("waaMusicTrackList"),now=document.getElementById("waaMusicNowTitle"),open=document.getElementById("waaMusicOpen");
@@ -26076,5 +26149,68 @@ body{min-width:0!important}
 }
 </style>
 
+<style id="waa-communications-purple-theme">
+#communicationsPage{background:#08050f!important;color:#eee8fa!important;padding:10px 12px 92px!important;border-radius:22px!important;min-height:78vh!important}
+#communicationsPage .comm-back,#communicationsPage .comm-hero{display:none!important}
+#communicationsPage .comm-unread-wrap{margin:0 0 12px!important}
+#communicationsPage .comm-unread-sticker{background:#1b1028!important;border:1px solid #6f4a91!important;color:#d9c4f4!important;border-radius:16px!important}
+#communicationsPage .comm-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;padding:6px!important;margin:8px 0 16px!important;background:#130d1d!important;border:1px solid #342444!important;border-radius:22px!important}
+#communicationsPage .comm-tabs button{min-width:0!important;min-height:76px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:8px 3px!important;border:1px solid transparent!important;background:transparent!important;color:#a99bb8!important;border-radius:17px!important;font-size:11px!important}
+#communicationsPage .comm-tabs button.active{background:linear-gradient(145deg,#39204f,#251534)!important;color:#d5a5ff!important;border-color:#8056a4!important;box-shadow:0 0 20px #9a5bd344,inset 0 0 14px #b17be322!important}
+#communicationsPage .comm-tab-icon{font-size:21px!important}
+#communicationsPage .comm-panel{background:#0e0917!important;color:#eee8fa!important;border:1px solid #32213f!important;border-radius:22px!important;padding:14px!important;box-shadow:0 8px 25px #0006!important}
+#communicationsPage .comm-panel h3,#communicationsPage .comm-panel strong{color:#f1e8fb}
+#communicationsPage .comm-empty,#communicationsPage .comm-news-empty{background:#100a19!important;color:#b8a9c7!important;border:1px dashed #3c2a4b!important;border-radius:18px!important}
+#communicationsPage .private-messages-heading{background:linear-gradient(135deg,#21142f,#120b1d)!important;border:1px solid #503568!important;border-radius:18px!important;padding:14px!important}
+#communicationsPage .private-messages-heading h3{color:#f4eaff!important}
+#communicationsPage .private-messages-heading p{color:#b9a9c9!important}
+#communicationsPage .private-tabs{background:#120b1b!important;border:1px solid #3b294b!important;border-radius:18px!important;padding:5px!important}
+#communicationsPage .private-tabs button{color:#b7a7c7!important}
+#communicationsPage .private-tabs button.active{background:linear-gradient(135deg,#54306f,#302044)!important;color:#fff!important;box-shadow:0 0 16px #a36bd544!important}
+#communicationsPage .private-country-card,#communicationsPage .private-chat-item,#communicationsPage .private-chat-window,#communicationsPage .private-chat-list{background:#140d1e!important;color:#eee8fa!important;border-color:#382747!important}
+#communicationsPage .private-chat-item.active,#communicationsPage .private-country-card:active{border-color:#a66bd2!important;background:#241532!important}
+#communicationsPage .private-chat-title{background:#1b1028!important;color:#f2e7fb!important;border-color:#4b3260!important}
+#communicationsPage .private-chat-messages{background:#090610!important}
+#communicationsPage .private-message-bubble{background:#21162e!important;color:#f0e7f8!important;border:1px solid #463054!important}
+#communicationsPage .private-message-bubble.outgoing{background:#39224d!important;border-color:#8053a0!important}
+#communicationsPage .private-chat-compose{background:#160d21!important;border-color:#4b3260!important}
+#communicationsPage .private-chat-compose textarea,#communicationsPage .comm-field{background:#0c0713!important;color:#f4ebff!important;border:1px solid #49345b!important}
+#communicationsPage .private-send-button,#communicationsPage .comm-submit{background:linear-gradient(110deg,#8c50bd,#57307d)!important;color:#fff!important;border:1px solid #b17bd5!important;border-radius:15px!important}
+#communicationsPage .resolution-card,#communicationsPage .alliance-card{border:1px solid #513767!important;border-radius:19px!important;overflow:hidden}
+.bug-report-entry{margin:0 0 13px}
+.bug-report-card{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:16px;border-radius:20px;border:1px solid #76513a;background:linear-gradient(120deg,#211711,#130e16);color:#f5eafa;box-shadow:0 8px 22px #0005}
+.bug-report-card-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#a8753c,#68451f);color:#ffe0a6;font-size:24px;box-shadow:0 0 18px #d69a4533}
+.bug-report-card-copy{display:flex;flex-direction:column;gap:5px;flex:1}
+.bug-report-card-copy strong{font-size:16px;color:#ffe9ca}
+.bug-report-card-copy small{font-size:11px;color:#c8b2a1}
+.bug-report-card-tag{font-size:10px;color:#f4c985;border:1px solid #8e6538;border-radius:10px;padding:5px 8px}
+.bug-support-panel{margin:12px 0 16px;padding:12px;border:1px solid #56376c;border-radius:20px;background:#100a18;color:#eee6f8}
+.bug-support-head{display:flex;align-items:center;gap:12px;padding:8px 4px 14px;border-bottom:1px solid #382747;margin-bottom:12px}
+.bug-support-head>div{display:flex;flex-direction:column;gap:4px;flex:1}
+.bug-support-head strong{color:#f1e5fb;font-size:16px}
+.bug-support-head small{color:#ae9cbd;font-size:11px}
+.bug-support-back{border:1px solid #65447d;border-radius:12px;background:#241532;color:#e9d8f6;padding:8px 12px}
+.bug-compose{display:flex;flex-direction:column;gap:9px;padding:12px;background:#170f22;border:1px solid #3f2a50;border-radius:17px}
+.bug-compose>label:not(.bug-file-label){color:#e4d4f1;font-size:12px;font-weight:800}
+.bug-compose textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:76px;background:#0b0711;color:#f3eaff;border:1px solid #49345a;border-radius:12px;padding:12px;font:inherit;font-size:13px;line-height:1.8}
+.bug-file-label{align-self:flex-start;border:1px solid #674783;border-radius:11px;padding:8px 12px;background:#281936;color:#e5c8f7;font-size:12px}
+.bug-file-name{font-size:10px;color:#a998b8}
+.bug-send-button{padding:12px;border:1px solid #ad79d1;border-radius:13px;background:linear-gradient(110deg,#8c50bd,#58317d);color:white;font-weight:900}
+.bug-report-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.bug-report-item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;padding:13px;border:1px solid #3e2b4d;border-radius:14px;background:#171020;color:#eee5f7}
+.bug-report-item span{display:flex;flex-direction:column;gap:4px}
+.bug-report-item small{color:#a998b8;font-size:10px}
+.bug-report-item em{font-style:normal;font-size:10px;color:#e8c58e;background:#3a2818;border:1px solid #76542d;border-radius:9px;padding:5px 7px}
+.bug-report-item em.answered{color:#d7b4f2;background:#2c1a3b;border-color:#76509a}
+.bug-thread{display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow:auto;padding:3px 1px 12px}
+.bug-thread-message{max-width:92%;padding:11px;border:1px solid #4a355a;border-radius:15px;background:#1a1125;align-self:flex-start;color:#eee6f8}
+.bug-thread-message.player{align-self:flex-end;background:#332044;border-color:#79509a}
+.bug-thread-message strong{font-size:11px;color:#e5c7f7}
+.bug-thread-message p{margin:7px 0;color:#f4eafa;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.bug-thread-message img{display:block;max-width:100%;max-height:220px;border-radius:10px;margin-top:8px}
+.bug-thread-message small{display:block;margin-top:8px;color:#ac9cba;font-size:9px}
+.bug-support-loading,.bug-support-empty{padding:20px;text-align:center;color:#aa9bb8;font-size:12px;border:1px dashed #473352;border-radius:14px}
+@media(min-width:650px){#communicationsPage .comm-tabs{grid-template-columns:repeat(4,1fr)!important}.bug-thread{max-height:55vh}}
+</style>
 </body>
 </html>
