@@ -24143,7 +24143,7 @@ async function initializeWorldGlobe(){
   const mine=myAliases[myName]||myName;
   const myFeature=features.find(f=>f.__fa===mine);
   if(myFeature){const p=world.querySelector('[data-country-name="'+CSS.escape(myFeature.__fa)+'"]');p?.classList.add("my-country");}
-  const mineLabel=$("globeMyCountryColor");if(mineLabel)mineLabel.textContent=myFeature?"کشور شما: "+mineFeature.__fa:"کشور شما در داده‌های این نقشه پیدا نشد.";
+  const mineLabel=$("globeMyCountryColor");if(mineLabel)mineLabel.textContent=myFeature?"کشور شما: "+myFeature.__fa:"کشور شما در داده‌های این نقشه پیدا نشد.";
   const resourceStatus=$("globeResourceStatus");if(resourceStatus)resourceStatus.textContent="منابع نمایشی: "+sites.length+" نقطه • نفت، آهن و انرژی هسته‌ای";
   globeRuntime.features=features;globeRuntime.countries=features.map(f=>({name:{common:f.__fa,official:f.__fa},translations:{fas:{common:f.__fa}},capital:[],historicName:f.__en}));globeRuntime.globe=null;globeRuntime.started=true;globeRuntime.paused=false;
   if(status)status.textContent="اطلس دوبعدی آماده است • "+features.length+" ناحیه تاریخی";
