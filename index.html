@@ -23395,6 +23395,40 @@ const globeMarkerLocations={
  "یوگسلاوی":{capital:["Belgrade",44.7866,20.4489],airfield:["Nis",43.3209,21.8958],port:["Split",43.5081,16.4402]},
  "یونان":{capital:["Athens",37.9838,23.7275],airfield:["Larissa",39.6390,22.4191],port:["Piraeus",37.9420,23.6460]}
 };
+// نقاط منابع دریایی بازی؛ مختصات در آب‌های آزاد و دور از خشکی انتخاب شده‌اند.
+const globeOceanResourceLocations = [
+{id:'sea-oil-north',name:'میدان نفتی دریای شمال',resourceType:'oil',lat:56.1,lng:3.2},
+{id:'sea-iron-baltic',name:'معدن آهن دریای بالتیک',resourceType:'iron',lat:56,lng:19.1},
+{id:'sea-uranium-norwegian',name:'منبع اورانیوم دریای نروژ',resourceType:'uranium',lat:67.1,lng:2.2},
+{id:'sea-oil-biscay',name:'میدان نفتی خلیج بیسکای',resourceType:'oil',lat:45,lng:-6},
+{id:'sea-iron-med',name:'معدن آهن مدیترانه',resourceType:'iron',lat:37.2,lng:5.8},
+{id:'sea-uranium-black',name:'منبع اورانیوم دریای سیاه',resourceType:'uranium',lat:43.6,lng:34},
+{id:'sea-oil-gulf',name:'میدان نفتی خلیج فارس',resourceType:'oil',lat:26.5,lng:52.3},
+{id:'sea-iron-oman',name:'معدن آهن دریای عمان',resourceType:'iron',lat:23.2,lng:60.2},
+{id:'sea-uranium-arabian',name:'منبع اورانیوم دریای عرب',resourceType:'uranium',lat:15.8,lng:65},
+{id:'sea-oil-red',name:'میدان نفتی دریای سرخ',resourceType:'oil',lat:20,lng:38},
+{id:'sea-uranium-aden',name:'منبع اورانیوم خلیج عدن',resourceType:'uranium',lat:12,lng:48},
+{id:'sea-iron-guinea',name:'معدن آهن خلیج گینه',resourceType:'iron',lat:1.8,lng:3.5},
+{id:'sea-oil-mexico',name:'میدان نفتی خلیج مکزیک',resourceType:'oil',lat:25,lng:-91},
+{id:'sea-iron-atlantic',name:'معدن آهن اطلس شمالی',resourceType:'iron',lat:34,lng:-72},
+{id:'sea-uranium-alaska',name:'منبع اورانیوم آرام شمالی',resourceType:'uranium',lat:53,lng:-150},
+{id:'sea-iron-california',name:'معدن آهن ساحل آرام آمریکا',resourceType:'iron',lat:32,lng:-124},
+{id:'sea-oil-brazil',name:'میدان نفتی اطلس جنوبی',resourceType:'oil',lat:-10,lng:-35},
+{id:'sea-uranium-south-atlantic',name:'منبع اورانیوم اطلس جنوبی',resourceType:'uranium',lat:-25,lng:-10},
+{id:'sea-oil-japan',name:'میدان نفتی دریای ژاپن',resourceType:'oil',lat:40,lng:134},
+{id:'sea-iron-east-china',name:'معدن آهن دریای چین شرقی',resourceType:'iron',lat:27,lng:126},
+{id:'sea-oil-south-china',name:'میدان نفتی دریای چین جنوبی',resourceType:'oil',lat:12,lng:113},
+{id:'sea-uranium-philippines',name:'منبع اورانیوم دریای فیلیپین',resourceType:'uranium',lat:15,lng:135},
+{id:'sea-iron-bengal',name:'معدن آهن خلیج بنگال',resourceType:'iron',lat:14,lng:88},
+{id:'sea-oil-indian',name:'میدان نفتی اقیانوس هند',resourceType:'oil',lat:8,lng:72},
+{id:'sea-iron-australia',name:'معدن آهن شمال‌غرب استرالیا',resourceType:'iron',lat:-17,lng:116},
+{id:'sea-oil-timor',name:'میدان نفتی دریای تیمور',resourceType:'oil',lat:-11,lng:127},
+{id:'sea-uranium-coral',name:'منبع اورانیوم دریای مرجان',resourceType:'uranium',lat:-19,lng:155},
+{id:'sea-iron-pacific',name:'معدن آهن اقیانوس آرام',resourceType:'iron',lat:5,lng:-135},
+{id:'sea-uranium-pacific',name:'منبع اورانیوم آرام جنوبی',resourceType:'uranium',lat:-28,lng:-115},
+{id:'sea-oil-mozambique',name:'میدان نفتی کانال موزامبیک',resourceType:'oil',lat:-20,lng:42}
+];
+function globeOceanResourceMarkers(){return globeOceanResourceLocations.map(x=>({...x,kind:'resource_'+x.resourceType,city:x.name,country:'منطقه دریایی',countryId:null,compact:false,dailyProduction:0}));}
 function globeGroundTankIcon(){return '<svg viewBox="0 0 36 24" width="17" height="12" aria-hidden="true"><path d="M4 15h28l-2.5 6H6.5z" fill="#d5e0d0" stroke="#fff" stroke-width="1.1"/><path d="M8 10h17l5 5H5z" fill="#8fb18b" stroke="#fff" stroke-width="1.1"/><path d="M13 7h10v4H13z" fill="#c4d5bd" stroke="#fff" stroke-width=".8"/><path d="M19 8h13" stroke="#e8f0df" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="18" r="2" fill="#263d35"/><circle cx="25" cy="18" r="2" fill="#263d35"/></svg>';}
 function globeMissileIcon(){return '<svg viewBox="0 0 36 36" width="16" height="16" aria-hidden="true"><path d="M18 3C12 9 10 16 11 23l7 7 7-7c1-7-1-14-7-20z" fill="#e7edf4" stroke="#fff" stroke-width="1.1"/><path d="M18 7v17" stroke="#71879b" stroke-width="1.4"/><path d="M11 19 5 24l1 7 8-5M25 19l6 5-1 7-8-5" fill="#8aa7bb" stroke="#fff" stroke-width="1"/><path d="M15 29 18 35l3-6" fill="#ffb24c" stroke="#ffe0a2" stroke-width=".8"/><circle cx="18" cy="14" r="2.2" fill="#d18b42"/></svg>';}
 function showGlobeStraitPanel(marker){
@@ -23843,7 +23877,7 @@ async function refreshGlobeForceMarkers(){
  const ownName=String(state.myCountry?.name||getCountryData()?.name||"").trim();
  const ownFeature=features.find(f=>[f.__markerKey,f.__faName,f.__englishName,f.properties?.NAME].some(v=>norm(v)===norm(ownName)));
  globeRuntime.ownCountryFeature=ownFeature||null;globeRuntime.ownCountryNames=[ownName,ownFeature?.__markerKey,ownFeature?.__faName,ownFeature?.__englishName].filter(Boolean);
- if(!own||!world){const straitMarkers=straits.map(st=>({...st,kind:"strait",city:st.name,country:"آبراه بین‌المللی",countryId:null,compact:false}));globeRuntime.markerData=straitMarkers;updateGlobeForceOverlay();return;}
+ if(!own||!world){const straitMarkers=straits.map(st=>({...st,kind:"strait",city:st.name,country:"آبراه بین‌المللی",countryId:null,compact:false}));globeRuntime.markerData=[...straitMarkers,...globeOceanResourceMarkers()];updateGlobeForceOverlay();return;}
  try{
   const [rows,wars]=await Promise.all([
    dbGet("countries?select=id,name,world_id&world_id=eq."+encodeURIComponent(world)),
@@ -23872,7 +23906,8 @@ async function refreshGlobeForceMarkers(){
    else add("capitalLabel",loc.capital);
   }
   addStraits();
-  // منابع نقشه فعلاً غیرفعال‌اند؛ سکوهای نفتی و معادن بعداً دوباره اضافه می‌شوند.
+  // منابع مستقل دریایی در همه جهان‌ها نمایش داده می‌شوند.
+  markers.push(...globeOceanResourceMarkers());
   globeRuntime.markerData=markers;globeRuntime.warOpponentIds=[...enemies];updateGlobeForceOverlay();
   const forceState=await stationApi("state");
   if(forceState?.success!==true)throw new Error(forceState?.error||"دریافت نیروها و مأموریت‌ها ناموفق بود.");
