@@ -24159,9 +24159,9 @@ function focusGlobeCountry(country){
  if(path){document.querySelectorAll("#worldGlobe .waa-atlas-country").forEach(p=>p.classList.remove("selected"));path.classList.add("selected");showGlobeCountry(country);}
 }
 function setGlobeVisible(visible){
- const host=$("worldGlobe");if(host)host.style.visibility=visible?"visible":"hidden";
- if(visible)startGlobeForceOverlayLoop();
- else if(globeRuntime.forceOverlayRaf){cancelAnimationFrame(globeRuntime.forceOverlayRaf);globeRuntime.forceOverlayRaf=0;}
+ const host=$("worldGlobe");
+ if(host)host.style.visibility=visible?"visible":"hidden";
+ if(globeRuntime.forceOverlayRaf){cancelAnimationFrame(globeRuntime.forceOverlayRaf);globeRuntime.forceOverlayRaf=0;}
 }
 
 
