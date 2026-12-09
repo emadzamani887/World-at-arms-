@@ -74,12 +74,13 @@
   function englishName(feature) {
     const p = feature?.properties || {};
     const direct=String(p.NAME_EN || p.ADMIN || p.name || p.NAME || p.SOVEREIGNT || "").trim();
-    if(direct) return direct;
-    const code=String(p.ISO_A2 || p.ISO2 || p.iso_a2 || "").trim().toUpperCase();
+    const code=String(p.ISO_A2 || p.ISO2 || p.iso_a2 || p.ISO2_CODE || "").trim().toUpperCase();
+    // Never allow a localized/non-Latin fallback to leak onto the English atlas.
+    if(direct && /^[\\x00-\\x7F]+$/.test(direct)) return direct;
     if(code && code!=="-99" && code.length===2) {
-      try { return new Intl.DisplayNames(["en"],{type:"region"}).of(code) || ""; } catch (_) {}
+      try { return new Intl.DisplayNames(["en"],{type:"region"}).of(code) || "Unknown Territory"; } catch (_) {}
     }
-    return "Unknown Territory";
+    return direct && /^[A-Za-z0-9 .,'()&-]+$/.test(direct) ? direct : "Unknown Territory";
   }
 
   function countryNameFa(feature) {
@@ -165,6 +166,8 @@
   function featureCenter(feature) {
     const ring=largestOuterRing(feature.geometry);
     if(!ring) return [0,0];
+    // Use a point guaranteed to lie inside the territory. This prevents labels
+    // from drifting into neighboring countries or ocean on concave borders.
     const centroid=ringCenter(ring);
     if(Number.isFinite(centroid[0])&&Number.isFinite(centroid[1])&&pointInRing(centroid[0],centroid[1],ring)) {
       return [Math.max(-180,Math.min(180,centroid[0])),Math.max(-85,Math.min(85,centroid[1]))];
@@ -459,7 +462,7 @@
       labelLayoutFrame=0;
       if(!globe) return;
       const now=performance.now();
-      const wait=260-(now-lastLabelLayoutAt);
+      const wait=520-(now-lastLabelLayoutAt);
       if(wait>0) {
         labelLayoutTimer=setTimeout(()=>{
           labelLayoutTimer=0;
@@ -470,9 +473,9 @@
       lastLabelLayoutAt=now;
       const host=$("worldGlobe");
       if(!host) return;
-      const cellSize=72, buckets=new Map();
+      const cellSize=92, buckets=new Map();
       const altitude=Number(globe.pointOfView().altitude || 1.72);
-      const minArea=altitude>1.45?0.22:altitude>1.05?0.075:altitude>0.78?0.018:0.004;
+      const minArea=altitude>1.45?0.34:altitude>1.05?0.11:altitude>0.78?0.026:0.006;
       for(const item of labels) {
         if((item.feature?.__labelArea||0)<minArea) {
           const hidden=labelElementById.get(item.id);
@@ -633,7 +636,7 @@
       const renderer=globe.renderer?.();
       if(renderer?.setPixelRatio) {
         const mobile=window.matchMedia?.("(max-width: 700px)")?.matches || false;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?0.60:0.72));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?0.72:0.88));
       }
       const controls=globe.controls();
       controls.enableDamping=false;
