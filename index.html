@@ -28805,13 +28805,26 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 #mapPage .globe-legend,#mapPage .globe-my-country-color{color:#d7efff!important}
 </style>
 
-<style id="waa-temporarily-remove-in-game-world-map-20261209">
-/* Temporarily hide the in-game world map and its location/search panel.
-   Keep the underlying game systems intact so the map can be restored later. */
-#mapPage > .globe-panel,
-#mapPage > .globe-info-panel {
-  display: none !important;
-}
+
+
+<style id="waa-fantasy-globe-redesign">
+#mapPage .globe-panel{display:block!important;background:linear-gradient(145deg,#07192d,#0b3150)!important;border:1px solid #3b9bc2!important;box-shadow:0 12px 32px #00172c70!important}
+#mapPage .globe-info-panel{display:block!important;background:linear-gradient(145deg,#0b2138,#102e49)!important;border:1px solid #397da1!important}
+#mapPage .waa-fantasy-globe-shell{position:relative;width:100%;height:clamp(390px,66vh,680px);min-height:390px;overflow:hidden;border:1px solid rgba(112,224,255,.62);border-radius:18px;background:radial-gradient(ellipse at 50% 45%,#145b80,#061b35 78%);box-shadow:inset 0 0 45px #00172c99,0 12px 30px #00172c66}
+#mapPage #waaFantasyGlobeCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#mapPage #waaFantasyGlobeCanvas:active{cursor:grabbing}
+#mapPage .waa-fantasy-globe-hint{position:absolute;right:10px;left:10px;bottom:9px;padding:8px 11px;border:1px solid #8bdcf044;border-radius:12px;background:#061b35bd;color:#e3f8ff;text-align:center;font-size:10px;pointer-events:none;backdrop-filter:blur(8px)}
+#mapPage .globe-toolbar{color:#eafaff!important}
+#mapPage .globe-toolbar strong{color:#f5dc9a!important;font-size:13px}
+#mapPage .globe-toolbar small{color:#b9d8e8!important}
+#mapPage .globe-info-panel .section-title h3{color:#f2d995!important}
+#mapPage #globeCountryInfo{min-height:66px;padding:13px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff0b;color:#e2f5ff;line-height:1.9}
+#mapPage .globe-search-row input{background:#07192d!important;color:#effaff!important;border-color:#427b9d!important}
+#mapPage .globe-search-row button{background:linear-gradient(120deg,#5fc6dc,#e4c47d)!important;color:#17364a!important;border:0!important}
+#mapPage .globe-legend,#mapPage .globe-my-country-color{color:#d9f3ff!important}
+@media(max-width:520px){#mapPage .waa-fantasy-globe-shell{height:clamp(380px,62vh,560px);min-height:380px}#mapPage .waa-fantasy-globe-hint{font-size:9px}}
 </style>
+<script src="world-globe-redesign.js?v=20261209"></script>
+
 </body>
 </html>
