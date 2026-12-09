@@ -55,29 +55,31 @@
   }
   function buildMarkers() {
     const capitalSource = (typeof globeMarkerLocations !== 'undefined') ? globeMarkerLocations : {};
+    const ownName = (typeof state !== 'undefined' && state.myCountry && state.myCountry.name) || '';
+    const ownId = (typeof state !== 'undefined' && state.myCountry && state.myCountry.id) || null;
     const capitals = Object.entries(capitalSource).map(([country, loc]) => ({
       id:'capital-' + country, name:'پایتخت ' + country, country, city:loc.capital && loc.capital[0] || 'پایتخت',
-      lat:Number(loc.capital && loc.capital[1]), lng:Number(loc.capital && loc.capital[2]), kind:'capital'
+      lat:Number(loc.capital && loc.capital[1]), lng:Number(loc.capital && loc.capital[2]),
+      kind:'capital', countryId:normalize(country) === normalize(ownName) ? ownId : null
     })).filter(m => Number.isFinite(m.lat) && Number.isFinite(m.lng));
+    const own = capitals.find(m => normalize(m.country) === normalize(ownName));
     const ocean = (typeof globeOceanResourceLocations !== 'undefined') ? globeOceanResourceLocations : [];
+    const quotas = own ? {oil:7,iron:7,uranium:6} : {oil:8,iron:8,uranium:8};
     const resources = [];
     ['oil','iron','uranium'].forEach(type => {
-      ocean.filter(x => x.resourceType === type).slice(0,8).forEach(x => resources.push({
+      ocean.filter(x => x.resourceType === type).slice(0,quotas[type]).forEach(x => resources.push({
         id:x.id, name:x.name, lat:Number(x.lat), lng:Number(x.lng), kind:'resource', resourceType:type
       }));
     });
     markers = capitals.concat(straits, resources).slice(0,55);
-    const ownName = (typeof state !== 'undefined' && state.myCountry && state.myCountry.name) || '';
-    const own = capitals.find(m => normalize(m.country) === normalize(ownName));
     if (own) {
       const loc = capitalSource[own.country];
       markers.push(
-        {id:'own-garrison',name:'پادگان نیروهای کشور شما',country:own.country,lat:own.lat+0.9,lng:own.lng+0.65,kind:'garrison'},
-        {id:'own-airfield',name:'فرودگاه کشور شما',country:own.country,lat:Number(loc.airfield && loc.airfield[1]),lng:Number(loc.airfield && loc.airfield[2]),kind:'airfield'},
-        {id:'own-port',name:'بندر کشور شما',country:own.country,lat:Number(loc.port && loc.port[1]),lng:Number(loc.port && loc.port[2]),kind:'port'},
-        {id:'own-missile-depot',name:'نماد انبار موشکی کشور شما',country:own.country,lat:own.lat-0.8,lng:own.lng+0.7,kind:'missile'}
+        {id:'own-garrison',name:'پادگان نیروهای کشور شما',country:own.country,countryId:ownId,lat:own.lat+0.9,lng:own.lng+0.65,kind:'garrison'},
+        {id:'own-airfield',name:'فرودگاه کشور شما',country:own.country,countryId:ownId,lat:Number(loc.airfield && loc.airfield[1]),lng:Number(loc.airfield && loc.airfield[2]),kind:'airfield'},
+        {id:'own-port',name:'بندر کشور شما',country:own.country,countryId:ownId,lat:Number(loc.port && loc.port[1]),lng:Number(loc.port && loc.port[2]),kind:'port'},
+        {id:'own-missile-depot',name:'نماد انبار موشکی کشور شما',country:own.country,countryId:ownId,lat:own.lat-0.8,lng:own.lng+0.7,kind:'missile'}
       );
-      markers = markers.filter(m => !['own-airfield','own-port'].includes(m.id) || (Number.isFinite(m.lat) && Number.isFinite(m.lng)));
     }
   }
   function spherePoint(lat, lng) {
@@ -209,6 +211,10 @@
     lines.forEach(line=>{const p=document.createElement('div');p.textContent=line;p.style.cssText='color:#e2f5ff;font-size:12px;line-height:2;';box.appendChild(p);});
   }
   function selectMarker(m) {
+    if (typeof globeRuntime !== 'undefined' && globeRuntime.stationTargetMode && ['capital','airfield','port'].includes(m.kind) && typeof completeGlobeStationTarget === 'function') {
+      completeGlobeStationTarget(m);
+      return;
+    }
     if(m.kind==='resource') {
       const names={oil:'سکوی نفتی',iron:'معدن آهن',uranium:'معدن اورانیوم'};
       setInfo(m.name,['نوع نقطه: '+names[m.resourceType],'موقعیت: '+m.lat.toFixed(2)+'° ، '+m.lng.toFixed(2)+'°','این نشانگر برای نمایش و مدیریت منابع نقشه است.']);
