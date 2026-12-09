@@ -181,20 +181,29 @@
   // Photorealistic Blue Marble texture, reprojected onto the interactive sphere.
   let earthPixels=null, earthW=0, earthH=0, sphereBuffer=null, sphereCtx=null;
   function loadEarthTexture(){
-    const urls=['https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'];
-    const img=new Image();
-    img.crossOrigin='anonymous';
-    img.onload=()=>{
-      try{
-        const tex=document.createElement('canvas');tex.width=1024;tex.height=512;
-        const tctx=tex.getContext('2d',{willReadFrequently:true});
-        tctx.drawImage(img,0,0,tex.width,tex.height);
-        earthPixels=tctx.getImageData(0,0,tex.width,tex.height).data;
-        earthW=tex.width;earthH=tex.height;render();
-      }catch(err){console.warn('Earth texture unavailable:',err);}
+    // Prefer a CORS-enabled NASA Blue Marble + cloud composite; keep a NASA-hosted fallback.
+    const urls=[
+      'https://clouds.matteason.co.uk/images/1024/earth.jpg',
+      'https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x5400x2700.jpg'
+    ];
+    let attempt=0;
+    const loadNext=()=>{
+      if(attempt>=urls.length){console.warn('Earth satellite texture unavailable; retaining shaded ocean fallback');return;}
+      const img=new Image();
+      img.crossOrigin='anonymous';
+      img.onload=()=>{
+        try{
+          const tex=document.createElement('canvas');tex.width=1024;tex.height=512;
+          const tctx=tex.getContext('2d',{willReadFrequently:true});
+          tctx.drawImage(img,0,0,tex.width,tex.height);
+          earthPixels=tctx.getImageData(0,0,tex.width,tex.height).data;
+          earthW=tex.width;earthH=tex.height;render();
+        }catch(err){console.warn('Earth texture CORS/read failed:',err);attempt++;loadNext();}
+      };
+      img.onerror=()=>{attempt++;loadNext();};
+      img.src=urls[attempt];
     };
-    img.onerror=()=>console.warn('Blue Marble texture could not be loaded');
-    img.src=urls[0];
+    loadNext();
   }
   function drawEarthTexture(cx,cy,r){
     if(!earthPixels)return;
@@ -273,7 +282,7 @@
     const ocean=ctx.createRadialGradient(cx-r*.34,cy-r*.38,r*.06,cx,cy,r*1.08);ocean.addColorStop(0,'#287f9e');ocean.addColorStop(.28,'#17698c');ocean.addColorStop(.62,'#105477');ocean.addColorStop(.86,'#0a3b61');ocean.addColorStop(1,'#062642');ctx.fillStyle=ocean;ctx.fill();ctx.restore();
     ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
     drawEarthTexture(cx,cy,r);
-    drawOceanTexture(cx,cy,r);
+    // The satellite image already contains ocean color and clouds; avoid artificial wireframe strokes.
     paths=[];
     features.forEach((f,i)=>{
       const count=featurePath(f);if(count<3)return;
@@ -283,7 +292,7 @@
       if(selectedFeature===f){ctx.strokeStyle='#fff1a1';ctx.lineWidth=2.5;ctx.stroke();}
       paths.push({feature:f});
     });
-    drawGrid(cx,cy,r);
+    // No latitude/longitude mesh: the reference globe uses natural satellite imagery.
     drawCountryLabels();
     ctx.restore();
     ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='rgba(134,233,255,.95)';ctx.lineWidth=2;ctx.stroke();
