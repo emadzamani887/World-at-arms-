@@ -201,12 +201,12 @@ function bind(){
 ensure();const p=$("marketPage");
 p.addEventListener("click",async e=>{
 const x=e.target.closest("[data-item]");
-if(x){selected=items.find(i=>i.key===x.dataset.item)||selected;itemPanelOpen=true;$("marketOrderPanel").hidden=false;itemList();form();render();return;}
+if(x){selected=items.find(i=>i.key===x.dataset.item)||selected;setOrderPanel(true);itemList();form();render();return;}
 const sc=e.target.closest("[data-scope]");
-if(sc){scope=sc.dataset.scope;itemPanelOpen=false;$("marketOrderPanel").hidden=true;itemList();return;}
+if(sc){scope=sc.dataset.scope;setOrderPanel(false);itemList();return;}
 if(e.target===$("marketOrderPanel")){setOrderPanel(false);itemList();return;}
 const close=e.target.closest("[data-close-details]");
-if(close){itemPanelOpen=false;$("marketOrderPanel").hidden=true;itemList();return;}
+if(close){setOrderPanel(false);itemList();return;}
 const t=e.target.closest("[data-tab]");
 if(t){p.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b===t));activeTab();return;}
 const s=e.target.closest("[data-side]");
