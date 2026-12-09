@@ -448,7 +448,7 @@
         if(data?.features?.length) return data;
       } catch(error) { lastError=error; }
     }
-    throw lastError || new Error("دادهٔ مرزهای تاریخی دریافت نشد.");
+    throw lastError || new Error("Historical country borders could not be loaded.");
   }
 
   let labelLayoutFrame=0,labelLayoutTimer=0,lastLabelLayoutAt=0;
@@ -573,7 +573,7 @@
     if(typeof Globe!=="function") {
       const status=$("globeStatusText");
       if(status) status.textContent="The 3D globe engine could not be loaded. Check your connection.";
-      host.innerHTML='<div class="waa-atlas-loading">موتور کرهٔ سه‌بعدی در دسترس نیست.</div>';
+      host.innerHTML='<div class="waa-atlas-loading">The 3D globe engine is unavailable.</div>';
       return;
     }
 
@@ -684,7 +684,7 @@
       if(status) status.textContent="The 3D globe failed to load.";
       if(error) {
         error.hidden=false;
-        error.textContent="خطا در ساخت کرهٔ زمین: "+String(errorValue?.message || errorValue);
+        error.textContent="Globe error: "+String(errorValue?.message || errorValue);
       }
       host.innerHTML='<div class="waa-atlas-loading">Could not load the 3D globe. Check your connection and reopen the map.</div>';
       if(typeof globeRuntime!=="undefined") {
