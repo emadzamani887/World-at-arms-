@@ -74,7 +74,13 @@
 
   function englishName(feature) {
     const p = feature?.properties || {};
-    return String(p.NAME_EN || p.ADMIN || p.name || p.NAME || p.SOVEREIGNT || "").trim();
+    const direct=String(p.NAME_EN || p.ADMIN || p.name || p.NAME || p.SOVEREIGNT || "").trim();
+    if(direct) return direct;
+    const code=String(p.ISO_A2 || p.ISO2 || p.iso_a2 || "").trim().toUpperCase();
+    if(code && code!=="-99" && code.length===2) {
+      try { return new Intl.DisplayNames(["en"],{type:"region"}).of(code) || ""; } catch (_) {}
+    }
+    return "Unknown Territory";
   }
 
   function countryNameFa(feature) {
@@ -219,12 +225,12 @@
 
   function makeCountryLabels(countryFeatures) {
     return countryFeatures
-      .filter(f => f.__faName && f.__labelArea > 0.02)
+      .filter(f => f.__englishName && f.__labelArea > 0.02)
       .sort((a,b)=>b.__labelArea-a.__labelArea)
       .map(f => ({
         id:"country-label-"+f.__englishName,
         type:"country",
-        name:f.__englishName || f.__faName,
+        name:f.__englishName,
         lat:f.__labelPoint[1],
         lng:f.__labelPoint[0],
         altitude:0.012,
@@ -438,21 +444,29 @@
     throw lastError || new Error("دادهٔ مرزهای تاریخی دریافت نشد.");
   }
 
-  let labelLayoutFrame=0,lastLabelLayoutAt=0;
+  let labelLayoutFrame=0,labelLayoutTimer=0,lastLabelLayoutAt=0;
+  const labelElementById=new Map();
   function scheduleCountryLabelLayout() {
-    if(labelLayoutFrame) return;
+    if(labelLayoutFrame || labelLayoutTimer) return;
     labelLayoutFrame=requestAnimationFrame(()=>{
       labelLayoutFrame=0;
       if(!globe) return;
       const now=performance.now();
-      if(now-lastLabelLayoutAt<90){setTimeout(scheduleCountryLabelLayout,90-(now-lastLabelLayoutAt));return;}
+      const wait=120-(now-lastLabelLayoutAt);
+      if(wait>0) {
+        labelLayoutTimer=setTimeout(()=>{
+          labelLayoutTimer=0;
+          scheduleCountryLabelLayout();
+        },wait);
+        return;
+      }
       lastLabelLayoutAt=now;
       const host=$("worldGlobe");
       if(!host) return;
-      const occupied=[];
+      const cellSize=52, buckets=new Map();
       const ordered=labels.slice().sort((a,b)=>(b.feature?.__labelArea||0)-(a.feature?.__labelArea||0));
       for(const item of ordered) {
-        const el=host.querySelector('[data-label-id="'+CSS.escape(item.id)+'"]');
+        const el=labelElementById.get(item.id);
         if(!el) continue;
         if(el.style.opacity==="0"){el.style.visibility="hidden";continue;}
         const point=globe.getScreenCoords(item.lat,item.lng,item.altitude||0.012);
@@ -460,11 +474,21 @@
            point.x<0 || point.y<0 || point.x>host.clientWidth || point.y>host.clientHeight) {
           el.style.visibility="hidden";continue;
         }
-        const w=Math.max(18,el.offsetWidth||36),h=Math.max(12,el.offsetHeight||15);
-        const box={l:point.x-w/2,r:point.x+w/2,t:point.y-h/2,b:point.y+h/2};
-        const overlap=occupied.some(o=>box.l<o.r+5&&box.r>o.l-5&&box.t<o.b+4&&box.b>o.t-4);
+        const w=Math.max(16,el.offsetWidth||32),h=Math.max(10,el.offsetHeight||13);
+        const box={l:point.x-w/2-4,r:point.x+w/2+4,t:point.y-h/2-3,b:point.y+h/2+3};
+        const x0=Math.floor(box.l/cellSize),x1=Math.floor(box.r/cellSize);
+        const y0=Math.floor(box.t/cellSize),y1=Math.floor(box.b/cellSize);
+        let overlap=false;
+        for(let x=x0;x<=x1&&!overlap;x++) for(let y=y0;y<=y1&&!overlap;y++) {
+          const bucket=buckets.get(x+":"+y)||[];
+          overlap=bucket.some(o=>box.l<o.r&&box.r>o.l&&box.t<o.b&&box.b>o.t);
+        }
         el.style.visibility=overlap?"hidden":"visible";
-        if(!overlap) occupied.push(box);
+        if(!overlap) for(let x=x0;x<=x1;x++) for(let y=y0;y<=y1;y++) {
+          const key=x+":"+y;
+          if(!buckets.has(key)) buckets.set(key,[]);
+          buckets.get(key).push(box);
+        }
       }
     });
   }
@@ -554,7 +578,11 @@
       markers=makeMapMarkers();
 
       host.replaceChildren();
-      globe=new Globe(host,{animateIn:true,waitForGlobeReady:true})
+      const waterStyle=document.createElement("style");
+      waterStyle.id="waa-globe-deep-ocean-performance";
+      waterStyle.textContent="#mapPage #worldGlobe.waa-three-earth{background:radial-gradient(ellipse at 48% 42%,#07527d 0%,#06375d 42%,#031d38 76%,#010b19 100%)!important}#mapPage #worldGlobe.waa-three-earth canvas{filter:saturate(1.82) contrast(1.16) brightness(.79)!important}";
+      if(!document.getElementById(waterStyle.id)) document.head.appendChild(waterStyle);
+      globe=new Globe(host,{animateIn:false,waitForGlobeReady:true})
         .width(Math.max(280,host.clientWidth))
         .height(Math.max(360,host.clientHeight))
         .backgroundColor("rgba(0,0,0,0)")
@@ -578,7 +606,11 @@
         .htmlLat(item=>item.lat)
         .htmlLng(item=>item.lng)
         .htmlAltitude(item=>item.altitude ?? 0.012)
-        .htmlElement(item=>makeElement(item))
+        .htmlElement(item=>{
+          const element=makeElement(item);
+          if(item.type==="country") labelElementById.set(item.id,element);
+          return element;
+        })
         .htmlTransitionDuration(0)
         .htmlElementVisibilityModifier((element,isVisible) => {
           element.style.opacity=isVisible ? "1" : "0";
@@ -586,7 +618,10 @@
         });
 
       const renderer=globe.renderer?.();
-      if(renderer?.setPixelRatio) renderer.setPixelRatio(Math.min(1.15,window.devicePixelRatio||1));
+      if(renderer?.setPixelRatio) {
+        const mobile=window.matchMedia?.("(max-width: 700px)")?.matches || false;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?0.78:0.95));
+      }
       const controls=globe.controls();
       controls.enableDamping=true;
       controls.dampingFactor=0.075;
