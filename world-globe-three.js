@@ -373,16 +373,26 @@
     throw lastError || new Error("دادهٔ مرزهای تاریخی دریافت نشد.");
   }
 
+  function syncZoomLabel() {
+    const label=$("atlasZoomValue");
+    if(!label || !globe) return;
+    const altitude=Number(globe.pointOfView().altitude || 1.72);
+    const percent=Math.max(50,Math.min(240,Math.round(172/altitude*100)));
+    label.textContent=percent.toLocaleString("fa-IR")+"٪";
+  }
+
   function bindControls() {
     $("atlasZoomIn")?.addEventListener("click",() => {
       if(!globe) return;
       const view=globe.pointOfView();
       globe.pointOfView({altitude:Math.max(0.72,Number(view.altitude||1.8)*0.82)},300);
+      setTimeout(syncZoomLabel,320);
     });
     $("atlasZoomOut")?.addEventListener("click",() => {
       if(!globe) return;
       const view=globe.pointOfView();
       globe.pointOfView({altitude:Math.min(5,Number(view.altitude||1.8)*1.22)},300);
+      setTimeout(syncZoomLabel,320);
     });
     $("globeReset")?.addEventListener("click",() => {
       if(!globe) return;
@@ -390,6 +400,7 @@
       globe.polygonCapColor(()=>"rgba(4,22,39,0.025)");
       globe.polygonStrokeColor(()=>"rgba(244,252,255,0.78)");
       globe.pointOfView({lat:20,lng:24,altitude:1.72},700);
+      setTimeout(syncZoomLabel,720);
       const status=$("globeStatusText");
       if(status) status.textContent="نمای کلی کرهٔ زمین • ۱۹۳۸";
     });
@@ -501,6 +512,7 @@
 
       bindControls();
       updateDimensions();
+      syncZoomLabel();
       if(resizeObserver) resizeObserver.disconnect();
       if(typeof ResizeObserver!=="undefined") {
         resizeObserver=new ResizeObserver(updateDimensions);
