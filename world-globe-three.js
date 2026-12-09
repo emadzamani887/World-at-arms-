@@ -247,7 +247,7 @@
         const p=loc?.capital;
         if(!p || !Number.isFinite(Number(p[1])) || !Number.isFinite(Number(p[2]))) return;
         result.push({
-          id:"capital-"+country,type:"capital",name:"Capital • "+country,
+          id:"capital-"+country,type:"capital",name:"Capital • "+displayCountryName(country),
           city:"Capital",country,lat:Number(p[1]),lng:Number(p[2]),altitude:0.018
         });
         // The current viewer sees the original game's military emblems on their own country.
@@ -424,7 +424,7 @@
       title.textContent=feature.__englishName || feature.__faName;
       const sub=document.createElement("small");
       const loc=(typeof globeMarkerLocations!=="undefined" && globeMarkerLocations[feature.__faName]) || null;
-      sub.textContent=loc?.capital?.[0] || feature.__englishName;
+      sub.textContent=feature.__englishName;
       button.append(title,sub);
       button.addEventListener("click",() => {
         focusFeature(feature);
