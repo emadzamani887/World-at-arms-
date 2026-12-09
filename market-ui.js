@@ -35,7 +35,7 @@ aircraft_carrier:'<path d="M6 39h52l-9 13H16z"/><path d="M13 36h38M38 35V20h8v15
 fighter:'<path d="m32 7 5 18 17 11v6l-17-4-3 18h-4l-3-18-17 4v-6l17-11z"/><path d="M25 28h14"/>',
 bomber:'<path d="m32 9 4 15 22 12v7l-22-5-2 17h-4l-2-17-22 5v-7l22-12z"/><path d="M18 34v7m28-7v7M27 24h10"/>',
 tanker:'<path d="M32 7C26 19 17 28 17 40a15 15 0 0 0 30 0C47 28 38 19 32 7Z"/><path d="M25 42c1 4 4 6 7 6"/>',
-cruise_missile:'<path d="M8 34h35l11-6v12l-11-4H8z"/><path d="m24 34-7-11 8 4 8 7m-9 0-7 11 8-4 8-7"/>',
+cruise_missile:'<path d="M6 32 47 25l10 7-10 7L6 32Z"/><path d="m25 29-8-13 15 11m-7 7-8 13 15-11"/><path d="m42 27 4-9 4 8m-8 11 4 9 4-8"/><path d="M9 32h-4"/>',
 ballistic_missile:'<path d="M32 7c-8 10-11 21-11 37h22c0-16-3-27-11-37Z"/><path d="m21 35-8 12v-8l8-9m22 5 8 12v-8l-8-9M26 44v7h12v-7"/><circle cx="32" cy="27" r="4"/>',
 icbm:'<path d="M32 6c-9 11-13 24-13 39h26C45 30 41 17 32 6Z"/><path d="m19 37-8 14v-9l8-10m26 5 8 14v-9l-8-10M26 45v8h12v-8"/><circle cx="32" cy="25" r="4"/>'
 };
@@ -92,6 +92,9 @@ st.textContent=[
 "#marketPage .item-chevron{grid-column:4;color:#bd8be8;font-size:25px;font-weight:500;line-height:1;justify-self:center}",
 "#marketPage .order-panel[hidden]{display:none!important}",
 "#marketPage .order-panel{margin-top:14px}",
+"#marketPage .order-panel[hidden]{display:none!important}",
+"#marketPage .order-panel{position:fixed;z-index:10020;top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height: min(86dvh,760px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;margin:0!important;border:1px solid rgba(193,151,232,.55);box-shadow:0 22px 70px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.04) inset}",
+"#marketPage .order-panel:before{content:'' ;position:fixed;inset:-100vmax;background:rgba(5,3,10,.78);backdrop-filter:blur(5px);z-index:-1}",
 "#marketPage .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}",
 "#marketPage .panel-head>b{font-size:15px;color:#f2e8fb}",
 "#marketPage .panel-head button{padding:5px 10px;font-size:11px;color:#bba9ca}",
@@ -119,6 +122,7 @@ const p=document.createElement("section");p.id="marketPage";p.className="page";
 p.innerHTML='<div class="mp market-top"><div class="market-balance" id="marketCash">—</div><div class="market-brand"><div class="market-brand-copy"><b>بازار جهانی</b><small>بازار لحظه‌ای • معاملات کشورها</small></div><span class="market-globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"/></svg></span></div></div><div class="tabs"><button class="active" data-tab="market">بازار</button><button data-tab="mine">معاملات من</button><button data-tab="history">تاریخچه</button></div><div id="marketMain"><div class="scope-switch"><button class="active" data-scope="resource">منابع</button><button data-scope="unit">ارتش</button></div><div class="market-list-head"><b id="marketListTitle">بازار لحظه‌ای منابع</b><small id="marketListSubtitle">قیمت هر واحد با تغییر فصل، موجودی و تنش جهانی تغییر می‌کند.</small></div><div class="items" id="marketItems"></div><div class="mp order-panel" id="marketOrderPanel" hidden><div class="panel-head"><b id="marketSelectedName">ثبت سفارش</b><button type="button" data-close-details>بستن</button></div><div class="side"><button class="active" data-side="buy">🛒 خرید</button><button data-side="sell">◇ فروش</button></div><label id="qtyLabel">مقدار</label><input id="marketQty" type="number" min="1" value="1"><div class="quick"><button data-qty="100000">۱۰۰ هزار</button><button data-qty="500000">۵۰۰ هزار</button><button data-qty="1000000">۱ میلیون</button><button data-qty="max">حداکثر</button></div><label>قیمت پیشنهادی هر واحد</label><input id="marketRange" type="range" min="-30" max="30" value="0"><small id="pctLabel">قیمت بازار</small><div class="summary"><div><small>قیمت هر واحد</small><strong id="unitPrice">—</strong></div><div><small>ارزش کل سفارش</small><strong id="totalPrice">—</strong></div></div><button id="marketSubmit" class="submit">ثبت سفارش خرید</button><small>مبلغ سفارش خرید یا موجودی سفارش فروش تا زمان معامله یا لغو رزرو می‌شود.</small><div class="mp"><b>سفارش‌های این آیتم</b><div class="books"><button class="active" data-book="sell">فروشندگان</button><button data-book="buy">خریداران</button></div><div id="marketBook"></div></div></div></div><div id="marketMine" hidden></div><div id="marketHistory" hidden></div>';
 document.body.insertBefore(p,document.getElementById("bottomNav")||null);
 }
+function setOrderPanel(open){itemPanelOpen=!!open;const panel=$("marketOrderPanel");if(panel)panel.hidden=!itemPanelOpen;document.body.style.overflow=itemPanelOpen?"hidden":"";}
 function price(){return Math.max(1,Math.round(selected.price*(1+pct/100)));}
 function stockCount(x){
 if(x.type==="unit")return Number(unitInventory.find(v=>v.unit_key===x.key)?.quantity||0);
@@ -200,6 +204,7 @@ const x=e.target.closest("[data-item]");
 if(x){selected=items.find(i=>i.key===x.dataset.item)||selected;itemPanelOpen=true;$("marketOrderPanel").hidden=false;itemList();form();render();return;}
 const sc=e.target.closest("[data-scope]");
 if(sc){scope=sc.dataset.scope;itemPanelOpen=false;$("marketOrderPanel").hidden=true;itemList();return;}
+if(e.target===$("marketOrderPanel")){setOrderPanel(false);itemList();return;}
 const close=e.target.closest("[data-close-details]");
 if(close){itemPanelOpen=false;$("marketOrderPanel").hidden=true;itemList();return;}
 const t=e.target.closest("[data-tab]");
