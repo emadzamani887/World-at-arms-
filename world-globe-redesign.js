@@ -32,7 +32,7 @@
     'Philippines':'فیلیپین','Iceland':'ایسلند','Luxembourg':'لوکزامبورگ',
     'Estonia':'استونی','Latvia':'لتونی','Lithuania':'لیتوانی','Yemen':'یمن'
   };
-  const palette = ['#e9a15f','#68b9a5','#73aee7','#c18cdb','#e47fa1','#78c5d0','#d2b45e','#91b66e','#dc9271','#8c9fd0','#d77c77','#65a987'];
+  const palette = ['#9b9b70','#7fa38a','#8ca8b8','#b59a79','#a78e9c','#7faaa7','#c0aa72','#829a75','#b58b72','#8295a9','#a97872','#6f9b86'];
   const straits = [
     {id:'strait-hormuz',name:'تنگه هرمز',lat:26.566,lng:56.25,kind:'strait'},
     {id:'strait-suez',name:'کانال سوئز',lat:30.45,lng:32.35,kind:'strait'},
@@ -167,6 +167,48 @@
     }
     ctx.restore();
   }
+  function drawOceanTexture(cx,cy,r) {
+    ctx.save();ctx.globalCompositeOperation='screen';
+    for(let i=0;i<190;i++){
+      const a=i*2.3999632297,rr=r*(.12+((i*37)%83)/100);
+      const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.72;
+      const len=5+((i*13)%17),bend=Math.sin(i*1.7)*3;
+      ctx.beginPath();ctx.moveTo(x-len,y);
+      ctx.quadraticCurveTo(x,y+bend,x+len,y+Math.sin(i)*1.5);
+      ctx.strokeStyle=i%4===0?'rgba(151,225,239,.16)':'rgba(80,176,207,.12)';
+      ctx.lineWidth=i%5===0?1.35:.7;ctx.stroke();
+    }
+    const sheen=ctx.createRadialGradient(cx-r*.35,cy-r*.4,r*.05,cx,cy,r*1.05);
+    sheen.addColorStop(0,'rgba(163,226,229,.13)');
+    sheen.addColorStop(.58,'rgba(44,144,177,.025)');
+    sheen.addColorStop(1,'rgba(0,20,48,.23)');
+    ctx.fillStyle=sheen;ctx.fillRect(cx-r,cy-r,r*2,r*2);ctx.restore();
+  }
+  function drawCountryLabels() {
+    ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+    features.forEach(f=>{
+      const g=f.geometry;if(!g)return;
+      const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
+      let minLat=90,maxLat=-90,minLng=180,maxLng=-180,count=0;
+      polys.forEach(poly=>(poly||[]).forEach(ring=>(ring||[]).forEach(pt=>{
+        const lng=Number(pt[0]),lat=Number(pt[1]);
+        if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
+        minLat=Math.min(minLat,lat);maxLat=Math.max(maxLat,lat);
+        minLng=Math.min(minLng,lng);maxLng=Math.max(maxLng,lng);count++;
+      })));
+      if(count<4||(maxLat-minLat)*(maxLng-minLng)<1.15)return;
+      const lat=(minLat+maxLat)/2,lng=(minLng+maxLng)/2,p=project(lat,lng);
+      if(p.z<.24)return;
+      const label=countryLabel(f).fa;if(!label||label==='کشور ناشناخته')return;
+      const fontSize=Math.max(7,Math.min(11,7.2+(maxLng-minLng)*.055));
+      ctx.font='800 '+fontSize+'px Vazirmatn, Tahoma, sans-serif';
+      ctx.lineWidth=2.7;ctx.strokeStyle='rgba(5,24,39,.88)';
+      ctx.fillStyle='rgba(255,255,255,.96)';
+      const maxWidth=Math.max(28,(maxLng-minLng)*1.4);
+      ctx.strokeText(label,p.x,p.y,maxWidth);ctx.fillText(label,p.x,p.y,maxWidth);
+    });
+    ctx.restore();
+  }
   function render() {
     if(!canvas || !ctx) return;
     const w=width,h=height,cx=w/2,cy=h*.51,r=Math.min(w,h)*.425*zoom;
@@ -174,8 +216,9 @@
     const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#06182e');bg.addColorStop(.55,'#0b3453');bg.addColorStop(1,'#071b32');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
     const glow=ctx.createRadialGradient(cx,cy,r*.15,cx,cy,r*1.4);glow.addColorStop(0,'rgba(49,184,220,.18)');glow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
     ctx.save();ctx.shadowColor='#26c8ff';ctx.shadowBlur=30;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
-    const ocean=ctx.createRadialGradient(cx-r*.34,cy-r*.38,r*.08,cx,cy,r*1.05);ocean.addColorStop(0,'#2d9bb4');ocean.addColorStop(.42,'#146e94');ocean.addColorStop(.82,'#0a426b');ocean.addColorStop(1,'#062846');ctx.fillStyle=ocean;ctx.fill();ctx.restore();
+    const ocean=ctx.createRadialGradient(cx-r*.34,cy-r*.38,r*.06,cx,cy,r*1.08);ocean.addColorStop(0,'#287f9e');ocean.addColorStop(.28,'#17698c');ocean.addColorStop(.62,'#105477');ocean.addColorStop(.86,'#0a3b61');ocean.addColorStop(1,'#062642');ctx.fillStyle=ocean;ctx.fill();ctx.restore();
     ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+    drawOceanTexture(cx,cy,r);
     paths=[];
     features.forEach((f,i)=>{
       const count=featurePath(f);if(count<3)return;
@@ -186,6 +229,7 @@
       paths.push({feature:f});
     });
     drawGrid(cx,cy,r);
+    drawCountryLabels();
     ctx.restore();
     ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='rgba(134,233,255,.95)';ctx.lineWidth=2;ctx.stroke();
     ctx.beginPath();ctx.ellipse(cx-r*.18,cy-r*.8,r*.46,r*.09,-.16,Math.PI,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,.15)';ctx.lineWidth=2;ctx.stroke();ctx.restore();
