@@ -24069,7 +24069,7 @@ function renderAtlasSearchResults(query){
   const c=rows[Number(btn.dataset.atlasResult)];focusGlobeCountry(c);
  }));
 }
-async function initializeWorldGlobe(){
+async function initializeWorldGlobeLegacy(){
  if(globeRuntime.started||globeRuntime.loading)return;
  globeRuntime.loading=true;
  const host=$("worldGlobe"),error=$("globeError"),status=$("globeStatusText");
