@@ -5900,13 +5900,13 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 
 <section id="mapPage" class="page">
 <div class="banner"><h2> نقشه جهان</h2><p>WorldInWar • HISTORICAL PAPER ATLAS</p></div>
-<div class="panel globe-panel waa-flat-atlas-panel">
+<div class="panel globe-panel">
   <div class="globe-toolbar">
     <div><strong>نقشهٔ تاریخی جهان • اطلس دوبعدی</strong><small id="globeStatusText">آماده‌سازی نقشهٔ جهان...</small></div>
     <div class="globe-live"><i></i> WORLD ATLAS 1938</div>
   </div>
   <div id="globeProgressWrap" class="globe-progress" hidden><div class="globe-progress-head"><span id="globeProgressLabel">در حال آماده‌سازی نقشه</span><b id="globeProgressValue">۰٪</b></div><div class="globe-progress-track"><span id="globeProgressBar"></span></div><small id="globeProgressDetail">دریافت مرزهای تاریخی</small></div>
-  <div id="worldGlobe" class="world-globe waa-flat-atlas" aria-label="نقشه دوبعدی رنگی جهان با مرزهای تاریخی"></div>
+  <div id="worldGlobe" class="world-globe" aria-label="نقشه دوبعدی رنگی جهان با مرزهای تاریخی"></div>
   <div id="globeError" class="globe-error" hidden></div>
   <div class="globe-controls"><div class="atlas-zoom-controls"><button type="button" id="atlasZoomOut" aria-label="کوچک‌نمایی">−</button><span id="atlasZoomValue">۱۰۰٪</span><button type="button" id="atlasZoomIn" aria-label="بزرگ‌نمایی">+</button><button type="button" id="globeReset">◎ نمای کامل</button></div></div>
   <div class="globe-legend"><span>🗺️ مرز کشورهای جهان</span><span>برای جابه‌جایی نقشه آن را بکشید؛ روی کشور بزنید تا اطلاعاتش نمایش داده شود.</span></div>
@@ -24026,138 +24026,6 @@ function focusGlobeCountry(c){
  showGlobeCountry(c,c.capital?.[0]);
 }
 
-function projectAtlasPoint(lon,lat){
- const width=1200,height=620,padX=24,padY=22;
- return [padX+(lon+180)/360*(width-padX*2),padY+(90-lat)/180*(height-padY*2)];
-}
-function atlasGeometryPath(geometry){
- if(!geometry)return "";
- const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.type==="MultiPolygon"?geometry.coordinates:[];
- const parts=[];
- for(const polygon of polygons){
-  for(const ring of polygon||[]){
-   if(!Array.isArray(ring)||ring.length<2)continue;
-   let d="",pen=false,previous=null;
-   for(const point of ring){
-    const lon=Number(point?.[0]),lat=Number(point?.[1]);
-    if(!Number.isFinite(lon)||!Number.isFinite(lat))continue;
-    const [x,y]=projectAtlasPoint(lon,lat);
-    if(!pen||previous!==null&&Math.abs(lon-previous)>180){d+=` M ${x.toFixed(1)} ${y.toFixed(1)}`;pen=true;}
-    else d+=` L ${x.toFixed(1)} ${y.toFixed(1)}`;
-    previous=lon;
-   }
-   if(d)parts.push(d+" Z");
-  }
- }
- return parts.join(" ");
-}
-function focusGlobeCountry(c){
- if(!c||!globeRuntime.globe)return;
- const feature=globeRuntime.features?.find(f=>f.__country===c||f.__country?.historicName===c.historicName);
- if(feature?.__labelPoint){
-  globeRuntime.globe.pointOfView({lat:feature.__labelPoint[1],lng:feature.__labelPoint[0],altitude:1.55},900);
- }
- showGlobeCountry(c);
-}
-function renderAtlasSearchResults(query){
- const box=$("globeSearchResults");if(!box)return;
- const rows=globeFindCountry(query);
- if(!String(query||"").trim()){box.innerHTML="";return;}
- if(!rows.length){box.innerHTML='<div class="atlas-search-empty">کشوری با این نام پیدا نشد.</div>';return;}
- box.innerHTML=rows.map((c,i)=>'<button type="button" class="atlas-search-result" data-atlas-result="'+i+'"><strong>'+escapeHTML(persianCountryName(c))+'</strong><small>'+escapeHTML(c.capital?.[0]||"پایتخت ثبت نشده")+'</small></button>').join("");
- box.querySelectorAll("[data-atlas-result]").forEach(btn=>btn.addEventListener("click",()=>{
-  const c=rows[Number(btn.dataset.atlasResult)];focusGlobeCountry(c);
- }));
-}
-async function initializeWorldGlobeLegacy(){
- if(globeRuntime.started||globeRuntime.loading)return;
- globeRuntime.loading=true;
- const host=$("worldGlobe"),error=$("globeError"),status=$("globeStatusText");
- try{
-  if(!host)throw new Error("محل نمایش نقشه پیدا نشد");
-  if(error){error.hidden=true;error.textContent="";}
-  if(status)status.textContent="دریافت مرزهای تاریخی جهان...";
-  host.innerHTML='<div class="waa-atlas-loading">در حال بارگذاری اطلس جهان…</div>';
-  const urls=[
-   "https://cdn.jsdelivr.net/gh/aourednik/historical-basemaps@master/geojson/world_1938.geojson",
-   "https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_1938.geojson"
-  ];
-  let geo=null,lastError=null;
-  for(const url of urls){try{const response=await fetch(url,{mode:"cors",cache:"force-cache"});if(!response.ok)throw new Error("HTTP "+response.status);geo=await response.json();if(geo?.features?.length)break;}catch(e){lastError=e;}}
-  if(!geo?.features?.length)throw lastError||new Error("داده مرزهای تاریخی دریافت نشد");
-  const aliases={
-   "USSR":"اتحاد جماهیر شوروی","Germany":"آلمان","Poland":"لهستان","Czechoslovakia":"چکسلواکی","Austria":"اتریش","Italy":"ایتالیا","Spain":"اسپانیا","France":"فرانسه","United Kingdom":"بریتانیا","United States":"آمریکا","Japan":"ژاپن","China":"چین","Iran":"ایران","Persia":"ایران","Turkey":"ترکیه","Yugoslavia":"یوگسلاوی","Romania":"رومانی","Hungary":"مجارستان","Bulgaria":"بلغارستان","Greece":"یونان","Afghanistan":"افغانستان","Iraq":"عراق","Saudi Arabia":"عربستان سعودی","Egypt":"مصر","Netherlands":"هلند","Belgium":"بلژیک","Switzerland":"سوئیس","Sweden":"سوئد","Norway":"نروژ","Finland":"فنلاند","Portugal":"پرتغال","Denmark":"دانمارک","Ireland":"ایرلند","Canada":"کانادا","Mexico":"مکزیک","Brazil":"برزیل","Argentina":"آرژانتین","Australia":"استرالیا","New Zealand":"نیوزیلند","India":"هند","Siam":"سیام","Mongolia":"مغولستان","Manchuria":"منچوری","Dutch East Indies":"هند شرقی هلند","French Indo-China":"هندوچین فرانسه","Algeria (France)":"الجزایر","Belgian Congo":"کنگوی بلژیک","Union of South Africa":"آفریقای جنوبی","Qatar":"قطر","Kuwait":"کویت","Jordan":"اردن","Libya":"لیبی","Tunisia":"تونس","Albania":"آلبانی","Chile":"شیلی","Colombia":"کلمبیا","Peru":"پرو","Venezuela":"ونزوئلا","Uruguay":"اروگوئه","Paraguay":"پاراگوئه","Bolivia":"بولیوی","Ecuador":"اکوادور","Cuba":"کوبا","Haiti":"هائیتی","Honduras":"هندوراس","Guatemala":"گواتمالا","Nicaragua":"نیکاراگوئه","Panama":"پاناما","Costa Rica":"کاستاریکا","El Salvador":"السالوادور","Dominican Republic":"جمهوری دومینیکن","Liberia":"لیبریا","Sudan":"سودان","Nigeria":"نیجریه","Kenya":"کنیا","Uganda":"اوگاندا","Togo":"توگو","Sierra Leone":"سیرالئون","Philippines":"فیلیپین","Iceland":"ایسلند","Luxembourg":"لوکزامبورگ","Estonia":"استونی","Latvia":"لتونی","Lithuania":"لیتوانی","Yemen":"یمن"
-  };
-  const palette=["#ef806d","#e6bd58","#63b9a5","#6da9e8","#b18bd8","#e58ab0","#7dc1d2","#a5bd65","#d99b67","#8b9fce","#d56f72","#65aa83"];
-  const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const project=(lon,lat)=>[(lon+180)*1200/360,(90-lat)*600/180];
-  const ringPath=ring=>ring.map((p,i)=>{const q=project(p[0],p[1]);return (i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1);}).join(" ")+" Z";
-  const geometryPath=g=>{
-   if(!g)return "";
-   const polys=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];
-   return polys.map(poly=>poly.map(r=>ringPath(r)).join(" ")).join(" ");
-  };
-  const features=geo.features.map((f,i)=>{
-   const p=f.properties||{},en=String(p.NAME_EN||p.ADMIN||p.name||p.NAME||p.SOVEREIGNT||"").trim();
-   const fa=aliases[en]||aliases[String(p.NAME||"").trim()]||en;
-   return {...f,__en:en,__fa:fa,__color:palette[i%palette.length]};
-  }).filter(f=>geometryPath(f.geometry));
-  const countryByFa=new Map(features.map(f=>[f.__fa,f]));
-  host.innerHTML='<svg class="waa-atlas-svg" viewBox="0 0 1200 600" role="img" aria-label="نقشه رنگی جهان"><defs><filter id="waaMapShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#001b35" flood-opacity=".42"/></filter></defs><g class="waa-atlas-world"></g><g class="waa-atlas-resources"></g></svg>';
-  const svg=host.querySelector("svg"),world=svg.querySelector(".waa-atlas-world"),resources=svg.querySelector(".waa-atlas-resources");
-  world.innerHTML=features.map((f,i)=>'<path class="waa-atlas-country" data-country-index="'+i+'" data-country-name="'+esc(f.__fa)+'" d="'+geometryPath(f.geometry)+'" fill="'+f.__color+'" fill-rule="evenodd"><title>'+esc(f.__fa)+'</title></path>').join("");
-  world.querySelectorAll("path").forEach(path=>path.addEventListener("click",()=>{
-   const f=features[Number(path.dataset.countryIndex)];if(!f)return;
-   world.querySelectorAll("path").forEach(p=>p.classList.remove("selected"));
-   path.classList.add("selected");
-   const country={name:{common:f.__fa,official:f.__fa},translations:{fas:{common:f.__fa}},capital:[],region:"مرز تاریخی",historicName:f.__en};
-   globeRuntime.selected=country;showGlobeCountry(country);
-   if(status)status.textContent="کشور انتخاب‌شده: "+f.__fa;
-  }));
-  const sites=[
-   ["نفت خلیج فارس",26.2,52.1,"🛢️"],["نفت دریای عمان",22.8,59.2,"🛢️"],["نفت دریای شمال",56.8,2.7,"🛢️"],["نفت خلیج مکزیک",25.2,-90.1,"🛢️"],["نفت دریای چین جنوبی",12,113.2,"🛢️"],["نفت دریای نروژ",66,4,"🛢️"],
-   ["آهن دریای مدیترانه",35.4,18.1,"▰"],["آهن دریای سیاه",43.1,34,"▰"],["آهن دریای عرب",16.1,65.4,"▰"],["آهن اقیانوس هند",-9.2,72,"▰"],["آهن دریای بالتیک",57.2,19.4,"▰"],["آهن اقیانوس آرام",5.2,-125,"▰"],
-   ["انرژی هسته‌ای دریای عمان",19.8,62.1,"☢️"],["انرژی هسته‌ای مدیترانه",32,10.1,"☢️"],["انرژی هسته‌ای اقیانوس اطلس",.2,-35,"☢️"],["انرژی هسته‌ای دریای ژاپن",37.1,130,"☢️"],["انرژی هسته‌ای کارائیب",18.1,-65.1,"☢️"]
-  ];
-  resources.innerHTML=sites.map(s=>{const p=project(s[2],s[1]);return '<g class="waa-atlas-resource" transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')" tabindex="0" role="button" aria-label="'+esc(s[0])+'"><circle r="15"></circle><text y="5" text-anchor="middle">'+s[3]+'</text><title>'+esc(s[0])+'</title></g>';}).join("");
-  resources.querySelectorAll(".waa-atlas-resource").forEach((el,i)=>{const s=sites[i];el.addEventListener("click",()=>{const info=$("globeCountryInfo");if(info)info.innerHTML="<strong>"+esc(s[0])+"</strong><br>منبع دریایی طراحی‌شده برای گیم‌پلی.";});});
-  let scale=1,tx=0,ty=0,drag=null;
-  const worldGroup=svg.querySelector(".waa-atlas-world"),resourceGroup=svg.querySelector(".waa-atlas-resources");
-  const apply=()=>{const t="translate("+tx+" "+ty+") scale("+scale+")";worldGroup.setAttribute("transform",t);resourceGroup.setAttribute("transform",t);const z=$("atlasZoomValue");if(z)z.textContent=Math.round(scale*100).toLocaleString("fa-IR")+"٪";};
-  const zoom=(factor)=>{scale=Math.max(.75,Math.min(4,scale*factor));apply();};
-  $("atlasZoomIn")?.addEventListener("click",()=>zoom(1.2));$("atlasZoomOut")?.addEventListener("click",()=>zoom(1/1.2));
-  $("globeReset")?.addEventListener("click",()=>{scale=1;tx=0;ty=0;apply();});
-  svg.addEventListener("pointerdown",e=>{if(e.target.closest(".waa-atlas-country,.waa-atlas-resource"))return;drag={x:e.clientX-tx,y:e.clientY-ty};svg.setPointerCapture?.(e.pointerId);});
-  svg.addEventListener("pointermove",e=>{if(!drag)return;tx=e.clientX-drag.x;ty=e.clientY-drag.y;apply();});
-  const stop=()=>{drag=null;};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
-  svg.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
-  const search=$("globeSearchInput"),results=$("globeSearchResults");
-  if(search&&!search.dataset.flatBound){search.dataset.flatBound="1";search.addEventListener("input",()=>{
-   if(!results)return;const q=search.value.trim().toLocaleLowerCase("fa");
-   if(!q){results.innerHTML="";return;}
-   const found=features.filter(f=>f.__fa.toLocaleLowerCase("fa").includes(q)||f.__en.toLowerCase().includes(q)).slice(0,8);
-   results.innerHTML=found.map(f=>'<button type="button" class="atlas-search-result" data-flat-country="'+esc(f.__fa)+'"><strong>'+esc(f.__fa)+'</strong><small>'+esc(f.__en)+'</small></button>').join("")||'<div class="atlas-search-empty">کشوری پیدا نشد.</div>';
-   results.querySelectorAll("[data-flat-country]").forEach(b=>b.addEventListener("click",()=>{const f=countryByFa.get(b.dataset.flatCountry);if(!f)return;const path=world.querySelector('[data-country-name="'+CSS.escape(f.__fa)+'"]');path?.classList.add("selected");showGlobeCountry({name:{common:f.__fa,official:f.__fa},translations:{fas:{common:f.__fa}},capital:[],region:"مرز تاریخی",historicName:f.__en});results.innerHTML="";}));
-  });}
-  const myName=String(state.myCountry?.name||"").trim(),myAliases={"شوروی":"اتحاد جماهیر شوروی","ایالات متحده":"آمریکا","ایالات متحده آمریکا":"آمریکا"};
-  const mine=myAliases[myName]||myName;
-  const myFeature=features.find(f=>f.__fa===mine);
-  if(myFeature){const p=world.querySelector('[data-country-name="'+CSS.escape(myFeature.__fa)+'"]');p?.classList.add("my-country");}
-  const mineLabel=$("globeMyCountryColor");if(mineLabel)mineLabel.textContent=myFeature?"کشور شما: "+myFeature.__fa:"کشور شما در داده‌های این نقشه پیدا نشد.";
-  const resourceStatus=$("globeResourceStatus");if(resourceStatus)resourceStatus.textContent="منابع نمایشی: "+sites.length+" نقطه • نفت، آهن و انرژی هسته‌ای";
-  globeRuntime.features=features;globeRuntime.countries=features.map(f=>({name:{common:f.__fa,official:f.__fa},translations:{fas:{common:f.__fa}},capital:[],historicName:f.__en}));globeRuntime.globe=null;globeRuntime.started=true;globeRuntime.paused=false;
-  if(status)status.textContent="اطلس دوبعدی آماده است • "+features.length+" ناحیه تاریخی";
- }catch(e){
-  console.error("WORLD 2D ATLAS",e);if(status)status.textContent="بارگذاری نقشه ناموفق بود";
-  if(error){error.hidden=false;error.textContent="بارگذاری نقشه ناموفق بود: "+(e?.message||"خطای نامشخص");}
-  host.innerHTML='<div class="waa-atlas-loading">نقشه در دسترس نیست. اتصال اینترنت و داده‌های جغرافیایی را بررسی کنید.</div>';
- }finally{globeRuntime.loading=false;}
-}
-function focusGlobeCountry(country){
- const name=String(country?.name?.common||country?.name||"");
- const path=document.querySelector('#worldGlobe [data-country-name="'+CSS.escape(name)+'"]');
- if(path){document.querySelectorAll("#worldGlobe .waa-atlas-country").forEach(p=>p.classList.remove("selected"));path.classList.add("selected");showGlobeCountry(country);}
-}
 function setGlobeVisible(visible){
  const host=$("worldGlobe");
  if(host)host.style.visibility=visible?"visible":"hidden";
@@ -28788,22 +28656,7 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 </script>
 
 
-<style id="waa-flat-atlas-no-webgl">
-#mapPage .waa-flat-atlas-panel{background:linear-gradient(145deg,#071b31,#0c3150)!important;border:1px solid #3989b7!important}
-#mapPage .waa-flat-atlas{position:relative!important;width:100%!important;height:clamp(360px,66vh,680px)!important;min-height:360px!important;overflow:hidden!important;border:1px solid #55c8ed!important;border-radius:17px!important;background:radial-gradient(ellipse at 50% 42%,#1d7da0 0%,#10577e 56%,#082c4d 100%)!important;touch-action:pan-y;box-shadow:inset 0 0 45px #00172c99,0 12px 30px #00172c66!important}
-#mapPage .waa-atlas-svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-#mapPage .waa-atlas-svg:active{cursor:grabbing}
-#mapPage .waa-atlas-country{stroke:#e7f8ff;stroke-width:1.05;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;filter:url(#waaMapShadow);transition:filter .15s,opacity .15s}
-#mapPage .waa-atlas-country:hover{filter:brightness(1.22) drop-shadow(0 0 4px #fff);stroke-width:1.7}
-#mapPage .waa-atlas-country.selected{stroke:#fff5a8;stroke-width:2.6;filter:brightness(1.24) drop-shadow(0 0 7px #ffe28a)}
-#mapPage .waa-atlas-country.my-country{stroke:#8affd3;stroke-width:2.4}
-#mapPage .waa-atlas-resource{cursor:pointer;filter:drop-shadow(0 2px 4px #00172c);outline:none}
-#mapPage .waa-atlas-resource circle{fill:#09243b;stroke:#d9f7ff;stroke-width:1.5}
-#mapPage .waa-atlas-resource text{font-size:19px;paint-order:stroke;stroke:#08243a;stroke-width:2px}
-#mapPage .waa-atlas-loading{display:grid;place-items:center;width:100%;height:100%;padding:20px;color:#e8f8ff;font-weight:800;text-align:center}
-#mapPage .globe-toolbar strong,#mapPage .globe-toolbar small{color:#e8f8ff!important}
-#mapPage .globe-legend,#mapPage .globe-my-country-color{color:#d7efff!important}
-</style>
+
 
 
 
@@ -28824,7 +28677,7 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 #mapPage .globe-legend,#mapPage .globe-my-country-color{color:#d9f3ff!important}
 @media(max-width:520px){#mapPage .waa-fantasy-globe-shell{height:clamp(380px,62vh,560px);min-height:380px}#mapPage .waa-fantasy-globe-hint{font-size:9px}}
 </style>
-<script src="world-globe-redesign.js?v=20261209-globe4"></script>
+<script src="world-globe-redesign.js?v=20261209-globe5"></script>
 
 </body>
 </html>
