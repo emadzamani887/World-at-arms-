@@ -20268,7 +20268,7 @@ const nav=$("bottomNav");
 if(nav){
 const shouldShow=Boolean(state.myCountry)&&!["loadingPage","countryPage","warRoomPage","checkoutPage"].includes(id);
 nav.classList.toggle("visible",shouldShow);
-const homePages=["managementPage","governmentPage","countryHubPage","infrastructurePage","economyPage","hqPage","arsenalPage","communicationsPage","diplomacyPage"];
+const homePages=["managementPage","governmentPage","countryHubPage","infrastructurePage","economyPage","hqPage","arsenalPage","communicationsPage","diplomacyPage","marketPage"];
 nav.querySelectorAll("[data-nav]").forEach(button=>{
 const target=button.dataset.nav;
 const active=target===id||(target==="managementPage"&&homePages.includes(id));
