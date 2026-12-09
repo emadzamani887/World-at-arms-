@@ -5899,27 +5899,27 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 </section>
 
 <section id="mapPage" class="page">
-<div class="banner"><h2> نقشه جهان</h2><p>WorldInWar • REAL 3D EARTH • 1938</p></div>
+<div class="banner"><h2>World Map</h2><p>WorldInWar • REAL 3D EARTH • 1938</p></div>
 <div class="panel globe-panel waa-three-earth-panel">
   <div class="globe-toolbar">
-    <div><strong>کرهٔ سه‌بعدی زمین • اطلس تاریخی ۱۹۳۸</strong><small id="globeStatusText">آماده‌سازی نقشهٔ جهان...</small></div>
+    <div><strong>3D Earth • Historical Atlas 1938</strong><small id="globeStatusText">Preparing world map...</small></div>
     <div class="globe-live"><i></i> WORLD ATLAS 1938</div>
   </div>
-  <div id="globeProgressWrap" class="globe-progress" hidden><div class="globe-progress-head"><span id="globeProgressLabel">در حال آماده‌سازی نقشه</span><b id="globeProgressValue">۰٪</b></div><div class="globe-progress-track"><span id="globeProgressBar"></span></div><small id="globeProgressDetail">دریافت مرزهای تاریخی</small></div>
-  <div id="worldGlobe" class="world-globe waa-three-earth" aria-label="کرهٔ سه‌بعدی زمین با مرزهای تاریخی و نام فارسی کشورها"></div>
+  <div id="globeProgressWrap" class="globe-progress" hidden><div class="globe-progress-head"><span id="globeProgressLabel">Preparing map</span><b id="globeProgressValue">0%</b></div><div class="globe-progress-track"><span id="globeProgressBar"></span></div><small id="globeProgressDetail">Loading historical borders</small></div>
+  <div id="worldGlobe" class="world-globe waa-three-earth" aria-label="3D Earth globe with historical borders and English country names"></div>
   <div id="globeError" class="globe-error" hidden></div>
-  <div class="globe-controls"><div class="atlas-zoom-controls"><button type="button" id="atlasZoomOut" aria-label="کوچک‌نمایی">−</button><span id="atlasZoomValue">۱۰۰٪</span><button type="button" id="atlasZoomIn" aria-label="بزرگ‌نمایی">+</button><button type="button" id="globeReset">◎ نمای کامل</button></div></div>
-  <div class="globe-legend"><span>🗺️ مرز کشورهای جهان</span><span>برای جابه‌جایی نقشه آن را بکشید؛ روی کشور بزنید تا اطلاعاتش نمایش داده شود.</span></div>
-  <div class="globe-legend" style="margin-top:8px;gap:9px;flex-wrap:wrap"><span>🛢️ سکوهای نفت</span><span>▰ شمش آهن</span><span>☢️ انرژی هسته‌ای</span></div>
-  <div id="globeResourceStatus" class="globe-my-country-color">نشانگر منابع روی نقشه</div>
-  <div id="globeMyCountryColor" class="globe-my-country-color">کشور شما روی نقشه مشخص می‌شود.</div>
+  <div class="globe-controls"><div class="atlas-zoom-controls"><button type="button" id="atlasZoomOut" aria-label="Zoom out">−</button><span id="atlasZoomValue">100%</span><button type="button" id="atlasZoomIn" aria-label="Zoom in">+</button><button type="button" id="globeReset">◎ Reset View</button></div></div>
+  <div class="globe-legend"><span>🗺️ Country Borders</span><span>Drag to rotate. Select a country to view its information.</span></div>
+  <div class="globe-legend" style="margin-top:8px;gap:9px;flex-wrap:wrap"><span>🛢️ Oil Fields</span><span>▰ Iron Deposits</span><span>☢️ Uranium Sites</span></div>
+  <div id="globeResourceStatus" class="globe-my-country-color">Map resource markers</div>
+  <div id="globeMyCountryColor" class="globe-my-country-color">Your country is highlighted on the map.</div>
 </div>
 <div class="panel globe-info-panel">
-  <div class="section-title"><h3>📍 اطلاعات موقعیت</h3><small>WORLD DIRECTORY</small></div>
-  <div id="globeCountryInfo" class="globe-country-info">روی یک کشور بزنید یا نامش را جست‌وجو کنید.</div>
+  <div class="section-title"><h3>📍 Location Information</h3><small>WORLD DIRECTORY</small></div>
+  <div id="globeCountryInfo" class="globe-country-info">Select a country or search for its name.</div>
   <div class="globe-search-row">
-    <input id="globeSearchInput" type="search" placeholder="جست‌وجوی کشور یا پایتخت..." autocomplete="off">
-    <button type="button" id="globeSearchButton">جست‌وجو</button>
+    <input id="globeSearchInput" type="search" placeholder="Search country..." autocomplete="off">
+    <button type="button" id="globeSearchButton">Search</button>
   </div>
   <div id="globeSearchResults" class="globe-search-results"></div>
 </div>
@@ -23387,37 +23387,37 @@ const globeMarkerLocations={
  "یوگسلاوی":{capital:["Belgrade",44.7866,20.4489],airfield:["Nis",43.3209,21.8958],port:["Split",43.5081,16.4402]},
  "یونان":{capital:["Athens",37.9838,23.7275],airfield:["Larissa",39.6390,22.4191],port:["Piraeus",37.9420,23.6460]}
 };
-// منابع دریایی بازی؛ نقاط گیم‌پلی در آب‌های آزاد اطراف قاره‌ها.
-const globeOceanResourceLocations=[{id:'sea-oil-north',name:'میدان نفتی دریای شمال',resourceType:'oil',lat:56.1,lng:3.2},
-{id:'sea-iron-baltic',name:'معدن آهن دریای بالتیک',resourceType:'iron',lat:56,lng:19.1},
-{id:'sea-uranium-norwegian',name:'منبع اورانیوم دریای نروژ',resourceType:'uranium',lat:67.1,lng:2.2},
-{id:'sea-oil-biscay',name:'میدان نفتی خلیج بیسکای',resourceType:'oil',lat:45,lng:-6},
-{id:'sea-iron-med',name:'معدن آهن مدیترانه',resourceType:'iron',lat:37.2,lng:5.8},
-{id:'sea-uranium-black',name:'منبع اورانیوم دریای سیاه',resourceType:'uranium',lat:43.6,lng:34},
-{id:'sea-oil-gulf',name:'میدان نفتی خلیج فارس',resourceType:'oil',lat:26.5,lng:52.3},
-{id:'sea-iron-oman',name:'معدن آهن دریای عمان',resourceType:'iron',lat:23.2,lng:60.2},
-{id:'sea-uranium-arabian',name:'منبع اورانیوم دریای عرب',resourceType:'uranium',lat:15.8,lng:65},
-{id:'sea-oil-red',name:'میدان نفتی دریای سرخ',resourceType:'oil',lat:20,lng:38},
-{id:'sea-uranium-aden',name:'منبع اورانیوم خلیج عدن',resourceType:'uranium',lat:12,lng:48},
-{id:'sea-iron-guinea',name:'معدن آهن خلیج گینه',resourceType:'iron',lat:1.8,lng:3.5},
-{id:'sea-oil-mexico',name:'میدان نفتی خلیج مکزیک',resourceType:'oil',lat:25,lng:-91},
-{id:'sea-iron-atlantic',name:'معدن آهن اطلس شمالی',resourceType:'iron',lat:34,lng:-72},
-{id:'sea-uranium-alaska',name:'منبع اورانیوم آرام شمالی',resourceType:'uranium',lat:53,lng:-150},
-{id:'sea-iron-california',name:'معدن آهن ساحل آرام آمریکا',resourceType:'iron',lat:32,lng:-124},
-{id:'sea-oil-brazil',name:'میدان نفتی اطلس جنوبی',resourceType:'oil',lat:-10,lng:-35},
-{id:'sea-uranium-south-atlantic',name:'منبع اورانیوم اطلس جنوبی',resourceType:'uranium',lat:-25,lng:-10},
-{id:'sea-oil-japan',name:'میدان نفتی دریای ژاپن',resourceType:'oil',lat:40,lng:134},
-{id:'sea-iron-east-china',name:'معدن آهن دریای چین شرقی',resourceType:'iron',lat:27,lng:126},
-{id:'sea-oil-south-china',name:'میدان نفتی دریای چین جنوبی',resourceType:'oil',lat:12,lng:113},
-{id:'sea-uranium-philippines',name:'منبع اورانیوم دریای فیلیپین',resourceType:'uranium',lat:15,lng:135},
-{id:'sea-iron-bengal',name:'معدن آهن خلیج بنگال',resourceType:'iron',lat:14,lng:88},
-{id:'sea-oil-indian',name:'میدان نفتی اقیانوس هند',resourceType:'oil',lat:8,lng:72},
-{id:'sea-iron-australia',name:'معدن آهن شمال‌غرب استرالیا',resourceType:'iron',lat:-17,lng:116},
-{id:'sea-oil-timor',name:'میدان نفتی دریای تیمور',resourceType:'oil',lat:-11,lng:127},
-{id:'sea-uranium-coral',name:'منبع اورانیوم دریای مرجان',resourceType:'uranium',lat:-19,lng:155},
-{id:'sea-iron-pacific',name:'معدن آهن اقیانوس آرام',resourceType:'iron',lat:5,lng:-135},
-{id:'sea-uranium-pacific',name:'منبع اورانیوم آرام جنوبی',resourceType:'uranium',lat:-28,lng:-115},
-{id:'sea-oil-mozambique',name:'میدان نفتی کانال موزامبیک',resourceType:'oil',lat:-20,lng:42}];
+// Ocean resources: gameplay markers placed in open waters around the continents.
+const globeOceanResourceLocations=[{id:'sea-oil-north',name:'North Sea Oil Field',resourceType:'oil',lat:56.1,lng:3.2},
+{id:'sea-iron-baltic',name:'Baltic Sea Iron Deposit',resourceType:'iron',lat:56,lng:19.1},
+{id:'sea-uranium-norwegian',name:'Norwegian Sea Uranium Site',resourceType:'uranium',lat:67.1,lng:2.2},
+{id:'sea-oil-biscay',name:'Bay of Biscay Oil Field',resourceType:'oil',lat:45,lng:-6},
+{id:'sea-iron-med',name:'Mediterranean Iron Deposit',resourceType:'iron',lat:37.2,lng:5.8},
+{id:'sea-uranium-black',name:'Black Sea Uranium Site',resourceType:'uranium',lat:43.6,lng:34},
+{id:'sea-oil-gulf',name:'Persian Gulf Oil Field',resourceType:'oil',lat:26.5,lng:52.3},
+{id:'sea-iron-oman',name:'Gulf of Oman Iron Deposit',resourceType:'iron',lat:23.2,lng:60.2},
+{id:'sea-uranium-arabian',name:'Arabian Sea Uranium Site',resourceType:'uranium',lat:15.8,lng:65},
+{id:'sea-oil-red',name:'Red Sea Oil Field',resourceType:'oil',lat:20,lng:38},
+{id:'sea-uranium-aden',name:'Gulf of Aden Uranium Site',resourceType:'uranium',lat:12,lng:48},
+{id:'sea-iron-guinea',name:'Gulf of Guinea Iron Deposit',resourceType:'iron',lat:1.8,lng:3.5},
+{id:'sea-oil-mexico',name:'Gulf of Mexico Oil Field',resourceType:'oil',lat:25,lng:-91},
+{id:'sea-iron-atlantic',name:'North Atlantic Iron Deposit',resourceType:'iron',lat:34,lng:-72},
+{id:'sea-uranium-alaska',name:'North Pacific Uranium Site',resourceType:'uranium',lat:53,lng:-150},
+{id:'sea-iron-california',name:'US Pacific Coast Iron Deposit',resourceType:'iron',lat:32,lng:-124},
+{id:'sea-oil-brazil',name:'South Atlantic Oil Field',resourceType:'oil',lat:-10,lng:-35},
+{id:'sea-uranium-south-atlantic',name:'South Atlantic Uranium Site',resourceType:'uranium',lat:-25,lng:-10},
+{id:'sea-oil-japan',name:'Sea of Japan Oil Field',resourceType:'oil',lat:40,lng:134},
+{id:'sea-iron-east-china',name:'East China Sea Iron Deposit',resourceType:'iron',lat:27,lng:126},
+{id:'sea-oil-south-china',name:'South China Sea Oil Field',resourceType:'oil',lat:12,lng:113},
+{id:'sea-uranium-philippines',name:'Philippine Sea Uranium Site',resourceType:'uranium',lat:15,lng:135},
+{id:'sea-iron-bengal',name:'Bay of Bengal Iron Deposit',resourceType:'iron',lat:14,lng:88},
+{id:'sea-oil-indian',name:'Indian Ocean Oil Field',resourceType:'oil',lat:8,lng:72},
+{id:'sea-iron-australia',name:'Northwest Australia Iron Deposit',resourceType:'iron',lat:-17,lng:116},
+{id:'sea-oil-timor',name:'Timor Sea Oil Field',resourceType:'oil',lat:-11,lng:127},
+{id:'sea-uranium-coral',name:'Coral Sea Uranium Site',resourceType:'uranium',lat:-19,lng:155},
+{id:'sea-iron-pacific',name:'Pacific Ocean Iron Deposit',resourceType:'iron',lat:5,lng:-135},
+{id:'sea-uranium-pacific',name:'South Pacific Uranium Site',resourceType:'uranium',lat:-28,lng:-115},
+{id:'sea-oil-mozambique',name:'Mozambique Channel Oil Field',resourceType:'oil',lat:-20,lng:42}];
 function globeOceanResourceMarkers(){return globeOceanResourceLocations.map(x=>({...x,kind:"resource_"+x.resourceType,city:x.name,country:"منطقه دریایی",countryId:null,compact:false,dailyProduction:0}));}
 function globeResourceIcon(kind,size){
  const z=Number(size)||32;
@@ -28784,7 +28784,7 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 @media(prefers-reduced-motion:no-preference){#mapPage button[data-marker-id^="sea-"]:active .waa-marker-visual{transform:scale(1.13)}}
 </style>
 <script id="waa-vibrant-resource-legend">
-(()=>{const add=()=>{const legend=document.querySelector("#mapPage .globe-legend");if(!legend||legend.querySelector(".waa-resource-legend"))return;[["🛢️","سکوهای نفتی"],["▰","شمش آهن"],["☢️","انرژی هسته‌ای"]].forEach(([icon,label])=>{const el=document.createElement("span");el.className="waa-resource-legend";const b=document.createElement("b");b.textContent=icon;const t=document.createElement("span");t.textContent=label;el.append(b,t);legend.appendChild(el);});};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add,{once:true});else add();})();
+(()=>{const add=()=>{const legend=document.querySelector("#mapPage .globe-legend");if(!legend||legend.querySelector(".waa-resource-legend"))return;[["🛢️","Oil Fields"],["▰","Iron Deposits"],["☢️","Uranium Sites"]].forEach(([icon,label])=>{const el=document.createElement("span");el.className="waa-resource-legend";const b=document.createElement("b");b.textContent=icon;const t=document.createElement("span");t.textContent=label;el.append(b,t);legend.appendChild(el);});};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add,{once:true});else add();})();
 </script>
 
 
@@ -28839,6 +28839,6 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
-<script src="./world-globe-three.js"></script>
+<script src="./world-globe-three.js?v=20261210-english-labels-performance"></script>
 </body>
 </html>
