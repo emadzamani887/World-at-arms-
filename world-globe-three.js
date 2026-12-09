@@ -612,7 +612,7 @@
         .polygonSideColor(()=>"rgba(0,0,0,0)")
         .polygonStrokeColor(()=>"rgba(244,252,255,0.78)")
         .polygonAltitude(0.0008)
-        .polygonCapCurvatureResolution(3)
+        .polygonCapCurvatureResolution(6)
         .polygonsTransitionDuration(0)
         .onPolygonClick(feature=>selectFeature(feature))
         .htmlElementsData(labels.concat(markers))
@@ -633,10 +633,10 @@
       const renderer=globe.renderer?.();
       if(renderer?.setPixelRatio) {
         const mobile=window.matchMedia?.("(max-width: 700px)")?.matches || false;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?0.68:0.82));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?0.60:0.72));
       }
       const controls=globe.controls();
-      controls.enableDamping=true;
+      controls.enableDamping=false;
       controls.dampingFactor=0.065;
       controls.rotateSpeed=0.58;
       controls.zoomSpeed=0.78;
