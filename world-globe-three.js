@@ -237,7 +237,7 @@
     if (typeof globeMarkerLocations !== "undefined") {
       const ownName=(typeof state!=="undefined" && (state.myCountry?.name || "")) || "";
       const ownAliases={"شوروی":"اتحاد جماهیر شوروی","ایالات متحده":"آمریکا","ایالات متحده آمریکا":"آمریکا","USA":"آمریکا","United States":"آمریکا","Germany":"آلمان","Iran":"ایران","Persia":"ایران","USSR":"اتحاد جماهیر شوروی"};
-      const own=normalize(ownAliases[ownName]||ownName);
+      const own=normalize(ownAliases[ownName]||aliases[ownName]||ownName);
       Object.entries(globeMarkerLocations).forEach(([country,loc]) => {
         const p=loc?.capital;
         if(!p || !Number.isFinite(Number(p[1])) || !Number.isFinite(Number(p[2]))) return;
