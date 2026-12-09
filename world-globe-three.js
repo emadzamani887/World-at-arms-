@@ -452,6 +452,7 @@
       for(const item of ordered) {
         const el=host.querySelector('[data-label-id="'+CSS.escape(item.id)+'"]');
         if(!el) continue;
+        if(el.style.opacity==="0"){el.style.visibility="hidden";continue;}
         const point=globe.getScreenCoords(item.lat,item.lng,item.altitude||0.012);
         if(!point || !Number.isFinite(point.x) || !Number.isFinite(point.y) ||
            point.x<0 || point.y<0 || point.x>host.clientWidth || point.y>host.clientHeight) {
@@ -610,6 +611,7 @@
       updateDimensions();
       scheduleCountryLabelLayout();
       controls.addEventListener("change",scheduleCountryLabelLayout);
+      if(typeof globe.onGlobeReady==="function") globe.onGlobeReady(scheduleCountryLabelLayout);
       syncZoomLabel();
       if(resizeObserver) resizeObserver.disconnect();
       if(typeof ResizeObserver!=="undefined") {
