@@ -51,7 +51,13 @@
   function countryLabel(feature) {
     const p = feature.properties || {};
     const en = String(p.NAME_EN || p.ADMIN || p.name || p.NAME || p.SOVEREIGNT || '').trim();
-    return {en, fa:aliases[en] || aliases[String(p.NAME || '').trim()] || en || 'کشور ناشناخته'};
+    let localized='';
+    const iso2=String(p.ISO_A2 || p.ISO2 || p.iso_a2 || '').trim().toUpperCase();
+    if(iso2 && iso2!=='-99'){
+      try{localized=new Intl.DisplayNames(['fa'],{type:'region'}).of(iso2)||'';}catch(_){}
+    }
+    const fa=aliases[en] || aliases[String(p.NAME || '').trim()] || localized || en || 'کشور ناشناخته';
+    return {en,fa};
   }
   function buildMarkers() {
     const capitalSource = (typeof globeMarkerLocations !== 'undefined') ? globeMarkerLocations : {};
@@ -134,8 +140,13 @@
   function drawIcon(marker,x,y,size) {
     ctx.save();ctx.translate(x,y);ctx.scale(size/30,size/30);
     ctx.shadowColor='rgba(0,0,0,.42)';ctx.shadowBlur=7;ctx.shadowOffsetY=3;
-    ctx.fillStyle='rgba(5,25,45,.88)';ctx.strokeStyle='rgba(255,255,255,.88)';ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.roundRect(-14,-14,28,28,9);ctx.fill();ctx.stroke();
+    let badge='#173b58';
+    if(marker.kind==='resource')badge=marker.resourceType==='oil'?'#d85b31':marker.resourceType==='iron'?'#788c9b':'#299c70';
+    else if(marker.kind==='strait')badge='#168eb0';
+    else if(marker.kind==='capital')badge='#bd8c2c';
+    else if(marker.kind==='garrison')badge='#168b70';
+    ctx.fillStyle=badge;ctx.strokeStyle='rgba(255,255,255,.94)';ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.arc(0,0,13.2,0,Math.PI*2);ctx.fill();ctx.stroke();
     ctx.shadowBlur=0;ctx.shadowOffsetY=0;
     if(marker.kind==='resource' && marker.resourceType==='oil'){
       const g=ctx.createLinearGradient(-7,-12,8,12);g.addColorStop(0,'#fff0a1');g.addColorStop(.45,'#ffad32');g.addColorStop(1,'#b63d14');
