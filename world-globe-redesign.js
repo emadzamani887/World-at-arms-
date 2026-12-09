@@ -291,12 +291,12 @@
           minLng=Math.min(minLng,xx);maxLng=Math.max(maxLng,xx);minLat=Math.min(minLat,yy);maxLat=Math.max(maxLat,yy);
           const cross=x*yy-xx*y;area+=cross;cx+=(x+xx)*cross;cy+=(y+yy)*cross;
         }
-        area=Math.abs(area/2);if(area<=bestArea)return;
+        const signedArea=area/2;area=Math.abs(signedArea);if(area<=bestArea)return;
         bestArea=area;
         let anchor=null;
-        if(Math.abs(area)>1e-9){
-          const c=[cx/(6*(area*(area<0?-1:1))),cy/(6*(area*(area<0?-1:1)))];
-          if(pointInRing(c[0],c[1],ring))anchor=c;
+        if(Math.abs(signedArea)>1e-9){
+          const c=[cx/(6*signedArea),cy/(6*signedArea)];
+          if(pointInRing(c[0],c[1],ring)&&!(poly.slice(1)||[]).some(h=>pointInRing(c[0],c[1],h)))anchor=c;
         }
         if(!anchor){
           let clearance=-1;
