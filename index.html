@@ -29108,5 +29108,24 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 }
 </style>
 
+
+<!-- WORLD AT ARMS: vibrant ocean atlas + resource icon polish -->
+<style id="waa-vibrant-ocean-resource-map">
+#mapPage #worldGlobe{background:radial-gradient(ellipse at 48% 42%,#176a91 0%,#10456f 34%,#092b50 68%,#04172f 100%)!important;border:1px solid rgba(102,224,255,.92)!important;box-shadow:0 0 0 3px rgba(48,198,255,.15),0 0 34px rgba(26,179,255,.24),0 16px 38px rgba(0,0,0,.42)!important}
+#mapPage #worldGlobe canvas{filter:saturate(1.42) contrast(1.08) brightness(1.045)}
+#mapPage .waa-marker-visual{width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important;border-radius:15px!important;border-width:1.5px!important;box-shadow:0 0 0 2px rgba(3,14,25,.62),0 0 19px currentColor,0 7px 15px rgba(0,0,0,.36),inset 0 2px 5px rgba(255,255,255,.65)!important;transform:translateZ(0)}
+#mapPage .waa-marker-visual svg{width:32px!important;height:32px!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.42))}
+#mapPage button[data-marker-id^="sea-oil-"] .waa-marker-visual{background:linear-gradient(145deg,#5b260d 0%,#d96819 52%,#ffb347 100%)!important;border-color:#ffe0a2!important;color:#ffb347!important}
+#mapPage button[data-marker-id^="sea-iron-"] .waa-marker-visual{background:linear-gradient(145deg,#263d55 0%,#7894ad 54%,#d5e4ef 100%)!important;border-color:#f0f8ff!important;color:#d4e5f1!important}
+#mapPage button[data-marker-id^="sea-uranium-"] .waa-marker-visual{background:linear-gradient(145deg,#06442f 0%,#0d9b5b 56%,#9afa6e 100%)!important;border-color:#d6ff9e!important;color:#72ff9c!important}
+#mapPage .globe-legend .waa-resource-legend{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid rgba(145,220,241,.27);background:rgba(13,42,66,.72);color:#effaff!important;font-weight:700}
+#mapPage .globe-legend .waa-resource-legend b{font-size:15px}
+@media(max-width:600px){#mapPage .waa-marker-visual{width:39px!important;height:39px!important;min-width:39px!important;min-height:39px!important;border-radius:13px!important}#mapPage .waa-marker-visual svg{width:29px!important;height:29px!important}}
+@media(prefers-reduced-motion:no-preference){#mapPage button[data-marker-id^="sea-"]:active .waa-marker-visual{transform:scale(1.13)}}
+</style>
+<script id="waa-vibrant-resource-legend">
+(()=>{const add=()=>{const legend=document.querySelector("#mapPage .globe-legend");if(!legend||legend.querySelector(".waa-resource-legend"))return;[["🛢️","سکوهای نفتی"],["▰","شمش آهن"],["☢️","انرژی هسته‌ای"]].forEach(([icon,label])=>{const el=document.createElement("span");el.className="waa-resource-legend";const b=document.createElement("b");b.textContent=icon;const t=document.createElement("span");t.textContent=label;el.append(b,t);legend.appendChild(el);});};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add,{once:true});else add();})();
+</script>
+
 </body>
 </html>
