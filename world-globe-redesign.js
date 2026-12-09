@@ -167,6 +167,49 @@
     }
     ctx.restore();
   }
+  // Photorealistic Blue Marble texture, reprojected onto the interactive sphere.
+  let earthPixels=null, earthW=0, earthH=0, sphereBuffer=null, sphereCtx=null;
+  function loadEarthTexture(){
+    const urls=['https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'];
+    const img=new Image();
+    img.crossOrigin='anonymous';
+    img.onload=()=>{
+      try{
+        const tex=document.createElement('canvas');tex.width=1024;tex.height=512;
+        const tctx=tex.getContext('2d',{willReadFrequently:true});
+        tctx.drawImage(img,0,0,tex.width,tex.height);
+        earthPixels=tctx.getImageData(0,0,tex.width,tex.height).data;
+        earthW=tex.width;earthH=tex.height;render();
+      }catch(err){console.warn('Earth texture unavailable:',err);}
+    };
+    img.onerror=()=>console.warn('Blue Marble texture could not be loaded');
+    img.src=urls[0];
+  }
+  function drawEarthTexture(cx,cy,r){
+    if(!earthPixels)return;
+    const size=512;
+    if(!sphereBuffer){sphereBuffer=document.createElement('canvas');sphereBuffer.width=sphereBuffer.height=size;sphereCtx=sphereBuffer.getContext('2d',{willReadFrequently:true});}
+    const frame=sphereCtx.createImageData(size,size),data=frame.data;
+    const cp=Math.cos(pitch),sp=Math.sin(pitch),half=(size-1)/2;
+    for(let py=0;py<size;py++)for(let px=0;px<size;px++){
+      const nx=(px-half)/half,ny=(half-py)/half,rr=nx*nx+ny*ny,di=(py*size+px)*4;
+      if(rr>1){data[di+3]=0;continue;}
+      const nz=Math.sqrt(1-rr);
+      const y0=ny*cp+nz*sp,z0=-ny*sp+nz*cp;
+      const lat=Math.asin(Math.max(-1,Math.min(1,y0)));
+      const lon=Math.atan2(nx,z0)-yaw;
+      const u=((lon/(Math.PI*2)+.5)%1+1)%1;
+      const v=Math.max(0,Math.min(.99999,.5-lat/Math.PI));
+      const si=(Math.floor(v*earthH)*earthW+Math.floor(u*earthW))*4;
+      const light=Math.max(.48,Math.min(1.2,.82+nz*.22+(-nx*.12+ny*.16)));
+      data[di]=Math.min(255,earthPixels[si]*light);
+      data[di+1]=Math.min(255,earthPixels[si+1]*light);
+      data[di+2]=Math.min(255,earthPixels[si+2]*light);
+      data[di+3]=255;
+    }
+    sphereCtx.putImageData(frame,0,0);
+    ctx.drawImage(sphereBuffer,cx-r,cy-r,r*2,r*2);
+  }
   function drawOceanTexture(cx,cy,r) {
     ctx.save();ctx.globalCompositeOperation='screen';
     for(let i=0;i<190;i++){
@@ -218,13 +261,14 @@
     ctx.save();ctx.shadowColor='#26c8ff';ctx.shadowBlur=30;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
     const ocean=ctx.createRadialGradient(cx-r*.34,cy-r*.38,r*.06,cx,cy,r*1.08);ocean.addColorStop(0,'#287f9e');ocean.addColorStop(.28,'#17698c');ocean.addColorStop(.62,'#105477');ocean.addColorStop(.86,'#0a3b61');ocean.addColorStop(1,'#062642');ctx.fillStyle=ocean;ctx.fill();ctx.restore();
     ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+    drawEarthTexture(cx,cy,r);
     drawOceanTexture(cx,cy,r);
     paths=[];
     features.forEach((f,i)=>{
       const count=featurePath(f);if(count<3)return;
       const color=palette[i%palette.length];
-      ctx.fillStyle=color;ctx.globalAlpha=.96;ctx.fill('evenodd');
-      ctx.globalAlpha=1;ctx.strokeStyle='rgba(244,252,255,.78)';ctx.lineWidth=Math.max(.65,r/380);ctx.stroke();
+      ctx.fillStyle=color;ctx.globalAlpha=.13;ctx.fill('evenodd');
+      ctx.globalAlpha=1;ctx.strokeStyle='rgba(244,252,255,.88)';ctx.lineWidth=Math.max(.65,r/380);ctx.stroke();
       if(selectedFeature===f){ctx.strokeStyle='#fff1a1';ctx.lineWidth=2.5;ctx.stroke();}
       paths.push({feature:f});
     });
@@ -333,7 +377,7 @@
       for(const url of urls){try{const response=await fetch(url,{mode:'cors',cache:'force-cache'});if(!response.ok)throw new Error('HTTP '+response.status);geo=await response.json();if(geo?.features?.length)break;}catch(e){last=e;}}
       if(!geo?.features?.length)throw last||new Error('داده مرزهای جهان دریافت نشد');
       features=geo.features.map(f=>{const n=countryLabel(f);return {...f,__fa:n.fa,__en:n.en};}).filter(f=>f.geometry);
-      buildMarkers();resize();bindControls();
+      buildMarkers();resize();bindControls();loadEarthTexture();
       if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(resize);ro.observe(host);}
       else window.addEventListener('resize',resize);
       const status=$('globeStatusText');if(status)status.textContent='اطلس فانتزی آماده است • ۵۵ نشانگر اصلی';
