@@ -49,12 +49,12 @@
   };
 
   const straits = [
-    { id:"strait-hormuz", name:"تنگه هرمز", lat:26.566, lng:56.25 },
-    { id:"strait-suez", name:"کانال سوئز", lat:30.45, lng:32.35 },
-    { id:"strait-gibraltar", name:"تنگه جبل‌الطارق", lat:35.96, lng:-5.5 },
-    { id:"strait-bosphorus", name:"تنگه بسفر", lat:41.12, lng:29.08 },
-    { id:"strait-bab-el-mandeb", name:"تنگه باب‌المندب", lat:12.58, lng:43.33 },
-    { id:"strait-malacca", name:"تنگه مالاکا", lat:2.5, lng:101.2 }
+    { id:"strait-hormuz", name:"Strait of Hormuz", lat:26.566, lng:56.25 },
+    { id:"strait-suez", name:"Suez Canal", lat:30.45, lng:32.35 },
+    { id:"strait-gibraltar", name:"Strait of Gibraltar", lat:35.96, lng:-5.5 },
+    { id:"strait-bosphorus", name:"Bosphorus Strait", lat:41.12, lng:29.08 },
+    { id:"strait-bab-el-mandeb", name:"Bab-el-Mandeb Strait", lat:12.58, lng:43.33 },
+    { id:"strait-malacca", name:"Strait of Malacca", lat:2.5, lng:101.2 }
   ];
 
   let globe = null;
@@ -199,8 +199,8 @@
       const location=(typeof globeMarkerLocations !== "undefined" && globeMarkerLocations[fa]) || null;
       const capital=location?.capital?.[0] || "";
       const country={
-        name:{ common:fa, official:fa },
-        translations:{ fas:{ common:fa } },
+        name:{ common:en || fa, official:en || fa },
+        translations:{ eng:{ common:en || fa } },
         capital:capital ? [capital] : [],
         region:"اطلس تاریخی ۱۹۳۸",
         historicName:en,
@@ -219,12 +219,12 @@
 
   function makeCountryLabels(countryFeatures) {
     return countryFeatures
-      .filter(f => f.__faName && f.__faName!=="کشور ناشناخته" && f.__labelArea > 1.0)
+      .filter(f => f.__faName && f.__labelArea > 0.02)
       .sort((a,b)=>b.__labelArea-a.__labelArea)
       .map(f => ({
         id:"country-label-"+f.__englishName,
         type:"country",
-        name:f.__faName,
+        name:f.__englishName || f.__faName,
         lat:f.__labelPoint[1],
         lng:f.__labelPoint[0],
         altitude:0.012,
@@ -242,29 +242,29 @@
         const p=loc?.capital;
         if(!p || !Number.isFinite(Number(p[1])) || !Number.isFinite(Number(p[2]))) return;
         result.push({
-          id:"capital-"+country,type:"capital",name:"پایتخت "+country,
+          id:"capital-"+country,type:"capital",name:"Capital • "+country,
           city:String(p[0] || "پایتخت"),country,lat:Number(p[1]),lng:Number(p[2]),altitude:0.018
         });
         // The current viewer sees the original game's military emblems on their own country.
         if(own && normalize(country)===own) {
           result.push({
-            id:"own-ground-forces-"+country,type:"garrison",name:"نیروهای زمینی",
-            city:"پادگان",country,lat:Number(p[1])+0.42,lng:Number(p[2])+0.42,altitude:0.026
+            id:"own-ground-forces-"+country,type:"garrison",name:"Ground Forces",
+            city:"Garrison",country,lat:Number(p[1])+0.42,lng:Number(p[2])+0.42,altitude:0.026
           });
           if(loc.airfield) result.push({
-            id:"own-aircraft-"+country,type:"airfield",name:"نیروی هوایی",
+            id:"own-aircraft-"+country,type:"airfield",name:"Air Force",
             city:String(loc.airfield[0]||"فرودگاه"),country,
             lat:Number(loc.airfield[1]),lng:Number(loc.airfield[2]),altitude:0.026
           });
           result.push({
-            id:"own-missile-depot-"+country,type:"missile",name:"انبار موشک",
-            city:"انبار موشک",country,lat:Number(p[1])+0.72,lng:Number(p[2])+0.72,altitude:0.026
+            id:"own-missile-depot-"+country,type:"missile",name:"Missile Depot",
+            city:"Missile Depot",country,lat:Number(p[1])+0.72,lng:Number(p[2])+0.72,altitude:0.026
           });
         }
       });
     }
     straits.forEach(item => result.push({
-      ...item, type:"strait", city:item.name, country:"آبراه بین‌المللی", altitude:0.022
+      ...item, type:"strait", city:item.name, country:"International Waters", altitude:0.022
     }));
 
     if (typeof globeOceanResourceLocations !== "undefined" && Array.isArray(globeOceanResourceLocations)) {
@@ -273,7 +273,7 @@
           item.resourceType === "iron" ? "iron" : "uranium";
         result.push({
           id:item.id, type, name:item.name, city:item.name,
-          country:"منطقه دریایی", lat:Number(item.lat), lng:Number(item.lng), altitude:0.022
+          country:"Ocean Region", lat:Number(item.lat), lng:Number(item.lng), altitude:0.022
         });
       });
     }
@@ -332,20 +332,20 @@
 
     const title=document.createElement("strong");
     title.textContent=item.type==="capital" ? item.country+" • "+item.city :
-      item.type==="garrison" ? item.country+" • نیروهای زمینی" :
-      item.type==="airfield" ? item.country+" • نیروی هوایی" :
-      item.type==="missile" ? item.country+" • انبار موشک" :
+      item.type==="garrison" ? item.country+" • Ground Forces" :
+      item.type==="airfield" ? item.country+" • Air Force" :
+      item.type==="missile" ? item.country+" • Missile Depot" :
       item.type==="strait" ? item.name :
-      item.type==="oil" ? "سکوی نفتی • "+item.name :
-      item.type==="iron" ? "معدن آهن • "+item.name : "نقطهٔ اورانیوم • "+item.name;
+      item.type==="oil" ? "Oil Platform • "+item.name :
+      item.type==="iron" ? "Iron Deposit • "+item.name : "Uranium Site • "+item.name;
     title.style.cssText="display:block;color:#ffe29a;font-size:15px;margin-bottom:8px;";
     const detail=document.createElement("div");
-    detail.textContent=item.type==="capital" ? "نشانگر جغرافیایی پایتخت" :
-      item.type==="garrison" ? "نشانگر نیروهای زمینی کشور شما" :
-      item.type==="airfield" ? "نشانگر نیروی هوایی کشور شما" :
-      item.type==="missile" ? "نشانگر انبار موشک کشور شما" :
-      item.type==="strait" ? "آبراه و گذرگاه دریایی" :
-      "نشانگر منبع دریایی روی کرهٔ زمین";
+    detail.textContent=item.type==="capital" ? "Geographic capital marker" :
+      item.type==="garrison" ? "Your country's ground forces marker" :
+      item.type==="airfield" ? "Your country's air force marker" :
+      item.type==="missile" ? "Your country's missile depot marker" :
+      item.type==="strait" ? "Sea passage and international strait" :
+      "Ocean resource marker";
     detail.style.cssText="color:#e2f5ff;font-size:12px;line-height:2;";
     box.append(title,detail);
   }
@@ -356,17 +356,16 @@
     if(box) {
       box.replaceChildren();
       const heading=document.createElement("strong");
-      heading.textContent=feature.__faName || "کشور";
+      heading.textContent=feature.__englishName || feature.__faName || "Country";
       heading.style.cssText="display:block;color:#ffe29a;font-size:15px;margin-bottom:8px;";
       const detail=document.createElement("div");
       const location=(typeof globeMarkerLocations!=="undefined" && globeMarkerLocations[feature.__faName]) || null;
-      detail.textContent="نام تاریخی: "+(feature.__englishName || "—")+
-        (location?.capital?.[0] ? " • پایتخت: "+location.capital[0] : "");
+      detail.textContent="Historical territory"+(location?.capital?.[0] ? " • Capital: "+location.capital[0] : "");
       detail.style.cssText="color:#e2f5ff;font-size:12px;line-height:2;";
       box.append(heading,detail);
     }
     const status=$("globeStatusText");
-    if(status) status.textContent="کشور انتخاب‌شده: "+(feature.__faName || feature.__englishName);
+    if(status) status.textContent="Selected territory: "+(feature.__englishName || feature.__faName);
   }
 
   function selectFeature(feature) {
@@ -399,7 +398,7 @@
     if(!found.length) {
       const empty=document.createElement("div");
       empty.className="atlas-search-empty";
-      empty.textContent="کشوری با این نام پیدا نشد.";
+      empty.textContent="No territory found with that name.";
       box.appendChild(empty);
       return;
     }
@@ -409,7 +408,7 @@
       button.type="button";
       button.className="atlas-search-result";
       const title=document.createElement("strong");
-      title.textContent=feature.__faName;
+      title.textContent=feature.__englishName || feature.__faName;
       const sub=document.createElement("small");
       const loc=(typeof globeMarkerLocations!=="undefined" && globeMarkerLocations[feature.__faName]) || null;
       sub.textContent=loc?.capital?.[0] || feature.__englishName;
@@ -439,12 +438,15 @@
     throw lastError || new Error("دادهٔ مرزهای تاریخی دریافت نشد.");
   }
 
-  let labelLayoutFrame=0;
+  let labelLayoutFrame=0,lastLabelLayoutAt=0;
   function scheduleCountryLabelLayout() {
     if(labelLayoutFrame) return;
     labelLayoutFrame=requestAnimationFrame(()=>{
       labelLayoutFrame=0;
       if(!globe) return;
+      const now=performance.now();
+      if(now-lastLabelLayoutAt<90){setTimeout(scheduleCountryLabelLayout,90-(now-lastLabelLayoutAt));return;}
+      lastLabelLayoutAt=now;
       const host=$("worldGlobe");
       if(!host) return;
       const occupied=[];
@@ -569,7 +571,7 @@
         .polygonSideColor(()=>"rgba(0,0,0,0)")
         .polygonStrokeColor(()=>"rgba(244,252,255,0.78)")
         .polygonAltitude(0.0008)
-        .polygonCapCurvatureResolution(2)
+        .polygonCapCurvatureResolution(3)
         .polygonsTransitionDuration(0)
         .onPolygonClick(feature=>selectFeature(feature))
         .htmlElementsData(labels.concat(markers))
@@ -584,7 +586,7 @@
         });
 
       const renderer=globe.renderer?.();
-      if(renderer?.setPixelRatio) renderer.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));
+      if(renderer?.setPixelRatio) renderer.setPixelRatio(Math.min(1.15,window.devicePixelRatio||1));
       const controls=globe.controls();
       controls.enableDamping=true;
       controls.dampingFactor=0.075;
