@@ -1,6 +1,5 @@
-/* World at Arms — real interactive 3D Earth globe.
-   The renderer is Globe.gl/WebGL. Country borders, Persian labels and map-only
-   geographic markers are attached to geographic coordinates on the sphere. */
+/* World at Arms — optimized interactive 3D Earth globe.
+   Country labels are English, anchored to their territory, and collision-filtered. */
 (() => {
   "use strict";
 
@@ -97,7 +96,7 @@
         if (localized && localized !== code) return localized;
       } catch (_) {}
     }
-    return raw || en || "کشور ناشناخته";
+    return raw || en || "Unknown Territory";
   }
 
   function largestOuterRing(geometry) {
@@ -208,7 +207,7 @@
         name:{ common:en || fa, official:en || fa },
         translations:{ eng:{ common:en || fa } },
         capital:capital ? [capital] : [],
-        region:"اطلس تاریخی ۱۹۳۸",
+        region:"Historical Atlas 1938",
         historicName:en,
         cca2:String(feature.properties?.ISO_A2 || ""),
         latlng:[lat,lng]
@@ -249,7 +248,7 @@
         if(!p || !Number.isFinite(Number(p[1])) || !Number.isFinite(Number(p[2]))) return;
         result.push({
           id:"capital-"+country,type:"capital",name:"Capital • "+country,
-          city:String(p[0] || "پایتخت"),country,lat:Number(p[1]),lng:Number(p[2]),altitude:0.018
+          city:"Capital",country,lat:Number(p[1]),lng:Number(p[2]),altitude:0.018
         });
         // The current viewer sees the original game's military emblems on their own country.
         if(own && normalize(country)===own) {
@@ -259,7 +258,7 @@
           });
           if(loc.airfield) result.push({
             id:"own-aircraft-"+country,type:"airfield",name:"Air Force",
-            city:String(loc.airfield[0]||"فرودگاه"),country,
+            city:"Airfield",country,
             lat:Number(loc.airfield[1]),lng:Number(loc.airfield[2]),altitude:0.026
           });
           result.push({
@@ -331,16 +330,24 @@
     return el;
   }
 
+
+  function displayCountryName(country) {
+    const key=normalize(country);
+    const feature=features.find(f=>normalize(f.__faName)===key || normalize(f.__englishName)===key);
+    return feature?.__englishName || String(country || "Unknown Territory");
+  }
+
   function showMapInfo(item) {
     const box=$("globeCountryInfo");
     if(!box) return;
     box.replaceChildren();
 
+    const countryLabel=displayCountryName(item.country);
     const title=document.createElement("strong");
-    title.textContent=item.type==="capital" ? item.country+" • "+item.city :
-      item.type==="garrison" ? item.country+" • Ground Forces" :
-      item.type==="airfield" ? item.country+" • Air Force" :
-      item.type==="missile" ? item.country+" • Missile Depot" :
+    title.textContent=item.type==="capital" ? countryLabel+" • Capital" :
+      item.type==="garrison" ? countryLabel+" • Ground Forces" :
+      item.type==="airfield" ? countryLabel+" • Air Force" :
+      item.type==="missile" ? countryLabel+" • Missile Depot" :
       item.type==="strait" ? item.name :
       item.type==="oil" ? "Oil Platform • "+item.name :
       item.type==="iron" ? "Iron Deposit • "+item.name : "Uranium Site • "+item.name;
@@ -366,12 +373,12 @@
       heading.style.cssText="display:block;color:#ffe29a;font-size:15px;margin-bottom:8px;";
       const detail=document.createElement("div");
       const location=(typeof globeMarkerLocations!=="undefined" && globeMarkerLocations[feature.__faName]) || null;
-      detail.textContent="Historical territory"+(location?.capital?.[0] ? " • Capital: "+location.capital[0] : "");
+      detail.textContent="Historical territory"+(location?.capital?.[0] ? " • Capital marker available" : "");
       detail.style.cssText="color:#e2f5ff;font-size:12px;line-height:2;";
       box.append(heading,detail);
     }
     const status=$("globeStatusText");
-    if(status) status.textContent="Selected territory: "+(feature.__englishName || feature.__faName);
+    if(status) status.textContent="Selected territory: "+(feature.__englishName || "Country");
   }
 
   function selectFeature(feature) {
@@ -397,8 +404,8 @@
 
     const found=features.filter(feature => {
       const location=(typeof globeMarkerLocations!=="undefined" && globeMarkerLocations[feature.__faName]) || null;
-      const values=[feature.__faName,feature.__englishName,location?.capital?.[0]].filter(Boolean);
-      return values.some(value => normalize(value).includes(q));
+      const values=[feature.__englishName].filter(Boolean);
+      return values.some(value => String(value).toLocaleLowerCase("en").includes(String(query).trim().toLocaleLowerCase("en")));
     }).slice(0,8);
 
     if(!found.length) {
@@ -452,7 +459,7 @@
       labelLayoutFrame=0;
       if(!globe) return;
       const now=performance.now();
-      const wait=120-(now-lastLabelLayoutAt);
+      const wait=260-(now-lastLabelLayoutAt);
       if(wait>0) {
         labelLayoutTimer=setTimeout(()=>{
           labelLayoutTimer=0;
@@ -463,9 +470,15 @@
       lastLabelLayoutAt=now;
       const host=$("worldGlobe");
       if(!host) return;
-      const cellSize=52, buckets=new Map();
-      const ordered=labels.slice().sort((a,b)=>(b.feature?.__labelArea||0)-(a.feature?.__labelArea||0));
-      for(const item of ordered) {
+      const cellSize=72, buckets=new Map();
+      const altitude=Number(globe.pointOfView().altitude || 1.72);
+      const minArea=altitude>1.45?0.22:altitude>1.05?0.075:altitude>0.78?0.018:0.004;
+      for(const item of labels) {
+        if((item.feature?.__labelArea||0)<minArea) {
+          const hidden=labelElementById.get(item.id);
+          if(hidden) hidden.style.visibility="hidden";
+          continue;
+        }
         const el=labelElementById.get(item.id);
         if(!el) continue;
         if(el.style.opacity==="0"){el.style.visibility="hidden";continue;}
@@ -475,7 +488,7 @@
           el.style.visibility="hidden";continue;
         }
         const w=Math.max(16,el.offsetWidth||32),h=Math.max(10,el.offsetHeight||13);
-        const box={l:point.x-w/2-4,r:point.x+w/2+4,t:point.y-h/2-3,b:point.y+h/2+3};
+        const box={l:point.x-w/2-7,r:point.x+w/2+7,t:point.y-h/2-5,b:point.y+h/2+5};
         const x0=Math.floor(box.l/cellSize),x1=Math.floor(box.r/cellSize);
         const y0=Math.floor(box.t/cellSize),y1=Math.floor(box.b/cellSize);
         let overlap=false;
@@ -498,7 +511,7 @@
     if(!label || !globe) return;
     const altitude=Number(globe.pointOfView().altitude || 1.72);
     const percent=Math.max(50,Math.min(240,Math.round(172/altitude*100)));
-    label.textContent=percent.toLocaleString("fa-IR")+"٪";
+    label.textContent=percent.toLocaleString("en-US")+"%";
   }
 
   function bindControls() {
@@ -522,7 +535,7 @@
       globe.pointOfView({lat:20,lng:24,altitude:1.72},700);
       setTimeout(syncZoomLabel,720);
       const status=$("globeStatusText");
-      if(status) status.textContent="نمای کلی کرهٔ زمین • ۱۹۳۸";
+      if(status) status.textContent="Earth overview • 1938";
     });
 
     const input=$("globeSearchInput");
@@ -559,7 +572,7 @@
     if(!host) return;
     if(typeof Globe!=="function") {
       const status=$("globeStatusText");
-      if(status) status.textContent="موتور کرهٔ سه‌بعدی بارگذاری نشد؛ اتصال اینترنت را بررسی کن.";
+      if(status) status.textContent="The 3D globe engine could not be loaded. Check your connection.";
       host.innerHTML='<div class="waa-atlas-loading">موتور کرهٔ سه‌بعدی در دسترس نیست.</div>';
       return;
     }
@@ -568,8 +581,8 @@
     const status=$("globeStatusText");
     const error=$("globeError");
     if(error) { error.hidden=true; error.textContent=""; }
-    if(status) status.textContent="در حال ساخت کرهٔ سه‌بعدی و دریافت مرزها...";
-    host.innerHTML='<div class="waa-atlas-loading">در حال بارگذاری کرهٔ زمین سه‌بعدی…</div>';
+    if(status) status.textContent="Building the 3D globe and loading country borders...";
+    host.innerHTML='<div class="waa-atlas-loading">Loading 3D Earth…</div>';
 
     try {
       const geo=await loadGeoJson();
@@ -620,11 +633,11 @@
       const renderer=globe.renderer?.();
       if(renderer?.setPixelRatio) {
         const mobile=window.matchMedia?.("(max-width: 700px)")?.matches || false;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?0.78:0.95));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?0.68:0.82));
       }
       const controls=globe.controls();
       controls.enableDamping=true;
-      controls.dampingFactor=0.075;
+      controls.dampingFactor=0.065;
       controls.rotateSpeed=0.58;
       controls.zoomSpeed=0.78;
       controls.enablePan=false;
@@ -659,21 +672,21 @@
       }
 
       isReady=true;
-      if(status) status.textContent="کرهٔ زمین سه‌بعدی آماده است • "+features.length+" ناحیهٔ تاریخی • چرخش لمسی فعال";
+      if(status) status.textContent="3D Earth ready • "+features.length+" territories • Touch rotation enabled";
       const progress=$("globeProgressWrap");
       if(progress) progress.hidden=true;
       const resourceStatus=$("globeResourceStatus");
-      if(resourceStatus) resourceStatus.textContent=markers.length+" نشانگر جغرافیایی • پایتخت‌ها، آبراه‌ها و منابع دریایی";
+      if(resourceStatus) resourceStatus.textContent=markers.length+" geographic markers • capitals, sea routes and ocean resources";
       const info=$("globeCountryInfo");
-      if(info) info.textContent="کره را با انگشت بچرخان؛ برای دیدن نام و اطلاعات یک کشور یا نشانگر آن را انتخاب کن.";
+      if(info) info.textContent="Rotate the globe. Select a country or marker to view its information.";
     } catch(errorValue) {
       console.error("3D Earth globe:",errorValue);
-      if(status) status.textContent="بارگذاری کرهٔ سه‌بعدی ناموفق بود.";
+      if(status) status.textContent="The 3D globe failed to load.";
       if(error) {
         error.hidden=false;
         error.textContent="خطا در ساخت کرهٔ زمین: "+String(errorValue?.message || errorValue);
       }
-      host.innerHTML='<div class="waa-atlas-loading">بارگذاری کرهٔ سه‌بعدی انجام نشد. اتصال اینترنت را بررسی و دوباره وارد نقشه شو.</div>';
+      host.innerHTML='<div class="waa-atlas-loading">Could not load the 3D globe. Check your connection and reopen the map.</div>';
       if(typeof globeRuntime!=="undefined") {
         globeRuntime.started=false;
         globeRuntime.loading=false;
