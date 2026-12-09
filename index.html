@@ -5899,14 +5899,14 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 </section>
 
 <section id="mapPage" class="page">
-<div class="banner"><h2> نقشه جهان</h2><p>WorldInWar • HISTORICAL PAPER ATLAS</p></div>
-<div class="panel globe-panel waa-flat-atlas-panel">
+<div class="banner"><h2> نقشه جهان</h2><p>WorldInWar • REAL 3D EARTH • 1938</p></div>
+<div class="panel globe-panel waa-three-earth-panel">
   <div class="globe-toolbar">
-    <div><strong>نقشهٔ تاریخی جهان • اطلس دوبعدی</strong><small id="globeStatusText">آماده‌سازی نقشهٔ جهان...</small></div>
+    <div><strong>کرهٔ سه‌بعدی زمین • اطلس تاریخی ۱۹۳۸</strong><small id="globeStatusText">آماده‌سازی نقشهٔ جهان...</small></div>
     <div class="globe-live"><i></i> WORLD ATLAS 1938</div>
   </div>
   <div id="globeProgressWrap" class="globe-progress" hidden><div class="globe-progress-head"><span id="globeProgressLabel">در حال آماده‌سازی نقشه</span><b id="globeProgressValue">۰٪</b></div><div class="globe-progress-track"><span id="globeProgressBar"></span></div><small id="globeProgressDetail">دریافت مرزهای تاریخی</small></div>
-  <div id="worldGlobe" class="world-globe waa-flat-atlas" aria-label="نقشه دوبعدی رنگی جهان با مرزهای تاریخی"></div>
+  <div id="worldGlobe" class="world-globe waa-three-earth" aria-label="کرهٔ سه‌بعدی زمین با مرزهای تاریخی و نام فارسی کشورها"></div>
   <div id="globeError" class="globe-error" hidden></div>
   <div class="globe-controls"><div class="atlas-zoom-controls"><button type="button" id="atlasZoomOut" aria-label="کوچک‌نمایی">−</button><span id="atlasZoomValue">۱۰۰٪</span><button type="button" id="atlasZoomIn" aria-label="بزرگ‌نمایی">+</button><button type="button" id="globeReset">◎ نمای کامل</button></div></div>
   <div class="globe-legend"><span>🗺️ مرز کشورهای جهان</span><span>برای جابه‌جایی نقشه آن را بکشید؛ روی کشور بزنید تا اطلاعاتش نمایش داده شود.</span></div>
@@ -28792,21 +28792,53 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 
 
 
-<style id="waa-flat-atlas-no-webgl">
-#mapPage .waa-flat-atlas-panel{background:linear-gradient(145deg,#071b31,#0c3150)!important;border:1px solid #3989b7!important}
-#mapPage .waa-flat-atlas{position:relative!important;width:100%!important;height:clamp(360px,66vh,680px)!important;min-height:360px!important;overflow:hidden!important;border:1px solid #55c8ed!important;border-radius:17px!important;background:radial-gradient(ellipse at 50% 42%,#1d7da0 0%,#10577e 56%,#082c4d 100%)!important;touch-action:pan-y;box-shadow:inset 0 0 45px #00172c99,0 12px 30px #00172c66!important}
-#mapPage .waa-atlas-svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-#mapPage .waa-atlas-svg:active{cursor:grabbing}
-#mapPage .waa-atlas-country{stroke:#e7f8ff;stroke-width:1.05;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;filter:url(#waaMapShadow);transition:filter .15s,opacity .15s}
-#mapPage .waa-atlas-country:hover{filter:brightness(1.22) drop-shadow(0 0 4px #fff);stroke-width:1.7}
-#mapPage .waa-atlas-country.selected{stroke:#fff5a8;stroke-width:2.6;filter:brightness(1.24) drop-shadow(0 0 7px #ffe28a)}
-#mapPage .waa-atlas-country.my-country{stroke:#8affd3;stroke-width:2.4}
-#mapPage .waa-atlas-resource{cursor:pointer;filter:drop-shadow(0 2px 4px #00172c);outline:none}
-#mapPage .waa-atlas-resource circle{fill:#09243b;stroke:#d9f7ff;stroke-width:1.5}
-#mapPage .waa-atlas-resource text{font-size:19px;paint-order:stroke;stroke:#08243a;stroke-width:2px}
-#mapPage .waa-atlas-loading{display:grid;place-items:center;width:100%;height:100%;padding:20px;color:#e8f8ff;font-weight:800;text-align:center}
-#mapPage .globe-toolbar strong,#mapPage .globe-toolbar small{color:#e8f8ff!important}
-#mapPage .globe-legend,#mapPage .globe-my-country-color{color:#d7efff!important}
+
+<style id="waa-three-earth-globe-styles">
+#mapPage #worldGlobe.waa-three-earth{
+ position:relative!important;display:block!important;isolation:isolate!important;
+ width:100%!important;height:clamp(410px,68vh,740px)!important;min-height:410px!important;
+ overflow:hidden!important;padding:0!important;border:1px solid rgba(95,210,246,.9)!important;
+ border-radius:20px!important;background:radial-gradient(ellipse at 50% 44%,#0b3453 0%,#06182c 72%,#020813 100%)!important;
+ box-shadow:0 0 0 3px rgba(55,189,238,.10),0 0 28px rgba(46,166,224,.22),0 16px 38px rgba(0,0,0,.52)!important;
+ touch-action:none!important;
+}
+#mapPage #worldGlobe.waa-three-earth canvas{display:block!important;width:100%!important;height:100%!important;outline:none!important}
+#mapPage .waa-three-earth-panel{background:linear-gradient(145deg,#07172a,#0b2941 58%,#10152c)!important;border-color:rgba(95,190,224,.46)!important}
+#mapPage .waa-three-earth-panel .globe-toolbar strong,
+#mapPage .waa-three-earth-panel .globe-toolbar small{color:#eaf8ff!important}
+#mapPage .waa-three-earth-panel .globe-live{color:#d8fff8!important;background:linear-gradient(110deg,#124d60,#252a50)!important;border-color:#62d3d4!important}
+#mapPage .waa-earth-country-label{
+ color:#fff!important;font:800 10px/1.35 Vazirmatn,Tahoma,sans-serif!important;
+ direction:rtl!important;white-space:nowrap!important;padding:1px 5px!important;
+ border-radius:6px!important;background:rgba(3,17,31,.27)!important;
+ text-shadow:0 1px 3px #00101e,0 0 6px #00101e!important;
+ pointer-events:none!important;user-select:none!important;
+}
+#mapPage .waa-earth-marker{
+ appearance:none!important;position:relative!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;
+ width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;
+ padding:0!important;margin:0!important;border:1px solid rgba(235,249,255,.82)!important;
+ border-radius:50%!important;background:rgba(9,34,54,.78)!important;
+ box-shadow:0 1px 8px rgba(0,0,0,.58),0 0 9px rgba(93,200,244,.35)!important;
+ color:#fff!important;font:900 12px/1 Tahoma,sans-serif!important;
+ cursor:pointer!important;pointer-events:auto!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+#mapPage .waa-earth-marker-dot{display:flex;align-items:center;justify-content:center;width:100%;height:100%;line-height:1}
+#mapPage .waa-earth-marker-capital{width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;border:0!important;background:rgba(22,53,70,.52)!important;color:#ffe08a!important;font-size:12px!important;box-shadow:0 0 5px #ffe08a66!important}
+#mapPage .waa-earth-marker-strait{border-color:#85e6ff!important;background:rgba(3,86,125,.78)!important;color:#9cecff!important}
+#mapPage .waa-earth-marker-oil{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;border-radius:9px!important;border-color:#ffbf78!important;background:linear-gradient(145deg,#52260d,#b85a1d)!important;color:#ffe3a7!important;box-shadow:0 0 12px #ff9a3d8a!important}
+#mapPage .waa-earth-marker-iron{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;border-radius:9px!important;border-color:#dbe9f5!important;background:linear-gradient(145deg,#314a5d,#8295a7)!important;color:#fff4bb!important;box-shadow:0 0 12px #9dcce477!important}
+#mapPage .waa-earth-marker-uranium{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;border-radius:9px!important;border-color:#baff83!important;background:linear-gradient(145deg,#084631,#168d5b)!important;color:#eaffb8!important;box-shadow:0 0 12px #4cff9a88!important}
+#mapPage .waa-three-earth-panel .globe-legend{color:#d7efff!important}
+#mapPage .waa-three-earth-panel .globe-controls{margin-top:10px!important}
+@media(max-width:600px){
+ #mapPage #worldGlobe.waa-three-earth{height:clamp(390px,63vh,660px)!important;min-height:390px!important;border-radius:16px!important}
+ #mapPage .waa-earth-country-label{font-size:9px!important;padding:1px 3px!important}
+}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+<script src="./world-globe-three.js"></script>
 </body>
 </html>
