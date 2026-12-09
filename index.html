@@ -28804,5 +28804,14 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 #mapPage .globe-toolbar strong,#mapPage .globe-toolbar small{color:#e8f8ff!important}
 #mapPage .globe-legend,#mapPage .globe-my-country-color{color:#d7efff!important}
 </style>
+
+<style id="waa-temporarily-remove-in-game-world-map-20261209">
+/* Temporarily hide the in-game world map and its location/search panel.
+   Keep the underlying game systems intact so the map can be restored later. */
+#mapPage > .globe-panel,
+#mapPage > .globe-info-panel {
+  display: none !important;
+}
+</style>
 </body>
 </html>
