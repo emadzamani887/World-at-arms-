@@ -135,12 +135,48 @@
     return [x/(3*area),y/(3*area)];
   }
 
+  function pointInRing(lng,lat,ring) {
+    let inside=false;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
+      const xi=Number(ring[i][0]),yi=Number(ring[i][1]);
+      const xj=Number(ring[j][0]),yj=Number(ring[j][1]);
+      if(((yi>lat)!==(yj>lat)) && lng<(xj-xi)*(lat-yi)/(yj-yi+1e-12)+xi) inside=!inside;
+    }
+    return inside;
+  }
+
+  function ringClearance(lng,lat,ring) {
+    let best=Infinity;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
+      const ax=Number(ring[j][0]),ay=Number(ring[j][1]);
+      const bx=Number(ring[i][0]),by=Number(ring[i][1]);
+      const dx=bx-ax,dy=by-ay;
+      const t=Math.max(0,Math.min(1,((lng-ax)*dx+(lat-ay)*dy)/(dx*dx+dy*dy+1e-12)));
+      best=Math.min(best,Math.hypot(lng-(ax+t*dx),lat-(ay+t*dy)));
+    }
+    return best;
+  }
+
   function featureCenter(feature) {
     const ring=largestOuterRing(feature.geometry);
-    if (!ring) return [0,0];
-    const center=ringCenter(ring);
-    if (!Number.isFinite(center[0]) || !Number.isFinite(center[1])) return [0,0];
-    return [Math.max(-180,Math.min(180,center[0])),Math.max(-85,Math.min(85,center[1]))];
+    if(!ring) return [0,0];
+    const centroid=ringCenter(ring);
+    if(Number.isFinite(centroid[0])&&Number.isFinite(centroid[1])&&pointInRing(centroid[0],centroid[1],ring)) {
+      return [Math.max(-180,Math.min(180,centroid[0])),Math.max(-85,Math.min(85,centroid[1]))];
+    }
+    let minLng=180,maxLng=-180,minLat=90,maxLat=-90;
+    for(const point of ring) {
+      minLng=Math.min(minLng,Number(point[0]));maxLng=Math.max(maxLng,Number(point[0]));
+      minLat=Math.min(minLat,Number(point[1]));maxLat=Math.max(maxLat,Number(point[1]));
+    }
+    let best=[(minLng+maxLng)/2,(minLat+maxLat)/2],clearance=-1;
+    for(let gy=1;gy<16;gy++) for(let gx=1;gx<16;gx++) {
+      const lng=minLng+(maxLng-minLng)*gx/16,lat=minLat+(maxLat-minLat)*gy/16;
+      if(!pointInRing(lng,lat,ring)) continue;
+      const d=ringClearance(lng,lat,ring);
+      if(d>clearance){clearance=d;best=[lng,lat];}
+    }
+    return [Math.max(-180,Math.min(180,best[0])),Math.max(-85,Math.min(85,best[1]))];
   }
 
   function featureAreaEstimate(feature) {
@@ -183,7 +219,8 @@
 
   function makeCountryLabels(countryFeatures) {
     return countryFeatures
-      .filter(f => f.__faName && f.__faName!=="کشور ناشناخته" && f.__labelArea > 1.2)
+      .filter(f => f.__faName && f.__faName!=="کشور ناشناخته" && f.__labelArea > 1.0)
+      .sort((a,b)=>b.__labelArea-a.__labelArea)
       .map(f => ({
         id:"country-label-"+f.__englishName,
         type:"country",
@@ -198,19 +235,32 @@
   function makeMapMarkers() {
     const result=[];
     if (typeof globeMarkerLocations !== "undefined") {
+      const ownName=(typeof state!=="undefined" && (state.myCountry?.name || "")) || "";
+      const ownAliases={"شوروی":"اتحاد جماهیر شوروی","ایالات متحده":"آمریکا","ایالات متحده آمریکا":"آمریکا","USA":"آمریکا","United States":"آمریکا","Germany":"آلمان","Iran":"ایران","Persia":"ایران","USSR":"اتحاد جماهیر شوروی"};
+      const own=normalize(ownAliases[ownName]||ownName);
       Object.entries(globeMarkerLocations).forEach(([country,loc]) => {
         const p=loc?.capital;
         if(!p || !Number.isFinite(Number(p[1])) || !Number.isFinite(Number(p[2]))) return;
         result.push({
-          id:"capital-"+country,
-          type:"capital",
-          name:"پایتخت "+country,
-          city:String(p[0] || "پایتخت"),
-          country,
-          lat:Number(p[1]),
-          lng:Number(p[2]),
-          altitude:0.018
+          id:"capital-"+country,type:"capital",name:"پایتخت "+country,
+          city:String(p[0] || "پایتخت"),country,lat:Number(p[1]),lng:Number(p[2]),altitude:0.018
         });
+        // The current viewer sees the original game's military emblems on their own country.
+        if(own && normalize(country)===own) {
+          result.push({
+            id:"own-ground-forces-"+country,type:"garrison",name:"نیروهای زمینی",
+            city:"پادگان",country,lat:Number(p[1])+0.42,lng:Number(p[2])+0.42,altitude:0.026
+          });
+          if(loc.airfield) result.push({
+            id:"own-aircraft-"+country,type:"airfield",name:"نیروی هوایی",
+            city:String(loc.airfield[0]||"فرودگاه"),country,
+            lat:Number(loc.airfield[1]),lng:Number(loc.airfield[2]),altitude:0.026
+          });
+          result.push({
+            id:"own-missile-depot-"+country,type:"missile",name:"انبار موشک",
+            city:"انبار موشک",country,lat:Number(p[1])+0.72,lng:Number(p[2])+0.72,altitude:0.026
+          });
+        }
       });
     }
     straits.forEach(item => result.push({
@@ -234,6 +284,7 @@
     const el=document.createElement(item.type==="country" ? "div" : "button");
     if(item.type==="country") {
       el.className="waa-earth-country-label";
+      el.dataset.labelId=item.id;
       el.textContent=item.name;
       el.setAttribute("aria-label",item.name);
       el.style.pointerEvents="none";
@@ -247,6 +298,15 @@
 
     if(item.type==="capital") {
       el.innerHTML='<span class="waa-earth-marker-dot">★</span>';
+    } else if(item.type==="garrison") {
+      el.classList.add("waa-earth-marker-ground");
+      el.innerHTML='<span class="waa-earth-marker-dot">'+(typeof globeGroundTankIcon==="function"?globeGroundTankIcon():"🛡️")+'</span>';
+    } else if(item.type==="airfield") {
+      el.classList.add("waa-earth-marker-aircraft");
+      el.innerHTML='<span class="waa-earth-marker-dot"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21.5 3.2c-.5-.5-1.3-.5-1.9-.1L14 7.2 5.8 4.7 3.7 6.1l6.5 4.3-3.8 3.2-3-.6-1.3 1.1 3.7 2.2 2.2 3.7 1.1-1.3-.6-3 3.2-3.8 4.3 6.5 1.4-2.1-2.5-8.2 4.1-5.6c.5-.7.4-1.5-.1-2z" fill="#e9fbff" stroke="#55b9d8" stroke-width=".8" stroke-linejoin="round"/></svg></span>';
+    } else if(item.type==="missile") {
+      el.classList.add("waa-earth-marker-missile");
+      el.innerHTML='<span class="waa-earth-marker-dot">'+(typeof globeMissileIcon==="function"?globeMissileIcon():"🚀")+'</span>';
     } else if(item.type==="strait") {
       el.innerHTML='<span class="waa-earth-marker-dot waa-earth-strait-icon">≋</span>';
     } else if(item.type==="oil") {
@@ -272,12 +332,18 @@
 
     const title=document.createElement("strong");
     title.textContent=item.type==="capital" ? item.country+" • "+item.city :
+      item.type==="garrison" ? item.country+" • نیروهای زمینی" :
+      item.type==="airfield" ? item.country+" • نیروی هوایی" :
+      item.type==="missile" ? item.country+" • انبار موشک" :
       item.type==="strait" ? item.name :
       item.type==="oil" ? "سکوی نفتی • "+item.name :
       item.type==="iron" ? "معدن آهن • "+item.name : "نقطهٔ اورانیوم • "+item.name;
     title.style.cssText="display:block;color:#ffe29a;font-size:15px;margin-bottom:8px;";
     const detail=document.createElement("div");
     detail.textContent=item.type==="capital" ? "نشانگر جغرافیایی پایتخت" :
+      item.type==="garrison" ? "نشانگر نیروهای زمینی کشور شما" :
+      item.type==="airfield" ? "نشانگر نیروی هوایی کشور شما" :
+      item.type==="missile" ? "نشانگر انبار موشک کشور شما" :
       item.type==="strait" ? "آبراه و گذرگاه دریایی" :
       "نشانگر منبع دریایی روی کرهٔ زمین";
     detail.style.cssText="color:#e2f5ff;font-size:12px;line-height:2;";
@@ -373,6 +439,33 @@
     throw lastError || new Error("دادهٔ مرزهای تاریخی دریافت نشد.");
   }
 
+  let labelLayoutFrame=0;
+  function scheduleCountryLabelLayout() {
+    if(labelLayoutFrame) return;
+    labelLayoutFrame=requestAnimationFrame(()=>{
+      labelLayoutFrame=0;
+      if(!globe) return;
+      const host=$("worldGlobe");
+      if(!host) return;
+      const occupied=[];
+      const ordered=labels.slice().sort((a,b)=>(b.feature?.__labelArea||0)-(a.feature?.__labelArea||0));
+      for(const item of ordered) {
+        const el=host.querySelector('[data-label-id="'+CSS.escape(item.id)+'"]');
+        if(!el) continue;
+        const point=globe.getScreenCoords(item.lat,item.lng,item.altitude||0.012);
+        if(!point || !Number.isFinite(point.x) || !Number.isFinite(point.y) ||
+           point.x<0 || point.y<0 || point.x>host.clientWidth || point.y>host.clientHeight) {
+          el.style.visibility="hidden";continue;
+        }
+        const w=Math.max(18,el.offsetWidth||36),h=Math.max(12,el.offsetHeight||15);
+        const box={l:point.x-w/2,r:point.x+w/2,t:point.y-h/2,b:point.y+h/2};
+        const overlap=occupied.some(o=>box.l<o.r+5&&box.r>o.l-5&&box.t<o.b+4&&box.b>o.t-4);
+        el.style.visibility=overlap?"hidden":"visible";
+        if(!overlap) occupied.push(box);
+      }
+    });
+  }
+
   function syncZoomLabel() {
     const label=$("atlasZoomValue");
     if(!label || !globe) return;
@@ -430,6 +523,7 @@
     const width=Math.max(280,Math.floor(host.clientWidth));
     const height=Math.max(360,Math.floor(host.clientHeight));
     globe.width(width).height(height);
+    scheduleCountryLabelLayout();
   }
 
   async function initializeThreeEarthGlobe() {
@@ -474,7 +568,7 @@
         .polygonSideColor(()=>"rgba(0,0,0,0)")
         .polygonStrokeColor(()=>"rgba(244,252,255,0.78)")
         .polygonAltitude(0.0008)
-        .polygonCapCurvatureResolution(4)
+        .polygonCapCurvatureResolution(2)
         .polygonsTransitionDuration(0)
         .onPolygonClick(feature=>selectFeature(feature))
         .htmlElementsData(labels.concat(markers))
@@ -488,6 +582,8 @@
           element.style.pointerEvents=isVisible ? (element.classList.contains("waa-earth-marker") ? "auto" : "none") : "none";
         });
 
+      const renderer=globe.renderer?.();
+      if(renderer?.setPixelRatio) renderer.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));
       const controls=globe.controls();
       controls.enableDamping=true;
       controls.dampingFactor=0.075;
@@ -512,6 +608,8 @@
 
       bindControls();
       updateDimensions();
+      scheduleCountryLabelLayout();
+      controls.addEventListener("change",scheduleCountryLabelLayout);
       syncZoomLabel();
       if(resizeObserver) resizeObserver.disconnect();
       if(typeof ResizeObserver!=="undefined") {
