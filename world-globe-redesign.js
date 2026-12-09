@@ -1,5 +1,5 @@
 /* WorldInWar — Fantasy 3D atlas
- * 55 fixed strategic markers: 25 capitals + 6 straits + 24 resource sites.
+ * 55 fixed strategic markers: country capitals, straits, ocean resources and player-owned service emblems.
  * Player-country service symbols are shown as a compact overlay at its capital.
  */
 (function () {
@@ -166,13 +166,27 @@
       ctx.fillStyle='#ffdc78';ctx.strokeStyle='#fff4c2';ctx.lineWidth=1;
       ctx.beginPath();ctx.moveTo(0,-11);ctx.lineTo(3,-4);ctx.lineTo(11,-4);ctx.lineTo(5,1);ctx.lineTo(7,9);ctx.lineTo(0,5);ctx.lineTo(-7,9);ctx.lineTo(-5,1);ctx.lineTo(-11,-4);ctx.lineTo(-3,-4);ctx.closePath();ctx.fill();ctx.stroke();
     } else if(marker.kind==='garrison'){
-      ctx.fillStyle='#6dc9a4';ctx.strokeStyle='#d8fff0';ctx.beginPath();ctx.moveTo(0,-11);ctx.lineTo(10,-6);ctx.lineTo(8,5);ctx.lineTo(0,11);ctx.lineTo(-8,5);ctx.lineTo(-10,-6);ctx.closePath();ctx.fill();ctx.stroke();
-      ctx.strokeStyle='#143d38';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-5,0);ctx.lineTo(5,0);ctx.moveTo(0,-5);ctx.lineTo(0,5);ctx.stroke();
+      // Recreated original game's ground-force tank emblem.
+      ctx.fillStyle='#d5e0d0';ctx.strokeStyle='#ffffff';ctx.lineWidth=1.1;
+      ctx.beginPath();ctx.moveTo(-13,4);ctx.lineTo(13,4);ctx.lineTo(10,10);ctx.lineTo(-10,10);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#8fb18b';ctx.beginPath();ctx.moveTo(-11,1);ctx.lineTo(-6,-6);ctx.lineTo(7,-6);ctx.lineTo(13,3);ctx.lineTo(-13,3);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#c4d5bd';ctx.fillRect(-5,-9,9,4);ctx.strokeRect(-5,-9,9,4);
+      ctx.strokeStyle='#e8f0df';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(2,-7);ctx.lineTo(13,-7);ctx.stroke();
+      ctx.fillStyle='#263d35';[-8,8].forEach(x=>{ctx.beginPath();ctx.arc(x,7,2,0,Math.PI*2);ctx.fill();});
     } else if(marker.kind==='missile'){
-      ctx.fillStyle='#dceaf2';ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(0,-12);ctx.quadraticCurveTo(8,-4,5,5);ctx.lineTo(0,10);ctx.lineTo(-5,5);ctx.quadraticCurveTo(-8,-4,0,-12);ctx.fill();ctx.stroke();
-      ctx.fillStyle='#ffb34e';ctx.beginPath();ctx.moveTo(-3,7);ctx.lineTo(0,13);ctx.lineTo(3,7);ctx.closePath();ctx.fill();
+      // Original game's detailed missile emblem.
+      ctx.fillStyle='#e7edf4';ctx.strokeStyle='#ffffff';ctx.lineWidth=1.1;
+      ctx.beginPath();ctx.moveTo(0,-13);ctx.quadraticCurveTo(-8,-5,-7,5);ctx.lineTo(0,12);ctx.lineTo(7,5);ctx.quadraticCurveTo(8,-5,0,-13);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.strokeStyle='#71879b';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(0,8);ctx.stroke();
+      ctx.fillStyle='#8aa7bb';ctx.beginPath();ctx.moveTo(-7,1);ctx.lineTo(-13,7);ctx.lineTo(-12,12);ctx.lineTo(-4,7);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.moveTo(7,1);ctx.lineTo(13,7);ctx.lineTo(12,12);ctx.lineTo(4,7);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#ffb24c';ctx.beginPath();ctx.moveTo(-3,9);ctx.lineTo(0,15);ctx.lineTo(3,9);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#d18b42';ctx.beginPath();ctx.arc(0,-1,2.2,0,Math.PI*2);ctx.fill();
     } else if(marker.kind==='airfield'){
-      ctx.strokeStyle='#eafaff';ctx.lineWidth=2.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-10,1);ctx.lineTo(10,-1);ctx.moveTo(0,-9);ctx.lineTo(0,9);ctx.moveTo(-6,-5);ctx.lineTo(0,-1);ctx.lineTo(6,-5);ctx.stroke();
+      // Original game's airplane silhouette used by the former globe overlay.
+      ctx.fillStyle='#e9fbff';ctx.strokeStyle='#55b9d8';ctx.lineWidth=.8;
+      const planePath=new Path2D('M21.5 3.2c-.5-.5-1.3-.5-1.9-.1L14 7.2 5.8 4.7 3.7 6.1l6.5 4.3-3.8 3.2-3-.6-1.3 1.1 3.7 2.2 2.2 3.7 1.1-1.3-.6-3 3.2-3.8 4.3 6.5 1.4-2.1-2.5-8.2 4.1-5.6c.5-.7.4-1.5-.1-2z');
+      ctx.save();ctx.scale(1.05,1.05);ctx.translate(-12,-12);ctx.fill(planePath);ctx.stroke(planePath);ctx.restore();
     } else if(marker.kind==='port'){
       ctx.strokeStyle='#ffe2a1';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(0,7);ctx.moveTo(-7,-5);ctx.lineTo(0,2);ctx.lineTo(7,-5);ctx.moveTo(-10,6);ctx.quadraticCurveTo(0,14,10,6);ctx.stroke();
     }
@@ -207,7 +221,7 @@
   }
   function drawEarthTexture(cx,cy,r){
     if(!earthPixels)return;
-    const size=512;
+    const size=384;
     if(!sphereBuffer){sphereBuffer=document.createElement('canvas');sphereBuffer.width=sphereBuffer.height=size;sphereCtx=sphereBuffer.getContext('2d',{willReadFrequently:true});}
     const frame=sphereCtx.createImageData(size,size),data=frame.data;
     const cp=Math.cos(pitch),sp=Math.sin(pitch),half=(size-1)/2;
@@ -247,28 +261,74 @@
     sheen.addColorStop(1,'rgba(0,20,48,.23)');
     ctx.fillStyle=sheen;ctx.fillRect(cx-r,cy-r,r*2,r*2);ctx.restore();
   }
-  function drawCountryLabels() {
-    ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+  function pointInRing(lng,lat,ring) {
+    let inside=false;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+      const xi=Number(ring[i][0]),yi=Number(ring[i][1]),xj=Number(ring[j][0]),yj=Number(ring[j][1]);
+      if(((yi>lat)!==(yj>lat))&&(lng<(xj-xi)*(lat-yi)/(yj-yi+1e-12)+xi))inside=!inside;
+    }
+    return inside;
+  }
+  function ringClearance(lng,lat,ring) {
+    let best=Infinity;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+      const ax=Number(ring[j][0]),ay=Number(ring[j][1]),bx=Number(ring[i][0]),by=Number(ring[i][1]);
+      const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((lng-ax)*dx+(lat-ay)*dy)/(dx*dx+dy*dy+1e-12)));
+      best=Math.min(best,Math.hypot(lng-(ax+t*dx),lat-(ay+t*dy)));
+    }
+    return best;
+  }
+  function buildCountryLabelAnchors() {
     features.forEach(f=>{
       const g=f.geometry;if(!g)return;
       const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
-      let minLat=90,maxLat=-90,minLng=180,maxLng=-180,count=0;
-      polys.forEach(poly=>(poly||[]).forEach(ring=>(ring||[]).forEach(pt=>{
-        const lng=Number(pt[0]),lat=Number(pt[1]);
-        if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
-        minLat=Math.min(minLat,lat);maxLat=Math.max(maxLat,lat);
-        minLng=Math.min(minLng,lng);maxLng=Math.max(maxLng,lng);count++;
-      })));
-      if(count<4||(maxLat-minLat)*(maxLng-minLng)<1.15)return;
-      const lat=(minLat+maxLat)/2,lng=(minLng+maxLng)/2,p=project(lat,lng);
-      if(p.z<.24)return;
-      const label=countryLabel(f).fa;if(!label||label==='کشور ناشناخته')return;
-      const fontSize=Math.max(7,Math.min(11,7.2+(maxLng-minLng)*.055));
+      let chosen=null,bestArea=0;
+      polys.forEach(poly=>{
+        const ring=poly&&poly[0];if(!ring||ring.length<4)return;
+        let minLng=180,maxLng=-180,minLat=90,maxLat=-90,area=0,cx=0,cy=0;
+        for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+          const x=Number(ring[j][0]),y=Number(ring[j][1]),xx=Number(ring[i][0]),yy=Number(ring[i][1]);
+          minLng=Math.min(minLng,xx);maxLng=Math.max(maxLng,xx);minLat=Math.min(minLat,yy);maxLat=Math.max(maxLat,yy);
+          const cross=x*yy-xx*y;area+=cross;cx+=(x+xx)*cross;cy+=(y+yy)*cross;
+        }
+        area=Math.abs(area/2);if(area<=bestArea)return;
+        bestArea=area;
+        let anchor=null;
+        if(Math.abs(area)>1e-9){
+          const c=[cx/(6*(area*(area<0?-1:1))),cy/(6*(area*(area<0?-1:1)))];
+          if(pointInRing(c[0],c[1],ring))anchor=c;
+        }
+        if(!anchor){
+          let clearance=-1;
+          for(let gy=1;gy<12;gy++)for(let gx=1;gx<12;gx++){
+            const x=minLng+(maxLng-minLng)*gx/12,y=minLat+(maxLat-minLat)*gy/12;
+            if(!pointInRing(x,y,ring))continue;
+            if((poly.slice(1)||[]).some(h=>pointInRing(x,y,h)))continue;
+            const d=ringClearance(x,y,ring);if(d>clearance){clearance=d;anchor=[x,y];}
+          }
+        }
+        if(anchor)chosen={lng:anchor[0],lat:anchor[1],area,minLng,maxLng,minLat,maxLat};
+      });
+      if(chosen){f.__labelAnchor=chosen;f.__labelFa=countryLabel(f).fa;}
+    });
+    features.sort((a,b)=>(b.__labelAnchor?.area||0)-(a.__labelAnchor?.area||0));
+  }
+  function drawCountryLabels() {
+    ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+    const occupied=[];
+    features.forEach(f=>{
+      const a=f.__labelAnchor,label=f.__labelFa;
+      if(!a||!label||label==='کشور ناشناخته')return;
+      const p=project(a.lat,a.lng);if(p.z<.20)return;
+      const span=Math.max(a.maxLng-a.minLng,a.maxLat-a.minLat);
+      const fontSize=Math.max(7,Math.min(10,7.1+Math.log2(1+a.area)*.28));
       ctx.font='800 '+fontSize+'px Vazirmatn, Tahoma, sans-serif';
-      ctx.lineWidth=2.7;ctx.strokeStyle='rgba(5,24,39,.88)';
-      ctx.fillStyle='rgba(255,255,255,.96)';
-      const maxWidth=Math.max(28,(maxLng-minLng)*1.4);
-      ctx.strokeText(label,p.x,p.y,maxWidth);ctx.fillText(label,p.x,p.y,maxWidth);
+      const tw=ctx.measureText(label).width+8,th=fontSize+7;
+      const box={l:p.x-tw/2,r:p.x+tw/2,t:p.y-th/2,b:p.y+th/2};
+      if(occupied.some(o=>box.l<o.r+3&&box.r>o.l-3&&box.t<o.b+3&&box.b>o.t-3))return;
+      occupied.push(box);
+      ctx.lineWidth=2.5;ctx.strokeStyle='rgba(5,24,39,.9)';ctx.fillStyle='rgba(255,255,255,.97)';
+      ctx.strokeText(label,p.x,p.y,Math.max(28,Math.min(tw+8,span*2.2)));ctx.fillText(label,p.x,p.y,Math.max(28,Math.min(tw+8,span*2.2)));
     });
     ctx.restore();
   }
@@ -299,14 +359,15 @@
     ctx.beginPath();ctx.ellipse(cx-r*.18,cy-r*.8,r*.46,r*.09,-.16,Math.PI,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,.15)';ctx.lineWidth=2;ctx.stroke();ctx.restore();
     markers.forEach(m=>{
       const p=project(m.lat,m.lng);if(p.z<=.035)return;
-      const size=m.kind==='capital'?26:m.kind==='strait'?24:25;
+      const size=m.kind==='capital'?23:m.kind==='strait'?21:22;
       drawIcon(m,p.x,p.y,size);
     });
     const vignette=ctx.createRadialGradient(cx,cy,r*.75,cx,cy,r*1.3);vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.38)');ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
   }
+  function scheduleRender(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;render();});}
   function resize() {
     if(!canvas)return;
-    const rect=canvas.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);
+    const rect=canvas.getBoundingClientRect();dpr=Math.min(1.5,window.devicePixelRatio||1);
     width=Math.max(280,rect.width);height=Math.max(340,rect.height);
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);render();
@@ -352,7 +413,7 @@
     if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>5)moved=true;
     yaw+=dx/(Math.min(width,height)*.425*zoom);
     pitch=Math.max(-1.15,Math.min(1.15,pitch+dy/(Math.min(width,height)*.425*zoom)));
-    lastX=e.clientX;lastY=e.clientY;render();
+    lastX=e.clientX;lastY=e.clientY;scheduleRender();
   }
   function pointerUp(e) {
     if(!dragging)return;dragging=false;
@@ -397,6 +458,7 @@
       for(const url of urls){try{const response=await fetch(url,{mode:'cors',cache:'force-cache'});if(!response.ok)throw new Error('HTTP '+response.status);geo=await response.json();if(geo?.features?.length)break;}catch(e){last=e;}}
       if(!geo?.features?.length)throw last||new Error('داده مرزهای جهان دریافت نشد');
       features=geo.features.map(f=>{const n=countryLabel(f);return {...f,__fa:n.fa,__en:n.en};}).filter(f=>f.geometry);
+      buildCountryLabelAnchors();
       buildMarkers();resize();bindControls();loadEarthTexture();
       if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(resize);ro.observe(host);}
       else window.addEventListener('resize',resize);
