@@ -22442,6 +22442,29 @@ if(!unique.has(key))unique.set(key,order);
 return [...unique.values()];
 }
 
+/* وکتور اختصاصی هر نوع پروژه ساخت */
+function constructionVectorMarkup(order){
+const raw=[
+order?.building_name,order?.building_title,order?.item_name,order?.name,
+order?.title,order?.building_key,order?.item_key,order?.category,
+order?.type,order?.kind,order?.operation
+].filter(Boolean).join(" ").toLowerCase();
+const svg=(body)=>`<svg class="construction-vector" viewBox="0 0 64 44" role="img" aria-label="وکتور پروژه ساخت" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+if(/tank|armou?r|زره|تانک/.test(raw))return svg('<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 27h47l-4 9H13z" fill="#6f9c91"/><path d="M14 25l5-9h24l8 9z" fill="#8bb6a5"/><path d="M25 15l4-7h13l5 7z" fill="#9bc5b3"/><path d="M39 10h17" stroke-width="3"/><path d="M14 36h38"/><circle cx="19" cy="31" r="3" fill="#233e46"/><circle cx="29" cy="31" r="3" fill="#233e46"/><circle cx="40" cy="31" r="3" fill="#233e46"/><circle cx="50" cy="31" r="3" fill="#233e46"/></g>');
+if(/artillery|cannon|howitzer|توپخانه|توپ/.test(raw))return svg('<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 30h39l-5 8H16z" fill="#829f91"/><circle cx="21" cy="34" r="5" fill="#263e48"/><circle cx="42" cy="34" r="5" fill="#263e48"/><path d="M26 27l9-13 22-8 2 5-20 11-4 8z" fill="#a5bba8"/><path d="M33 25l-5-7M38 26l-3 5"/></g>');
+if(/aircraft|airplane|fighter|bomber|plane|هواپیما|جنگنده|بمب.?افکن/.test(raw))return svg('<g fill="#9fc6dc" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M31 3l4 2 3 14 20 9v5l-20-4-2 10 7 3v2l-10-2-10 2v-2l7-3-2-10-20 4v-5l20-9 3-14z"/><path d="M31 3l4 2 3 14 20 9v5l-20-4-2 10 7 3v2l-10-2-10 2v-2l7-3-2-10-20 4v-5l20-9 3-14z" fill="none"/></g>');
+if(/missile|rocket|موشک|راکت/.test(raw))return svg('<g fill="#d5d9e8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M32 3c8 7 11 17 9 28H23C21 20 24 10 32 3z" fill="#a9c8d8"/><path d="M23 25l-11 10 12-2M41 25l11 10-12-2" fill="#7898ae"/><path d="M27 31l-4 9 9-5 9 5-4-9" fill="#d6a16c"/><circle cx="32" cy="17" r="4" fill="#4d7189"/></g>');
+if(/electric|power|grid|energy|برق|نیروگاه|الکتریس/.test(raw))return svg('<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M7 39h50M14 39l7-29 7 29M36 39l7-29 7 29M16 19h32M18 27h28M21 10h22M21 10l-8 7M43 10l8 7" stroke="#9eb8ca"/><path d="M35 9L25 25h8l-4 11 13-18h-8z" fill="#f3cf75" stroke="#c28c42"/></g>');
+if(/rail|train|راه.?آهن|قطار/.test(raw))return svg('<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 9l8 27M52 9l-8 27M8 15h48M10 24h44M13 33h38"/><path d="M17 11h30v14H17z" fill="#9ab6c6"/><circle cx="23" cy="29" r="3" fill="#273e4d"/><circle cx="41" cy="29" r="3" fill="#273e4d"/></g>');
+if(/road|highway|جاده|بزرگراه/.test(raw))return svg('<path d="M23 4h18l12 36H11z" fill="#536c7d" stroke="currentColor" stroke-width="2"/><path d="M31 7h3v7h-3zm0 12h3v7h-3zm0 12h3v7h-3z" fill="#f2d88c"/>');
+if(/port|harbou?r|dock|shipyard|بندر|اسکله/.test(raw))return svg('<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M7 34h50l-7 7H16z" fill="#6f9db0"/><path d="M18 30V8h3v22M19 11h25v3H19M43 12v18M43 17l8 8" /><path d="M8 43q7-5 14 0t14 0 20 0" stroke="#70b8d5"/></g>');
+if(/radar|رادار/.test(raw))return svg('<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10 39h44M17 39l7-14h16l7 14M32 25V7M32 7l19 11M32 7L13 18"/><path d="M32 25a18 18 0 0 1 18 0" stroke="#72b9d1"/><circle cx="32" cy="25" r="3" fill="#f0d27c"/></g>');
+if(/factory|industrial|کارخانه|صنعت/.test(raw))return svg('<g fill="#9db8c8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 39V20l14 8V17l14 10V13l22 10v16z"/><path d="M43 13V4h7v13" fill="#879cae"/><path d="M14 33h6v6h-6zm14 0h6v6h-6zm14 0h6v6h-6z" fill="#314b5d"/></g>');
+if(/airport|airbase|فرودگاه|پایگاه.?هوایی/.test(raw))return svg('<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 35L58 9M9 41L61 15" stroke="#9db9ca" stroke-width="7"/><path d="M32 8v28M27 15h10M27 27h10" stroke="#f0d48a"/><path d="M7 40h50" stroke="#7899ad"/></g>');
+if(/barrack|military base|پادگان|پایگاه/.test(raw))return svg('<g fill="#9bb6c7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 39V20l24-14 24 14v19z"/><path d="M25 39V25h14v14M14 22h36" fill="none"/><path d="M29 12h6v6h-6z" fill="#e0c47e"/></g>');
+return svg('<g fill="#9bb5c7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 39V18l12 7V14l12 8V10l24 12v17z"/><path d="M16 31h7v8h-7zm14 0h7v8h-7zm14 0h7v8h-7z" fill="#334d5e"/></g>');
+}
+
 /* صف ساخت زیرساخت */
 function renderConstructionQueue(){
 const box=$("constructionOrders");
@@ -22504,7 +22527,7 @@ const progress=hasProgress?Math.max(0,Math.min(100,((Date.now()-startedAt)/(tota
 return `
 <article class="construction-pill">
 <div class="construction-main">
-<div class="construction-symbol">🏗️</div>
+<div class="construction-symbol" aria-hidden="true">${constructionVectorMarkup(order)}</div>
 <div class="construction-copy">
 <strong class="construction-name">${escapeHTML(name)}</strong>
 <span class="construction-meta">${escapeHTML(status)} • هزینه ساخت: ${money(price)}</span>
@@ -22512,7 +22535,7 @@ return `
 </div>
 <div class="construction-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"><span class="${hasProgress?"is-determinate":"is-indeterminate"}" style="${hasProgress?"width:"+progress+"%":""}"></span></div>
 <div class="construction-footer">
-<div class="construction-time">⏳ <span data-countdown-end="${Number.isFinite(endTime)?endTime:0}" data-countdown-remaining="${remaining}">${formatDuration(remaining)}</span></div>
+<div class="construction-time"><span class="construction-time-label">زمان باقی‌مانده</span><strong data-countdown-end="${Number.isFinite(endTime)?endTime:0}" data-countdown-remaining="${remaining}">${formatDuration(remaining)}</strong></div>
 <div class="queue-actions construction-actions">
 ${canInstant?'<span class="construction-cost">◆ '+fa(diamondCost)+'</span><button class="btn btn-gold btn-small" data-instant-construction="'+escapeHTML(orderId)+'" data-cost="'+diamondCost+'">⚡ اتمام فوری</button>':""}
 <button type="button" class="btn btn-danger btn-small construction-cancel-visual" disabled title="عملیات لغو هنوز در سمت سرور تعریف نشده">✕ لغو</button>
@@ -29126,5 +29149,106 @@ body:has(#managementPage.active) #managementPage #constructionOrders.empty-queue
 }
 </style>
 
+<style id="waa-construction-vector-oval-fix-20261213">
+/* Compact stacked construction capsules with real inline SVG silhouettes. */
+body:has(#managementPage.active) #managementPage .home-construction-panel{min-height:0!important;padding:13px!important}
+body:has(#managementPage.active) #managementPage .home-construction-panel:has(#constructionOrders[data-count="1"]),
+body:has(#managementPage.active) #managementPage .home-construction-panel:has(#constructionOrders[data-count="2"]),
+body:has(#managementPage.active) #managementPage .home-construction-panel:has(#constructionOrders[data-count="3"]){min-height:0!important}
+body:has(#managementPage.active) #managementPage #constructionOrders.construction-list{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:100%!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-pill{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 5px auto!important;
+ gap:5px!important;width:100%!important;min-width:0!important;min-height:76px!important;
+ padding:8px 15px!important;border:1px solid rgba(164,190,215,.62)!important;
+ border-radius:999px!important;background:linear-gradient(110deg,rgba(18,30,45,.94),rgba(29,25,43,.93))!important;
+ box-shadow:0 4px 12px #0006,inset 0 1px #ffffff18!important;overflow:hidden!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-main{grid-column:1!important;display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-symbol{
+ display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;height:38px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;color:#c5e8f4!important;box-shadow:none!important;font-size:0!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-vector{display:block!important;width:48px!important;height:36px!important;overflow:visible!important;filter:drop-shadow(0 2px 3px #0008)!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-copy{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-name{font-size:11px!important;line-height:1.35!important;color:#f5f8ff!important;font-weight:900!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-meta{font-size:8px!important;line-height:1.3!important;color:#bdcbdc!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-progress{grid-column:1!important;width:100%!important;height:5px!important;margin:0!important;border-radius:99px!important;background:#ffffff25!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-progress span{background:linear-gradient(90deg,#61c4d6,#83e0bb)!important;box-shadow:0 0 8px #6dd7c088!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-footer{grid-column:1!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;min-width:0!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-time{display:flex!important;align-items:center!important;gap:5px!important;color:#d9e8f4!important;font-size:9px!important;line-height:1!important;white-space:nowrap!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-time-label{color:#8fa9bd!important;font-size:8px!important;font-weight:600!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-time strong{color:#baf0d7!important;font-size:9px!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;flex-wrap:nowrap!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-actions .btn{min-height:22px!important;padding:3px 7px!important;border-radius:999px!important;font-size:8px!important;white-space:nowrap!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-cost{font-size:8px!important;color:#d8c6ff!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-actions .btn-gold{background:linear-gradient(135deg,#a77bd2,#70499d)!important;border:1px solid #c09ce6!important;color:#fff!important}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-actions .construction-cancel-visual{background:linear-gradient(135deg,#4a2b3c,#301d2b)!important;border:1px solid #80506c!important;color:#e4b7ca!important;opacity:.82!important}
+@media(max-width:520px){
+ body:has(#managementPage.active) #managementPage .home-construction-panel{padding:10px!important}
+ body:has(#managementPage.active) #managementPage #constructionOrders .construction-pill{min-height:76px!important;padding:8px 11px!important}
+ body:has(#managementPage.active) #managementPage #constructionOrders .construction-symbol{flex-basis:40px!important;width:40px!important}
+ body:has(#managementPage.active) #managementPage #constructionOrders .construction-vector{width:40px!important;height:32px!important}
+ body:has(#managementPage.active) #managementPage #constructionOrders .construction-time-label{font-size:7px!important}
+ body:has(#managementPage.active) #managementPage #constructionOrders .construction-actions .btn{font-size:7px!important;padding:3px 5px!important}
+}
+/* Header controls share one horizontal centerline on desktop and mobile. */
+body:has(#managementPage.active) header.topbar.waa-reference-topbar{
+ position:relative!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+ gap:7px!important;width:100%!important;height:76px!important;min-height:76px!important;padding:8px 10px!important;
+ margin:0 0 14px!important;overflow:visible!important;border-radius:18px!important;box-sizing:border-box!important
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.logo{display:none!important}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center,
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-global-tension,
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-settings-button,
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>#waaMusicOpen,
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>#worldLeaderFlag{
+ position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;
+ flex:0 0 auto!important;align-self:center!important;margin:0!important
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center{
+ order:3!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:88px!important;min-width:88px!important;height:58px!important;padding:4px!important;
+ border:1px solid #57416f!important;border-radius:15px!important;background:linear-gradient(145deg,#2c1e3c,#1a1228)!important;color:#f4eaff!important
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center small{display:block!important;margin:0!important;color:#b9a7ce!important;font-size:8px!important}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center span{display:block!important;color:#f4eaff!important;font-size:24px!important;line-height:1.15!important;font-weight:950!important}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-global-tension{
+ order:4!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+ width:auto!important;max-width:none!important;height:42px!important;padding:0 8px!important;border:1px solid #4d3a61!important;
+ border-radius:12px!important;background:#20162d!important;color:#d9c8ec!important;font-size:9px!important;font-weight:800!important;white-space:nowrap!important
+}
+body:has(#managementPage.active) .home-global-tension strong{color:#8ef0c5!important;font-size:15px!important}
+body:has(#managementPage.active) .home-global-tension i{color:#70e8b3!important;font-style:normal!important;font-size:8px!important}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-settings-button{
+ order:5!important;display:grid!important;place-items:center!important;width:36px!important;min-width:36px!important;height:36px!important;
+ padding:0!important;border:1px solid #695080!important;border-radius:11px!important;background:linear-gradient(145deg,#3b2a50,#21162f)!important;color:#e5d5f7!important;font-size:18px!important
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>#waaMusicOpen{
+ order:1!important;display:grid!important;place-items:center!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;
+ padding:0!important;border:1px solid #72558c!important;border-radius:11px!important;background:linear-gradient(145deg,#39284e,#21152f)!important;color:#e7d6f8!important;font-size:20px!important
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>#worldLeaderFlag{
+ order:2!important;display:grid!important;place-items:center!important;width:43px!important;min-width:43px!important;height:43px!important;min-height:43px!important;
+ padding:3px!important;border:2px solid #a68bcb!important;border-radius:50%!important;background:linear-gradient(145deg,#39284e,#21152f)!important;overflow:visible!important
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>#worldLeaderFlag img,
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>#worldLeaderFlag .home-header-fallback-flag{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header-rank{
+ position:absolute!important;left:50%!important;bottom:-7px!important;top:auto!important;transform:translateX(-50%)!important;
+ display:grid!important;place-items:center!important;min-width:25px!important;height:17px!important;padding:0 5px!important;
+ border:1px solid #b99be0!important;border-radius:999px!important;background:linear-gradient(145deg,#b58ae2,#8259b7)!important;color:#21152f!important;font-size:9px!important;font-weight:950!important
+}
+@media(max-width:520px){
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar{gap:5px!important;padding:7px!important;height:68px!important;min-height:68px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center{width:72px!important;min-width:72px!important;height:52px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center span{font-size:21px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-global-tension{height:36px!important;padding:0 6px!important;font-size:8px!important;gap:3px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-global-tension strong{font-size:13px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-settings-button,
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>#waaMusicOpen{width:31px!important;min-width:31px!important;height:31px!important;min-height:31px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>#worldLeaderFlag{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
+}
+</style>
 </body>
 </html>
