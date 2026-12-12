@@ -5879,6 +5879,197 @@ body:has(#managementPage.active) .home-construction-panel .section-title small{c
 @media(max-width:520px){#countryPage .countries{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#countryPage .country-card{min-height:140px!important;padding:10px 5px!important;border-radius:17px!important}#countryPage .country-name{font-size:10px!important}#countryPage .country-card .flag{width:34px;height:34px;flex-basis:34px}#countryPage .country-card .btn{font-size:9px!important;min-height:31px}}
 @media(max-width:360px){#countryPage .country-card{min-height:132px!important}#countryPage .country-title{gap:4px}}
 </style>
+<style id="waa-country-world-premium-redesign-20261213">
+/* Unified country/world selection: premium glass atlas */
+#worldPage,#countryPage{
+ position:relative;
+ isolation:isolate;
+ padding:10px 8px 26px!important;
+ border-radius:24px!important;
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(54,190,224,.18),transparent 38%),
+  radial-gradient(ellipse at 96% 12%,rgba(139,91,210,.19),transparent 38%),
+  linear-gradient(155deg,#071525 0%,#0d1d32 48%,#17162f 100%)!important;
+ border:1px solid rgba(123,177,214,.24)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.07)!important;
+}
+#worldPage>.panel,#countryPage>.panel{
+ position:relative;
+ overflow:hidden;
+ margin:14px 0 0!important;
+ padding:17px!important;
+ border:1px solid rgba(130,190,224,.27)!important;
+ border-radius:22px!important;
+ background:linear-gradient(145deg,rgba(20,43,66,.91),rgba(17,26,51,.93) 58%,rgba(36,29,65,.9))!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08)!important;
+ backdrop-filter:blur(16px);
+}
+#worldPage .section-title h2,#countryPage .section-title h2{
+ color:#f3e5bd!important;font-size:17px!important;font-weight:950!important;
+ letter-spacing:.15px;text-shadow:0 2px 12px rgba(238,195,112,.16);
+}
+#worldPage .section-title small,#countryPage .section-title small{
+ color:#8fc5dc!important;letter-spacing:1.2px;font-weight:800;
+}
+#worldPage .world-list{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:13px!important;align-items:stretch;
+}
+#worldPage .world-oval-card{
+ position:relative;display:flex;align-items:center;justify-content:space-between;
+ gap:12px;min-width:0;min-height:150px;padding:17px 15px!important;
+ overflow:hidden;border-radius:20px!important;
+ border:1px solid rgba(111,194,225,.38)!important;
+ background:
+  radial-gradient(circle at 100% 0%,rgba(74,204,218,.17),transparent 48%),
+  linear-gradient(145deg,rgba(24,62,86,.94),rgba(23,39,68,.96) 58%,rgba(46,39,82,.94))!important;
+ box-shadow:0 10px 26px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.09)!important;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+#worldPage .world-oval-card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,rgba(255,255,255,.055),transparent 42%);
+}
+#worldPage .world-oval-card:hover{
+ transform:translateY(-3px)!important;border-color:#79d6e8!important;
+ box-shadow:0 15px 32px rgba(0,0,0,.36),0 0 18px rgba(66,196,220,.13)!important;
+}
+#worldPage .world-info{position:relative;z-index:1;min-width:0}
+#worldPage .world-info h4{color:#ffe2a0!important;font-size:16px!important;font-weight:950!important}
+#worldPage .world-info p{color:#b6cce0!important;line-height:1.8}
+#worldPage .world-oval-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#worldPage .world-oval-stat{
+ display:inline-flex;align-items:center;gap:4px;padding:5px 8px;
+ border:1px solid rgba(131,188,216,.22);border-radius:999px;
+ background:rgba(5,17,34,.43);color:#b9d8e8!important;font-size:9px;
+}
+#worldPage .world-oval-stat strong{color:#f5d68e!important;font-size:10px}
+#worldPage .world-enter{
+ position:relative;z-index:1;flex:0 0 auto;align-self:flex-end;
+ border-radius:999px!important;padding:9px 13px!important;
+ background:linear-gradient(115deg,#25c1ce,#3978d9 60%,#7356b7)!important;
+ border:1px solid rgba(166,230,255,.65)!important;color:#fff!important;
+ box-shadow:0 5px 16px rgba(25,145,204,.3)!important;font-weight:950;
+}
+#countryPage .toolbar{display:flex;gap:9px;margin:14px 0!important}
+#countryPage #countrySearch{
+ min-width:0;border-radius:14px!important;padding:12px 14px!important;
+ color:#f1f7ff!important;background:rgba(7,20,39,.72)!important;
+ border:1px solid rgba(120,184,218,.36)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.04)!important;
+}
+#countryPage #countrySearch::placeholder{color:#8daac3}
+#countryPage #refreshCountries{
+ min-width:45px;border-radius:14px!important;
+ background:linear-gradient(135deg,#214d70,#314478)!important;
+ border:1px solid #6aa9cb!important;color:#e9f8ff!important;
+}
+#countryPage .countries{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:12px!important;align-items:stretch;
+}
+#countryPage .country-card{
+ position:relative;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:9px!important;
+ min-width:0;min-height:166px!important;padding:15px 10px!important;
+ overflow:hidden;border-radius:20px!important;text-align:center!important;
+ border:1px solid rgba(111,174,208,.36)!important;
+ background:
+  radial-gradient(circle at 50% 0%,rgba(76,191,218,.15),transparent 58%),
+  linear-gradient(150deg,rgba(25,55,78,.97),rgba(19,35,59,.98) 60%,rgba(38,35,72,.97))!important;
+ box-shadow:0 9px 23px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.075)!important;
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+#countryPage .country-card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(135deg,rgba(255,255,255,.055),transparent 48%);
+}
+#countryPage .country-card:hover{
+ transform:translateY(-3px)!important;border-color:#83d6e9!important;
+ box-shadow:0 14px 30px rgba(0,0,0,.38),0 0 17px rgba(69,190,220,.14)!important;
+}
+#countryPage .country-title{
+ position:relative;z-index:1;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:7px!important;min-width:0;
+}
+#countryPage .country-card .flag{
+ width:48px!important;height:48px!important;flex:0 0 48px!important;
+ border-radius:14px!important;border:1px solid rgba(193,225,240,.72)!important;
+ background:#dcebf4!important;box-shadow:0 5px 15px rgba(0,0,0,.25)!important;
+}
+#countryPage .country-card .flag img{width:100%;height:100%;object-fit:cover}
+#countryPage .country-name{
+ color:#f5e8c7!important;font-size:12px!important;font-weight:950!important;
+ overflow-wrap:anywhere;line-height:1.5;
+}
+#countryPage .country-status{position:relative;z-index:1;font-size:10px!important;color:#8ce4c5!important}
+#countryPage .country-status.premium{color:#ffdc91!important}
+#countryPage .country-status.taken{color:#ff9eae!important}
+#countryPage .country-owner{position:relative;z-index:1;color:#b5cbe0!important;font-size:9px!important}
+#countryPage .country-card .btn{
+ position:relative;z-index:1;width:100%;min-height:36px!important;
+ border-radius:12px!important;font-size:10px!important;font-weight:950!important;
+ background:linear-gradient(115deg,#1fb6c8,#3979d7)!important;
+ border:1px solid rgba(152,226,245,.72)!important;color:#fff!important;
+ box-shadow:0 5px 14px rgba(12,117,174,.22)!important;
+}
+#countryPage .country-card .btn-gold{
+ background:linear-gradient(110deg,#80551d,#d6a64a 48%,#f2d98c 70%,#98682b)!important;
+ border-color:#f6d990!important;color:#241a0b!important;
+ box-shadow:0 0 13px rgba(226,181,83,.2),0 5px 14px rgba(0,0,0,.22)!important;
+}
+#countryPage .country-tier-badge{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ min-height:20px;padding:3px 11px!important;border-radius:999px!important;
+ font-size:9px!important;font-weight:950!important;letter-spacing:.35px!important;
+ line-height:1.2;white-space:nowrap;border:1px solid transparent;
+}
+#countryPage .country-tier-badge.premium{
+ color:#fff1c8!important;
+ background:linear-gradient(110deg,#6e481b,#d6a94f 48%,#f5d98b 72%,#946327)!important;
+ border-color:#f5d58b!important;
+ box-shadow:0 0 11px rgba(241,190,83,.48),inset 0 1px rgba(255,255,255,.52)!important;
+}
+#countryPage .country-tier-badge.premium_plus{
+ color:#12314d!important;
+ background:linear-gradient(110deg,#e8fbff,#8ac9ed 40%,#fff 68%,#9fb9f2)!important;
+ border-color:#e4fbff!important;
+ box-shadow:0 0 13px rgba(132,211,255,.72),inset 0 1px #fff!important;
+}
+#countryPage .country-tier-badge.free{
+ color:#d8fff1!important;background:linear-gradient(110deg,#145a4e,#238e79)!important;
+ border-color:#6cdbbc!important;box-shadow:0 0 9px rgba(45,205,158,.18)!important;
+}
+#countryPage .country-card:has(.country-tier-badge.premium){
+ border-color:rgba(211,167,82,.55)!important;
+ background:radial-gradient(circle at 50% 0%,rgba(221,174,77,.18),transparent 58%),linear-gradient(150deg,#352f39,#242a3e 58%,#25344a)!important;
+}
+#countryPage .country-card:has(.country-tier-badge.premium_plus){
+ border-color:rgba(139,213,255,.78)!important;
+ background:radial-gradient(circle at 50% 0%,rgba(126,211,255,.24),transparent 58%),linear-gradient(150deg,#203b55,#1a2e4b 58%,#303b66)!important;
+ box-shadow:0 10px 26px rgba(0,0,0,.3),0 0 18px rgba(113,200,255,.13)!important;
+}
+#countryPage .notice{
+ border-radius:14px!important;border-color:rgba(125,181,211,.25)!important;
+ background:rgba(12,29,49,.7)!important;color:#b8cce0!important;
+}
+@media(max-width:620px){
+ #worldPage .world-list{grid-template-columns:1fr!important;gap:10px!important}
+ #worldPage .world-oval-card{min-height:128px;padding:14px!important}
+ #countryPage .countries{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #countryPage .country-card{min-height:150px!important;padding:12px 8px!important;border-radius:17px!important}
+ #countryPage .country-card .flag{width:40px!important;height:40px!important;flex-basis:40px!important}
+ #countryPage .country-name{font-size:11px!important}
+}
+@media(max-width:360px){
+ #countryPage .countries{gap:7px!important}
+ #countryPage .country-card{min-height:140px!important;padding:10px 6px!important}
+ #countryPage .country-card .btn{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #worldPage .world-oval-card,#countryPage .country-card{transition:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -21247,10 +21438,12 @@ function renderResolutionCountryBackgrounds(){
 }
 function communicationsFlagMarkup(country,cls){
  const name=String(country?.name||"کشور").trim();
- const url=historicalFlagUrl(country)||fallbackFlagUrl(country);
- if(url)return '<span class="'+cls+'"><img src="'+escapeHTML(url)+'" alt="پرچم '+escapeHTML(name)+'" style="'+escapeHTML(flagImageStyle(country))+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=this.alt.slice(7,8)"></span>';
- const fallback=String(country?.flag_emoji||"").trim();
- return '<span class="'+cls+'">'+escapeHTML(fallback&&fallback!=="🏳️"?fallback:(name.slice(0,1)||"—"))+'</span>';
+ const historical=historicalFlagUrl(country);
+ const fallback=fallbackFlagUrl(country);
+ const url=historical||fallback;
+ const emoji=String(country?.flag_emoji||"🏳️").trim()||"🏳️";
+ if(url)return '<span class="'+cls+'"><img src="'+escapeHTML(url)+'" data-fallback="'+escapeHTML(fallback)+'" alt="پرچم '+escapeHTML(name)+'" style="'+escapeHTML(flagImageStyle(country))+'" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.parentNode.textContent=this.dataset.emoji||\'🏳️\';}" data-emoji="'+escapeHTML(emoji)+'"></span>';
+ return '<span class="'+cls+'">'+escapeHTML(emoji)+'</span>';
 }
 function renderCommunications(){
  const data=state.communicationsData||{};
@@ -21616,6 +21809,20 @@ if(rows?.length)state.activeWorld=rows[0];
 renderWorldInfo();
 }
 
+/* Countries available in the playable 1936 world.
+   Keep the original scenario roster and the explicitly requested additions;
+   other newly imported directory entries stay out of player selection. */
+const WORLDINWAR_SELECTABLE_COUNTRIES = new Set([
+ "آلمان","آمریکا","اتحاد جماهیر شوروی","اتریش","اسپانیا","ایتالیا","ایران",
+ "بریتانیا","بلژیک","بلغارستان","ترکیه","چکسلواکی","چین","دانمارک","رومانی",
+ "ژاپن","فرانسه","فنلاند","کانادا","لهستان","مجارستان","نروژ","هلند","یوگسلاوی","یونان",
+ "آلبانی","هند","افغانستان","عربستان سعودی","عربستان","آرژانتین",
+ "آفریقای جنوبی","آفریقا جنوبی","برزیل","ونزوئلا","استرالیا"
+]);
+function isSelectableWorldCountry(country){
+ return WORLDINWAR_SELECTABLE_COUNTRIES.has(String(country?.name||"").trim());
+}
+
 /* جهان‌ها */
 async function loadWorlds(){
 setBox("worldList","در حال دریافت جهان‌ها...");
@@ -21638,7 +21845,7 @@ const box=$("worldList");
 if(!box)return;
 box.className="world-list";
 box.innerHTML=state.worlds.map(w=>{
-const list=rows.filter(c=>String(c.world_id)===String(w.id));
+const list=rows.filter(c=>String(c.world_id)===String(w.id)&&isSelectableWorldCountry(c));
 const selected=list.filter(c=>Boolean(c.player_telegram_id)).length;
 const free=list.length-selected;
 const season=w.game_state==="waiting"?"شروع نشده":w.game_state==="finished"?"پایان یافته":(list.find(c=>c.season)?.season||w.season||"نامشخص");
@@ -21928,9 +22135,9 @@ setBox("countryList","در حال دریافت فهرست کشورها...");
 
 try{
 const id=encodeURIComponent(state.activeWorld.id);
-state.countries=await dbGet(
+state.countries=(await dbGet(
 `countries?select=id,world_id,name,player_telegram_id,player_telegram_username,is_premium,premium_tier,price,is_locked,flag_emoji&world_id=eq.${id}&order=name.asc`
-);
+)).filter(isSelectableWorldCountry);
 await refreshPremiumStatus();
 renderCountries();
 }catch(e){
@@ -21982,7 +22189,7 @@ action=`<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">خری�
 return `
 <article class="country-card">
 <div class="country-title">
-<span class="flag">${historicalFlagUrl(c)||fallbackFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c)||fallbackFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" style="${flagImageStyle(c)}" alt="پرچم ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.parentNode.textContent='🏳️';}">`:""}</span></span>
+<span class="flag">${historicalFlagUrl(c)||fallbackFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c)||fallbackFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" style="${flagImageStyle(c)}" alt="پرچم ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.parentNode.textContent='🏳️';}">`:""}</span>
 <span class="country-name">${escapeHTML(c.name)}</span>${tierBadge}${mine&&state.premiumActiveUntil&&new Date(state.premiumActiveUntil).getTime()>Date.now()?'<span class="vip-badge">VIP</span>':""}
 </div>
 <div class="country-status ${cls}">${status}</div>
