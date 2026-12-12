@@ -28945,5 +28945,186 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
 </style>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
 <script src="./world-globe-three.js?v=20261210-english-labels-performance-3"></script>
+
+<style id="waa-home-layout-final-fix-20261213">
+/* Final home layout override: place every header control in its own fixed zone. */
+body:has(#managementPage.active) .container{width:100%;max-width:980px;margin-inline:auto;padding-inline:12px;box-sizing:border-box}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar{
+ position:relative!important;display:block!important;box-sizing:border-box!important;
+ width:100%!important;height:94px!important;min-height:94px!important;
+ margin:0 0 14px!important;padding:0!important;border-radius:22px!important;
+ overflow:visible!important;background:linear-gradient(145deg,#17111f 0%,#0d0915 100%)!important;
+ border:1px solid #392a4b!important;box-shadow:0 9px 26px #0008,inset 0 1px #ffffff12!important;
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.logo{display:none!important}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center{
+ position:absolute!important;left:50%!important;top:9px!important;right:auto!important;
+ transform:translateX(-50%)!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:0!important;
+ width:108px!important;min-width:108px!important;height:72px!important;box-sizing:border-box!important;
+ padding:5px!important;border:1px solid #57416f!important;border-radius:19px!important;
+ background:linear-gradient(145deg,#2c1e3c,#1a1228)!important;color:#f4eaff!important;
+ box-shadow:0 6px 18px #0007,inset 0 1px #ffffff16!important;z-index:3!important;
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center small{display:block!important;margin:0!important;color:#b9a7ce!important;font-size:10px!important;line-height:1.3!important}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center span{display:block!important;color:#f4eaff!important;font-size:30px!important;line-height:1.15!important;font-weight:950!important}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-global-tension{
+ position:absolute!important;right:57px!important;left:auto!important;top:16px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+ width:auto!important;max-width:82px!important;height:34px!important;box-sizing:border-box!important;
+ padding:0 7px!important;border:1px solid #4d3a61!important;border-radius:12px!important;
+ background:#20162d!important;color:#d9c8ec!important;font-size:9px!important;font-weight:800!important;
+ white-space:nowrap!important;z-index:4!important;
+}
+body:has(#managementPage.active) .home-global-tension strong{color:#8ef0c5!important;font-size:16px!important}
+body:has(#managementPage.active) .home-global-tension i{color:#70e8b3!important;font-style:normal!important;font-size:9px!important}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-settings-button{
+ position:absolute!important;right:10px!important;left:auto!important;top:17px!important;
+ display:grid!important;place-items:center!important;width:36px!important;min-width:36px!important;
+ height:36px!important;padding:0!important;margin:0!important;border:1px solid #695080!important;
+ border-radius:12px!important;background:linear-gradient(145deg,#3b2a50,#21162f)!important;
+ color:#e5d5f7!important;font-size:19px!important;z-index:5!important;
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>#waaMusicOpen{
+ position:absolute!important;left:10px!important;right:auto!important;top:17px!important;
+ transform:none!important;display:grid!important;place-items:center!important;
+ width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;
+ padding:0!important;margin:0!important;border:1px solid #72558c!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#39284e,#21152f)!important;color:#e7d6f8!important;
+ font-size:22px!important;z-index:5!important;
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>#worldLeaderFlag{
+ position:absolute!important;left:57px!important;right:auto!important;top:11px!important;
+ transform:none!important;display:grid!important;place-items:center!important;
+ width:50px!important;min-width:50px!important;height:50px!important;min-height:50px!important;
+ box-sizing:border-box!important;padding:3px!important;margin:0!important;
+ border:2px solid #a68bcb!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#39284e,#21152f)!important;
+ box-shadow:0 0 0 3px #ffffff10,0 6px 17px #0009!important;overflow:visible!important;z-index:6!important;
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>#worldLeaderFlag img,
+body:has(#managementPage.active) header.topbar.waa-reference-topbar>#worldLeaderFlag .home-header-fallback-flag{
+ display:block!important;width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:cover!important;border-radius:50%!important;overflow:hidden!important
+}
+body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header-rank{
+ position:absolute!important;left:50%!important;bottom:-9px!important;top:auto!important;
+ transform:translateX(-50%)!important;display:grid!important;place-items:center!important;
+ min-width:29px!important;height:20px!important;padding:0 6px!important;
+ border:1px solid #b99be0!important;border-radius:999px!important;
+ background:linear-gradient(145deg,#b58ae2,#8259b7)!important;color:#21152f!important;
+ font-size:10px!important;font-weight:950!important;line-height:1!important;z-index:8!important;
+}
+/* Construction panel owns the background; rows remain aligned inside it. */
+body:has(#managementPage.active) #managementPage .home-construction-panel{
+ position:relative!important;isolation:isolate!important;box-sizing:border-box!important;
+ width:100%!important;min-height:176px!important;padding:15px!important;margin:14px 0 16px!important;
+ overflow:hidden!important;border:1px solid #554064!important;border-radius:23px!important;
+ background-color:#17111f!important;
+ background-image:linear-gradient(110deg,rgba(14,9,20,.78),rgba(17,11,25,.83)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 400'%3E%3Cdefs%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%238d8a9e'/%3E%3Cstop offset='1' stop-color='%232b2638'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='400' fill='url(%23s)'/%3E%3Cpath d='M0 245L80 218 150 245 225 210 310 242 390 205 470 240 560 214 650 238 740 205 900 245V400H0Z' fill='%23413a4a'/%3E%3Cg fill='none' stroke='%237a6c85' stroke-width='8' opacity='.85'%3E%3Cpath d='M65 290V135H250V290M65 175H250M120 135V290M380 290V105H710V290M380 150H710M380 200H710M440 105V290M515 105V290M590 105V290M665 105V290M530 105V35H785M530 35L480 65M785 35L765 50M765 50V118'/%3E%3C/g%3E%3Cpath d='M0 320L170 300 260 332 390 308 520 340 690 310 900 334V400H0Z' fill='%230e0a14'/%3E%3C/svg%3E")!important;
+ background-size:cover!important;background-position:center 48%!important;
+ box-shadow:0 10px 26px #0007,inset 0 1px #ffffff16!important;
+}
+body:has(#managementPage.active) #managementPage .home-construction-panel>.section-title{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;margin:0 0 12px!important;z-index:1!important
+}
+body:has(#managementPage.active) #managementPage .home-construction-panel .section-title h3{color:#f3eaff!important;font-size:15px!important;margin:0!important}
+body:has(#managementPage.active) #managementPage .home-construction-panel .section-title small{color:#c3b0d7!important}
+body:has(#managementPage.active) #managementPage #constructionQueue{position:relative!important;width:100%!important;min-width:0!important;z-index:1!important}
+body:has(#managementPage.active) #managementPage #constructionOrders.construction-list{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;
+ width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-pill{
+ position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:auto 8px auto!important;align-items:center!important;gap:9px!important;
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:112px!important;
+ margin:0!important;padding:12px 13px!important;border:1px solid #725887!important;
+ border-radius:17px!important;background:linear-gradient(110deg,rgba(29,20,40,.91),rgba(17,12,25,.94))!important;
+ box-shadow:0 6px 16px #0007,inset 0 1px #ffffff12!important;overflow:hidden!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-main{
+ grid-column:1!important;display:flex!important;align-items:center!important;gap:10px!important;
+ width:100%!important;min-width:0!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-symbol{
+ display:grid!important;place-items:center!important;flex:0 0 40px!important;
+ width:40px!important;height:40px!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#4b3562,#2a1c3e)!important;border:1px solid #8766a8!important;
+ font-size:19px!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-copy{
+ display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-name{
+ display:block!important;color:#fff!important;font-size:13px!important;font-weight:900!important;
+ white-space:normal!important;overflow-wrap:anywhere!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-meta{
+ display:block!important;color:#c7b7d9!important;font-size:10px!important;white-space:normal!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-progress{
+ grid-column:1!important;display:block!important;position:relative!important;width:100%!important;
+ height:8px!important;margin:0!important;border-radius:99px!important;background:#ffffff25!important;
+ overflow:hidden!important;box-shadow:inset 0 1px 3px #0008!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-progress span{
+ display:block!important;height:100%!important;border-radius:inherit!important;
+ background:linear-gradient(90deg,#9b72d1,#c49bea,#9166cb)!important;
+ box-shadow:0 0 12px #b58be8aa!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-progress span.is-indeterminate{
+ width:42%!important;animation:waa-home-progress-final 2.2s ease-in-out infinite alternate!important
+}
+@keyframes waa-home-progress-final{from{transform:translateX(-5%)}to{transform:translateX(135%)}}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-footer{
+ grid-column:1!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;width:100%!important;min-width:0!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-time{
+ color:#f1e7ff!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;
+ flex-wrap:wrap!important;min-width:0!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-actions .btn{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:29px!important;padding:5px 9px!important;border-radius:999px!important;
+ font-size:9px!important;white-space:nowrap!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-actions .btn-gold{
+ background:linear-gradient(135deg,#a77bd2,#70499d)!important;border:1px solid #c09ce6!important;color:#fff!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders .construction-actions .construction-cancel-visual{
+ background:linear-gradient(135deg,#4a2b3c,#301d2b)!important;border:1px solid #80506c!important;color:#e4b7ca!important
+}
+body:has(#managementPage.active) #managementPage #constructionOrders[data-count="1"]~*{ }
+body:has(#managementPage.active) #managementPage .home-construction-panel:has(#constructionOrders[data-count="1"]){min-height:180px!important}
+body:has(#managementPage.active) #managementPage .home-construction-panel:has(#constructionOrders[data-count="2"]){min-height:300px!important}
+body:has(#managementPage.active) #managementPage .home-construction-panel:has(#constructionOrders[data-count="3"]){min-height:420px!important}
+body:has(#managementPage.active) #managementPage #constructionOrders.empty-queue{
+ display:block!important;width:100%!important;box-sizing:border-box!important;
+ padding:14px!important;border:1px dashed #71598a!important;border-radius:17px!important;
+ background:rgba(25,17,36,.78)!important;color:#d5c6e4!important
+}
+@media(max-width:520px){
+ body:has(#managementPage.active) .container{padding-inline:8px}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar{height:88px!important;min-height:88px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center{width:98px!important;min-width:98px!important;height:66px!important;top:8px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>.game-year-center span{font-size:27px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-global-tension{right:51px!important;top:53px!important;height:25px!important;max-width:77px!important;font-size:8px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>.home-settings-button{right:8px!important;top:13px!important;width:33px!important;min-width:33px!important;height:33px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>#waaMusicOpen{left:8px!important;top:13px!important;width:35px!important;min-width:35px!important;height:35px!important;min-height:35px!important}
+ body:has(#managementPage.active) header.topbar.waa-reference-topbar>#worldLeaderFlag{left:49px!important;top:9px!important;width:45px!important;min-width:45px!important;height:45px!important;min-height:45px!important}
+ body:has(#managementPage.active) #managementPage .home-construction-panel{padding:11px!important}
+ body:has(#managementPage.active) #managementPage #constructionOrders .construction-pill{padding:10px!important}
+ body:has(#managementPage.active) #managementPage #constructionOrders .construction-footer{align-items:flex-start!important;flex-direction:column!important}
+ body:has(#managementPage.active) #managementPage #constructionOrders .construction-actions{width:100%!important;justify-content:flex-end!important}
+}
+</style>
+
 </body>
 </html>
