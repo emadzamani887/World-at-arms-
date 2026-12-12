@@ -21547,7 +21547,7 @@ function getResolutionBackgroundUrl(key){
 }
 async function loadHistoricalResolutionPhotos(host,country){
  const buttons=[...host.querySelectorAll("[data-resolution-bg]")];
- const photos=resolutionCountryPhotoSets[country]||[];
+ const photos=resolutionCountryPhotoSets[country]||(HISTORICAL_BACKDROP_FILES[country]?[[country,HISTORICAL_BACKDROP_FILES[country]]]:[]);
  const cacheKey="waa_resolution_photos_v3_"+resolutionCountrySlug(country);
  const setImage=(button,img,url,title)=>{
   if(!button||!img||!url)return;
@@ -21584,14 +21584,15 @@ function renderResolutionCountryBackgrounds(){
  const host=$("resolutionCountryBackgroundOptions");
  if(!host)return;
  const ownName=String(state.myCountry?.name||getCountryData()?.name||"").trim();
- const country=Object.keys(resolutionCountryPhotoSets).find(n=>normalizeResolutionCountry(n)===normalizeResolutionCountry(ownName));
+ const country=Object.keys(resolutionCountryPhotoSets).find(n=>normalizeResolutionCountry(n)===normalizeResolutionCountry(ownName))||(HISTORICAL_BACKDROP_FILES[ownName]?ownName:"");
  if(!country){
   host.innerHTML='<div class="resolution-country-no-photos">گالری تاریخی این کشور در دسترس نیست.</div>';
   return;
  }
  const slug=resolutionCountrySlug(country);
  const selected=String(state.resolutionBackground||"");
- host.innerHTML=Array.from({length:15},(_,i)=>{
+ const availablePhotos=resolutionCountryPhotoSets[country]||(HISTORICAL_BACKDROP_FILES[country]?[[country,HISTORICAL_BACKDROP_FILES[country]]]:[]);
+ host.innerHTML=Array.from({length:Math.min(15,availablePhotos.length)},(_,i)=>{
   const key="hist_"+slug+"_"+(i+1);
   return '<button type="button" class="comm-bg-choice" data-resolution-bg="'+key+'" aria-label="تصویر تاریخی '+(i+1)+'"><img alt="در حال بارگذاری تصویر تاریخی" loading="lazy" referrerpolicy="no-referrer"></button>';
  }).join("");
