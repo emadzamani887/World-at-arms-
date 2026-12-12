@@ -5854,6 +5854,30 @@ body:has(#managementPage.active) .home-construction-panel .section-title small{c
 #countryPage .country-tier-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:2px 7px;border-radius:999px;font-size:8px;font-weight:950;line-height:1.35;letter-spacing:.15px;white-space:nowrap;border:1px solid transparent}
 #countryPage .country-tier-badge.premium{color:#fff4d2;background:linear-gradient(115deg,#5a401b 0%,#d4a84e 48%,#805b26 100%);border-color:#f6d88c;box-shadow:0 0 7px rgba(238,190,92,.62),inset 0 1px rgba(255,255,255,.55)}
 #countryPage .country-tier-badge.premium_plus{color:#18314d;background:linear-gradient(115deg,#dffaff 0%,#83b9e8 43%,#f6fdff 72%,#9bbce7 100%);border-color:#dffaff;box-shadow:0 0 9px rgba(150,220,255,.82),inset 0 1px rgba(255,255,255,.9)}
+#countryPage .country-tier-badge.free{color:#e9fff7;background:linear-gradient(120deg,#176c58,#35b88d 52%,#16785e);border-color:#80e7c2;box-shadow:0 0 10px #26b88755,inset 0 1px #ffffff55;letter-spacing:1px;padding:3px 11px;font-size:9px}
+#countryPage .country-tier-badge.premium{padding:3px 11px;font-size:9px;letter-spacing:.35px}
+#countryPage .country-tier-badge.premium_plus{padding:3px 11px;font-size:9px;letter-spacing:.25px}
+#countryPage .countries{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+#countryPage .country-card{min-height:154px!important;border-radius:22px!important;padding:14px 11px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;text-align:center!important;background:linear-gradient(150deg,#1b3447 0%,#152a3a 52%,#263344 100%)!important;border:1px solid #547086!important;box-shadow:0 9px 24px #020a1280,inset 0 1px #ffffff18!important;color:#edf8ff!important;position:relative;overflow:hidden}
+#countryPage .country-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 0%,#8bc9e522,transparent 65%)}
+#countryPage .country-card:hover{transform:translateY(-3px)!important;border-color:#9bd5e8!important;box-shadow:0 14px 28px #0008,0 0 18px #65b5d633!important}
+#countryPage .country-title{position:relative;justify-content:center;align-items:center;gap:6px}
+#countryPage .country-name{color:#f3e8c4!important;font-size:12px!important;font-weight:950}
+#countryPage .country-card .flag{width:42px;height:42px;flex-basis:42px;border-radius:14px!important;border:1px solid #91b6c8!important;background:#dceaf0!important}
+#countryPage .country-status{font-size:10px;color:#8ce0bd!important}
+#countryPage .country-status.premium{color:#f0d48b!important}
+#countryPage .country-status.taken{color:#f1a4a4!important}
+#countryPage .country-owner{font-size:9px;color:#b9ccda!important}
+#countryPage .country-card .btn{width:100%;min-height:34px;padding:7px 5px!important;border-radius:12px!important;font-size:10px!important;font-weight:900;background:linear-gradient(120deg,#8fc8df,#c3e6dc)!important;border:1px solid #b5e5e4!important;color:#123449!important;box-shadow:0 4px 12px #0004!important}
+#countryPage .country-card .btn-gold{background:linear-gradient(120deg,#a8782d,#f2d27b 52%,#b78332)!important;border-color:#f6dfa0!important;color:#2d210c!important}
+#countryPage .country-card:has(.country-tier-badge.premium_plus){background:linear-gradient(150deg,#1b3449,#182b45 55%,#283e57)!important;border-color:#79bfe5!important}
+#worldPage .world-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#worldPage .world-card{min-height:126px;border-radius:22px!important;border:1px solid #4d7185!important;background:linear-gradient(145deg,#18364a,#172839 58%,#293447)!important;box-shadow:0 10px 24px #0006,inset 0 1px #ffffff18!important;color:#eaf7ff!important}
+#worldPage .world-card:hover{border-color:#9dd6e5!important;transform:translateY(-3px)}
+#worldPage .world-info h4{color:#f1dfb0!important;font-weight:950}
+#worldPage .world-info p,#worldPage .world-count{color:#b4cad8!important}
+@media(max-width:520px){#countryPage .countries{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#countryPage .country-card{min-height:140px!important;padding:10px 5px!important;border-radius:17px!important}#countryPage .country-name{font-size:10px!important}#countryPage .country-card .flag{width:34px;height:34px;flex-basis:34px}#countryPage .country-card .btn{font-size:9px!important;min-height:31px}}
+@media(max-width:360px){#countryPage .country-card{min-height:132px!important}#countryPage .country-title{gap:4px}}
 </style>
 </head>
 
@@ -21117,6 +21141,16 @@ const resolutionCountryPhotoSets={
  "چین":[["دیوار بزرگ چین","Great Wall of China.jpg"],["شهر ممنوعه","Forbidden City Beijing.jpg"],["معبد بهشت","Temple of Heaven Beijing.jpg"],["ارتش سفالین","Terracotta Army Xian.jpg"]],
  "دانمارک":[["بندر نیهاون","Nyhavn Copenhagen.jpg"],["قلعه کرونبورگ","Kronborg Castle Denmark.jpg"],["کاخ آمالینبورگ","Amalienborg Palace Copenhagen.jpg"],["مجسمه پری دریایی کوچک","The Little Mermaid Copenhagen.jpg"]],
  "رومانی":[["قلعه بران","Bran Castle Romania.jpg"],["کاخ پارلمان","Palace of the Parliament Bucharest.jpg"],["قلعه پلش","Peles Castle Sinaia.jpg"],["کلیسای سیاه براشوو","Black Church Brasov.jpg"]],
+  "آلبانی":[["میدان اسکندربیگ","Skanderbeg Square Tirana.jpg"],["قلعه کرویه","Kruje Castle Albania.jpg"],["شهر سنگی جیروکاستر","Gjirokaster Albania.jpg"],["بورات تاریخی","Berat Albania.jpg"]],
+  "هند":[["دروازه هند","Gateway of India Mumbai.jpg"],["تاج محل","Taj Mahal Agra.jpg"],["قلعه سرخ دهلی","Red Fort Delhi.jpg"],["قلعه آمبر","Amer Fort Jaipur.jpg"]],
+  "افغانستان":[["منار جام","Minaret of Jam Afghanistan.jpg"],["باغ بابر","Babur Gardens Kabul.jpg"],["ارگ هرات","Herat Citadel Afghanistan.jpg"],["مسجد جامع هرات","Friday Mosque Herat.jpg"]],
+  "عربستان":[["مسجدالحرام","Masjid al-Haram Mecca.jpg"],["مدائن صالح","Hegra Saudi Arabia.jpg"],["جده تاریخی","Historic Jeddah Saudi Arabia.jpg"],["قلعه المصمک","Masmak Fortress Riyadh.jpg"]],
+  "آرژانتین":[["اوبلیسک بوئنوس آیرس","Obelisk Buenos Aires.jpg"],["کاخ کاسا روسادا","Casa Rosada Buenos Aires.jpg"],["آبشار ایگواسو","Iguazu Falls Argentina.jpg"],["کوه فیتز روی","Mount Fitz Roy Argentina.jpg"]],
+  "آفریقا جنوبی":[["کوه تیبل","Table Mountain Cape Town.jpg"],["جزیره روبن","Robben Island South Africa.jpg"],["ساختمان اتحادیه","Union Buildings Pretoria.jpg"],["کیپ پوینت","Cape Point South Africa.jpg"]],
+  "آفریقای جنوبی":[["کوه تیبل","Table Mountain Cape Town.jpg"],["جزیره روبن","Robben Island South Africa.jpg"],["ساختمان اتحادیه","Union Buildings Pretoria.jpg"],["کیپ پوینت","Cape Point South Africa.jpg"]],
+  "برزیل":[["مجسمه مسیح","Christ the Redeemer Rio.jpg"],["کوه شوگرلوف","Sugarloaf Mountain Rio.jpg"],["تئاتر آمازوناس","Amazon Theatre Manaus.jpg"],["کلیسای جامع برازیلیا","Cathedral of Brasilia.jpg"]],
+  "ونزوئلا":[["آبشار آنجل","Angel Falls Venezuela.jpg"],["کوه رورایما","Mount Roraima Venezuela.jpg"],["پانتئون ملی","National Pantheon Caracas.jpg"],["دریاچه ماراکایبو","Lake Maracaibo Venezuela.jpg"]],
+  "استرالیا":[["خانه اپرای سیدنی","Sydney Opera House.jpg"],["پل بندرگاه سیدنی","Sydney Harbour Bridge.jpg"],["اولورو","Uluru Australia.jpg"],["ساختمان نمایشگاه سلطنتی","Royal Exhibition Building Melbourne.jpg"]],
  "ژاپن":[["کاخ امپراتوری توکیو","Tokyo Imperial Palace.jpg"],["قلعه هیمه‌جی","Himeji Castle Japan.jpg"],["کوه فوجی","Mount Fuji Japan.jpg"],["معبد کیومیزو-درا","Kiyomizu dera Kyoto.jpg"]],
  "فرانسه":[["برج ایفل","Eiffel Tower Paris.jpg"],["کاخ ورسای","Palace of Versailles France.jpg"],["طاق پیروزی","Arc de Triomphe Paris.jpg"],["کلیسای نوتردام","Notre Dame de Paris 2013.jpg"]],
  "فنلاند":[["کلیسای جامع هلسینکی","Helsinki Cathedral.jpg"],["قلعه سوومنلینا","Suomenlinna Helsinki.jpg"],["کلیسای تمپلیاوکیو","Temppeliaukio Church Helsinki.jpg"],["قلعه اولاوین‌لینا","Olavinlinna Castle Finland.jpg"]],
@@ -21134,7 +21168,7 @@ function normalizeResolutionCountry(name){
  return value.toLocaleLowerCase("fa").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
 }
 function resolutionCountrySlug(name){
- const slugs={"ایران":"iran","آلمان":"germany","آمریکا":"usa","اتحاد جماهیر شوروی":"ussr","اتریش":"austria","اسپانیا":"spain","ایتالیا":"italy","بریتانیا":"uk","بلژیک":"belgium","بلغارستان":"bulgaria","ترکیه":"turkey","چکسلواکی":"czechoslovakia","چین":"china","دانمارک":"denmark","رومانی":"romania","ژاپن":"japan","فرانسه":"france","فنلاند":"finland","کانادا":"canada","لهستان":"poland","مجارستان":"hungary","نروژ":"norway","هلند":"netherlands","یوگسلاوی":"yugoslavia","یونان":"greece"};
+ const slugs={"ایران":"iran","آلمان":"germany","آمریکا":"usa","اتحاد جماهیر شوروی":"ussr","اتریش":"austria","اسپانیا":"spain","ایتالیا":"italy","بریتانیا":"uk","بلژیک":"belgium","بلغارستان":"bulgaria","ترکیه":"turkey","چکسلواکی":"czechoslovakia","چین":"china","دانمارک":"denmark","رومانی":"romania","آلبانی":"albania","هند":"india","افغانستان":"afghanistan","عربستان":"saudi_arabia","آرژانتین":"argentina","آفریقا جنوبی":"south_africa","آفریقای جنوبی":"south_africa","برزیل":"brazil","ونزوئلا":"venezuela","استرالیا":"australia","ژاپن":"japan","فرانسه":"france","فنلاند":"finland","کانادا":"canada","لهستان":"poland","مجارستان":"hungary","نروژ":"norway","هلند":"netherlands","یوگسلاوی":"yugoslavia","یونان":"greece"};
  const normalized=normalizeResolutionCountry(name);
  const key=Object.keys(resolutionCountryPhotoSets).find(n=>normalizeResolutionCountry(n)===normalized);
  return slugs[key]||"";
@@ -21174,7 +21208,7 @@ async function loadHistoricalResolutionPhotos(host,country){
  try{
   let cached=null;try{cached=JSON.parse(localStorage.getItem(cacheKey)||"null");}catch{}
   if(cached?.savedAt&&Date.now()-cached.savedAt<7*24*60*60*1000&&Array.isArray(cached.items)&&cached.items.length){apply(cached.items);return;}
-  const english={"ایران":"Iran","آلمان":"Germany","آمریکا":"United States","اتحاد جماهیر شوروی":"Soviet Union","اتریش":"Austria","اسپانیا":"Spain","ایتالیا":"Italy","بریتانیا":"United Kingdom","بلژیک":"Belgium","بلغارستان":"Bulgaria","ترکیه":"Turkey","چکسلواکی":"Czechoslovakia","چین":"China","دانمارک":"Denmark","رومانی":"Romania","ژاپن":"Japan","فرانسه":"France","فنلاند":"Finland","کانادا":"Canada","لهستان":"Poland","مجارستان":"Hungary","نروژ":"Norway","هلند":"Netherlands","یوگسلاوی":"Yugoslavia","یونان":"Greece"};
+  const english={"ایران":"Iran","آلمان":"Germany","آمریکا":"United States","اتحاد جماهیر شوروی":"Soviet Union","اتریش":"Austria","اسپانیا":"Spain","ایتالیا":"Italy","بریتانیا":"United Kingdom","بلژیک":"Belgium","بلغارستان":"Bulgaria","ترکیه":"Turkey","چکسلواکی":"Czechoslovakia","چین":"China","دانمارک":"Denmark","رومانی":"Romania","آلبانی":"Albania","هند":"India","افغانستان":"Afghanistan","عربستان":"Saudi Arabia","آرژانتین":"Argentina","آفریقا جنوبی":"South Africa","آفریقای جنوبی":"South Africa","برزیل":"Brazil","ونزوئلا":"Venezuela","استرالیا":"Australia","ژاپن":"Japan","فرانسه":"France","فنلاند":"Finland","کانادا":"Canada","لهستان":"Poland","مجارستان":"Hungary","نروژ":"Norway","هلند":"Netherlands","یوگسلاوی":"Yugoslavia","یونان":"Greece"};
   const params=new URLSearchParams({action:"query",generator:"search",gsrsearch:(english[country]||country)+" historic landmarks architecture monuments",gsrnamespace:"6",gsrlimit:"15",prop:"imageinfo",iiprop:"url",iiurlwidth:"480",format:"json",origin:"*"});
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000);let payload;
   try{const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString(),{mode:"cors",credentials:"omit",signal:controller.signal});if(!response.ok)throw new Error("Commons HTTP "+response.status);payload=await response.json();}finally{clearTimeout(timeout);}
@@ -21666,6 +21700,18 @@ const HISTORICAL_FLAG_FILES={
 "فرانسه":"Flag of France.svg",
 "فنلاند":"Flag of Finland.svg",
 "کانادا":"Flag of Canada (1921–1957).svg",
+"آلبانی":"Flag of Albania (1939–1943).svg",
+"آلبانيا":"Flag of Albania (1939–1943).svg",
+"هند":"British Raj Red Ensign.svg",
+"افغانستان":"Flag of Afghanistan (1931–1973).svg",
+"عربستان":"Flag of Saudi Arabia.svg",
+"عربستان سعودی":"Flag of Saudi Arabia.svg",
+"آرژانتین":"Flag of Argentina (1818).svg",
+"آفریقا جنوبی":"Flag of South Africa (1928–1994).svg",
+"آفریقای جنوبی":"Flag of South Africa (1928–1994).svg",
+"برزیل":"Flag of Brazil (1889–1960).svg",
+"ونزوئلا":"Flag of Venezuela (1930–2006).svg",
+"استرالیا":"Flag of Australia (1908–1912).svg",
 "لهستان":"Flag of Poland.svg",
 "مجارستان":"Flag of Hungary.svg",
 "نروژ":"Flag of Norway.svg",
@@ -21917,7 +21963,7 @@ const tier=countryPremiumTier(c);
 let status="● آزاد",cls="";
 let action=`<button class="btn btn-primary" data-claim="${escapeHTML(c.id)}">⚑ انتخاب کشور</button>`;
 const tierLabel=tier==="premium_plus"?"Premium Plus":"Premium";
-const tierBadge=tier==="none"?"":`<span class="country-tier-badge ${tier}">${tierLabel}</span>`;
+const tierBadge=tier==="none"?'<span class="country-tier-badge free">FREE</span>':`<span class="country-tier-badge ${tier}">${tierLabel}</span>`;
 
 if(mine){
 status="● کشور شما";
