@@ -20236,8 +20236,9 @@ function beginCheckout(type){
  const now=Date.now(),old=getPendingCheckout();
  const matches=old&&old.type===type&&(type==="shop"?(old.kind===state.shopKind&&old.packageCode===state.shopPackage?.code):String(old.countryId)===String(state.purchaseCountryId));
  const country=type==="country"?state.countries.find(v=>String(v.id)===String(state.purchaseCountryId)):null;
+ const countryTierLabel=countryPremiumTier(country)==="premium_plus"?"Premium Plus":"Premium";
  const amount=type==="shop"?Number(state.shopPackage?.price||0):Number(country?.price||0);
- const label=type==="shop"?(state.shopPackage?.name||"خرید فروشگاه"):(country?.name?("خرید کشور "+country.name):"خرید کشور Premium");
+ const label=type==="shop"?(state.shopPackage?.name||"خرید فروشگاه"):(country?.name?("خرید "+countryTierLabel+" "+country.name):"خرید کشور Premium");
  const x=matches?old:{type:type,kind:state.shopKind||null,packageCode:state.shopPackage?.code||null,countryId:state.purchaseCountryId||null,worldId:state.myCountry?.world_id||state.activeWorld?.id||null,label:label,expiresAt:now+1800000,receiptText:""};
  x.label=label;x.amount=amount;if(!x.startedAt)x.startedAt=now;
  if(!x.orderCode)x.orderCode="WW-"+String(Math.floor(10000+Math.random()*90000));
@@ -20255,7 +20256,7 @@ function beginCheckout(type){
   $("shopReceiptText").value=x.receiptText||"";
   $("shopDiscountCode").value=x.discountCode||"";
  }else{
-  setText("countryCheckoutTitle","🏳️ خرید کشور "+(country?.name||"Premium"));
+  setText("countryCheckoutTitle","🏳️ خرید "+countryTierLabel+" "+(country?.name||""));
   setText("countryCheckoutAmount",fa(amount)+" تومان");
   setText("countryCheckoutOrder",x.orderCode);
   setText("countryCheckoutStartedAt",new Date(x.startedAt).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}));
@@ -22009,9 +22010,12 @@ function openPurchase(id){
 const c=state.countries.find(x=>String(x.id)===String(id));
 if(!c||isTaken(c)||!isPremium(c))return;
 
+const tierLabel=countryPremiumTier(c)==="premium_plus"?"Premium Plus":"Premium";
+const modalTitle=$("purchaseModal")?.querySelector(".modal-title");
+if(modalTitle)modalTitle.textContent="💳 درخواست خرید کشور "+tierLabel;
 state.purchaseCountryId=id;
-setText("purchaseCountryName",`کشور انتخابی: ${c.name} | مبلغ: ${fa(c.price||0)} تومان`);
-setText("countryCheckoutTitle",`🏳️ خرید کشور ${c.name}`);
+setText("purchaseCountryName",`کشور انتخابی: ${c.name} • ${tierLabel} | مبلغ: ${fa(c.price||0)} تومان`);
+setText("countryCheckoutTitle",`🏳️ خرید ${tierLabel} ${c.name}`);
 $("receiptText").value="";$("receiptImage").value="";$("receiptImagePreview").classList.add("hidden");
 $("purchaseModal").classList.add("show");
 }
