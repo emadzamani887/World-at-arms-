@@ -20516,7 +20516,11 @@ const COMM_URL=`${SUPABASE_URL}/functions/v1/communications-command`;
 const BUG_SUPPORT_URL=`${SUPABASE_URL}/functions/v1/bug-support`;
 
 const tg=window.Telegram?.WebApp??null;
-if(tg){tg.ready();tg.expand();}
+// Telegram SDK methods may throw in restricted WebViews; never let that stop game boot.
+if(tg){
+ try{if(typeof tg.ready==="function")tg.ready();}catch(e){console.warn("TELEGRAM READY FAILED; continuing startup",e);}
+ try{if(typeof tg.expand==="function")tg.expand();}catch(e){console.warn("TELEGRAM EXPAND FAILED; continuing startup",e);}
+}
 
 /* بازیابی امن داده امضاشده تلگرام؛ در صورت نبودن SDK از پارامتر tgWebAppData استفاده می‌شود. */
 function getTelegramInitData(){
