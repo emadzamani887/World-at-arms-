@@ -992,33 +992,6 @@ if(page==='gifts'){
   const inventoryRows=activeCountries.map(c=>'<tr><td>'+esc(c.flag_emoji||'🏳')+' '+esc(c.name)+'</td><td>'+esc(worldName(c.world_id))+'</td><td>'+fa(unitMap.get(c.id+':fighter')||0)+'</td><td>'+fa(unitMap.get(c.id+':bomber')||0)+'</td><td>'+fa(unitMap.get(c.id+':tank')||0)+'</td><td>'+fa(bombMap.get(c.id)||0)+'</td><td>'+fa(missileMap.get(c.id)||0)+'</td></tr>');
   html+=panel('موجودی تجهیزات فرماندهان',tableHTML(['کشور','جهان','جنگنده','بمب‌افکن','تانک','بمب','موشک بالستیک'],inventoryRows));
  }
-   if(page==='paidCountries'){
-   document.querySelectorAll('[data-save-paid-country]').forEach(b=>b.onclick=()=>savePaidCountry(b.dataset.savePaidCountry,b.closest('[data-paid-row]')).catch(fail));
-   const search=$('#paidCountrySearch');
-   if(search)search.oninput=()=>{const q=search.value.trim().toLocaleLowerCase();document.querySelectorAll('[data-paid-row]').forEach(row=>row.style.display=row.textContent.toLocaleLowerCase().includes(q)?'':'none');};
-  }
-if(page==='resources'){
-  const resourceRows=countries.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.uranium)}</td><td>${fa(c.iron)}</td><td>${fa(c.oil)}</td><td>${fa(c.food)}</td><td>${fa(c.manpower)}</td></tr>`);
-  html=panel('تغییر موجودی منابع',`<div class="grid2">
-   <div class="field"><label>جهان</label>${worldSelect('resWorld')}</div>
-   <div class="field"><label>کشور</label>${countrySelect('resCountry')}</div>
-   <div class="field"><label>منبع</label><select id="resType"><option value="uranium">اورانیوم</option><option value="iron">آهن</option><option value="oil">نفت</option><option value="food">غذا</option><option value="manpower">نیروی انسانی</option></select></div>
-   <div class="field"><label>نوع عملیات</label><select id="resOperation"><option value="credit">افزایش موجودی</option><option value="debit">کاهش موجودی</option></select></div>
-   <div class="field"><label>مقدار</label><input id="resAmount" type="number" min="1" step="1" placeholder="مقدار صحیح"></div>
-   <div class="field"><label>دلیل تغییر</label><input id="resReason" maxlength="250" placeholder="مثلاً اصلاح موجودی یا پاداش"></div>
-  </div>
-  <div class="notice" id="resCurrentBalance">ابتدا کشور را انتخاب کن تا موجودی فعلی نمایش داده شود.</div>
-  <button class="btn primary" id="resSubmit">ثبت تغییر منابع</button>
-  <p class="muted">تغییرات از طریق تابع امن دیتابیس انجام می‌شود و در گزارش فعالیت مدیران ثبت خواهد شد.</p>`);
-  html+=panel('موجودی منابع کشورها',tableHTML(['کشور','جهان','اورانیوم','آهن','نفت','غذا','نیروی انسانی'],resourceRows),'<input class="search" id="resourceSearch" placeholder="جستجوی کشور یا جهان...">');
- }
- if(page==='players'){
-  const players=countries.filter(c=>c.player_telegram_id);
-  html=panel('جستجو و مدیریت بازیکنان','<input class="search" id="playerSearch" placeholder="آیدی تلگرام، یوزرنیم، کشور یا جهان..." style="width:100%"><div class="muted" style="margin-top:8px">برای مشاهده جزئیات و مدیریت دسترسی، روی بازیکن کلیک کن.</div>');
-  html+=panel('انتقال مالکیت بازیکن',`<div class="grid2"><div class="field"><label>جهان</label>${worldSelect('transferWorld')}</div><div class="field"><label>شناسه تلگرام بازیکن</label><input id="transferPlayer" placeholder="Telegram ID"></div><div class="field"><label>کشور مقصد آزاد</label>${countrySelect('transferCountry')}</div></div><button class="btn primary" id="transferBtn">انتقال بازیکن</button><p class="muted">کشور مقصد باید آزاد و متعلق به همان جهان باشد.</p>`);
-  html+=panel('بازیکنان ثبت‌شده',tableHTML(['شناسه تلگرام','نام کاربری','کشور','جهان','موجودی','انتخاب‌شده در','پرونده'],
-   players.map(c=>`<tr data-player-row="${c.id}"><td>${esc(c.player_telegram_id)}</td><td>${esc(c.player_telegram_username||'—')}</td><td>${esc(c.name)}</td><td>${esc(worldName(c.world_id))}</td><td>${fa(c.balance)}</td><td>${date(c.selected_at)}</td><td><button class="btn small" data-player-detail="${c.id}">جزئیات</button></td></tr>`)));
-   }
  if(page==='userInfo'){
   const {data:accessRows,error:accessError}=await db.from('user_privacy_records').select('*').order('last_seen_at',{ascending:false});
   if(accessError)throw accessError;
@@ -1805,7 +1778,12 @@ function bindPageEvents(page){
    });
   };
  }
- if(page==='resources'){
+   if(page==='paidCountries'){
+   document.querySelectorAll('[data-save-paid-country]').forEach(b=>b.onclick=()=>savePaidCountry(b.dataset.savePaidCountry,b.closest('[data-paid-row]')).catch(fail));
+   const search=$('#paidCountrySearch');
+   if(search)search.oninput=()=>{const q=search.value.trim().toLocaleLowerCase();document.querySelectorAll('[data-paid-row]').forEach(row=>row.style.display=row.textContent.toLocaleLowerCase().includes(q)?'':'none');};
+  }
+if(page==='resources'){
   const w=$('#resWorld'),c=$('#resCountry');
   w.onchange=()=>{
    c.innerHTML=countrySelect('unused',w.value).replace('<select id="unused">','').replace('</select>','');
