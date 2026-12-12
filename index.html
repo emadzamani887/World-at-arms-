@@ -6070,6 +6070,153 @@ body:has(#managementPage.active) .home-construction-panel .section-title small{c
  #worldPage .world-oval-card,#countryPage .country-card{transition:none!important}
 }
 </style>
+
+<style id="waa-country-world-premium-refresh">
+/* World + country selection: unified premium atlas visual system */
+#worldPage, #countryPage{
+ color:#edf6ff!important;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(28,173,190,.18),transparent 38%),
+  radial-gradient(ellipse at 92% 18%,rgba(108,91,205,.18),transparent 42%),
+  linear-gradient(160deg,#071521 0%,#101d35 52%,#15172e 100%)!important;
+}
+#worldPage .section-title,#countryPage .section-title{
+ color:#f5e8c8!important;text-shadow:0 2px 18px rgba(89,204,226,.18);
+}
+#worldPage .section-title small,#countryPage .section-title small{
+ color:#91c9de!important;letter-spacing:1.4px;
+}
+#worldPage .world-list{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:14px!important;
+}
+#worldPage .world-oval-card{
+ min-height:156px!important;padding:18px!important;border-radius:24px!important;
+ border:1px solid rgba(112,211,231,.42)!important;
+ background:
+  radial-gradient(circle at 100% 0%,rgba(57,205,214,.19),transparent 44%),
+  linear-gradient(145deg,rgba(18,53,75,.96),rgba(17,34,59,.98) 56%,rgba(43,39,81,.96))!important;
+ box-shadow:0 14px 32px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.12)!important;
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+#worldPage .world-oval-card:after{
+ content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.055);
+ border-radius:18px;pointer-events:none;
+}
+#worldPage .world-info h4{font-size:17px!important;color:#ffe4a8!important}
+#worldPage .world-info p{color:#c1d5e4!important}
+#worldPage .world-oval-stat{
+ background:rgba(4,17,32,.58)!important;border-color:rgba(133,202,222,.25)!important;
+ color:#c8e7f2!important;
+}
+#worldPage .world-enter{
+ border-radius:13px!important;font-weight:950!important;
+ background:linear-gradient(120deg,#27b7c8,#4c83dc 58%,#8170df)!important;
+ border:1px solid rgba(185,238,255,.7)!important;color:#fff!important;
+ box-shadow:0 7px 20px rgba(37,161,205,.25)!important;
+}
+#countryPage .countries{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:13px!important;align-items:stretch;
+}
+#countryPage .country-card{
+ min-width:0!important;min-height:174px!important;padding:15px 12px!important;
+ border-radius:22px!important;position:relative!important;overflow:hidden!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:9px!important;text-align:center!important;
+ background:
+  radial-gradient(circle at 50% 0%,rgba(72,174,205,.17),transparent 58%),
+  linear-gradient(150deg,rgba(24,49,71,.97),rgba(15,31,53,.98) 60%,rgba(31,35,67,.98))!important;
+ border:1px solid rgba(112,183,212,.34)!important;
+ box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.09)!important;
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#countryPage .country-card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(125deg,rgba(255,255,255,.075),transparent 38%,rgba(69,118,184,.07));
+}
+#countryPage .country-card:after{
+ content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.045);
+ border-radius:16px;pointer-events:none;
+}
+#countryPage .country-card:hover{
+ transform:translateY(-4px)!important;border-color:#85d9ec!important;
+ box-shadow:0 16px 30px rgba(0,0,0,.38),0 0 18px rgba(72,192,220,.15)!important;
+}
+#countryPage .country-title{position:relative;z-index:1;justify-content:center;align-items:center;gap:7px}
+#countryPage .country-card .flag{
+ width:46px!important;height:46px!important;flex:0 0 46px!important;
+ border-radius:14px!important;overflow:hidden!important;
+ background:#e9f2f7!important;border:1px solid rgba(191,225,239,.75)!important;
+ box-shadow:0 5px 13px rgba(0,0,0,.28)!important;
+}
+#countryPage .country-card .flag img{width:100%!important;height:100%!important;object-fit:cover!important}
+#countryPage .country-name{color:#f7edcf!important;font-size:12px!important;font-weight:950!important}
+#countryPage .country-status{position:relative;z-index:1;color:#8ce4c5!important;font-size:10px!important}
+#countryPage .country-status.premium{color:#ffe0a0!important}
+#countryPage .country-status.taken{color:#ffabb7!important}
+#countryPage .country-owner{position:relative;z-index:1;color:#bdd2e2!important;font-size:9px!important}
+#countryPage .country-tier-badge{
+ position:relative;z-index:2;display:inline-flex!important;align-items:center;justify-content:center;
+ min-height:22px;padding:4px 11px!important;border-radius:999px!important;
+ font-size:9px!important;font-weight:1000!important;letter-spacing:.55px!important;
+ line-height:1.15;white-space:nowrap;border:1px solid transparent!important;
+}
+#countryPage .country-tier-badge.free{
+ color:#d8fff1!important;background:linear-gradient(110deg,#126451,#239d80 55%,#176a62)!important;
+ border-color:#70e1c0!important;box-shadow:0 0 11px rgba(45,205,158,.18)!important;
+}
+#countryPage .country-tier-badge.premium{
+ color:#fff3ce!important;
+ background:linear-gradient(110deg,#654019,#bd8735 42%,#f2d27e 72%,#946329)!important;
+ border-color:#ffe3a0!important;
+ box-shadow:0 0 13px rgba(239,185,75,.45),inset 0 1px rgba(255,255,255,.6)!important;
+}
+#countryPage .country-tier-badge.premium_plus{
+ color:#102f4c!important;
+ background:linear-gradient(115deg,#e5fbff,#8ac9ef 35%,#fff 66%,#a7bdf5)!important;
+ border-color:#e8fbff!important;
+ box-shadow:0 0 16px rgba(137,218,255,.72),inset 0 1px #fff!important;
+}
+#countryPage .country-card:has(.country-tier-badge.premium){
+ border-color:rgba(236,187,91,.7)!important;
+ background:radial-gradient(circle at 50% 0%,rgba(241,190,83,.22),transparent 60%),linear-gradient(150deg,#3b3040,#242b40 58%,#253b51)!important;
+}
+#countryPage .country-card:has(.country-tier-badge.premium_plus){
+ border-color:rgba(144,221,255,.9)!important;
+ background:radial-gradient(circle at 50% 0%,rgba(133,218,255,.28),transparent 62%),linear-gradient(150deg,#1d405c,#1a3151 58%,#303c6b)!important;
+ box-shadow:0 12px 28px rgba(0,0,0,.34),0 0 21px rgba(113,200,255,.2)!important;
+}
+#countryPage .country-card .btn{
+ position:relative;z-index:1;width:100%;min-height:37px!important;
+ border-radius:12px!important;font-size:10px!important;font-weight:950!important;
+ background:linear-gradient(115deg,#27b9c9,#4286dc 58%,#7771d9)!important;
+ border:1px solid rgba(171,233,248,.8)!important;color:#fff!important;
+ box-shadow:0 5px 15px rgba(16,123,181,.25)!important;
+}
+#countryPage .country-card .btn-gold{
+ background:linear-gradient(110deg,#80551d,#d6a64a 48%,#f2d98c 70%,#98682b)!important;
+ border-color:#ffe4a0!important;color:#241a0b!important;
+ box-shadow:0 0 13px rgba(226,181,83,.24),0 5px 14px rgba(0,0,0,.22)!important;
+}
+#countryPage .country-card .btn:disabled{opacity:.55!important;filter:saturate(.6)}
+#communicationsPage .resolution-voters .voter-flag img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+@media(max-width:620px){
+ #worldPage .world-list{grid-template-columns:1fr!important;gap:11px!important}
+ #worldPage .world-oval-card{min-height:132px!important;padding:15px!important}
+ #countryPage .countries{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #countryPage .country-card{min-height:158px!important;padding:12px 8px!important;border-radius:18px!important}
+ #countryPage .country-card .flag{width:42px!important;height:42px!important;flex-basis:42px!important}
+ #countryPage .country-name{font-size:11px!important}
+}
+@media(max-width:360px){
+ #countryPage .countries{gap:7px!important}
+ #countryPage .country-card{min-height:145px!important;padding:10px 6px!important}
+ #countryPage .country-card .btn{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){#worldPage .world-oval-card,#countryPage .country-card{transition:none!important}}
+</style>
+
 </head>
 
 <body>
@@ -21353,7 +21500,7 @@ const resolutionCountryPhotoSets={
  "یوگسلاوی":[["پل موستار","Stari Most Mostar.jpg"],["قلعه بلگراد","Belgrade Fortress.jpg"],["شهر قدیم دوبروونیک","Dubrovnik Old Town.jpg"],["کلیسای سنت ساوا","Church of Saint Sava Belgrade.jpg"]],
  "یونان":[["آکروپولیس","Acropolis of Athens.jpg"],["پارتنون","Parthenon Athens.jpg"],["معبد پوزئیدون","Temple of Poseidon Sounion.jpg"],["معبد زئوس المپیا","Temple of Olympian Zeus Athens.jpg"]]
 };
-const resolutionCountryAliases={"شوروی":"اتحاد جماهیر شوروی","اتحاد شوروی":"اتحاد جماهیر شوروی","ایالات متحده":"آمریکا","ایالات متحده آمریکا":"آمریکا","United States":"آمریکا","Persia":"ایران","United Kingdom":"بریتانیا","USSR":"اتحاد جماهیر شوروی","Czechoslovakia":"چکسلواکی","Japan":"ژاپن","Iran":"ایران"};
+const resolutionCountryAliases={"عربستان سعودی":"عربستان","آفریقای جنوبی":"آفریقا جنوبی","شوروی":"اتحاد جماهیر شوروی","اتحاد شوروی":"اتحاد جماهیر شوروی","ایالات متحده":"آمریکا","ایالات متحده آمریکا":"آمریکا","United States":"آمریکا","Persia":"ایران","United Kingdom":"بریتانیا","USSR":"اتحاد جماهیر شوروی","Czechoslovakia":"چکسلواکی","Japan":"ژاپن","Iran":"ایران"};
 function normalizeResolutionCountry(name){
  const raw=String(name||"").trim(),value=resolutionCountryAliases[raw]||raw;
  return value.toLocaleLowerCase("fa").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
@@ -21463,7 +21610,7 @@ function renderCommunications(){
   const extraHTML=votes.length>3?'<button class="vote-more" type="button" data-vote-expand="'+escapeHTML(r.id)+'">+'+fa(votes.length-3)+'</button>':"";
   const hiddenHTML=votes.length>3?votes.slice(3).map(v=>{
    const voter=v.country||{},kind=v.vote||"";
-   return '<span class="resolution-voter vote-'+kind+'"><span class="voter-flag">'+escapeHTML(voter.flag_emoji||"🏳️")+'</span><strong>'+escapeHTML(voter.name||"کشور ناشناس")+'</strong><small>'+voteLabels[kind]+'</small></span>';
+   return '<span class="resolution-voter vote-'+kind+'">'+communicationsFlagMarkup(voter,'voter-flag')+'<strong>'+escapeHTML(voter.name||"کشور ناشناس")+'</strong><small>'+voteLabels[kind]+'</small></span>';
   }).join(""):"";
   return '<article class="resolution-card" data-background-key="'+escapeHTML(bgKey)+'" '+(customBg?'data-custom-background="true" data-resolution-id="'+escapeHTML(r.id)+'"':'')+'><div class="resolution-byline"><span class="flag">'+communicationsFlagMarkup(country,'flag')+'</span><strong>'+escapeHTML(country.name||"کشور ناشناس")+'</strong><span>•</span><small>'+escapeHTML(new Date(r.created_at).toLocaleString("fa-IR"))+'</small></div><strong>'+escapeHTML(r.title)+'</strong><p>'+escapeHTML(r.description)+'</p><div class="resolution-vote-actions"><button type="button" class="resolution-vote-btn vote-positive '+(r.my_vote==="positive"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="positive" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="positive"?"✓ رأی مثبت ثبت شد":"رأی مثبت")+'</button><button type="button" class="resolution-vote-btn vote-abstain '+(r.my_vote==="abstain"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="abstain" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="abstain"?"✓ رأی ممتنع ثبت شد":"رأی ممتنع")+'</button><button type="button" class="resolution-vote-btn vote-negative '+(r.my_vote==="negative"?"selected":"")+'" data-resolution-vote="'+escapeHTML(r.id)+'" data-vote="negative" '+(r.my_vote?"disabled":"")+'>'+(r.my_vote==="negative"?"✓ رأی منفی ثبت شد":"رأی منفی")+'</button></div><div class="resolution-voters">'+(votes.length?voterHTML+extraHTML:'<span class="vote-empty">هنوز کشوری رأی نداده است.</span>')+'</div><div class="resolution-voters hidden" data-vote-extra="'+escapeHTML(r.id)+'">'+hiddenHTML+'</div></article>';
  }).join(""):'<div class="comm-empty">هنوز قطعنامه‌ای در این جهان ثبت نشده است.</div>';
@@ -21912,9 +22059,11 @@ const HISTORICAL_FLAG_FILES={
 "هند":"British Raj Red Ensign.svg",
 "افغانستان":"Flag of Afghanistan (1931–1973).svg",
 "عربستان":"Flag of Saudi Arabia.svg",
+"عربستان سعودی":"Flag of Saudi Arabia.svg", 
 "عربستان سعودی":"Flag of Saudi Arabia.svg",
 "آرژانتین":"Flag of Argentina (1818).svg",
 "آفریقا جنوبی":"Flag of South Africa (1928–1994).svg",
+"آفریقای جنوبی":"Flag of South Africa (1928–1994).svg",
 "آفریقای جنوبی":"Flag of South Africa (1928–1994).svg",
 "برزیل":"Flag of Brazil (1889–1960).svg",
 "ونزوئلا":"Flag of Venezuela (1930–2006).svg",
@@ -22025,12 +22174,12 @@ async function loadWorldLeaderboard(){
  }finally{worldRankingLoading=false;}
 }
 const COUNTRY_FLAG_CODES={
- "آرژانتین":"ar","آفریقای جنوبی":"za","آلبانی":"al","آلمان":"de","آمریکا":"us","اتحاد جماهیر شوروی":"su",
+ "آرژانتین":"ar","آفریقای جنوبی":"za","آفریقا جنوبی":"za","آلبانی":"al","آلمان":"de","آمریکا":"us","اتحاد جماهیر شوروی":"su",
  "اتریش":"at","اتیوپی":"et","اروگوئه":"uy","اسپانیا":"es","استرالیا":"au","اسلواکی":"sk","افغانستان":"af",
  "اکوادور":"ec","السالوادور":"sv","ایتالیا":"it","ایران":"ir","ایسلند":"is","برزیل":"br","برمه":"mm",
  "بریتانیا":"gb","بلژیک":"be","بلغارستان":"bg","بولیوی":"bo","پاراگوئه":"py","پاناما":"pa","پرو":"pe",
  "تایلند":"th","ترکیه":"tr","جمهوری دومینیکن":"do","چکسلواکی":"cs","چین":"cn","دانمارک":"dk","رومانی":"ro",
- "ژاپن":"jp","سان مارینو":"sm","سوریه":"sy","شیلی":"cl","عراق":"iq","عربستان":"sa","عربستان سعودی":"sa","عمان":"om",
+ "ژاپن":"jp","سان مارینو":"sm","سوریه":"sy","شیلی":"cl","عراق":"iq","عربستان":"sa","عربستان سعودی":"sa","عربستان":"sa","عمان":"om",
  "فرانسه":"fr","فنلاند":"fi","فیلیپین":"ph","کاستاریکا":"cr","کانادا":"ca","کرواسی":"hr","کلمبیا":"co",
  "کوبا":"cu","گواتمالا":"gt","لبنان":"lb","لهستان":"pl","لوکزامبورگ":"lu","لیبریا":"lr","مجارستان":"hu",
  "مصر":"eg","مغولستان":"mn","مکزیک":"mx","نپال":"np","نروژ":"no","نیکاراگوئه":"ni","نیوزیلند":"nz",
@@ -22169,7 +22318,7 @@ const premium=isPremium(c);
 const tier=countryPremiumTier(c);
 let status="● آزاد",cls="";
 let action=`<button class="btn btn-primary" data-claim="${escapeHTML(c.id)}">⚑ انتخاب کشور</button>`;
-const tierLabel=tier==="premium_plus"?"Premium Plus":"Premium";
+const tierLabel=tier==="premium_plus"?"PREMIUM PLUS":"PREMIUM";
 const tierBadge=tier==="none"?'<span class="country-tier-badge free">FREE</span>':`<span class="country-tier-badge ${tier}">${tierLabel}</span>`;
 
 if(mine){
