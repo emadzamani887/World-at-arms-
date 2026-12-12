@@ -22353,7 +22353,7 @@ const premium=isPremium(c);
 const tier=countryPremiumTier(c);
 let status="● آزاد",cls="";
 let action=`<button class="btn btn-primary" data-claim="${escapeHTML(c.id)}">⚑ انتخاب کشور</button>`;
-const tierLabel=tier==="premium_plus"?"PREMIUM PLUS":"PREMIUM";
+const tierLabel=tier==="premium_plus"?"Premium Plus":"Premium";
 const tierBadge=tier==="none"?'<span class="country-tier-badge free">FREE</span>':`<span class="country-tier-badge ${tier}">${tierLabel}</span>`;
 
 if(mine){
