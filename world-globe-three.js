@@ -15,7 +15,7 @@
     "United Kingdom":"بریتانیا","United States":"آمریکا","Japan":"ژاپن","China":"چین",
     "Iran":"ایران","Persia":"ایران","Turkey":"ترکیه","Yugoslavia":"یوگسلاوی",
     "Romania":"رومانی","Hungary":"مجارستان","Bulgaria":"بلغارستان","Greece":"یونان",
-    "Afghanistan":"افغانستان","Iraq":"عراق","Saudi Arabia":"عربستان","Egypt":"مصر",
+    "Afghanistan":"افغانستان","Iraq":"عراق","Saudi Arabia":"عربستان سعودی","Egypt":"مصر",
     "Netherlands":"هلند","Belgium":"بلژیک","Switzerland":"سوئیس","Sweden":"سوئد",
     "Norway":"نروژ","Finland":"فنلاند","Portugal":"پرتغال","Denmark":"دانمارک",
     "Ireland":"ایرلند","Canada":"کانادا","Mexico":"مکزیک","Brazil":"برزیل",
@@ -44,6 +44,7 @@
     "Iceland":"ایسلند","Congo":"کنگو","Cameroon":"کامرون","Gabon":"گابن",
     "Gold Coast":"ساحل طلا","Gambia":"گامبیا","Guinea":"گینه",
     "Senegal":"سنگال","Chad":"چاد","Niger":"نیجر","Mali":"مالی",
+    "South Africa":"آفریقای جنوبی","Syria":"سوریه","Lebanon":"لبنان","Slovakia":"اسلواکی","Croatia":"کرواسی","San Marino":"سان مارینو",
     "Argentina":"آرژانتین","Bolivia":"بولیوی","Brazil":"برزیل"
   };
 
