@@ -5848,6 +5848,13 @@ body:has(#managementPage.active) .home-construction-panel .section-title small{c
 #managementPage #constructionOrders .empty-queue{background:rgba(25,17,36,.78)!important;border:1px dashed #71598a!important;border-radius:18px!important;color:#d5c6e4!important}
 @media(max-width:420px){body:has(#managementPage.active) .game-year-center{width:106px!important;height:68px!important}body:has(#managementPage.active) .home-global-tension{right:58px!important;top:65px!important;height:26px!important;padding:0 8px!important;font-size:9px!important}body:has(#managementPage.active) .home-settings-button{right:12px!important;top:17px!important}body:has(#managementPage.active) .topbar #worldLeaderFlag{left:60px!important}body:has(#managementPage.active) .topbar #waaMusicOpen{left:10px!important}#managementPage #constructionOrders .construction-pill{padding:12px!important}#managementPage #constructionOrders .construction-footer{align-items:flex-start!important;flex-direction:column!important}#managementPage #constructionOrders .construction-actions{width:100%!important;justify-content:flex-end!important}}
 </style>
+<style>
+/* Compact oval country tier badges */
+#countryPage .country-title{gap:7px;flex-wrap:wrap}
+#countryPage .country-tier-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:2px 7px;border-radius:999px;font-size:8px;font-weight:950;line-height:1.35;letter-spacing:.15px;white-space:nowrap;border:1px solid transparent}
+#countryPage .country-tier-badge.premium{color:#fff4d2;background:linear-gradient(115deg,#5a401b 0%,#d4a84e 48%,#805b26 100%);border-color:#f6d88c;box-shadow:0 0 7px rgba(238,190,92,.62),inset 0 1px rgba(255,255,255,.55)}
+#countryPage .country-tier-badge.premium_plus{color:#18314d;background:linear-gradient(115deg,#dffaff 0%,#83b9e8 43%,#f6fdff 72%,#9bbce7 100%);border-color:#dffaff;box-shadow:0 0 9px rgba(150,220,255,.82),inset 0 1px rgba(255,255,255,.9)}
+</style>
 </head>
 
 <body>
@@ -20015,7 +20022,7 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 
 
 <div class="modal" id="purchaseModal"><div class="modal-box">
-<div class="modal-title">💳 درخواست خرید کشور ویژه</div><div class="modal-info" id="purchaseCountryName"></div>
+<div class="modal-title">💳 درخواست خرید کشور Premium</div><div class="modal-info" id="purchaseCountryName"></div>
 <div class="notice">پس از ثبت خرید وارد صفحه پرداخت می‌شوی. برای تکمیل درخواست ۳۰ دقیقه فرصت داری؛ تا نهایی‌سازی، درخواستی برای مدیریت ارسال نمی‌شود.</div>
 <div class="modal-actions"><button class="close-button" id="closePurchase">انصراف</button><button class="confirm-button" id="beginCountryCheckout">ثبت خرید و ادامه پرداخت</button></div></div></div>
 <div class="modal" id="shopPurchaseModal"><div class="modal-box">
@@ -20027,7 +20034,7 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <div class="checkout-timer-card"><span>⏳ زمان باقی‌مانده برای ارسال رسید</span><strong id="checkoutTimer">۳۰:۰۰</strong></div>
 <div id="countryCheckoutPanel" class="checkout-panel hidden">
 <div class="checkout-payment-nav"><span class="checkout-payment-nav-icon">▣</span><strong>پرداخت سفارش</strong><span class="checkout-payment-nav-arrow">›</span></div>
-<div class="checkout-package-title" id="countryCheckoutTitle">🏳️ خرید کشور ویژه</div>
+<div class="checkout-package-title" id="countryCheckoutTitle">🏳️ خرید کشور Premium</div>
 <div class="checkout-order-summary"><div class="checkout-order-status"><span class="checkout-status-dot"></span> در انتظار پرداخت و ارسال رسید</div><div class="checkout-amount-box"><small>مبلغ قابل پرداخت</small><strong id="countryCheckoutAmount">— تومان</strong></div><div class="checkout-order-meta"><div><small>شماره سفارش</small><strong id="countryCheckoutOrder">WW-00000</strong></div><div><small>شروع سفارش</small><strong id="countryCheckoutStartedAt">—</strong></div></div></div>
 <div class="checkout-coupon"><div class="checkout-coupon-title"><span>🏷️ کد تخفیف داری؟</span><small>اعمال تخفیف</small></div><div class="checkout-coupon-row"><input id="countryDiscountCode" class="field" type="text" maxlength="40" placeholder="کد تخفیف را وارد کن" autocomplete="off"><button type="button" id="countryApplyDiscount" class="checkout-coupon-button">اعمال کد</button></div><small class="checkout-coupon-hint">بخش کد تخفیف به‌زودی فعال می‌شود.</small></div>
 <div class="checkout-step-title"><span>۱</span><div><strong>واریز به کارت</strong><small>مبلغ سفارش را به اطلاعات زیر واریز کن</small></div></div>
@@ -20230,7 +20237,7 @@ function beginCheckout(type){
  const matches=old&&old.type===type&&(type==="shop"?(old.kind===state.shopKind&&old.packageCode===state.shopPackage?.code):String(old.countryId)===String(state.purchaseCountryId));
  const country=type==="country"?state.countries.find(v=>String(v.id)===String(state.purchaseCountryId)):null;
  const amount=type==="shop"?Number(state.shopPackage?.price||0):Number(country?.price||0);
- const label=type==="shop"?(state.shopPackage?.name||"خرید فروشگاه"):(country?.name?("خرید کشور "+country.name):"خرید کشور ویژه");
+ const label=type==="shop"?(state.shopPackage?.name||"خرید فروشگاه"):(country?.name?("خرید کشور "+country.name):"خرید کشور Premium");
  const x=matches?old:{type:type,kind:state.shopKind||null,packageCode:state.shopPackage?.code||null,countryId:state.purchaseCountryId||null,worldId:state.myCountry?.world_id||state.activeWorld?.id||null,label:label,expiresAt:now+1800000,receiptText:""};
  x.label=label;x.amount=amount;if(!x.startedAt)x.startedAt=now;
  if(!x.orderCode)x.orderCode="WW-"+String(Math.floor(10000+Math.random()*90000));
@@ -20248,7 +20255,7 @@ function beginCheckout(type){
   $("shopReceiptText").value=x.receiptText||"";
   $("shopDiscountCode").value=x.discountCode||"";
  }else{
-  setText("countryCheckoutTitle","🏳️ خرید کشور "+(country?.name||"ویژه"));
+  setText("countryCheckoutTitle","🏳️ خرید کشور "+(country?.name||"Premium"));
   setText("countryCheckoutAmount",fa(amount)+" تومان");
   setText("countryCheckoutOrder",x.orderCode);
   setText("countryCheckoutStartedAt",new Date(x.startedAt).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}));
@@ -21205,7 +21212,7 @@ function renderResolutionCountryBackgrounds(){
 }
 function communicationsFlagMarkup(country,cls){
  const name=String(country?.name||"کشور").trim();
- const url=historicalFlagUrl(country);
+ const url=historicalFlagUrl(country)||fallbackFlagUrl(country);
  if(url)return '<span class="'+cls+'"><img src="'+escapeHTML(url)+'" alt="پرچم '+escapeHTML(name)+'" style="'+escapeHTML(flagImageStyle(country))+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=this.alt.slice(7,8)"></span>';
  const fallback=String(country?.flag_emoji||"").trim();
  return '<span class="'+cls+'">'+escapeHTML(fallback&&fallback!=="🏳️"?fallback:(name.slice(0,1)||"—"))+'</span>';
@@ -21763,9 +21770,21 @@ async function loadWorldLeaderboard(){
   if(rows)rows.innerHTML='<div class="leaderboard-empty">اطلاعات رتبه‌بندی موقتاً در دسترس نیست.</div>';
  }finally{worldRankingLoading=false;}
 }
+const COUNTRY_FLAG_CODES={
+ "آرژانتین":"ar","آفریقای جنوبی":"za","آلبانی":"al","آلمان":"de","آمریکا":"us","اتحاد جماهیر شوروی":"su",
+ "اتریش":"at","اتیوپی":"et","اروگوئه":"uy","اسپانیا":"es","استرالیا":"au","اسلواکی":"sk","افغانستان":"af",
+ "اکوادور":"ec","السالوادور":"sv","ایتالیا":"it","ایران":"ir","ایسلند":"is","برزیل":"br","برمه":"mm",
+ "بریتانیا":"gb","بلژیک":"be","بلغارستان":"bg","بولیوی":"bo","پاراگوئه":"py","پاناما":"pa","پرو":"pe",
+ "تایلند":"th","ترکیه":"tr","جمهوری دومینیکن":"do","چکسلواکی":"cs","چین":"cn","دانمارک":"dk","رومانی":"ro",
+ "ژاپن":"jp","سان مارینو":"sm","سوریه":"sy","شیلی":"cl","عراق":"iq","عربستان سعودی":"sa","عمان":"om",
+ "فرانسه":"fr","فنلاند":"fi","فیلیپین":"ph","کاستاریکا":"cr","کانادا":"ca","کرواسی":"hr","کلمبیا":"co",
+ "کوبا":"cu","گواتمالا":"gt","لبنان":"lb","لهستان":"pl","لوکزامبورگ":"lu","لیبریا":"lr","مجارستان":"hu",
+ "مصر":"eg","مغولستان":"mn","مکزیک":"mx","نپال":"np","نروژ":"no","نیکاراگوئه":"ni","نیوزیلند":"nz",
+ "هائیتی":"ht","هلند":"nl","هند":"in","هندوراس":"hn","ونزوئلا":"ve","یوگسلاوی":"yu","یونان":"gr"
+};
 function fallbackFlagUrl(country){
-const file=HISTORICAL_FLAG_FILES[String(country?.name||"").trim()];
-return file?"https://commons.wikimedia.org/wiki/Special:Redirect/file/"+encodeURIComponent(file):"";
+const code=COUNTRY_FLAG_CODES[String(country?.name||"").trim()];
+return code?"https://flagcdn.com/w160/"+code+".png":"";
 }
 function flagImageStyle(country){
 const name=String(country?.name||"").trim();
@@ -21852,7 +21871,8 @@ delete head.dataset.historicalImage;
 }
 
 const isTaken=c=>Boolean(c.player_telegram_id);
-const isPremium=c=>c.is_premium===true||c.is_locked===true;
+function countryPremiumTier(c){const t=String(c?.premium_tier||"");if(t==="premium_plus")return "premium_plus";if(t==="premium")return "premium";return c?.is_premium===true||c?.is_locked===true?"premium":"none";}
+const isPremium=c=>countryPremiumTier(c)!=="none";
 
 async function loadCountries(){
 if(!state.activeWorld||state.refreshing)return;
@@ -21862,7 +21882,7 @@ setBox("countryList","در حال دریافت فهرست کشورها...");
 try{
 const id=encodeURIComponent(state.activeWorld.id);
 state.countries=await dbGet(
-`countries?select=id,world_id,name,player_telegram_id,player_telegram_username,is_premium,price,is_locked,flag_emoji&world_id=eq.${id}&order=name.asc`
+`countries?select=id,world_id,name,player_telegram_id,player_telegram_username,is_premium,premium_tier,price,is_locked,flag_emoji&world_id=eq.${id}&order=name.asc`
 );
 await refreshPremiumStatus();
 renderCountries();
@@ -21892,8 +21912,11 @@ box.innerHTML=list.map(c=>{
 const taken=isTaken(c);
 const mine=Boolean(state.player?.id)&&String(c.player_telegram_id)===String(state.player.id);
 const premium=isPremium(c);
+const tier=countryPremiumTier(c);
 let status="● آزاد",cls="";
 let action=`<button class="btn btn-primary" data-claim="${escapeHTML(c.id)}">⚑ انتخاب کشور</button>`;
+const tierLabel=tier==="premium_plus"?"Premium Plus":"Premium";
+const tierBadge=tier==="none"?"":`<span class="country-tier-badge ${tier}">${tierLabel}</span>`;
 
 if(mine){
 status="● کشور شما";
@@ -21904,16 +21927,16 @@ status="● تصاحب‌شده";
 cls="taken";
 action=`<button class="btn btn-quiet" disabled>در اختیار بازیکن</button>`;
 }else if(premium){
-status="● ویژه";
+status="● "+tierLabel;
 cls="premium";
-action=`<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">درخواست کشور ویژه</button>`;
+action=`<button class="btn btn-gold" data-purchase="${escapeHTML(c.id)}">خرید ${tierLabel}</button>`;
 }
 
 return `
 <article class="country-card">
 <div class="country-title">
-<span class="flag">${historicalFlagUrl(c)||fallbackFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c)||fallbackFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" style="${flagImageStyle(c)}" alt="پرچم ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.remove();}">`:""}</span></span>
-<span class="country-name">${escapeHTML(c.name)}</span>${mine&&state.premiumActiveUntil&&new Date(state.premiumActiveUntil).getTime()>Date.now()?'<span class="vip-badge">VIP</span>':""}
+<span class="flag">${historicalFlagUrl(c)||fallbackFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c)||fallbackFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" style="${flagImageStyle(c)}" alt="پرچم ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.parentNode.textContent='🏳️';}">`:""}</span></span>
+<span class="country-name">${escapeHTML(c.name)}</span>${tierBadge}${mine&&state.premiumActiveUntil&&new Date(state.premiumActiveUntil).getTime()>Date.now()?'<span class="vip-badge">VIP</span>':""}
 </div>
 <div class="country-status ${cls}">${status}</div>
 ${taken&&c.player_telegram_username?`<div class="country-owner">@${escapeHTML(c.player_telegram_username)}</div>`:""}
@@ -21981,7 +22004,7 @@ state.claiming=false;
 }
 }
 
-/* درخواست کشور ویژه */
+/* درخواست کشور پولی */
 function openPurchase(id){
 const c=state.countries.find(x=>String(x.id)===String(id));
 if(!c||isTaken(c)||!isPremium(c))return;
