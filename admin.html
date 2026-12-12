@@ -655,7 +655,13 @@ body:after{
 @media(max-width:600px){.paid-country-grid{grid-template-columns:1fr}.paid-country-row{padding:11px}.paid-country-controls{grid-template-columns:1fr 1fr}}
 </style>
 
-</head>
+<style id="paid-country-free-polish">
+.paid-country-tier{display:inline-flex;margin-top:7px;padding:4px 11px;border-radius:999px;font-size:10px;font-weight:950;letter-spacing:.7px;border:1px solid #6c8499;background:#20384b;color:#d9e8f4}
+.paid-country-tier.none{border-color:#5acda5;background:linear-gradient(120deg,#145b4c,#238b70);color:#e4fff5}
+.paid-country-tier.premium{border-color:#e3c36f;background:linear-gradient(120deg,#65471c,#c69b42);color:#fff3cc}
+.paid-country-tier.premium_plus{border-color:#9bdcff;background:linear-gradient(120deg,#365c7c,#a8d9f3);color:#102d45}
+.paid-country-row{border-radius:16px}
+</style></head>
 <body>
 <canvas id="space"></canvas>
 <div class="orb one"></div><div class="orb two"></div>
@@ -933,7 +939,7 @@ async function renderPage(page){
    const cards=uniqueCountries.map(g=>{
     const tier=g.items.some(x=>countryPremiumTier(x)==='premium_plus')?'premium_plus':g.items.some(x=>countryPremiumTier(x)==='premium')?'premium':'none';
     const price=Math.max(0,...g.items.map(x=>Number(x.price)||0));
-    return '<article class="paid-country-row" data-paid-row><div class="paid-country-info"><strong>'+esc(g.name)+'</strong><small>در '+fa(g.items.length)+' ورلد ثبت شده</small></div><div class="paid-country-controls"><label>رتبه<select data-paid-tier><option value="none" '+(tier==='none'?'selected':'')+'>عادی</option><option value="premium" '+(tier==='premium'?'selected':'')+'>Premium</option><option value="premium_plus" '+(tier==='premium_plus'?'selected':'')+'>Premium Plus</option></select></label><label>قیمت (تومان)<input data-paid-price type="number" min="0" step="1" value="'+price+'"></label><button class="btn small primary" data-save-paid-country="'+esc(g.name)+'">ذخیره</button></div></article>';
+    return '<article class="paid-country-row" data-paid-row><div class="paid-country-info"><strong>'+esc(g.name)+'</strong><small>در '+fa(g.items.length)+' ورلد ثبت شده</small><span class="paid-country-tier '+tier+'">'+(tier==='none'?'FREE':tier==='premium_plus'?'PREMIUM PLUS':'PREMIUM')+'</span></div><div class="paid-country-controls"><label>رتبه<select data-paid-tier onchange="this.closest(\'[data-paid-row]\').querySelector(\'[data-paid-price-wrap]\').style.display=this.value===\'none\'?\'none\':\'\'"><option value="none" '+(tier==='none'?'selected':'')+'>FREE</option><option value="premium" '+(tier==='premium'?'selected':'')+'>Premium</option><option value="premium_plus" '+(tier==='premium_plus'?'selected':'')+'>Premium Plus</option></select></label><label data-paid-price-wrap style="'+(tier==='none'?'display:none':'')+'">قیمت (تومان)<input data-paid-price type="number" min="0" step="1" value="'+price+'"></label><button class="btn small primary" data-save-paid-country="'+esc(g.name)+'">ذخیره</button></div></article>';
    }).join('');
    html=panel('مدیریت سراسری کشورها','<div class="notice">این فهرست از تمام ورلدها ساخته شده است؛ هر نام کشور فقط یک بار نمایش داده می‌شود. تغییر رتبه و قیمت برای تمام نسخه‌های همان کشور در همه ورلدها اعمال می‌شود.</div><div class="paid-country-summary"><strong>'+fa(uniqueCountries.length)+'</strong><span>کشور یکتا در کل بازی</span></div><input class="search" id="paidCountrySearch" placeholder="جستجوی کشور..." style="width:100%;margin:12px 0">'+(cards?'<div class="paid-country-grid">'+cards+'</div>':'<div class="country-admin-empty">کشوری ثبت نشده است.</div>'));
   }
@@ -1204,9 +1210,9 @@ async function editCountry(id){
 }
 async function savePaidCountry(name,row){
  const tier=row?.querySelector('[data-paid-tier]')?.value||'none';
- const price=Number(row?.querySelector('[data-paid-price]')?.value);
+ const price=tier==='none'?0:Number(row?.querySelector('[data-paid-price]')?.value);
  if(!['none','premium','premium_plus'].includes(tier))throw Error('رتبه کشور معتبر نیست.');
- if(!Number.isSafeInteger(price)||price<0)throw Error('قیمت باید عدد صحیح نامنفی باشد.');
+ if(tier!=='none'&&(!Number.isSafeInteger(price)||price<0))throw Error('قیمت باید عدد صحیح نامنفی باشد.');
  const key=String(name||'').trim().toLocaleLowerCase();
  const targets=countries.filter(c=>String(c.name||'').trim().toLocaleLowerCase()===key);
  if(!targets.length)throw Error('کشور موردنظر پیدا نشد.');
