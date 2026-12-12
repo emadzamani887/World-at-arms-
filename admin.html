@@ -1064,7 +1064,7 @@ async function renderPage(page){
    <div class="field"><label>قیمت‌ها و بسته‌های فروشگاه (JSON)</label><textarea id="cfgShop" rows="5">${esc(JSON.stringify(cfg.shop_prices??{country_price:500000,diamond_packages:[]},null,2))}</textarea></div>
    <div class="field"><label>قوانین و اقتصاد (JSON)</label><textarea id="cfgRules" rows="5">${esc(JSON.stringify(cfg.game_rules??{daily_income_multiplier:1,building_price_multiplier:1},null,2))}</textarea></div>
    <div class="field"><label>فعال/غیرفعال‌سازی قابلیت‌ها (JSON)</label><textarea id="cfgFeatures" rows="5">${esc(JSON.stringify(cfg.feature_flags??{},null,2))}</textarea></div>
-   <div class="field"><label>پیش‌فرض جهان‌های جدید (JSON)</label><textarea id="cfgWorlds" rows="4">${esc(JSON.stringify(cfg.world_defaults??{country_capacity:32,time_speed:1},null,2))}</textarea></div>
+   <div class="field"><label>پیش‌فرض جهان‌های جدید (JSON)</label><textarea id="cfgWorlds" rows="4">${esc(JSON.stringify(cfg.world_defaults??{country_capacity:69,time_speed:1},null,2))}</textarea></div>
    <button class="btn primary" id="saveAdminSettings">ذخیره تنظیمات</button>`);
   html+=panel('کلیدهای ذخیره‌شده',tableHTML(['کلید','مقدار','آخرین تغییر'],rows.map(x=>`<tr><td>${esc(x.key)}</td><td dir="ltr">${esc(JSON.stringify(x.value).slice(0,140))}</td><td>${date(x.updated_at)}</td></tr>`)));
  }
