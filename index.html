@@ -5809,11 +5809,13 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
 <body>
 <div class="container">
 
-<header class="topbar">
+<header class="topbar waa-reference-topbar">
 <div class="logo">WorldInWar</div>
-<div class="game-year-center" aria-label="سال جاری بازی"><span id="gameYearHeader">1939</span></div>
-<button type="button" class="music-header-button" id="waaMusicOpen" aria-label="باز کردن فهرست موسیقی" title="موسیقی بازی">♪</button>
-<button type="button" class="world-label" id="worldLeaderFlag" aria-label="نمایش رتبه‌بندی جهان" title="رتبه‌بندی جهان"><span>🏆</span></button>
+<div class="game-year-center" aria-label="سال جاری بازی"><small>سال جاری</small><span id="gameYearHeader">1939</span></div>
+<div class="home-global-tension" aria-label="تنش جهانی صفر"><span>تنش جهانی</span><strong id="homeGlobalTension">۰</strong><i aria-hidden="true">●</i></div>
+<button type="button" class="home-settings-button" id="homeSettingsButton" aria-label="تنظیمات" title="تنظیمات">⚙</button>
+<button type="button" class="music-header-button" id="waaMusicOpen" aria-label="باز کردن فهرست موسیقی" title="موسیقی بازی">♫</button>
+<button type="button" class="world-label" id="worldLeaderFlag" aria-label="نمایش رتبه‌بندی جهان" title="رتبه‌بندی جهان"><span class="home-header-rank" id="homeCountryRank">—</span></button>
 </header>
 
 <div class="waa-music-modal" id="waaMusicModal" aria-hidden="true">
@@ -6045,8 +6047,8 @@ body:has(#managementPage.active) .topbar #worldLeaderFlag{
   </div>
 </div>
 
-<div class="panel">
-<div class="section-title"><h3>لیست ساخت</h3><small>ACTIVE CONSTRUCTION</small></div>
+<div class="panel home-construction-panel">
+<div class="section-title"><h3>در حال ساخت</h3><small>ACTIVE CONSTRUCTION</small></div>
 <div id="constructionQueue"><div id="constructionOrders" class="empty-queue">در حال دریافت پروژه‌های زیرساختی...</div></div>
 </div>
 
@@ -21700,11 +21702,17 @@ async function loadWorldLeaderboard(){
   worldRankingCache=active.map(c=>({id:c.id,name:c.name||"کشور",flag_emoji:c.flag_emoji,scores:worldRankingScore(c,unitRows||[],buildingRows||[])}));
   worldRankingApplyScores(worldRankingCache);
   setText("leaderboardWorldName",state.activeWorld?.name||"رتبه‌بندی جهان شما");
-  const leader=[...worldRankingCache].sort((a,b)=>b.scores.total-a.scores.total)[0];
-  const leaderRow=active.find(c=>String(c.id)===String(leader?.id));
-  const flagBox=$("worldLeaderFlag");
-  if(flagBox&&leaderRow){const url=historicalFlagUrl(leaderRow)||fallbackFlagUrl(leaderRow);flagBox.innerHTML=url?'<img src="'+escapeHTML(url)+'" alt="پرچم کشور رتبه اول" loading="lazy" referrerpolicy="no-referrer">':'<span>'+escapeHTML(leaderRow.flag_emoji||"🏆")+'</span>';flagBox.title="رتبه اول: "+leaderRow.name;}
-  renderWorldLeaderboard();
+  const sortedActive=[...worldRankingCache].sort((a,b)=>(b.scores.total-a.scores.total)||a.name.localeCompare(b.name,"fa"));
+   const mine=sortedActive.findIndex(c=>String(c.id)===String(state.myCountry?.id));
+   const myCountryRow=active.find(c=>String(c.id)===String(state.myCountry?.id));
+   const flagBox=$("worldLeaderFlag");
+   if(flagBox&&myCountryRow){
+    const url=historicalFlagUrl(myCountryRow)||fallbackFlagUrl(myCountryRow);
+    flagBox.innerHTML=(url?'<img src="'+escapeHTML(url)+'" alt="پرچم کشور شما" loading="lazy" referrerpolicy="no-referrer">':'<span class="home-header-fallback-flag">'+escapeHTML(myCountryRow.flag_emoji||"🏳️")+'</span>')+'<span class="home-header-rank">'+(mine>=0?fa(mine+1):"—")+'</span>';
+    flagBox.title="رتبه کشور شما میان "+fa(sortedActive.length)+" کشور فعال: "+(mine>=0?fa(mine+1):"—");
+    flagBox.setAttribute("aria-label",flagBox.title);
+   }
+   renderWorldLeaderboard();
  }catch(e){
   console.warn("WORLD LEADERBOARD",e);
   if(pod)pod.innerHTML='<div class="leaderboard-empty">دریافت رتبه‌بندی ناموفق بود؛ دوباره تلاش می‌شود.</div>';
@@ -22420,6 +22428,7 @@ return;
 }
 
 box.className="construction-list";
+box.dataset.count=String(active.length);
 
 box.innerHTML=active.map(order=>{
 const endValue=order.completes_at??order.completion_at??order.finish_at??order.ends_at;
@@ -22442,22 +22451,29 @@ const canInstant=remaining>0&&Boolean(orderId)&&!terminal.includes(normalizedSta
 const baseName=order.building_name||order.building_title||order.item_name||order.name||order.title||order.building_key||order.item_key||"پروژه زیرساختی";
 const name=(order.operation==="upgrade"?`ارتقای ${baseName} به سطح ${fa(order.target_level||2)}`:baseName);
 const price=order.price??order.money_cost??order.cost??0;
+const startedValue=order.started_at??order.created_at??order.startedAt??order.createdAt;
+const startedAt=startedValue?new Date(startedValue).getTime():NaN;
+const totalSeconds=Number(order.duration_seconds??order.total_seconds??order.build_duration_seconds??order.duration??0);
+const hasProgress=Number.isFinite(startedAt)&&totalSeconds>0;
+const progress=hasProgress?Math.max(0,Math.min(100,((Date.now()-startedAt)/(totalSeconds*1000))*100)):0;
 
 return `
 <article class="construction-pill">
 <div class="construction-main">
-<div class="construction-symbol"></div>
+<div class="construction-symbol">🏗️</div>
 <div class="construction-copy">
 <strong class="construction-name">${escapeHTML(name)}</strong>
 <span class="construction-meta">${escapeHTML(status)} • هزینه ساخت: ${money(price)}</span>
 </div>
 </div>
+<div class="construction-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"><span class="${hasProgress?"is-determinate":"is-indeterminate"}" style="${hasProgress?"width:"+progress+"%":""}"></span></div>
+<div class="construction-footer">
 <div class="construction-time">⏳ <span data-countdown-end="${Number.isFinite(endTime)?endTime:0}" data-countdown-remaining="${remaining}">${formatDuration(remaining)}</span></div>
-${canInstant?`
 <div class="queue-actions construction-actions">
-<span class="construction-cost">◆ ${fa(diamondCost)}</span>
-<button class="btn btn-gold btn-small" data-instant-construction="${escapeHTML(orderId)}" data-cost="${diamondCost}">⚡ فوری</button>
-</div>`:""}
+${canInstant?'<span class="construction-cost">◆ '+fa(diamondCost)+'</span><button class="btn btn-gold btn-small" data-instant-construction="'+escapeHTML(orderId)+'" data-cost="'+diamondCost+'">⚡ اتمام فوری</button>':""}
+<button type="button" class="btn btn-danger btn-small construction-cancel-visual" disabled title="عملیات لغو هنوز در سمت سرور تعریف نشده">✕ لغو</button>
+</div>
+</div>
 </article>`;
 }).join("");
 
