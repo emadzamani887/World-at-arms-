@@ -21442,7 +21442,7 @@ function communicationsFlagMarkup(country,cls){
  const fallback=fallbackFlagUrl(country);
  const url=historical||fallback;
  const emoji=String(country?.flag_emoji||"🏳️").trim()||"🏳️";
- if(url)return '<span class="'+cls+'"><img src="'+escapeHTML(url)+'" data-fallback="'+escapeHTML(fallback)+'" alt="پرچم '+escapeHTML(name)+'" style="'+escapeHTML(flagImageStyle(country))+'" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.parentNode.textContent=this.dataset.emoji||\'🏳️\';}" data-emoji="'+escapeHTML(emoji)+'"></span>';
+ if(url)return '<span class="'+cls+'"><img src="'+escapeHTML(url)+'" data-fallback="'+escapeHTML(fallback)+'" alt="پرچم '+escapeHTML(name)+'" style="'+escapeHTML(flagImageStyle(country))+'" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.parentNode.textContent=this.dataset.emoji||'🏳️';}" data-emoji="'+escapeHTML(emoji)+'"></span>';
  return '<span class="'+cls+'">'+escapeHTML(emoji)+'</span>';
 }
 function renderCommunications(){
