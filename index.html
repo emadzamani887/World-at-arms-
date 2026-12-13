@@ -24642,8 +24642,8 @@ function showGlobeCountry(c,capital){
  const germanyNameValues=[c.cca3,c.cca2,c.historicName,c.__en,c.__fa,c.name?.common,c.name?.official,c.translations?.fas?.common]
   .filter(Boolean).map(v=>String(v).normalize("NFKC").trim().toLocaleLowerCase("en"));
  const isGermany=germanyNameValues.some(v=>["deu","de","germany","german empire","german reich","deutschland","deutsches reich","آلمان","رایش آلمان","امپراتوری آلمان"].includes(v));
- const photo=isGermany?"https://emadzamani887.github.io/World-at-arms-/assets/reichstag-germany-card.webp?v=20261213":"";
- const image=photo?'<img src="'+photo+'" data-fallback="https://raw.githubusercontent.com/emadzamani887/World-at-arms-/main/assets/reichstag-germany-card.webp?v=20261213" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="ساختمان رایشتاگ برلین" loading="eager" decoding="async" referrerpolicy="no-referrer" style="display:block!important;visibility:visible!important;opacity:1!important;width:100%;height:165px;object-fit:cover;border-radius:14px;margin:12px 0 10px;border:1px solid rgba(240,209,138,.65);box-shadow:0 8px 22px rgba(0,0,0,.24)">':"";
+ const photo=isGermany?"https://emadzamani887.github.io/World-at-arms-/assets/reichstag-germany-card.webp?v=20261213-reichstag1":"";
+ const image=photo?'<img src="'+photo+'" data-fallback="https://raw.githubusercontent.com/emadzamani887/World-at-arms-/main/assets/reichstag-germany-card.webp?v=20261213-reichstag1" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="ساختمان رایشتاگ برلین" loading="eager" decoding="async" referrerpolicy="no-referrer" style="display:block!important;visibility:visible!important;opacity:1!important;width:100%;height:165px;object-fit:cover;border-radius:14px;margin:12px 0 10px;border:1px solid rgba(240,209,138,.65);box-shadow:0 8px 22px rgba(0,0,0,.24)">':"";
  box.innerHTML=`<strong style="color:#f0d18a">${escapeHTML(name)}</strong>${image}<br>پایتخت: ${escapeHTML(cap)}<br>منطقه: ${escapeHTML(c.region||"—")} • کد کشور: ${escapeHTML(c.cca3||"—")}`;
 }
 function globeFindCountry(q){
