@@ -29758,5 +29758,39 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
  body:has(#managementPage.active) header.topbar.waa-reference-topbar>#worldLeaderFlag{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
 }
 </style>
+
+<style id="waa-reichstag-home-card-final-fix">
+/* Germany home-card: restore the uploaded Reichstag image above all older theme rules. */
+#managementPage .management-head.home-country-photo-card.is-germany-reichstag{
+  background-color:#182331!important;
+  background-image:linear-gradient(90deg,rgba(8,12,22,.58),rgba(8,12,22,.20) 58%,rgba(8,12,22,.42)),url("./assets/reichstag-germany-card.webp")!important;
+  background-size:cover!important;
+  background-position:center 43%!important;
+  background-repeat:no-repeat!important;
+}
+#managementPage .management-head.home-country-photo-card.is-germany-reichstag:after{
+  background:linear-gradient(90deg,rgba(8,12,22,.22),rgba(8,12,22,.04) 55%,rgba(8,12,22,.16))!important;
+}
+</style>
+<script id="waa-reichstag-home-card-activation">
+(function(){
+  function syncGermanyCard(){
+    var card=document.querySelector('#managementPage .management-head.home-country-photo-card');
+    var name=document.getElementById('countryName');
+    if(!card||!name)return;
+    var country=(name.textContent||'').trim().toLowerCase();
+    var isGermany=country.includes('آلمان')||country.includes('germany')||country==='deutschland';
+    card.classList.toggle('is-germany-reichstag',isGermany);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncGermanyCard);
+  else syncGermanyCard();
+  var name=document.getElementById('countryName');
+  if(name&&window.MutationObserver){
+    new MutationObserver(syncGermanyCard).observe(name,{childList:true,subtree:true,characterData:true});
+  }
+  document.addEventListener('click',function(){setTimeout(syncGermanyCard,120);});
+})();
+</script>
+
 </body>
 </html>
