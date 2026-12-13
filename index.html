@@ -29771,6 +29771,15 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
 #managementPage .management-head.home-country-photo-card.is-germany-reichstag:after{
   background:linear-gradient(90deg,rgba(8,12,22,.22),rgba(8,12,22,.04) 55%,rgba(8,12,22,.16))!important;
 }
+
+/* Fix treasury details strip: keep only the two compact badges, no full-width blue bar */
+#managementPage .home-country-photo-card .treasury-details,
+#managementPage .management-head.home-country-photo-card .treasury-details{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
 </style>
 <script id="waa-reichstag-home-card-activation">
 (function(){
