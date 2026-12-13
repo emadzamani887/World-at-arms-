@@ -6242,11 +6242,17 @@ body:has(#managementPage.active) .home-construction-panel .section-title small{c
 </style>
 
 <style id="waa-country-info-card-fix">
+#mapPage .globe-info-panel{
+ background:linear-gradient(145deg,#294b65 0%,#373456 58%,#25344f 100%)!important;
+ border:1px solid rgba(135,205,220,.62)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.09)!important;
+}
 #mapPage #globeCountryInfo.globe-country-info{
  display:block!important;min-height:84px;padding:14px 15px!important;
- border:1px solid rgba(128,202,220,.52)!important;border-radius:18px!important;
- background:radial-gradient(ellipse at 12% 0%,rgba(75,153,184,.32),transparent 58%),linear-gradient(135deg,rgba(32,61,88,.97),rgba(46,34,76,.97) 58%,rgba(28,35,64,.98))!important;
- color:#edf7ff!important;box-shadow:0 10px 26px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.09)!important;
+ border:1px solid rgba(151,218,226,.7)!important;border-radius:16px!important;
+ background:linear-gradient(125deg,#345c76 0%,#51436c 55%,#344765 100%)!important;
+ background-color:#345c76!important;color:#f2f8ff!important;
+ box-shadow:0 9px 24px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.1)!important;
  overflow:hidden!important;line-height:1.9;
 }
 #mapPage #globeCountryInfo.globe-country-info img{
@@ -24618,9 +24624,25 @@ function showGlobeCountry(c,capital){
  if(!c)return;
  globeRuntime.selected=c;
  const box=$("globeCountryInfo");if(!box)return;
+ const infoPanel=box.closest(".globe-info-panel");
+ if(infoPanel){
+  infoPanel.style.setProperty("background","linear-gradient(145deg,#294b65 0%,#373456 58%,#25344f 100%)","important");
+  infoPanel.style.setProperty("border-color","rgba(135,205,220,.62)","important");
+  infoPanel.style.setProperty("box-shadow","0 12px 30px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.09)","important");
+ }
+ box.style.setProperty("display","block","important");
+ box.style.setProperty("background","linear-gradient(125deg,#345c76 0%,#51436c 55%,#344765 100%)","important");
+ box.style.setProperty("background-color","#345c76","important");
+ box.style.setProperty("border","1px solid rgba(151,218,226,.7)","important");
+ box.style.setProperty("border-radius","16px","important");
+ box.style.setProperty("color","#f2f8ff","important");
+ box.style.setProperty("padding","14px 15px","important");
+ box.style.setProperty("box-shadow","0 9px 24px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.1)","important");
  const name=persianCountryName(c),cap=capital||c.capital?.[0]||"ثبت نشده";
- const isGermany=String(c.cca3||"").toUpperCase()==="DEU"||String(c.name?.common||"").toLowerCase()==="germany";
- const photo=isGermany?"./assets/reichstag-germany-card.webp?v=20261213":"";
+ const germanyNameValues=[c.cca3,c.cca2,c.historicName,c.__en,c.__fa,c.name?.common,c.name?.official,c.translations?.fas?.common]
+  .filter(Boolean).map(v=>String(v).normalize("NFKC").trim().toLocaleLowerCase("en"));
+ const isGermany=germanyNameValues.some(v=>["deu","de","germany","german empire","german reich","deutschland","deutsches reich","آلمان","رایش آلمان","امپراتوری آلمان"].includes(v));
+ const photo=isGermany?"https://emadzamani887.github.io/World-at-arms-/assets/reichstag-germany-card.webp?v=20261213":"";
  const image=photo?'<img src="'+photo+'" data-fallback="https://raw.githubusercontent.com/emadzamani887/World-at-arms-/main/assets/reichstag-germany-card.webp?v=20261213" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="ساختمان رایشتاگ برلین" loading="eager" decoding="async" referrerpolicy="no-referrer" style="display:block!important;visibility:visible!important;opacity:1!important;width:100%;height:165px;object-fit:cover;border-radius:14px;margin:12px 0 10px;border:1px solid rgba(240,209,138,.65);box-shadow:0 8px 22px rgba(0,0,0,.24)">':"";
  box.innerHTML=`<strong style="color:#f0d18a">${escapeHTML(name)}</strong>${image}<br>پایتخت: ${escapeHTML(cap)}<br>منطقه: ${escapeHTML(c.region||"—")} • کد کشور: ${escapeHTML(c.cca3||"—")}`;
 }
