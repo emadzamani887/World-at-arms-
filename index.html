@@ -20534,6 +20534,7 @@ const INFRA_URL=`${SUPABASE_URL}/functions/v1/infrastructure-command`;
 const WAR_URL=`${SUPABASE_URL}/functions/v1/war-command`;
 const STATION_URL=`${SUPABASE_URL}/functions/v1/unit-station-command`;
 const COMM_URL=`${SUPABASE_URL}/functions/v1/communications-command`;
+const BOT_URL=`${SUPABASE_URL}/functions/v1/waa-bot`;
 const BUG_SUPPORT_URL=`${SUPABASE_URL}/functions/v1/bug-support`;
 
 const tg=window.Telegram?.WebApp??null;
@@ -24605,6 +24606,43 @@ async function pollMissileImpactNotifications(){
   showMissileImpactToast(fresh,own);
  }catch(e){console.warn("MISSILE IMPACT NOTIFICATION",e);}
 }
+
+function showAdminGameMessageNotice(message){
+ const old=document.getElementById("waaAdminGameMessageNotice");if(old)old.remove();
+ const overlay=document.createElement("div");overlay.id="waaAdminGameMessageNotice";
+ overlay.style.cssText="position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(1,7,20,.78);backdrop-filter:blur(8px);direction:rtl;font-family:Tahoma,Vazirmatn,sans-serif;";
+ const frame=document.createElement("section");
+ frame.style.cssText="position:relative;width:min(560px,96vw);max-height:min(82vh,760px);overflow:hidden;padding:0 15px 17px;border:3px solid #dcae4b;border-radius:22px;background:linear-gradient(145deg,#061a43 0%,#082d69 48%,#03142f 100%);box-shadow:0 0 0 2px #168cff,0 0 28px #008dff99,inset 0 0 22px #167bff55;color:#f5f8ff;";
+ const top=document.createElement("div");top.style.cssText="height:112px;margin:0 -15px 14px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;background:radial-gradient(ellipse at 50% 100%,#1d68c5 0%,#0b3476 42%,#04142f 100%);border-bottom:3px solid #dcae4b;overflow:visible;";
+ const art=document.createElement("div");art.style.cssText="position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;font-size:43px;filter:drop-shadow(0 3px 4px #000);";art.innerHTML="<span>✈️</span><span>🛡️</span><span>🪖</span>";top.appendChild(art);
+ const emblem=document.createElement("div");emblem.textContent="🔔";emblem.style.cssText="position:relative;z-index:2;width:76px;height:76px;display:grid;place-items:center;border:3px solid #f6cf72;border-radius:50%;background:radial-gradient(circle,#fff0b0,#d18b16 55%,#6e3c00);font-size:39px;box-shadow:0 0 0 5px #082a63,0 0 20px #ffc94d;";top.appendChild(emblem);
+ const close=document.createElement("button");close.type="button";close.textContent="×";close.setAttribute("aria-label","بستن اعلان");close.style.cssText="position:absolute;z-index:5;top:10px;left:12px;width:48px;height:48px;border-radius:50%;border:3px solid #f6cf72;background:linear-gradient(145deg,#ffd86d,#bd7600);color:#08234c;font-size:37px;font-weight:900;line-height:1;box-shadow:0 0 14px #ffc34c99;cursor:pointer;";
+ const title=document.createElement("div");title.textContent="اطلاعیه رسمی ستاد فرماندهی";title.style.cssText="text-align:center;font-size:17px;font-weight:900;color:#ffdc8a;text-shadow:0 2px 6px #000;margin:8px 0 12px;";
+ const body=document.createElement("div");body.textContent=String(message.message_text||"");body.style.cssText="white-space:pre-wrap;overflow:auto;max-height:calc(82vh - 230px);min-height:145px;padding:20px 16px;border:1px solid #278fff;border-radius:13px;background:linear-gradient(145deg,rgba(4,27,69,.96),rgba(7,48,105,.92));box-shadow:inset 0 0 22px #006eff33,0 0 12px #008bff55;color:#fff;font-size:15px;line-height:2;text-align:right;overflow-wrap:anywhere;";
+ const footer=document.createElement("div");footer.textContent="WORLD IN WAR • ستاد کل فرماندهی";footer.style.cssText="margin-top:13px;padding-top:10px;border-top:2px solid #d5a33e;text-align:center;color:#ffdc8a;font-size:11px;letter-spacing:1px;font-weight:900;";
+ const dismiss=()=>{overlay.remove();};
+ close.addEventListener("click",dismiss);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)dismiss();});
+ frame.append(top,close,title,body,footer);overlay.appendChild(frame);document.body.appendChild(overlay);
+}
+async function pollAdminGameMessages(){
+ const country=state.myCountry;if(!country?.id||!state.player?.id||document.hidden)return;
+ try{
+  const result=await postFunction(BOT_URL,{action:"get_game_messages",initData:getTelegramInitData()});
+  if(!result?.success||!Array.isArray(result.messages)||!result.messages.length)return;
+  const key="waa_seen_admin_game_messages_"+String(country.id);let seen=[];
+  try{seen=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(seen))seen=[];}catch(_){}
+  const fresh=result.messages.find(m=>m?.id&&!seen.includes(String(m.id)));
+  if(!fresh)return;
+  seen.push(String(fresh.id));localStorage.setItem(key,JSON.stringify(seen.slice(-200)));
+  showAdminGameMessageNotice(fresh);
+ }catch(e){console.warn("ADMIN GAME MESSAGE POLL FAILED",e);}
+}
+if(!window.__waaAdminGameMessagePoll){
+ window.__waaAdminGameMessagePoll=setInterval(()=>{void pollAdminGameMessages();},15000);
+ setTimeout(()=>{void pollAdminGameMessages();},3200);
+}
+
 if(!window.__waaMissileImpactPoll){
  window.__waaMissileImpactPoll=setInterval(()=>{if(!document.hidden)pollMissileImpactNotifications();},15000);
  setTimeout(pollMissileImpactNotifications,1800);
