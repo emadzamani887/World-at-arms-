@@ -20308,27 +20308,27 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <button class="back-button" id="backHQ">← بازگشت به مدیریت کشور</button>
 <div id="hqCategoryCards" class="hq-category-grid">
 <button type="button" class="hq-category-card active" data-hq-category="air">
- <span class="hq-category-symbol">✈</span><span class="hq-category-count" id="hqCountAir">۰ واحد</span>
+ <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 4l4 2 4 15 13 8v4l-14-3-2 10 6 3v2l-9-2-9 2v-2l6-3-2-10-14 3v-4l13-8z" fill="#9fcde3" stroke="#52758b" stroke-width="2"/></svg></span><span class="hq-category-count" id="hqCountAir">۰ واحد</span>
  <strong>نیروی هوایی</strong><small>فرماندهی و تولید واحدهای هوایی</small>
 </button>
 <button type="button" class="hq-category-card" data-hq-category="armor">
- <span class="hq-category-symbol">⬟</span><span class="hq-category-count" id="hqCountArmor">۰ واحد</span>
+ <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 29h36l-4 9H10zM13 27l5-10h15l6 10zM22 17l3-7h9l4 7z" fill="#8fb49a" stroke="#4d6e61" stroke-width="2"/><circle cx="15" cy="33" r="3" fill="#29463d"/><circle cx="25" cy="33" r="3" fill="#29463d"/><circle cx="35" cy="33" r="3" fill="#29463d"/></svg></span><span class="hq-category-count" id="hqCountArmor">۰ واحد</span>
  <strong>نیروی زرهی</strong><small>فرماندهی و تولید واحدهای زمینی</small>
 </button>
 <button type="button" class="hq-category-card" data-hq-category="navy">
- <span class="hq-category-symbol">⚓</span><span class="hq-category-count" id="hqCountNavy">۰ واحد</span>
+ <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 28h38L36 39H12z" fill="#77aabd" stroke="#466d80" stroke-width="2"/><path d="M17 27V10h3v17M19 13h17v3H19M36 14v13" fill="none" stroke="#466d80" stroke-width="2"/><path d="M5 43q6-4 12 0t12 0 12 0" fill="none" stroke="#65b7d1" stroke-width="2"/></svg></span><span class="hq-category-count" id="hqCountNavy">۰ واحد</span>
  <strong>نیروی دریایی</strong><small>فرماندهی و تولید واحدهای دریایی</small>
 </button>
 <button type="button" class="hq-category-card" data-hq-category="support">
- <span class="hq-category-symbol">◎</span><span class="hq-category-count" id="hqCountSupport">۰ واحد</span>
- <strong>پشتیبانی دوربرد</strong><small>فرماندهی و تولید پشتیبانی دوربرد</small>
+ <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c7 7 9 15 7 27H17C15 19 17 11 24 4z" fill="#b9cbd7" stroke="#526d80" stroke-width="2"/><path d="M17 25L8 35l10-2M31 25l9 10-10-2" fill="#8ca7b8" stroke="#526d80" stroke-width="2"/><path d="M20 31l-3 12 7-5 7 5-3-12" fill="#dca16e"/></svg></span><span class="hq-category-count" id="hqCountSupport">۰ واحد</span>
+ <strong>موشکی</strong><small>فرماندهی و تولید واحدهای موشکی</small>
 </button>
 </div>
 <div class="tabs hq-category-tabs" aria-hidden="true">
 <button class="tab active" data-unit-category="air">نیروی هوایی</button>
 <button class="tab" data-unit-category="armor">نیروی زرهی</button>
 <button class="tab" data-unit-category="navy">نیروی دریایی</button>
-<button class="tab" data-unit-category="support">پشتیبانی دوربرد</button>
+<button class="tab" data-unit-category="support">موشکی</button>
 </div>
 <div id="unitList" class="unit-grid"></div>
 <div class="notice" id="categoryInfo">واحدهای کشور</div>
@@ -23399,6 +23399,7 @@ if(group==="armor"){
  return svg('<g fill="#9ab6c8" stroke="#49677a" stroke-width="2"><circle cx="48" cy="32" r="18"/><path d="M48 9v46M25 32h46M32 16l32 32M64 16L32 48" fill="none"/></g>');
 }
 if(group==="support"){
+ if(key==="drone")return svg('<g stroke="#526d80" stroke-width="2.2" stroke-linejoin="round"><path d="M8 29l26-5 25 5-25 5z" fill="#b6cbd6"/><path d="M33 24l-7-13 5-2 10 14M33 34l-7 13 5 2 10-14" fill="#89aabc"/><path d="M18 29H8M59 29h8" stroke-width="3"/><circle cx="34" cy="29" r="3" fill="#e1c47b"/></g>');
  if(key==="icbm")return svg('<g stroke="#506b80" stroke-width="2.2" stroke-linejoin="round"><path d="M48 4c12 10 15 24 11 39H37C33 28 36 14 48 4z" fill="#d2dbe4"/><path d="M37 33L22 48l16-4M59 33l15 15-16-4" fill="#819bb0"/><path d="M40 43l-5 15 13-7 13 7-5-15" fill="#e0a36f"/><path d="M43 18h10" stroke="#68859b" stroke-width="4"/></g>');
  if(key==="cruise_missile")return svg('<g stroke="#526d80" stroke-width="2.2" stroke-linejoin="round"><path d="M12 31Q29 19 75 25l11 6-11 6Q29 43 12 31z" fill="#b8cbd7"/><path d="M42 27L27 10l-2 17M42 36L27 53l-2-17M70 27l13-10-3 13M70 36l13 10-3-13" fill="#8ba9ba"/><path d="M13 31l-8-5v10z" fill="#d9a06b"/></g>');
  if(key==="ballistic_missile")return svg('<g stroke="#4f6b80" stroke-width="2.2" stroke-linejoin="round"><path d="M48 7c9 8 12 18 9 34H39c-3-16 0-26 9-34z" fill="#a9c5d5"/><path d="M39 32L26 45l14-3M57 32l13 13-14-3" fill="#7899ad"/><path d="M42 41l-4 14 10-6 10 6-4-14" fill="#d99d68"/><circle cx="48" cy="22" r="4" fill="#547d94"/></g>');
