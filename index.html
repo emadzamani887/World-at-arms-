@@ -22512,13 +22512,13 @@ const HISTORICAL_BACKDROP_FILES={
 "فرانسه":"Eiffel Tower Paris.jpg",
 "ایتالیا":"Photo of The Colosseum in Rome, Italy.jpg",
 "اتریش":"Wien - Schloss Schönbrunn.JPG",
-"بلژیک":"Atomium sphere (DSCF1211).jpg",
+"بلژیک":"Grand Place, Brussels, Belgium.jpg",
 "بلغارستان":"Catedral de Alejandro Nevski -- 2019 -- Sofía, Bulgaria.jpg",
 "کانادا":"Moraine Lake 17092005.jpg",
 "چکسلواکی":"Prague 07-2016 view from Lesser Town Tower of Charles Bridge img3.jpg",
 "چین":"The Great Wall of China at Jinshanling-edit.jpg",
 "دانمارک":"The Nyhavn Canal 3.jpg",
-"فنلاند":"Helsinki Senate Square and Helsinki Cathedral in May 2026.jpg",
+"فنلاند":"View from Helsinki Cathedral over the Senate Square.jpg",
 "مجارستان":"Hungarian Parliament Building from across the Danube, 2025-01-11.jpg",
 "ژاپن":"View of Mount Fuji from Ōwakudani 20211202.jpg",
 "هلند":"KinderdijkMolens02.jpg",
@@ -22536,12 +22536,49 @@ const HISTORICAL_BACKDROP_FILES={
 "هند":"India gate new delhi.jpg",
 "ونزوئلا":"National Pantheon of Venezuela.jpg",
 "یوگسلاوی":"P037152-661920 - Belgrade fortress stand at the downtown of Belgrade.jpg",
-"اسپانیا":"Barcelona - Parc Güell - Panorama View with Torre Glòries, Sagrada Família & Montjuïc 01.jpg",
+"اسپانیا":"Alhambra Granada Spain.jpg",
 "ترکیه":"Hagia Sophia (228968325).jpeg",
 "بریتانیا":"Palace of Westminster, London - Feb 2007.jpg",
-"نروژ":"Oslo City hall.jpg",
+"نروژ":"Oslo - Akershus Fortress.jpg",
 "یونان":"Athens Parthenon Acropolis.jpg"
 };
+async function loadDynamicCountryBackdrop(countryName,head){
+ if(!countryName||!head)return;
+ const cacheKey="waa_country_heritage_v1_"+countryName;
+ let imageUrl="";
+ try{
+  imageUrl=localStorage.getItem(cacheKey)||"";
+  if(!imageUrl){
+   const search=encodeURIComponent(countryName+" landmark architecture city panorama");
+   const api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+search+"&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json&origin=*";
+   const response=await fetch(api,{mode:"cors"});
+   if(!response.ok)throw new Error("Commons image search failed");
+   const data=await response.json();
+   const pages=Object.values(data?.query?.pages||{});
+   const best=pages.find(page=>page?.imageinfo?.[0]?.thumburl);
+   imageUrl=best?.imageinfo?.[0]?.thumburl||best?.imageinfo?.[0]?.url||"";
+   if(imageUrl)localStorage.setItem(cacheKey,imageUrl);
+  }
+ }catch(error){console.warn("Country heritage image unavailable:",countryName,error);}
+ if(!imageUrl||head.dataset.countryBackdrop!==countryName)return;
+ let img=head.querySelector(".heritage-backdrop");
+ if(!img){
+  img=document.createElement("img");
+  img.className="heritage-backdrop";
+  img.alt="منظره و معماری "+countryName;
+  img.loading="eager";
+  img.referrerPolicy="no-referrer";
+  head.insertBefore(img,head.firstChild);
+ }
+ img.onerror=()=>{if(head.dataset.countryBackdrop===countryName)img.style.display="none";};
+ img.onload=()=>{if(head.dataset.countryBackdrop===countryName)img.style.display="block";};
+ img.src=imageUrl;
+ img.style.display="block";
+ head.style.backgroundImage="none";
+ head.dataset.historicalImage="true";
+}
+
+/* برای کشورهایی که بعداً به دیتابیس اضافه می‌شوند، تصویر معماری اختصاصی از آرشیو Commons پیدا می‌شود. */
 function renderCountryHeritage(country){
 const flag=$("countryFlag");
 const head=document.querySelector(".management-head");
@@ -22587,6 +22624,7 @@ head.dataset.historicalImage="true";
 if(backdrop)backdrop.remove();
 head.style.backgroundImage="linear-gradient(135deg,#354b5c,#1b2935)";
 delete head.dataset.historicalImage;
+loadDynamicCountryBackdrop(name,head);
 }
 }
 }
