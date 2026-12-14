@@ -23322,7 +23322,7 @@ return `
 <div class="construction-footer">
 <div class="construction-time"><span class="construction-time-label">زمان باقی‌مانده</span><strong data-countdown-end="${Number.isFinite(endTime)?endTime:0}" data-countdown-remaining="${remaining}">${formatDuration(remaining)}</strong></div>
 <div class="queue-actions construction-actions">
-${canInstant?'<span class="construction-cost">◆ '+fa(diamondCost)+'</span><button class="btn btn-gold btn-small" data-instant-construction="'+escapeHTML(orderId)+'" data-cost="'+diamondCost+'">⚡ اتمام فوری</button>':""}
+${canInstant?'<span class="construction-cost">◆ '+fa(diamondCost)+'</span><button class="btn btn-gold btn-small" data-instant-construction="'+escapeHTML(orderId)+'" data-cost="'+diamondCost+'">⚡ ساخت فوری</button>':""}
 <button type="button" class="btn btn-danger btn-small construction-cancel-visual" data-cancel-construction="${escapeHTML(orderId)}" data-building-key="${escapeHTML(order.building_key||"")}">لغو</button>
 </div>
 </div>
