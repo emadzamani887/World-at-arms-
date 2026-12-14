@@ -6296,6 +6296,43 @@ body:has(#managementPage.active) .home-construction-panel .section-title small{c
 .military-infra-heading span svg{display:inline-block;width:25px;height:20px;vertical-align:middle}
 .military-infra-heading span{font-size:0}
 </style>
+
+<style id="waa-hq-unit-square-vector-polish">
+/* General Staff unit cards: compact RTL row with a framed vector on the right. */
+#hqPage .unit-card{
+  display:flex!important;flex-direction:column!important;gap:12px!important;
+  padding:14px!important;border-radius:20px!important;
+  border:1px solid rgba(151,190,255,.38)!important;
+  background:linear-gradient(145deg,#263d68 0%,#1d2d50 58%,#25365d 100%)!important;
+  box-shadow:0 9px 22px rgba(4,12,32,.24),inset 0 1px 0 rgba(255,255,255,.09)!important;
+}
+#hqPage .unit-main-row{display:flex;direction:rtl;align-items:flex-start;gap:12px;min-width:0}
+#hqPage .unit-vector-wrap{
+  flex:0 0 76px;width:76px;height:76px;margin:0!important;
+  display:flex;align-items:center;justify-content:center;
+}
+#hqPage .unit-vector-frame{
+  width:72px;height:72px;display:flex;align-items:center;justify-content:center;
+  border-radius:17px;border:1px solid rgba(151,211,255,.48);
+  background:linear-gradient(145deg,rgba(118,190,235,.22),rgba(83,116,190,.12));
+  box-shadow:inset 0 1px 8px rgba(174,222,255,.12),0 5px 13px rgba(4,13,35,.25);
+}
+#hqPage .unit-vector{width:62px;height:48px;max-width:62px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.32))}
+#hqPage .unit-main-copy{flex:1;min-width:0}
+#hqPage .unit-name{text-align:right!important;color:#f1f7ff!important;font-size:15px;font-weight:900;margin:2px 0 9px}
+#hqPage .unit-info{color:#d4e2f5!important;line-height:1.95}
+#hqPage .unit-info b{color:#fff!important}
+#hqPage .unit-card .order-button{width:100%;border-radius:13px;min-height:42px;box-shadow:0 4px 12px rgba(3,10,26,.22)}
+@media(max-width:520px){
+ #hqPage .unit-card{padding:12px!important;gap:10px!important}
+ #hqPage .unit-main-row{gap:9px}
+ #hqPage .unit-vector-wrap{flex-basis:68px;width:68px;height:68px}
+ #hqPage .unit-vector-frame{width:66px;height:66px;border-radius:15px}
+ #hqPage .unit-vector{width:58px;height:44px}
+ #hqPage .unit-name{font-size:14px}
+}
+</style>
+
 </head>
 
 <body>
@@ -23450,7 +23487,9 @@ box.innerHTML=units[category].map(u=>{
 const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
 return `
 <article class="unit-card ${u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":u.key==="warship"?"unit-card-warship":u.key==="carrier"?"unit-card-carrier":u.key==="transport"?"unit-card-transport":u.key==="tank"?"unit-card-tank":u.key==="artillery"?"unit-card-artillery":""}">
-<div class="unit-vector-wrap">${unitVectorMarkup(u,category)}</div>
+<div class="unit-main-row">
+<div class="unit-vector-wrap"><span class="unit-vector-frame">${unitVectorMarkup(u,category)}</span></div>
+<div class="unit-main-copy">
 <div class="unit-name">${escapeHTML(u.name)}</div>
 <div class="unit-info ${u.key==="submarine"?"unit-info-submarine":""}">
 موجودی فعلی: <b>${fa(current)}</b><br>
@@ -23463,6 +23502,8 @@ ${u.capacity?`ظرفیت حمل: <b>${fa(u.capacity)}</b><br>`:""}
 زمان تولید: <b>${formatDuration(u.time)}</b><br>
 حمله: <b>${fa(u.attack)}</b><br>
 دفاع: <b>${fa(u.defense)}</b>
+</div>
+</div>
 </div>
 <button class="order-button" data-unit-order="${u.key}">سفارش ساخت</button>
 </article>`;
