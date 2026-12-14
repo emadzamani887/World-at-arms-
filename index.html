@@ -23323,12 +23323,28 @@ return `
 <div class="construction-time"><span class="construction-time-label">زمان باقی‌مانده</span><strong data-countdown-end="${Number.isFinite(endTime)?endTime:0}" data-countdown-remaining="${remaining}">${formatDuration(remaining)}</strong></div>
 <div class="queue-actions construction-actions">
 ${canInstant?'<span class="construction-cost">◆ '+fa(diamondCost)+'</span><button class="btn btn-gold btn-small" data-instant-construction="'+escapeHTML(orderId)+'" data-cost="'+diamondCost+'">⚡ اتمام فوری</button>':""}
-<button type="button" class="btn btn-danger btn-small construction-cancel-visual" disabled title="عملیات لغو هنوز در سمت سرور تعریف نشده">✕ لغو</button>
+<button type="button" class="btn btn-danger btn-small construction-cancel-visual" data-cancel-construction="${escapeHTML(orderId)}" data-building-key="${escapeHTML(order.building_key||"")}">لغو</button>
 </div>
 </div>
 </article>`;
 }).join("");
 
+box.querySelectorAll("[data-cancel-construction]").forEach(button=>{
+ button.addEventListener("click",async()=>{
+  const id=button.dataset.cancelConstruction;
+  if(!id||state.infraBusy)return;
+  if(!confirm("این پروژه ساخت لغو شود؟"))return;
+  button.disabled=true;button.textContent="در حال لغو...";
+  try{
+   await infrastructureCommand("cancel",button.dataset.buildingKey||null,{order_id:id});
+   await refreshInfrastructureState();
+   alert("درخواست لغو پروژه ارسال شد.");
+  }catch(e){
+   console.error("CANCEL CONSTRUCTION ERROR",e);
+   alert("لغو پروژه انجام نشد:\n"+errorMessage(e));
+  }finally{button.disabled=false;button.textContent="لغو";}
+ });
+});
 box.querySelectorAll("[data-instant-construction]").forEach(button=>{
 button.addEventListener("click",()=>instantCompleteConstruction(
 button.dataset.instantConstruction,
@@ -30674,6 +30690,38 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
  document.addEventListener('visibilitychange',sync);
 })();
 </script>
+
+
+<style id="waa-home-construction-compact-fix-20261214">
+#managementPage .home-construction-panel{padding:9px!important;margin:9px 0 12px!important;border-radius:19px!important}
+#managementPage .home-construction-panel .section-title,#managementPage .home-construction-panel .home-production-heading{display:none!important}
+#managementPage #constructionOrders .construction-pill,#managementPage #productionOrders .order-pill{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+ gap:7px!important;width:100%!important;min-height:57px!important;height:auto!important;padding:6px 10px!important;
+ border-radius:999px!important;grid-template-columns:none!important;grid-template-rows:none!important;
+ background:linear-gradient(110deg,#30203f,#21172f 58%,#2b1d3b)!important;
+ border:1px solid #80639c!important;box-shadow:0 4px 12px #0006,0 0 8px #9c68c622!important;
+}
+#managementPage #constructionOrders .construction-name{display:none!important}
+#managementPage #constructionOrders .construction-main,#managementPage #productionOrders .order-pill-main{min-width:0!important;flex:1 1 auto!important}
+#managementPage #constructionOrders .construction-meta,#managementPage #productionOrders .order-pill-meta{font-size:8px!important;white-space:normal!important;line-height:1.35!important}
+#managementPage #constructionOrders .construction-progress{display:none!important}
+#managementPage #constructionOrders .construction-footer{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;flex:0 0 auto!important;grid-column:auto!important}
+#managementPage #constructionOrders .construction-time{display:flex!important;align-items:center!important;gap:3px!important;font-size:8px!important}
+#managementPage #constructionOrders .construction-time-label{display:none!important}
+#managementPage #constructionOrders .construction-actions,#managementPage #productionOrders .order-pill-actions{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:nowrap!important}
+#managementPage #constructionOrders .construction-actions .btn,#managementPage #productionOrders .order-pill-actions .btn{min-height:27px!important;padding:4px 8px!important;border-radius:999px!important;font-size:8px!important;white-space:nowrap!important}
+#managementPage #constructionOrders .construction-actions .btn-gold{background:linear-gradient(135deg,#9368c4,#65418f)!important;border:1px solid #b28bdc!important;color:#fff!important}
+#managementPage #constructionOrders .construction-actions .construction-cancel-visual{background:linear-gradient(135deg,#9e214f,#ed3977)!important;border:1px solid #ff78a7!important;color:#fff!important;box-shadow:0 0 7px #ff347866,inset 0 1px #ffffff55!important;opacity:1!important}
+#managementPage #constructionOrders .empty-queue,#managementPage #productionOrders .empty-queue{display:none!important}
+@media(max-width:520px){
+ #managementPage .home-construction-panel{padding:8px!important}
+ #managementPage #constructionOrders .construction-pill,#managementPage #productionOrders .order-pill{min-height:53px!important;padding:5px 8px!important;gap:5px!important}
+ #managementPage #constructionOrders .construction-symbol{width:27px!important;height:27px!important;flex-basis:27px!important}
+ #managementPage #constructionOrders .construction-meta,#managementPage #productionOrders .order-pill-meta{font-size:7px!important;max-width:145px!important}
+ #managementPage #constructionOrders .construction-actions .btn,#managementPage #productionOrders .order-pill-actions .btn{min-height:24px!important;padding:3px 6px!important;font-size:7px!important}
+}
+</style>
 
 </body>
 </html>
