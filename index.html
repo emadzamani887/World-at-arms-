@@ -6420,6 +6420,96 @@ body:has(#managementPage.active) .home-construction-panel .section-title small{c
 @media(max-width:520px){#hqPage .hq-unit-stock-badge{top:6px;right:6px;padding:5px 6px;font-size:7px;gap:2px}}
 </style>
 
+
+<style id="waa-hq-reference-layout-final-20261214">
+/* Four HQ selectors: positions and labels match the supplied reference. */
+#hqPage #hqCategoryCards{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(145px,auto)!important;gap:12px!important;
+ direction:ltr!important;margin:14px 0 16px!important;
+}
+#hqPage #hqCategoryCards [data-hq-category="air"]{grid-column:1!important;grid-row:1!important}
+#hqPage #hqCategoryCards [data-hq-category="armor"]{grid-column:2!important;grid-row:1!important}
+#hqPage #hqCategoryCards [data-hq-category="navy"]{grid-column:1!important;grid-row:2!important}
+#hqPage #hqCategoryCards [data-hq-category="support"]{grid-column:2!important;grid-row:2!important}
+#hqPage #hqCategoryCards .hq-category-card{
+ position:relative!important;display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:56px auto minmax(19px,1fr) 5px!important;
+ align-items:start!important;justify-items:stretch!important;
+ gap:5px!important;min-width:0!important;min-height:145px!important;
+ padding:13px 13px 12px!important;overflow:hidden!important;
+ direction:rtl!important;text-align:right!important;
+ border:1px solid rgba(183,145,220,.34)!important;border-radius:21px!important;
+ background:linear-gradient(145deg,#2c1c42 0%,#21142f 58%,#2b1b3d 100%)!important;
+ box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07)!important;
+ color:#f4eaff!important;
+}
+#hqPage #hqCategoryCards .hq-category-card:before,
+#hqPage #hqCategoryCards .hq-category-card:after{display:none!important;content:none!important}
+#hqPage #hqCategoryCards .hq-category-symbol{
+ position:static!important;grid-column:1!important;grid-row:1!important;
+ justify-self:end!important;align-self:start!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:56px!important;height:56px!important;min-width:56px!important;flex-basis:56px!important;
+ margin:0!important;border:1px solid rgba(190,151,232,.38)!important;
+ border-radius:16px!important;background:linear-gradient(145deg,#493064,#34214d)!important;
+ box-shadow:inset 0 1px 7px rgba(255,255,255,.08),0 5px 13px rgba(0,0,0,.24)!important;
+ font-size:0!important;
+}
+#hqPage #hqCategoryCards .hq-category-symbol svg{
+ display:block!important;width:38px!important;height:38px!important;overflow:visible!important;
+ filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))!important;
+}
+#hqPage #hqCategoryCards .hq-category-card strong{
+ grid-column:1!important;grid-row:2!important;justify-self:end!important;align-self:start!important;
+ display:block!important;width:100%!important;margin:0!important;padding:0!important;
+ color:#f7efff!important;font-size:15px!important;font-weight:900!important;
+ line-height:1.45!important;text-align:right!important;text-shadow:0 2px 5px rgba(0,0,0,.4)!important;
+}
+#hqPage #hqCategoryCards .hq-category-meta{
+ grid-column:1!important;grid-row:3!important;display:flex!important;
+ direction:ltr!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;
+}
+#hqPage #hqCategoryCards .hq-category-status{
+ display:block!important;color:#aaa0bd!important;font-size:10px!important;
+ line-height:1.5!important;text-align:left!important;white-space:nowrap!important;
+}
+#hqPage #hqCategoryCards .hq-category-count{
+ display:block!important;align-self:center!important;justify-self:auto!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#eee5f8!important;
+ font-size:15px!important;font-weight:900!important;line-height:1!important;
+ text-align:right!important;white-space:nowrap!important;
+}
+#hqPage #hqCategoryCards .hq-category-progress{
+ grid-column:1!important;grid-row:4!important;display:block!important;
+ width:100%!important;height:5px!important;overflow:hidden!important;
+ border-radius:99px!important;background:rgba(193,163,220,.15)!important;
+}
+#hqPage #hqCategoryCards .hq-category-progress i{
+ display:block!important;width:0;height:100%;border-radius:inherit!important;
+ background:linear-gradient(90deg,#8f6cba,#d4b0ef)!important;
+ box-shadow:0 0 8px rgba(190,145,230,.38)!important;transition:width .25s ease!important;
+}
+#hqPage #hqCategoryCards .hq-category-card.active{
+ border-color:rgba(207,173,244,.78)!important;
+ box-shadow:0 0 0 1px rgba(190,151,232,.18),0 8px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+#hqPage .hq-unit-stock-summary{display:none!important}
+#hqPage #unitList{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}
+@media(max-width:520px){
+ #hqPage #hqCategoryCards{gap:10px!important}
+ #hqPage #hqCategoryCards .hq-category-card{min-height:145px!important;padding:12px!important}
+ #hqPage #hqCategoryCards .hq-category-symbol{width:54px!important;height:54px!important;min-width:54px!important;flex-basis:54px!important}
+ #hqPage #hqCategoryCards .hq-category-symbol svg{width:37px!important;height:37px!important}
+ #hqPage #hqCategoryCards .hq-category-card strong{font-size:14px!important}
+ #hqPage #hqCategoryCards .hq-category-status{font-size:9px!important}
+ #hqPage #hqCategoryCards .hq-category-count{font-size:14px!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -20439,21 +20529,21 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <div class="banner"><h2>ستاد کل فرماندهی</h2><p id="hqSubtitle">فرماندهی نیروهای کشور</p></div>
 <button class="back-button" id="backHQ">← بازگشت به مدیریت کشور</button>
 <div id="hqCategoryCards" class="hq-category-grid">
-<button type="button" class="hq-category-card active" data-hq-category="air">
- <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 4l4 2 4 15 13 8v4l-14-3-2 10 6 3v2l-9-2-9 2v-2l6-3-2-10-14 3v-4l13-8z" fill="#9fcde3" stroke="#52758b" stroke-width="2"/></svg></span><span class="hq-category-count" id="hqCountAir">۰ واحد</span>
- <strong>نیروی هوایی</strong><small>فرماندهی و تولید واحدهای هوایی</small>
+<button type="button" class="hq-category-card" data-hq-category="air">
+ <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 4l4 2 4 15 13 8v4l-14-3-2 10 6 3v2l-9-2-9 2v-2l6-3-2-10-14 3v-4l13-8z" fill="#9fcde3" stroke="#52758b" stroke-width="2"/></svg></span>
+ <strong>فرودگاه</strong><div class="hq-category-meta"><small class="hq-category-status">ساخته نشده</small><span class="hq-category-count" id="hqCountAir">—</span></div><span class="hq-category-progress" aria-hidden="true"><i></i></span>
 </button>
-<button type="button" class="hq-category-card" data-hq-category="armor">
- <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 29h36l-4 9H10zM13 27l5-10h15l6 10zM22 17l3-7h9l4 7z" fill="#8fb49a" stroke="#4d6e61" stroke-width="2"/><circle cx="15" cy="33" r="3" fill="#29463d"/><circle cx="25" cy="33" r="3" fill="#29463d"/><circle cx="35" cy="33" r="3" fill="#29463d"/></svg></span><span class="hq-category-count" id="hqCountArmor">۰ واحد</span>
- <strong>نیروی زرهی</strong><small>فرماندهی و تولید واحدهای زمینی</small>
+<button type="button" class="hq-category-card active" data-hq-category="armor">
+ <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 29h36l-4 9H10zM13 27l5-10h15l6 10zM22 17l3-7h9l4 7z" fill="#8fb49a" stroke="#4d6e61" stroke-width="2"/><circle cx="15" cy="33" r="3" fill="#29463d"/><circle cx="25" cy="33" r="3" fill="#29463d"/><circle cx="35" cy="33" r="3" fill="#29463d"/></svg></span>
+ <strong>پادگان</strong><div class="hq-category-meta"><small class="hq-category-status">ساخته نشده</small><span class="hq-category-count" id="hqCountArmor">—</span></div><span class="hq-category-progress" aria-hidden="true"><i></i></span>
 </button>
 <button type="button" class="hq-category-card" data-hq-category="navy">
- <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 28h38L36 39H12z" fill="#77aabd" stroke="#466d80" stroke-width="2"/><path d="M17 27V10h3v17M19 13h17v3H19M36 14v13" fill="none" stroke="#466d80" stroke-width="2"/><path d="M5 43q6-4 12 0t12 0 12 0" fill="none" stroke="#65b7d1" stroke-width="2"/></svg></span><span class="hq-category-count" id="hqCountNavy">۰ واحد</span>
- <strong>نیروی دریایی</strong><small>فرماندهی و تولید واحدهای دریایی</small>
+ <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v28M16 14h16" fill="none" stroke="#8ebfd0" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="10" r="4" fill="none" stroke="#8ebfd0" stroke-width="2.5"/><path d="M8 28q4 12 16 12t16-12M8 28l-4-5M8 28l-1-6M40 28l4-5M40 28l1-6" fill="none" stroke="#8ebfd0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+ <strong>بندر</strong><div class="hq-category-meta"><small class="hq-category-status">ساخته نشده</small><span class="hq-category-count" id="hqCountNavy">—</span></div><span class="hq-category-progress" aria-hidden="true"><i></i></span>
 </button>
 <button type="button" class="hq-category-card" data-hq-category="support">
- <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c7 7 9 15 7 27H17C15 19 17 11 24 4z" fill="#b9cbd7" stroke="#526d80" stroke-width="2"/><path d="M17 25L8 35l10-2M31 25l9 10-10-2" fill="#8ca7b8" stroke="#526d80" stroke-width="2"/><path d="M20 31l-3 12 7-5 7 5-3-12" fill="#dca16e"/></svg></span><span class="hq-category-count" id="hqCountSupport">۰ واحد</span>
- <strong>موشکی</strong><small>فرماندهی و تولید واحدهای موشکی</small>
+ <span class="hq-category-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c7 7 9 15 7 27H17C15 19 17 11 24 4z" fill="#b9cbd7" stroke="#526d80" stroke-width="2"/><path d="M17 25L8 35l10-2M31 25l9 10-10-2" fill="#8ca7b8" stroke="#526d80" stroke-width="2"/><path d="M20 31l-3 12 7-5 7 5-3-12" fill="#dca16e"/></svg></span>
+ <strong>انبار موشک</strong><div class="hq-category-meta"><small class="hq-category-status">ساخته نشده</small><span class="hq-category-count" id="hqCountSupport">—</span></div><span class="hq-category-progress" aria-hidden="true"><i></i></span>
 </button>
 </div>
 <div class="tabs hq-category-tabs" aria-hidden="true">
@@ -20749,7 +20839,7 @@ activeWorld:null,
 myCountry:null,
 snapshot:null,
 currentView:"loadingPage",
-currentUnitCategory:"air",
+currentUnitCategory:"armor",
 currentAmmoCategory:"air",
 commTab:"messages",
 resolutionBackground:"assembly",
@@ -23519,8 +23609,14 @@ function renderHQCategoryCards(){
  const categories=["air","armor","navy","support"];
  categories.forEach(category=>{
   const total=owned.filter(x=>units[category]?.some(u=>u.key===x.unit_key)).reduce((sum,x)=>sum+Number(x.quantity||0),0);
-  const el=$("hqCount"+category.charAt(0).toUpperCase()+category.slice(1));
-  if(el)el.textContent=fa(total)+" واحد";
+  const id="hqCount"+category.charAt(0).toUpperCase()+category.slice(1);
+  const card=document.querySelector('[data-hq-category="'+category+'"]');
+  const count= $(id);
+  const status=card?.querySelector(".hq-category-status");
+  const progress=card?.querySelector(".hq-category-progress i");
+  if(count)count.textContent=total>0?fa(total)+" واحد":"—";
+  if(status)status.textContent=total>0?"واحد ساخته شده":"ساخته نشده";
+  if(progress)progress.style.width=total>0?"100%":"0%";
  });
  document.querySelectorAll("[data-hq-category]").forEach(card=>card.classList.toggle("active",card.dataset.hqCategory===state.currentUnitCategory));
 }
@@ -23588,11 +23684,7 @@ const stock={
  manpower:Number(country.manpower??0),food:Number(country.food??0)
 };
 const unitCanBuild=u=>stock.balance>=Number(u.price||0)&&stock.iron>=Number(u.iron||0)&&stock.oil>=Number(u.oil||0)&&stock.manpower>=Number(u.people||0)&&stock.food>=Number(u.food||0);
-const resourceStockMarkup=()=>`<div class="hq-unit-stock-summary" aria-label="موجودی فعلی کشور">
- <span>💰 ${money(stock.balance)}</span><span>♧ ${fa(stock.manpower)}</span>
- <span>♨ ${fa(stock.oil)}</span><span>▱ ${fa(stock.iron)}</span><span>♟ ${fa(stock.food)}</span>
-</div>`;
-box.innerHTML=resourceStockMarkup()+units[category].map(u=>{
+box.innerHTML=units[category].map(u=>{
 const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
 const canBuild=unitCanBuild(u);
 const unitClass=u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":u.key==="warship"?"unit-card-warship":u.key==="carrier"?"unit-card-carrier":u.key==="transport"?"unit-card-transport":u.key==="tank"?"unit-card-tank":u.key==="artillery"?"unit-card-artillery":"";
@@ -23607,12 +23699,12 @@ ${Number(u.defense)>0?`<span class="hq-unit-stat defense"><b>${fa(u.defense)}</b
 ${Number(u.attack)>0?`<span class="hq-unit-stat attack"><b>${fa(u.attack)}</b><span aria-hidden="true">⚔</span></span>`:""}
 </div>
 <div class="hq-unit-resources">
-<div><strong>${fa(u.people)}</strong><span>نیروی انسانی</span><i>♧</i></div>
-<div><strong>${fa(u.oil)}</strong><span>نفت</span><i>♨</i></div>
-<div><strong>${fa(u.iron)}</strong><span>آهن</span><i>▱</i></div>
-<div><strong>${fa(u.food||0)}</strong><span>غذا</span><i>♟</i></div>
+${Number(u.people)>0?`<div><strong>${fa(u.people)}</strong><span>نیروی انسانی</span><i>♧</i></div>`:""}
+${Number(u.oil)>0?`<div><strong>${fa(u.oil)}</strong><span>نفت</span><i>♨</i></div>`:""}
+${Number(u.iron)>0?`<div><strong>${fa(u.iron)}</strong><span>آهن</span><i>▱</i></div>`:""}
+${Number(u.food)>0?`<div><strong>${fa(u.food)}</strong><span>غذا</span><i>♟</i></div>`:""}
 </div>
-<button class="order-button hq-unit-needs-button ${canBuild?"is-buildable":"is-locked"}" data-unit-order="${u.key}" ${canBuild?"":"disabled"}>${canBuild?"ساخت":"قفل · کمبود منابع"}</button>
+<button class="order-button hq-unit-needs-button ${canBuild?"is-buildable":"is-locked"}" data-unit-order="${u.key}" ${canBuild?"":"disabled"}>${canBuild?"ساخت":"قفل · نیازها"}</button>
 </div>
 </article>`;
 }).join("");
