@@ -30863,3 +30863,12 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
  #managementPage #productionOrders .order-pill-status span{font-size:7px!important}
 }
 </style>
+
+<style id="waa-hide-empty-infrastructure-queue-while-production-active">
+#managementPage .home-construction-panel:has(#productionOrders .order-pill) .home-infrastructure-orders{
+ display:none!important;
+}
+#managementPage .home-construction-panel:has(#productionOrders .order-pill) .home-production-orders{
+ display:block!important;width:100%!important;margin:0!important;padding:0!important;
+}
+</style>
