@@ -6333,6 +6333,74 @@ body:has(#managementPage.active) .home-construction-panel .section-title small{c
 }
 </style>
 
+
+<style id="waa-unified-infrastructure-building-cards">
+#infrastructurePage .building-card.waa-unified-building-card,
+#economyPage .building-card.waa-unified-building-card{
+ position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;
+ padding:14px 13px 12px!important;border-radius:25px!important;
+ background:linear-gradient(112deg,#261b3d 0%,#211735 58%,#302044 100%)!important;
+ border:1px solid rgba(191,157,225,.28)!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07)!important;
+ color:#f4eaff!important;
+}
+#infrastructurePage .waa-unified-building-card:after,
+#economyPage .waa-unified-building-card:after{
+ content:"";position:absolute;right:0;top:14px;bottom:14px;width:4px;border-radius:8px;
+ background:var(--building-accent,#b78ad9);box-shadow:0 0 12px var(--building-accent,#b78ad9);
+}
+#infrastructurePage .waa-building-main,#economyPage .waa-building-main{
+ display:flex;direction:rtl;align-items:center;gap:11px;min-width:0;
+}
+#infrastructurePage .waa-building-icon-frame,#economyPage .waa-building-icon-frame{
+ flex:0 0 76px;width:76px;height:76px;min-width:76px;min-height:76px;
+ margin:0!important;border-radius:20px;border:1px solid color-mix(in srgb,var(--building-accent,#b78ad9) 50%,transparent);
+ background:linear-gradient(145deg,color-mix(in srgb,var(--building-accent,#b78ad9) 22%,#332342),#382747);
+ box-shadow:inset 0 1px 9px rgba(255,255,255,.08),0 5px 13px rgba(0,0,0,.2);
+}
+#infrastructurePage .waa-building-icon-frame .building-vector,
+#economyPage .waa-building-icon-frame .building-vector{width:58px;height:48px;filter:drop-shadow(0 3px 4px #0005)}
+#infrastructurePage .waa-building-center,#economyPage .waa-building-center{flex:1;min-width:0}
+#infrastructurePage .waa-unified-building-card .building-name,
+#economyPage .waa-unified-building-card .building-name{margin:0 0 7px!important;text-align:right;color:#fff0ff!important;font-size:15px;font-weight:900}
+#infrastructurePage .waa-building-level-row,#economyPage .waa-building-level-row{display:flex;align-items:center;gap:8px;color:#c8b7d5;font-size:11px;min-width:0}
+#infrastructurePage .waa-building-level-row .military-level-track,
+#economyPage .waa-building-level-row .military-level-track{display:flex;gap:4px;flex:1;justify-content:flex-end}
+#infrastructurePage .waa-building-level-row .military-level-dash,
+#economyPage .waa-building-level-row .military-level-dash{height:6px;width:19px;border-radius:9px;background:#51405f}
+#infrastructurePage .waa-building-level-row .military-level-dash.is-filled,
+#economyPage .waa-building-level-row .military-level-dash.is-filled{background:var(--building-accent,#b78ad9);box-shadow:0 0 7px color-mix(in srgb,var(--building-accent,#b78ad9) 65%,transparent)}
+#infrastructurePage .waa-building-chips,#economyPage .waa-building-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#infrastructurePage .waa-building-chip,#economyPage .waa-building-chip{padding:5px 9px;border-radius:18px;background:rgba(132,94,160,.18);color:#d8c8e5;font-size:10px;white-space:nowrap}
+#infrastructurePage .waa-building-metric,#economyPage .waa-building-metric{
+ flex:0 0 78px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ border-radius:21px;border:1px solid color-mix(in srgb,var(--building-accent,#b78ad9) 46%,transparent);
+ background:linear-gradient(145deg,color-mix(in srgb,var(--building-accent,#b78ad9) 18%,#3b2b48),#39283f);
+ box-shadow:inset 0 1px 7px rgba(255,255,255,.06);
+}
+#infrastructurePage .waa-building-metric strong,#economyPage .waa-building-metric strong{font-size:23px;font-weight:900;color:var(--building-accent,#f2c56b);line-height:1.2}
+#infrastructurePage .waa-building-metric small,#economyPage .waa-building-metric small{font-size:10px;color:#cbbbd5;margin-top:4px;text-align:center}
+#infrastructurePage .waa-building-extra,#economyPage .waa-building-extra{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#bbaac9;font-size:10px;padding:0 3px}
+#infrastructurePage .waa-building-extra b,#economyPage .waa-building-extra b{color:#f4eaff}
+#infrastructurePage .waa-unified-building-card>.btn,#economyPage .waa-unified-building-card>.btn{width:100%;border-radius:15px;min-height:39px;font-weight:900}
+#infrastructurePage .waa-unified-building-card[data-building-category="electricity"]{--building-accent:#f5ae45}
+#infrastructurePage .waa-unified-building-card[data-building-category="military"]{--building-accent:#70b9ee}
+#infrastructurePage .waa-unified-building-card[data-building-category="nuclear"]{--building-accent:#8cdbb0}
+#infrastructurePage .waa-unified-building-card[data-building-category="food"]{--building-accent:#8ed18c}
+#infrastructurePage .waa-unified-building-card[data-building-category="resources"]{--building-accent:#e0ad72}
+#infrastructurePage .waa-unified-building-card[data-building-category="manpower"]{--building-accent:#d58fdc}
+#economyPage .waa-unified-building-card{--building-accent:#79c9c4}
+@media(max-width:520px){
+ #infrastructurePage .waa-unified-building-card,#economyPage .waa-unified-building-card{padding:12px 11px 11px!important;gap:9px}
+ #infrastructurePage .waa-building-main,#economyPage .waa-building-main{gap:8px}
+ #infrastructurePage .waa-building-icon-frame,#economyPage .waa-building-icon-frame{flex-basis:64px;width:64px;height:64px;min-width:64px;min-height:64px;border-radius:17px}
+ #infrastructurePage .waa-building-icon-frame .building-vector,#economyPage .waa-building-icon-frame .building-vector{width:51px;height:42px}
+ #infrastructurePage .waa-building-metric,#economyPage .waa-building-metric{flex-basis:67px;min-height:67px;border-radius:18px}
+ #infrastructurePage .waa-building-metric strong,#economyPage .waa-building-metric strong{font-size:19px}
+ #infrastructurePage .waa-unified-building-card .building-name,#economyPage .waa-unified-building-card .building-name{font-size:13px}
+}
+</style>
+
 </head>
 
 <body>
@@ -23295,17 +23363,29 @@ const renderBuilding=b=>{
  else if(b.noUpgrade)button=`<button class="btn btn-quiet" disabled>ساختمان تک‌مرحله‌ای</button>`;
  else if(level<3)button=`<button class="btn btn-primary" data-upgrade="${b.key}" ${active?"disabled":""}>${active?"در حال عملیات":"ارتقا به سطح "+fa(nextLevel)}</button>`;
  else button=`<button class="btn btn-quiet" disabled>حداکثر سطح ۳</button>`;
- if(category!=="economy"){
-  const power=built?powerNow:Number(b.power)||0;
-  const levelTrack=[1,2,3].map(n=>`<span class="military-level-dash ${n<=level?"is-filled":""}"></span>`).join("");
-  const statusLabel=active?"در حال ساخت":built?"فعال":"آماده ساخت";
-  const actionLabel=!built?"ساخت ساختمان":b.noUpgrade?"ساختمان تک‌مرحله‌ای":level<3?"ارتقا به سطح "+fa(nextLevel):"حداکثر سطح ۳";
-  const actionIcon=!built?"＋":level<3&&!b.noUpgrade?"↗":"✓";
-  const actionButton=button.replace(/>[^<]*<\/button>$/, ` aria-label="${actionLabel}" title="${actionLabel}">${actionIcon}</button>`);
-  const militaryDetails=`<div class="military-card-meta"><span class="military-power">برق <b>${fa(power)}</b></span><span class="military-time">زمان ساخت <b>${formatDuration(b.time)}</b></span></div>`;
-  return `<article class="building-card military-compact-card"><div class="military-status"><strong>${statusLabel}</strong><small>${built?"ساخته‌شده":active?"در صف":"ساخته‌نشده"}</small></div><div class="military-main-info"><div class="building-vector-wrap">${buildingVectorMarkup(b)}</div><div class="building-name">${escapeHTML(b.name)}</div><div class="military-level-row"><span>سطح ${fa(level)}</span><div class="military-level-track" role="img" aria-label="سطح ${fa(level)} از ۳">${levelTrack}</div></div>${militaryDetails}</div>${actionButton}</article>`;
- }
- return `<article class="building-card"><div class="building-vector-wrap">${buildingVectorMarkup(b)}</div><div class="building-name">${escapeHTML(b.name)} ${built?`<span class="building-level">سطح ${fa(level)}</span>`:""}</div><span class="building-tag">${built?"ساخته‌شده":active?"در صف ساخت":"قابل ساخت"}</span><div class="building-state">${escapeHTML(stateText)}</div><div class="building-info">${escapeHTML(b.desc)}<br>${details}</div>${button}</article>`;
+ const power=built?powerNow:Number(b.power)||0;
+ const levelTrack=[1,2,3].map(n=>`<span class="military-level-dash ${n<=level?"is-filled":""}"></span>`).join("");
+ const statusLabel=active?"در صف ساخت":built?"فعال":"ساخته‌نشده";
+ const metricValue=Number(b.effect)>0?((built?Number(b.effect)*multiplier:Number(b.effect))):power;
+ const metricLabel=Number(b.effect)>0?(category==="economy"?"درآمد روزانه":category==="manpower"?"نیروی انسانی":category==="food"?"غذا":category==="resources"?(b.key==="oil_platform"?"نفت":b.key==="iron_mine"?"آهن":"اورانیوم"):category==="electricity"||category==="nuclear"?"برق":"تولید"):"مصرف برق";
+ const metricText=Number(b.effect)>0?("+"+ (category==="economy"?money(metricValue):fa(metricValue))):("−"+fa(metricValue));
+ const actionLabel=!built?"ساخت ساختمان":b.noUpgrade?"ساختمان تک‌مرحله‌ای":level<3?"ارتقا به سطح "+fa(nextLevel):"حداکثر سطح ۳";
+ const actionIcon=!built?"ساخت ساختمان":level<3&&!b.noUpgrade?"ارتقا":"حداکثر سطح";
+ const actionButton=button.replace(/>[^<]*<\/button>$/, ` aria-label="${actionLabel}" title="${actionLabel}">${actionIcon}</button>`);
+ const infoLine=built?`سطح ${fa(level)} از ۳`:statusLabel;
+ return `<article class="building-card waa-unified-building-card" data-building-category="${category}">
+ <div class="waa-building-main">
+  <div class="building-vector-wrap waa-building-icon-frame">${buildingVectorMarkup(b)}</div>
+  <div class="waa-building-center">
+   <div class="building-name">${escapeHTML(b.name)}</div>
+   <div class="waa-building-level-row"><span>${infoLine}</span><div class="military-level-track" role="img" aria-label="سطح ${fa(level)} از ۳">${levelTrack}</div></div>
+   <div class="waa-building-chips"><span class="waa-building-chip">${active?"⌛ در صف ساخت":built?"✓ ساخته‌شده":"⌛ آماده ساخت"}</span><span class="waa-building-chip">◷ ${formatDuration(b.time)}</span></div>
+  </div>
+  <div class="waa-building-metric"><strong>${metricText}</strong><small>${metricLabel}</small></div>
+ </div>
+ <div class="waa-building-extra"><span>هزینه ${built?"ارتقا":"ساخت"}: <b>${money(built&&level<3?Math.round(b.price*nextMultiplier):b.price)}</b></span><span>برق <b>${fa(power)}</b></span></div>
+ ${actionButton}
+ </article>`;
 };
 if(category==="military"){
  const groups=[
