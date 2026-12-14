@@ -23581,7 +23581,7 @@ ${Number(u.attack)>0?`<span class="hq-unit-stat attack"><b>${fa(u.attack)}</b><s
 <div><strong>${fa(u.iron)}</strong><span>آهن</span><i>▱</i></div>
 <div><strong>${fa(u.food||0)}</strong><span>غذا</span><i>♟</i></div>
 </div>
-<button class="order-button hq-unit-needs-button" data-unit-order="${u.key}">♙ قفل · نیازها</button>
+<button class="order-button hq-unit-needs-button" data-unit-order="${u.key}">🔒 قفل · نیازها</button>
 </div>
 </article>`;
 }).join("");
@@ -30153,13 +30153,13 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
 #hqPage .hq-unit-stat span{font-size:17px!important;line-height:1!important}
 #hqPage .hq-unit-resources{display:flex!important;flex-direction:column!important;gap:5px!important}
 #hqPage .hq-unit-resources>div{
- display:grid!important;grid-template-columns:1fr auto 22px!important;align-items:center!important;
+ display:grid!important;direction:ltr!important;grid-template-columns:1fr auto 22px!important;align-items:center!important;
  gap:8px!important;min-height:29px!important;padding:4px 9px!important;
  border-radius:9px!important;background:rgba(39,29,49,.91)!important;
  color:#d9d0e5!important;font-size:11px!important;
 }
 #hqPage .hq-unit-resources strong{grid-column:1!important;grid-row:1!important;justify-self:start!important;color:#fff!important;font-size:13px!important;font-weight:900!important}
-#hqPage .hq-unit-resources span{grid-column:2!important;grid-row:1!important;white-space:nowrap!important}
+#hqPage .hq-unit-resources span{grid-column:2!important;grid-row:1!important;white-space:nowrap!important;direction:rtl!important}
 #hqPage .hq-unit-resources i{grid-column:3!important;grid-row:1!important;text-align:center!important;color:#c5b6d6!important;font-style:normal!important;font-size:14px!important}
 #hqPage .hq-unit-needs-button{
  width:100%!important;min-height:42px!important;margin:2px 0 0!important;padding:9px!important;
