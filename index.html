@@ -23565,27 +23565,24 @@ const owned=state.snapshot?.units||[];
 
 box.innerHTML=units[category].map(u=>{
 const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
+const unitClass=u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":u.key==="warship"?"unit-card-warship":u.key==="carrier"?"unit-card-carrier":u.key==="transport"?"unit-card-transport":u.key==="tank"?"unit-card-tank":u.key==="artillery"?"unit-card-artillery":"";
 return `
-<article class="unit-card ${u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":u.key==="warship"?"unit-card-warship":u.key==="carrier"?"unit-card-carrier":u.key==="transport"?"unit-card-transport":u.key==="tank"?"unit-card-tank":u.key==="artillery"?"unit-card-artillery":""}">
-<div class="unit-main-row">
-<div class="unit-vector-wrap"><span class="unit-vector-frame">${unitVectorMarkup(u,category)}</span></div>
-<div class="unit-main-copy">
-<div class="unit-name">${escapeHTML(u.name)}</div>
-<div class="unit-info ${u.key==="submarine"?"unit-info-submarine":""}">
-موجودی فعلی: <b>${fa(current)}</b><br>
-آهن موردنیاز: <b>${fa(u.iron)}</b><br>
-نفت موردنیاز: <b>${fa(u.oil)}</b><br>
-نیروی انسانی: <b>${fa(u.people)}</b><br>
-${u.food?`غذا: <b>${fa(u.food)}</b><br>`:""}
-${u.capacity?`ظرفیت حمل: <b>${fa(u.capacity)}</b><br>`:""}
-هزینه: <b>${money(u.price)}</b><br>
-زمان تولید: <b>${formatDuration(u.time)}</b><br>
-حمله: <b>${fa(u.attack)}</b><br>
-دفاع: <b>${fa(u.defense)}</b>
+<article class="unit-card hq-reference-unit-card ${unitClass}">
+<div class="hq-unit-photo-badge">🔥 آماده <b>${fa(current)}</b></div>
+<div class="hq-unit-details">
+<div class="hq-unit-heading"><div class="unit-name">${escapeHTML(u.name)}</div></div>
+<div class="hq-unit-power">
+${Number(u.defense)>0?`<span class="hq-unit-stat defense"><b>${fa(u.defense)}</b><span aria-hidden="true">⬡</span></span>`:""}
+${Number(u.attack)>0?`<span class="hq-unit-stat attack"><b>${fa(u.attack)}</b><span aria-hidden="true">⚔</span></span>`:""}
 </div>
+<div class="hq-unit-resources">
+<div><strong>${fa(u.people)}</strong><span>نیروی انسانی</span><i>♧</i></div>
+<div><strong>${fa(u.oil)}</strong><span>نفت</span><i>♨</i></div>
+<div><strong>${fa(u.iron)}</strong><span>آهن</span><i>▱</i></div>
+<div><strong>${fa(u.food||0)}</strong><span>غذا</span><i>♟</i></div>
 </div>
+<button class="order-button hq-unit-needs-button" data-unit-order="${u.key}">♙ قفل · نیازها</button>
 </div>
-<button class="order-button" data-unit-order="${u.key}">سفارش ساخت</button>
 </article>`;
 }).join("");
 
@@ -30103,6 +30100,85 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
   };
 })();
 </script>
+
+
+<style id="waa-hq-reference-unit-cards-20261214">
+/* General Staff cards: preserve every existing unit photo URL; only change layout. */
+#hqPage #unitList{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}
+#hqPage #unitList .unit-card.hq-reference-unit-card{
+ position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ direction:ltr!important;align-items:stretch!important;gap:12px!important;min-height:0!important;
+ padding:13px!important;border-radius:25px!important;overflow:hidden!important;
+ background-color:#160d20!important;
+ background-size:100% 100%,46% 100%!important;
+ background-position:center center,left center!important;
+ background-repeat:no-repeat!important;
+ border:1px solid rgba(187,151,213,.27)!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)!important;
+ color:#f5efff!important;
+}
+#hqPage .hq-reference-unit-card:before{
+ content:"";position:absolute;inset:0 54% 0 0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(8,5,15,.08),rgba(8,5,15,.2) 72%,rgba(19,11,29,.72));
+ z-index:0;
+}
+#hqPage .hq-reference-unit-card .unit-vector-wrap{display:none!important}
+#hqPage .hq-unit-photo-badge{
+ position:absolute!important;z-index:2!important;top:12px!important;left:calc(27% - 48px)!important;
+ display:flex!important;align-items:center!important;gap:4px!important;
+ padding:7px 11px!important;border-radius:999px!important;
+ background:rgba(35,27,51,.88)!important;border:1px solid rgba(201,176,226,.18)!important;
+ color:#eee5fb!important;font-size:10px!important;white-space:nowrap!important;
+ box-shadow:0 4px 12px #0005!important;
+}
+#hqPage .hq-unit-photo-badge b{color:#d7b6ff!important;font-size:12px!important}
+#hqPage .hq-unit-details{
+ position:relative!important;z-index:1!important;grid-column:2!important;direction:rtl!important;
+ display:flex!important;flex-direction:column!important;gap:8px!important;min-width:0!important;
+}
+#hqPage .hq-unit-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:28px!important}
+#hqPage .hq-unit-heading .unit-name{
+ margin:0!important;text-align:right!important;color:#fff!important;font-size:16px!important;
+ font-weight:900!important;text-shadow:0 2px 6px #000!important;line-height:1.5!important;
+}
+#hqPage .hq-unit-power{display:flex!important;justify-content:flex-start!important;gap:7px!important;min-height:32px!important}
+#hqPage .hq-unit-stat{
+ display:inline-flex!important;align-items:center!important;gap:7px!important;
+ min-width:62px!important;justify-content:center!important;padding:5px 10px!important;
+ border-radius:12px!important;background:rgba(38,28,49,.9)!important;
+ font-size:14px!important;font-weight:900!important;
+}
+#hqPage .hq-unit-stat.defense{color:#9bc9ff!important}
+#hqPage .hq-unit-stat.attack{color:#ffaaa9!important}
+#hqPage .hq-unit-stat span{font-size:17px!important;line-height:1!important}
+#hqPage .hq-unit-resources{display:flex!important;flex-direction:column!important;gap:5px!important}
+#hqPage .hq-unit-resources>div{
+ display:grid!important;grid-template-columns:1fr auto 22px!important;align-items:center!important;
+ gap:8px!important;min-height:29px!important;padding:4px 9px!important;
+ border-radius:9px!important;background:rgba(39,29,49,.91)!important;
+ color:#d9d0e5!important;font-size:11px!important;
+}
+#hqPage .hq-unit-resources strong{grid-column:1!important;grid-row:1!important;justify-self:start!important;color:#fff!important;font-size:13px!important;font-weight:900!important}
+#hqPage .hq-unit-resources span{grid-column:2!important;grid-row:1!important;white-space:nowrap!important}
+#hqPage .hq-unit-resources i{grid-column:3!important;grid-row:1!important;text-align:center!important;color:#c5b6d6!important;font-style:normal!important;font-size:14px!important}
+#hqPage .hq-unit-needs-button{
+ width:100%!important;min-height:42px!important;margin:2px 0 0!important;padding:9px!important;
+ border-radius:15px!important;background:linear-gradient(145deg,#2c2037,#241a30)!important;
+ border:1px solid rgba(194,164,218,.28)!important;color:#eee5f7!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.06),0 4px 12px #0004!important;
+ font-size:12px!important;font-weight:900!important;
+}
+@media(max-width:520px){
+ #hqPage #unitList .unit-card.hq-reference-unit-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:9px!important;padding:10px!important;border-radius:22px!important;min-height:218px!important}
+ #hqPage .hq-unit-details{gap:7px!important}
+ #hqPage .hq-unit-heading .unit-name{font-size:14px!important}
+ #hqPage .hq-unit-stat{min-width:54px!important;padding:5px 8px!important;font-size:12px!important}
+ #hqPage .hq-unit-resources>div{min-height:27px!important;font-size:10px!important;padding:4px 7px!important}
+ #hqPage .hq-unit-resources strong{font-size:12px!important}
+ #hqPage .hq-unit-needs-button{min-height:39px!important;font-size:11px!important}
+ #hqPage .hq-unit-photo-badge{top:10px!important;left:calc(27% - 39px)!important;padding:6px 9px!important;font-size:9px!important}
+}
+</style>
 
 </body>
 </html>
