@@ -23588,18 +23588,18 @@ const stock={
  manpower:Number(country.manpower??0),food:Number(country.food??0)
 };
 const unitCanBuild=u=>stock.balance>=Number(u.price||0)&&stock.iron>=Number(u.iron||0)&&stock.oil>=Number(u.oil||0)&&stock.manpower>=Number(u.people||0)&&stock.food>=Number(u.food||0);
-const resourceStockMarkup=()=>`<div class="hq-unit-stock-badge" aria-label="موجودی فعلی کشور">
+const resourceStockMarkup=()=>`<div class="hq-unit-stock-summary" aria-label="موجودی فعلی کشور">
  <span>💰 ${money(stock.balance)}</span><span>♧ ${fa(stock.manpower)}</span>
  <span>♨ ${fa(stock.oil)}</span><span>▱ ${fa(stock.iron)}</span><span>♟ ${fa(stock.food)}</span>
 </div>`;
-box.innerHTML=units[category].map(u=>{
+box.innerHTML=resourceStockMarkup()+units[category].map(u=>{
 const current=owned.find(x=>x.unit_key===u.key)?.quantity||0;
 const canBuild=unitCanBuild(u);
 const unitClass=u.key==="fighter"?"unit-card-fighter":u.key==="bomber"?"unit-card-bomber":u.key==="submarine"?"unit-card-submarine":u.key==="warship"?"unit-card-warship":u.key==="carrier"?"unit-card-carrier":u.key==="transport"?"unit-card-transport":u.key==="tank"?"unit-card-tank":u.key==="artillery"?"unit-card-artillery":"";
 return `
 <article class="unit-card hq-reference-unit-card ${unitClass}">
 <div class="hq-unit-photo-badge">🔥 آماده <b>${fa(current)}</b></div>
-${resourceStockMarkup()}
+
 <div class="hq-unit-details">
 <div class="hq-unit-heading"><div class="unit-name">${escapeHTML(u.name)}</div></div>
 <div class="hq-unit-power">
@@ -30310,6 +30310,57 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
   }
   #hqPage #hqCategoryCards .hq-category-symbol svg{width:37px!important;height:37px!important}
   #hqPage #hqCategoryCards .hq-category-card strong{font-size:14px!important}
+}
+</style>
+
+
+<style id="waa-hq-category-layout-and-single-stock-summary-20261214">
+#hqPage #hqCategoryCards .hq-category-card{
+ display:grid!important;grid-template-columns:58px minmax(0,1fr)!important;
+ grid-template-rows:auto auto 1fr!important;align-items:center!important;
+ justify-items:stretch!important;column-gap:12px!important;row-gap:4px!important;
+ min-height:132px!important;padding:14px!important;text-align:right!important;
+}
+#hqPage #hqCategoryCards .hq-category-symbol{
+ grid-column:1!important;grid-row:1 / span 2!important;justify-self:end!important;
+ align-self:start!important;width:56px!important;height:56px!important;flex-basis:56px!important;margin:0!important;
+}
+#hqPage #hqCategoryCards .hq-category-card strong{
+ grid-column:2!important;grid-row:1!important;align-self:end!important;width:auto!important;
+ font-size:14px!important;line-height:1.55!important;
+}
+#hqPage #hqCategoryCards .hq-category-card small{
+ grid-column:2!important;grid-row:2!important;align-self:start!important;width:auto!important;
+ font-size:9px!important;line-height:1.7!important;
+}
+#hqPage #hqCategoryCards .hq-category-count{
+ grid-column:1 / -1!important;grid-row:3!important;align-self:end!important;
+ justify-self:stretch!important;margin:8px 0 0!important;padding:7px 10px!important;
+ border:1px solid rgba(194,164,218,.22)!important;border-radius:999px!important;
+ background:rgba(13,9,24,.34)!important;text-align:right!important;
+}
+#hqPage .hq-unit-stock-summary{
+ position:relative!important;z-index:1!important;display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;
+ width:100%!important;margin:0 0 12px!important;padding:10px!important;
+ border-radius:15px!important;border:1px solid rgba(187,151,213,.30)!important;
+ background:linear-gradient(145deg,#2c1e3c,#1a1228)!important;
+ box-shadow:0 5px 15px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06)!important;
+ color:#f3eaff!important;direction:rtl!important;
+}
+#hqPage .hq-unit-stock-summary span{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;padding:7px 3px!important;border-radius:9px!important;
+ background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.07)!important;
+ font-size:9px!important;line-height:1.5!important;white-space:nowrap!important;
+ font-variant-numeric:tabular-nums!important;
+}
+@media(max-width:520px){
+ #hqPage #hqCategoryCards .hq-category-card{grid-template-columns:54px minmax(0,1fr)!important;min-height:132px!important;padding:12px!important;column-gap:9px!important}
+ #hqPage #hqCategoryCards .hq-category-symbol{width:52px!important;height:52px!important;flex-basis:52px!important}
+ #hqPage #hqCategoryCards .hq-category-card strong{font-size:13px!important}
+ #hqPage .hq-unit-stock-summary{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;padding:8px!important}
+ #hqPage .hq-unit-stock-summary span{font-size:9px!important}
 }
 </style>
 
