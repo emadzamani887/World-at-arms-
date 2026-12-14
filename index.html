@@ -23930,7 +23930,7 @@ const queued=["queued","pending","waiting"].includes(status);
 const active=["queued","pending","waiting","producing","in_progress","processing","started","active","building"].includes(status);
 const start=new Date(o.starts_at||o.start_at||"").getTime();
 const id=o.id||o.order_id||"";
-const canCancel=queued&&Number.isFinite(start)&&start>Date.now()&&Boolean(id);
+const canCancel=active&&Boolean(id);
 const canInstant=active&&remaining>0&&Boolean(id);
 const diamondCost=canInstant?Math.max(1,Math.ceil(remaining/900)):0;
 const label=completed?"تولید تکمیل شد":cancelled?"لغو شده":queued?"در صف تولید":"در حال تولید";
@@ -30725,3 +30725,69 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
 
 </body>
 </html>
+
+<style id="waa-production-queue-home-final-20261214">
+/* The tank/army row on Home is rendered by productionOrders, not constructionOrders. */
+#managementPage .home-production-orders:has(#productionOrders .order-pill) + .home-infrastructure-orders:has(#constructionOrders.empty-queue){
+  display:none!important;
+}
+#managementPage .home-construction-panel:has(#productionOrders .order-pill) .home-production-orders{
+  display:block!important;margin:0!important;padding:0!important;
+}
+#managementPage #productionOrders.production-queue{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:7px!important;margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+#managementPage #productionOrders .order-pill{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-between!important;gap:8px!important;width:100%!important;
+  min-width:0!important;min-height:54px!important;height:auto!important;padding:6px 11px!important;
+  border-radius:999px!important;border:1px solid rgba(174,147,216,.52)!important;
+  background:linear-gradient(110deg,#30203f,#21172f 58%,#2b1d3b)!important;
+  box-shadow:0 4px 12px #0006,inset 0 1px #ffffff12!important;color:#f4ecff!important;
+}
+#managementPage #productionOrders .order-pill-main{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;
+  flex-direction:column!important;gap:2px!important;
+}
+#managementPage #productionOrders .order-pill-name{display:none!important}
+#managementPage #productionOrders .order-pill-meta{
+  display:block!important;min-width:0!important;color:#c8b9db!important;
+  font-size:8px!important;line-height:1.4!important;white-space:normal!important;
+}
+#managementPage #productionOrders .order-pill-status{
+  display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+  align-items:center!important;gap:2px!important;color:#e3d3f5!important;
+  font-size:8px!important;white-space:nowrap!important;
+}
+#managementPage #productionOrders .order-pill-status strong{font-size:9px!important;color:#e6caff!important}
+#managementPage #productionOrders .order-pill-status span{font-size:8px!important;color:#c8b9db!important}
+#managementPage #productionOrders .order-pill-actions{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:flex-end!important;gap:5px!important;flex-wrap:nowrap!important;margin:0!important;
+}
+#managementPage #productionOrders .order-pill-cost{font-size:8px!important;color:#d8c6ff!important}
+#managementPage #productionOrders .order-pill-actions .btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:25px!important;padding:3px 7px!important;border-radius:999px!important;
+  font-size:8px!important;white-space:nowrap!important;
+}
+#managementPage #productionOrders .order-pill-actions [data-instant-complete]{
+  background:linear-gradient(135deg,#9368c4,#65418f)!important;
+  border:1px solid #b28bdc!important;color:#fff!important;
+}
+#managementPage #productionOrders .order-pill-actions [data-cancel-order]{
+  background:linear-gradient(135deg,#a51f50,#ed3977)!important;
+  border:1px solid #ff78a7!important;color:#fff!important;
+  box-shadow:0 0 8px #ff347866,inset 0 1px #ffffff55!important;
+}
+#managementPage #productionOrders .empty-queue,
+#managementPage #constructionOrders.empty-queue{display:none!important}
+@media(max-width:520px){
+  #managementPage .home-construction-panel{padding:9px!important;margin:9px 0 12px!important}
+  #managementPage #productionOrders .order-pill{min-height:49px!important;padding:5px 8px!important;gap:5px!important}
+  #managementPage #productionOrders .order-pill-meta{font-size:7px!important;max-width:145px!important}
+  #managementPage #productionOrders .order-pill-actions .btn{min-height:23px!important;padding:3px 6px!important;font-size:7px!important}
+}
+</style>
