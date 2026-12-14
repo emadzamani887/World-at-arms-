@@ -23458,7 +23458,7 @@ alert("تکمیل فوری ساختمان انجام نشد:\n"+errorMessage(e))
 state.infraBusy=false;
 state.constructionBusy.delete(orderId);
 button.disabled=false;
-button.textContent="⚡ فوری";
+button.textContent="⚡ ساخت فوری";
 }
 }
 
@@ -23946,7 +23946,7 @@ return `<article class="order-pill">
 </div>
 <div class="order-pill-status"><strong>${label}</strong><span>${completed?"تکمیل‌شده":cancelled?"لغوشده":formatDuration(remaining)}</span></div>
 <div class="order-pill-actions">
-${canInstant?`<span class="order-pill-cost">◆ ${fa(diamondCost)}</span><button class="btn btn-gold btn-small" data-instant-complete="${escapeHTML(id)}" data-cost="${diamondCost}">⚡ فوری</button>`:""}
+${canInstant?`<span class="order-pill-cost">◆ ${fa(diamondCost)}</span><button class="btn btn-gold btn-small" data-instant-complete="${escapeHTML(id)}" data-cost="${diamondCost}">⚡ ساخت فوری</button>`:""}
 ${canCancel?`<button class="btn btn-danger btn-small" data-cancel-order="${escapeHTML(id)}">لغو</button>`:""}
 </div>
 </article>`;
@@ -30790,4 +30790,10 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
   #managementPage #productionOrders .order-pill-meta{font-size:7px!important;max-width:145px!important}
   #managementPage #productionOrders .order-pill-actions .btn{min-height:23px!important;padding:3px 6px!important;font-size:7px!important}
 }
+</style>
+
+<style id="waa-production-queue-heading-final-20261214">
+#managementPage .home-construction-panel>.section-title,
+#managementPage .home-construction-panel .home-production-heading{display:none!important}
+#managementPage .home-construction-panel:has(#productionOrders .order-pill){min-height:0!important;height:auto!important}
 </style>
