@@ -31066,3 +31066,147 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
  display:block!important;width:100%!important;margin:0!important;padding:0!important;
 }
 </style>
+
+
+
+<style id="waa-bottom-nav-reference-home-orb-20261215">
+/* Bottom navigation: match the supplied reference — wide glass dock and floating circular Home control. */
+@media (max-width: 700px) {
+  body:has(#managementPage.active) #bottomNav,
+  body:has(#managementPage.active) .bottom-nav {
+    position: fixed !important;
+    left: 20px !important;
+    right: 20px !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 126px !important;
+    height: 126px !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 8px 7px 7px !important;
+    overflow: visible !important;
+    border: 1px solid rgba(177, 133, 220, .72) !important;
+    border-radius: 48px !important;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(147, 86, 207, .22), transparent 56%),
+      linear-gradient(145deg, rgba(42, 25, 61, .97), rgba(19, 12, 32, .98)) !important;
+    box-shadow: 0 12px 34px rgba(0,0,0,.62), inset 0 1px 2px rgba(255,255,255,.2) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item {
+    position: relative !important;
+    min-width: 0 !important;
+    min-height: 108px !important;
+    height: 108px !important;
+    padding: 0 1px 8px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 7px !important;
+    border: 1px solid transparent !important;
+    border-radius: 30px !important;
+    background: transparent !important;
+    color: #b9a8cd !important;
+    box-shadow: none !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item > span {
+    width: 35px !important;
+    height: 35px !important;
+    min-width: 35px !important;
+    min-height: 35px !important;
+    display: grid !important;
+    place-items: center !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item > span svg {
+    width: 30px !important;
+    height: 30px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.9 !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item small {
+    display: block !important;
+    margin: 0 !important;
+    color: inherit !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+  }
+  /* Home becomes the raised circular centerpiece instead of a rectangular active tab. */
+  body:has(#managementPage.active) #bottomNav .nav-item[data-nav="managementPage"] {
+    z-index: 3 !important;
+    justify-content: flex-end !important;
+    padding-bottom: 8px !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #f0dcff !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item[data-nav="managementPage"] > span {
+    position: absolute !important;
+    left: 50% !important;
+    top: -27px !important;
+    transform: translateX(-50%) !important;
+    width: 88px !important;
+    height: 88px !important;
+    min-width: 88px !important;
+    min-height: 88px !important;
+    border: 5px solid rgba(24, 15, 39, .98) !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle at 35% 25%, #f0d7ff 0%, #c58af5 30%, #8550c7 68%, #482b73 100%) !important;
+    color: #211331 !important;
+    box-shadow: 0 0 0 1px rgba(220,190,255,.8), 0 0 22px rgba(177,112,255,.55), inset 0 2px 5px rgba(255,255,255,.45) !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item[data-nav="managementPage"] > span svg {
+    width: 39px !important;
+    height: 39px !important;
+    stroke: #241536 !important;
+    stroke-width: 2.2 !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item[data-nav="managementPage"] small {
+    position: relative !important;
+    z-index: 1 !important;
+    margin-top: 0 !important;
+    color: #e8d1ff !important;
+    font-size: 11px !important;
+  }
+}
+@media (max-width: 390px) {
+  body:has(#managementPage.active) #bottomNav,
+  body:has(#managementPage.active) .bottom-nav {
+    left: 12px !important;
+    right: 12px !important;
+    min-height: 116px !important;
+    height: 116px !important;
+    border-radius: 42px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item {
+    min-height: 100px !important;
+    height: 100px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item[data-nav="managementPage"] > span {
+    top: -25px !important;
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px !important;
+    min-height: 80px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item[data-nav="managementPage"] > span svg {
+    width: 35px !important;
+    height: 35px !important;
+  }
+}
+</style>
