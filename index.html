@@ -30227,13 +30227,68 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
     } catch(e) { return false; }
   }
 
+  var countryLandmarks = {
+    'آمریکا':'Statue of Liberty New York skyline',
+    'ایران':'Persepolis Apadana ruins',
+    'اتحاد جماهیر شوروی':'Moscow Red Square Kremlin panorama',
+    'فرانسه':'Eiffel Tower Paris skyline',
+    'ایتالیا':'Colosseum Rome',
+    'اتریش':'Schonbrunn Palace Vienna',
+    'بلژیک':'Grand Place Brussels',
+    'بلغارستان':'Alexander Nevsky Cathedral Sofia',
+    'کانادا':'Moraine Lake Canadian Rockies',
+    'چکسلواکی':'Prague Castle Charles Bridge',
+    'چین':'Great Wall of China mountain panorama',
+    'دانمارک':'Nyhavn Copenhagen waterfront',
+    'فنلاند':'Helsinki Cathedral Senate Square',
+    'مجارستان':'Hungarian Parliament Budapest Danube',
+    'ژاپن':'Mount Fuji Chureito Pagoda',
+    'هلند':'Kinderdijk windmills',
+    'لهستان':'Wawel Castle Krakow',
+    'رومانی':'Bran Castle Transylvania',
+    'آرژانتین':'Perito Moreno Glacier Patagonia',
+    'آلبانی':'Berat old town Albania',
+    'برزیل':'Rio de Janeiro Christ the Redeemer skyline',
+    'استرالیا':'Sydney Opera House Harbour Bridge',
+    'آفریقا جنوبی':'Table Mountain Cape Town',
+    'آفریقای جنوبی':'Table Mountain Cape Town',
+    'افغانستان':'Band e Amir lakes Afghanistan',
+    'عربستان':'AlUla Hegra Saudi Arabia',
+    'عربستان سعودی':'AlUla Hegra Saudi Arabia',
+    'هند':'Taj Mahal Agra',
+    'ونزوئلا':'Angel Falls Canaima Venezuela',
+    'یوگسلاوی':'Dubrovnik old town Adriatic',
+    'اسپانیا':'Alhambra Granada',
+    'ترکیه':'Hagia Sophia Istanbul skyline',
+    'بریتانیا':'Palace of Westminster Big Ben London',
+    'نروژ':'Geirangerfjord Norway',
+    'یونان':'Parthenon Acropolis Athens',
+    'عراق':'Ishtar Gate Babylon Iraq',
+    'ژاپن':'Mount Fuji Japan',
+    'مصر':'Pyramids of Giza panorama',
+    'مکزیک':'Chichen Itza pyramid',
+    'سوئیس':'Matterhorn Swiss Alps',
+    'نپال':'Himalaya Mount Everest Nepal',
+    'نیوزیلند':'Milford Sound New Zealand',
+    'شیلی':'Torres del Paine Patagonia',
+    'پرو':'Machu Picchu Peru',
+    'کوبا':'Havana old town waterfront',
+    'کره':'Gyeongbokgung Palace Seoul',
+    'تایلند':'Wat Arun Bangkok',
+    'سوریه':'Umayyad Mosque Damascus',
+    'لبنان':'Baalbek Roman temples Lebanon',
+    'اسلواکی':'Bratislava Castle Danube',
+    'یونان':'Parthenon Acropolis Athens'
+  };
+
   async function findCountryPhoto(country){
     if(cache.has(country)) return cache.get(country);
     var result = null;
     try {
-      var searchUrl = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=18&gsrsearch='
-        + encodeURIComponent(country + ' landscape landmark architecture')
-        + '&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json&origin=*';
+      var landmarkQuery = countryLandmarks[country] || (country + ' famous landmark city panorama');
+      var searchUrl = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch='
+        + encodeURIComponent(landmarkQuery + ' photograph')
+        + '&prop=imageinfo&iiprop=url&iiurlwidth=1800&format=json&origin=*';
       var response = await fetch(searchUrl, {credentials:'omit'});
       if(response.ok){
         var data = await response.json();
@@ -30288,6 +30343,9 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
 
     card.classList.remove('is-germany-reichstag');
     card.classList.add('is-country-landmark-photo');
+    /* For every non-German country, remove older generic/legacy image layers
+       so the selected country-specific landmark photo is the visible backdrop. */
+    card.querySelectorAll('.heritage-backdrop').forEach(function(img){img.remove();});
     var photo = await findCountryPhoto(country);
     if(version !== requestVersion || !photo || !card.isConnected) return;
 
