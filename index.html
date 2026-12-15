@@ -30209,21 +30209,109 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
 </style>
 <script id="waa-reichstag-home-card-activation">
 (function(){
-  function syncGermanyCard(){
-    var card=document.querySelector('#managementPage .management-head.home-country-photo-card');
-    var name=document.getElementById('countryName');
-    if(!card||!name)return;
-    var country=(name.textContent||'').trim().toLowerCase();
-    var isGermany=country.includes('آلمان')||country.includes('germany')||country==='deutschland';
-    card.classList.toggle('is-germany-reichstag',isGermany);
+  var cache = new Map();
+  var requestVersion = 0;
+  var cardSelector = '#managementPage .management-head.home-country-photo-card';
+
+  function isGermany(country){
+    var value = (country || '').trim().toLowerCase();
+    return value.includes('آلمان') || value.includes('germany') || value === 'deutschland';
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncGermanyCard);
-  else syncGermanyCard();
-  var name=document.getElementById('countryName');
-  if(name&&window.MutationObserver){
-    new MutationObserver(syncGermanyCard).observe(name,{childList:true,subtree:true,characterData:true});
+
+  function validPhoto(url){
+    if(!url) return false;
+    try {
+      var parsed = new URL(url);
+      return (parsed.hostname === 'upload.wikimedia.org' || parsed.hostname.endsWith('.wikimedia.org'))
+        && !/\.svg(?:$|\?)/i.test(parsed.pathname);
+    } catch(e) { return false; }
   }
-  document.addEventListener('click',function(){setTimeout(syncGermanyCard,120);});
+
+  async function findCountryPhoto(country){
+    if(cache.has(country)) return cache.get(country);
+    var result = null;
+    try {
+      var searchUrl = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=18&gsrsearch='
+        + encodeURIComponent(country + ' landscape landmark architecture')
+        + '&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json&origin=*';
+      var response = await fetch(searchUrl, {credentials:'omit'});
+      if(response.ok){
+        var data = await response.json();
+        var pages = Object.values(data.query && data.query.pages || {}).sort(function(a,b){
+          return (a.index || 999) - (b.index || 999);
+        });
+        var best = pages.find(function(page){
+          var title = page.title || '';
+          var info = page.imageinfo && page.imageinfo[0];
+          return info && !/(flag|map|coat of arms|logo|پرچم|نقشه|نشان)/i.test(title)
+            && validPhoto(info.thumburl || info.url);
+        });
+        if(best){
+          var info = best.imageinfo[0];
+          result = info.thumburl || info.url;
+        }
+      }
+    } catch(e) {}
+
+    if(!result){
+      try {
+        var summaryUrl = 'https://fa.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(country);
+        var summaryResponse = await fetch(summaryUrl, {credentials:'omit'});
+        if(summaryResponse.ok){
+          var summary = await summaryResponse.json();
+          var candidate = summary.originalimage && summary.originalimage.source
+            || summary.thumbnail && summary.thumbnail.source;
+          if(validPhoto(candidate) && !/(flag|map|پرچم|نقشه)/i.test(candidate)) result = candidate;
+        }
+      } catch(e) {}
+    }
+
+    cache.set(country, result);
+    return result;
+  }
+
+  async function syncCountryCard(){
+    var card = document.querySelector(cardSelector);
+    var name = document.getElementById('countryName');
+    if(!card || !name) return;
+    var country = (name.textContent || '').trim();
+    if(!country || country === 'کشور شما') return;
+
+    var version = ++requestVersion;
+    if(isGermany(country)){
+      card.classList.remove('is-country-landmark-photo');
+      card.classList.add('is-germany-reichstag');
+      card.style.removeProperty('background-image');
+      card.style.removeProperty('background-color');
+      return;
+    }
+
+    card.classList.remove('is-germany-reichstag');
+    card.classList.add('is-country-landmark-photo');
+    var photo = await findCountryPhoto(country);
+    if(version !== requestVersion || !photo || !card.isConnected) return;
+
+    card.style.setProperty(
+      'background-image',
+      'linear-gradient(90deg,rgba(7,12,22,.62),rgba(8,13,24,.24) 58%,rgba(7,12,22,.48)),url("' + photo + '")',
+      'important'
+    );
+    card.style.setProperty('background-size','cover','important');
+    card.style.setProperty('background-position','center 45%','important');
+    card.style.setProperty('background-repeat','no-repeat','important');
+  }
+
+  function start(){
+    syncCountryCard();
+    var name = document.getElementById('countryName');
+    if(name && window.MutationObserver){
+      new MutationObserver(syncCountryCard).observe(name,{childList:true,subtree:true,characterData:true});
+    }
+    document.addEventListener('click',function(){setTimeout(syncCountryCard,180);});
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start);
+  else start();
 })();
 </script>
 
