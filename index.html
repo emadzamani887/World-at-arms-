@@ -31210,3 +31210,75 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
   }
 }
 </style>
+
+
+<style id="waa-bottom-nav-compact-reference-fix-20261215">
+/* Compact dock proportions: match the supplied 691px phone screenshot. */
+@media (max-width: 700px) {
+  body:has(#managementPage.active) #bottomNav,
+  body:has(#managementPage.active) .bottom-nav {
+    left: 20px !important;
+    right: 20px !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    min-height: 78px !important;
+    height: 78px !important;
+    padding: 4px 6px 3px !important;
+    border-radius: 34px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item {
+    min-height: 69px !important;
+    height: 69px !important;
+    padding: 0 1px 5px !important;
+    gap: 4px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item > span {
+    width: 29px !important;
+    height: 29px !important;
+    min-width: 29px !important;
+    min-height: 29px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item > span svg {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item small {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item[data-nav="managementPage"] > span {
+    top: -34px !important;
+    width: 68px !important;
+    height: 68px !important;
+    min-width: 68px !important;
+    min-height: 68px !important;
+    border-width: 4px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item[data-nav="managementPage"] > span svg {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item[data-nav="managementPage"] small {
+    font-size: 10px !important;
+  }
+}
+@media (max-width: 390px) {
+  body:has(#managementPage.active) #bottomNav,
+  body:has(#managementPage.active) .bottom-nav {
+    left: 12px !important;
+    right: 12px !important;
+    min-height: 78px !important;
+    height: 78px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item {
+    min-height: 69px !important;
+    height: 69px !important;
+  }
+  body:has(#managementPage.active) #bottomNav .nav-item[data-nav="managementPage"] > span {
+    top: -34px !important;
+    width: 68px !important;
+    height: 68px !important;
+    min-width: 68px !important;
+    min-height: 68px !important;
+  }
+}
+</style>
