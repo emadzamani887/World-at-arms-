@@ -30870,6 +30870,54 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
 }
 </style>
 
+
+<style id="waa-mobile-full-bleed-layout-20261215">
+/* Mobile: let the game shell use the full available screen width. */
+@media (max-width: 600px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow-x: clip !important;
+  }
+  body:has(#managementPage.active) .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body:has(#managementPage.active) header.topbar.waa-reference-topbar {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-radius: 0 0 20px 20px !important;
+  }
+  body:has(#managementPage.active) #managementPage.page.active {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-radius: 18px !important;
+    box-sizing: border-box !important;
+  }
+  body:has(#managementPage.active) #bottomNav,
+  body:has(#managementPage.active) .bottom-nav {
+    left: 5px !important;
+    right: 5px !important;
+    width: auto !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>
+
 </body>
 </html>
 
