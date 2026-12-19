@@ -664,10 +664,22 @@
     scheduleCountryLabelLayout();
   }
 
+  const GLOBE_BUILD_ID = "waa-three-earth-20261220-v2";
+
   async function initializeThreeEarthGlobe() {
-    if(isReady || isLoading) return;
     const host=$("worldGlobe");
     if(!host) return;
+
+    // Drop any canvas/DOM left by an older globe renderer before starting this build.
+    if(host.dataset.waaGlobeBuild !== GLOBE_BUILD_ID) {
+      host.replaceChildren();
+      host.dataset.waaGlobeBuild = GLOBE_BUILD_ID;
+      isReady = false;
+      globe = null;
+      selectedFeature = null;
+      labelElementById.clear();
+    }
+    if(isReady || isLoading) return;
     if(typeof Globe!=="function") {
       const status=$("globeStatusText");
       if(status) status.textContent="The 3D globe engine could not be loaded. Check your connection.";
