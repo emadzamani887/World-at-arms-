@@ -31357,3 +31357,50 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
   background-color:#17283a!important;
 }
 </style>
+
+
+<script id="waa-world-map-navigation-recovery-20261220">
+(() => {
+  "use strict";
+  function openWorldMapDirectly() {
+    const page = document.getElementById("mapPage");
+    if (!page) return;
+    if (typeof window.showPage === "function") window.showPage("mapPage");
+    document.querySelectorAll(".page").forEach(section => {
+      section.classList.toggle("active", section.id === "mapPage");
+    });
+    page.style.display = "block";
+    page.style.visibility = "visible";
+    page.style.minHeight = "calc(100vh - 120px)";
+    if (typeof window.ensureWorldMapPage === "function") window.ensureWorldMapPage();
+    if (!document.getElementById("worldGlobe")) {
+      page.dataset.worldGlobeMounted = "";
+      if (typeof window.ensureWorldMapPage === "function") window.ensureWorldMapPage();
+    }
+    const start = () => {
+      if (typeof window.initializeWorldGlobe === "function") {
+        window.initializeWorldGlobe();
+      } else {
+        const status = document.getElementById("globeStatusText");
+        if (status) status.textContent = "در حال بارگذاری موتور کره زمین...";
+        setTimeout(() => window.initializeWorldGlobe?.(), 250);
+      }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(start));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function bindWorldMapButton() {
+    const button = document.querySelector('#bottomNav [data-nav="mapPage"]');
+    if (button && !button.dataset.waaMapRecoveryBound) {
+      button.dataset.waaMapRecoveryBound = "1";
+      button.addEventListener("click", openWorldMapDirectly, true);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindWorldMapButton, { once: true });
+  } else {
+    bindWorldMapButton();
+  }
+  window.addEventListener("load", bindWorldMapButton, { once: true });
+})();
+</script>
