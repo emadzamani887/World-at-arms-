@@ -106,15 +106,15 @@
     { id:"iron-odisha", type:"iron", name:"Odisha Iron Belt", region:"Eastern India", description:"Iron-ore mining belt in eastern India.", lat:21.0, lng:85.5 },
     { id:"iron-thabazimbi", type:"iron", name:"Thabazimbi Iron Mine", region:"South Africa", description:"Iron-ore district in South Africa's northern interior.", lat:-24.6, lng:27.4 },
 
-    { id:"uranium-athabasca", type:"uranium", name:"Athabasca Uranium Basin", region:"Saskatchewan • Canada", description:"Uranium-bearing basin in northern Saskatchewan.", lat:58.2, lng:-106.0 },
-    { id:"uranium-colorado", type:"uranium", name:"Colorado Plateau Uranium Belt", region:"Southwestern United States", description:"Historic uranium-mining region of the Colorado Plateau.", lat:37.5, lng:-110.3 },
-    { id:"uranium-arlit", type:"uranium", name:"Arlit Uranium District", region:"Niger", description:"Uranium-bearing district in the Sahara.", lat:18.7, lng:8.0 },
-    { id:"uranium-rossing", type:"uranium", name:"Rössing Uranium Mine", region:"Namibia", description:"Uranium-mining district in western Namibia.", lat:-22.5, lng:15.0 },
-    { id:"uranium-olympic", type:"uranium", name:"Olympic Dam Deposit", region:"South Australia", description:"Major polymetallic and uranium-bearing deposit.", lat:-30.4, lng:136.9 },
-    { id:"uranium-kazakhstan", type:"uranium", name:"Central Kazakhstan Uranium Belt", region:"Kazakhstan", description:"Uranium-bearing mineral belt in central Kazakhstan.", lat:46.7, lng:62.0 },
-    { id:"uranium-jachymov", type:"uranium", name:"Jáchymov Uranium District", region:"Bohemia • Czech lands", description:"Historic uranium-bearing mining district in the Ore Mountains.", lat:50.36, lng:12.9 },
-    { id:"uranium-shinkolobwe", type:"uranium", name:"Shinkolobwe Uranium Mine", region:"Katanga • Central Africa", description:"Historic uranium deposit in the Central African Copperbelt.", lat:-10.9, lng:26.8 },
-    { id:"uranium-ranger", type:"uranium", name:"Ranger Uranium District", region:"Northern Territory • Australia", description:"Uranium-bearing district in Australia's Northern Territory.", lat:-12.7, lng:132.9 }
+    { id:"special-northstar", type:"special", name:"Northstar Reserve", region:"Fictional game resource", description:"Fictional gameplay resource marker; not a real-world mining location.", lat:50.5, lng:-105.0 },
+    { id:"special-alpine", type:"special", name:"Alpine Star Reserve", region:"Fictional game resource", description:"Fictional gameplay resource marker; not a real-world mining location.", lat:46.5, lng:12.5 },
+    { id:"special-sahara", type:"special", name:"Sahara Dawn Reserve", region:"Fictional game resource", description:"Fictional gameplay resource marker; not a real-world mining location.", lat:23.0, lng:10.0 },
+    { id:"special-crescent", type:"special", name:"Crescent Vale Reserve", region:"Fictional game resource", description:"Fictional gameplay resource marker; not a real-world mining location.", lat:33.0, lng:56.0 },
+    { id:"special-steppe", type:"special", name:"Central Steppe Reserve", region:"Fictional game resource", description:"Fictional gameplay resource marker; not a real-world mining location.", lat:42.0, lng:74.0 },
+    { id:"special-dragon", type:"special", name:"Dragon Ridge Reserve", region:"Fictional game resource", description:"Fictional gameplay resource marker; not a real-world mining location.", lat:32.0, lng:103.0 },
+    { id:"special-andes", type:"special", name:"Andes Aurora Reserve", region:"Fictional game resource", description:"Fictional gameplay resource marker; not a real-world mining location.", lat:-20.0, lng:-64.0 },
+    { id:"special-southern-cross", type:"special", name:"Southern Cross Reserve", region:"Fictional game resource", description:"Fictional gameplay resource marker; not a real-world mining location.", lat:-25.0, lng:134.0 },
+    { id:"special-forest", type:"special", name:"Emerald Forest Reserve", region:"Fictional game resource", description:"Fictional gameplay resource marker; not a real-world mining location.", lat:5.0, lng:-70.0 }
   ];
 
   let globe = null;
@@ -357,7 +357,8 @@
     const icons = {
       strait: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2.5 7.5c2.1-2 4.2-2 6.3 0s4.2 2 6.3 0 4.2-2 6.4 0M2.5 12c2.1-2 4.2-2 6.3 0s4.2 2 6.3 0 4.2-2 6.4 0M2.5 16.5c2.1-2 4.2-2 6.3 0s4.2 2 6.3 0 4.2-2 6.4 0" fill="none" stroke="#a9efff" stroke-width="1.8" stroke-linecap="round"/></svg>',
       oil: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h16M6 20l5-15h2l5 15M8 14h8M9.5 10h5M10.5 6h3M12 3V1.8M4.5 14h15M7 17h10" fill="none" stroke="#ffe0a2" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20v-3h4v3" fill="#ffb64f" stroke="#fff0c2" stroke-width=".8"/></svg>',
-      iron: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m3 9 4-5h10l4 5-4 4H7Z" fill="#f3c45d" stroke="#fff0b0" stroke-width="1.1" stroke-linejoin="round"/><path d="M7 13h10v5l-4 3H3v-6Z" fill="#b77b2d" stroke="#ffe4a0" stroke-width="1.1" stroke-linejoin="round"/><path d="m7 13-4 2m14-2 4-4v5l-4 4" fill="#8d5b22" stroke="#ffe4a0" stroke-width=".8"/></svg>'
+      iron: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m3 9 4-5h10l4 5-4 4H7Z" fill="#f3c45d" stroke="#fff0b0" stroke-width="1.1" stroke-linejoin="round"/><path d="M7 13h10v5l-4 3H3v-6Z" fill="#b77b2d" stroke="#ffe4a0" stroke-width="1.1" stroke-linejoin="round"/><path d="m7 13-4 2m14-2 4-4v5l-4 4" fill="#8d5b22" stroke="#ffe4a0" stroke-width=".8"/></svg>',
+      special: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m12 2 8 7-8 13L4 9Z" fill="#a78bfa" stroke="#eee8ff" stroke-width="1.2" stroke-linejoin="round"/><path d="m4 9 8 4 8-4M12 13v9" fill="none" stroke="#e9ddff" stroke-width="1.1" stroke-linejoin="round"/><path d="m12 2 0 11" stroke="#fff" stroke-width="1" opacity=".8"/></svg>'
     };
     if(icons[type]) return icons[type];
     if(typeof globeResourceIcon==="function") return globeResourceIcon(type,18);
@@ -391,7 +392,7 @@
     } else if(item.type==="missile") {
       el.classList.add("waa-earth-marker-missile");
       el.innerHTML='<span class="waa-earth-marker-dot">'+(typeof globeMissileIcon==="function"?globeMissileIcon():"🚀")+'</span>';
-    } else if(["strait","oil","iron","uranium"].includes(item.type)) {
+    } else if(["strait","oil","iron","uranium","special"].includes(item.type)) {
       el.innerHTML='<span class="waa-earth-marker-dot waa-earth-marker-svg">'+markerIconMarkup(item.type)+'</span>';
     } else {
       el.innerHTML='<span class="waa-earth-marker-dot">•</span>';
@@ -424,7 +425,7 @@
       item.type==="missile" ? "Missile Depot" :
       item.type==="strait" ? "International Strait" :
       item.type==="oil" ? (item.siteType==="platform" ? "Offshore Oil Platform" : "Oil Field") :
-      item.type==="iron" ? "Iron Mine" : "Uranium Mine";
+      item.type==="iron" ? "Iron Mine" : item.type==="special" ? "Special Resource Reserve" : "Uranium Site";
     const title=document.createElement("strong");
     title.textContent=item.type==="capital" ? countryLabel+" • "+category :
       ["garrison","airfield","missile"].includes(item.type) ? countryLabel+" • "+category :
@@ -440,7 +441,8 @@
       strait:"A named maritime passage connecting major sea regions.",
       oil:"Oil production and offshore platform region.",
       iron:"Iron-ore mining and deposit region.",
-      uranium:"Uranium-bearing mineral district."
+      uranium:"Special mineral-resource marker.",
+      special:"Fictional game-only resource marker; not a real-world mining location."
     };
     detail.textContent=item.description || defaultDetails[item.type] || "Geographic map marker.";
     detail.style.cssText="color:#e2f5ff;font-size:12px;line-height:1.9;";
@@ -689,7 +691,7 @@
       host.replaceChildren();
       const waterStyle=document.createElement("style");
       waterStyle.id="waa-globe-deep-ocean-performance";
-      waterStyle.textContent="#mapPage #worldGlobe.waa-three-earth{background:radial-gradient(ellipse at 48% 42%,#0b5b8f 0%,#06436e 42%,#032746 76%,#010b19 100%)!important}#mapPage #worldGlobe.waa-three-earth canvas{filter:saturate(1.62) contrast(1.10) brightness(.98)!important}";
+      waterStyle.textContent="#mapPage #worldGlobe.waa-three-earth{background:radial-gradient(ellipse at 48% 42%,#0b5b8f 0%,#06436e 42%,#032746 76%,#010b19 100%)!important}#mapPage #worldGlobe.waa-three-earth canvas{filter:saturate(1.62) contrast(1.10) brightness(.98)!important}#mapPage .waa-earth-marker-special{border-color:#d6c1ff!important;background:linear-gradient(145deg,#322064,#7553b8)!important;color:#f5eeff!important;box-shadow:0 0 12px #a78bfa88!important}";
       if(!document.getElementById(waterStyle.id)) document.head.appendChild(waterStyle);
       globe=new Globe(host,{animateIn:false,waitForGlobeReady:true})
         .width(Math.max(280,host.clientWidth))
@@ -754,7 +756,7 @@
       }
 
       const legendRows=host.parentElement?.querySelectorAll(".globe-legend");
-      if(legendRows?.length>1) legendRows[1].innerHTML='<span>🌊 International Straits</span><span>🛢️ Oil Platforms & Fields</span><span>🪙 Iron Mines</span><span>☢️ Uranium Mines</span>';
+      if(legendRows?.length>1) legendRows[1].innerHTML='<span>🌊 International Straits</span><span>🛢️ Oil Platforms & Fields</span><span>🪙 Iron Mines</span><span>💠 Special Resource Zones</span>';
       bindControls();
       updateDimensions();
       scheduleCountryLabelLayout();
@@ -774,7 +776,7 @@
       const progress=$("globeProgressWrap");
       if(progress) progress.hidden=true;
       const resourceStatus=$("globeResourceStatus");
-      if(resourceStatus) resourceStatus.textContent=markers.length+" geographic markers • straits, oil platforms, iron and uranium mines";
+      if(resourceStatus) resourceStatus.textContent=markers.length+" geographic markers • straits, oil platforms, iron mines and special resource reserves";
       const info=$("globeCountryInfo");
       if(info) info.textContent="Rotate the globe. Select a country or marker to view its information.";
     } catch(errorValue) {
