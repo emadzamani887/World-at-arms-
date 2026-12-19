@@ -54,7 +54,67 @@
     { id:"strait-gibraltar", name:"Strait of Gibraltar", lat:35.96, lng:-5.5 },
     { id:"strait-bosphorus", name:"Bosphorus Strait", lat:41.12, lng:29.08 },
     { id:"strait-bab-el-mandeb", name:"Bab-el-Mandeb Strait", lat:12.58, lng:43.33 },
-    { id:"strait-malacca", name:"Strait of Malacca", lat:2.5, lng:101.2 }
+    { id:"strait-malacca", name:"Strait of Malacca", lat:2.5, lng:101.2 },
+    { id:"strait-dover", name:"Dover Strait", lat:51.0, lng:1.4 },
+    { id:"strait-danish", name:"Danish Straits", lat:55.65, lng:12.3 },
+    { id:"strait-dardanelles", name:"Dardanelles", lat:40.2, lng:26.4 },
+    { id:"strait-kerch", name:"Kerch Strait", lat:45.3, lng:36.6 },
+    { id:"strait-taiwan", name:"Taiwan Strait", lat:24.0, lng:119.7 },
+    { id:"strait-korea", name:"Korea Strait", lat:34.0, lng:129.2 },
+    { id:"strait-bering", name:"Bering Strait", lat:65.8, lng:-168.9 },
+    { id:"strait-torres", name:"Torres Strait", lat:-10.5, lng:142.3 },
+    { id:"strait-cook", name:"Cook Strait", lat:-41.2, lng:174.5 },
+    { id:"strait-makassar", name:"Makassar Strait", lat:-2.0, lng:117.5 },
+    { id:"strait-sunda", name:"Sunda Strait", lat:-6.0, lng:105.5 },
+    { id:"strait-lombok", name:"Lombok Strait", lat:-8.5, lng:115.7 },
+    { id:"strait-palk", name:"Palk Strait", lat:9.5, lng:79.7 },
+    { id:"strait-florida", name:"Florida Straits", lat:24.5, lng:-80.5 },
+    { id:"strait-magellan", name:"Strait of Magellan", lat:-53.7, lng:-71.0 },
+    { id:"strait-la-perouse", name:"La Perouse Strait", lat:45.8, lng:142.2 },
+    { id:"strait-otranto", name:"Strait of Otranto", lat:40.0, lng:18.5 },
+    { id:"strait-tsugaru", name:"Tsugaru Strait", lat:41.5, lng:141.5 },
+    { id:"strait-skagerrak", name:"Skagerrak Strait", lat:57.8, lng:9.5 }
+  ];
+
+  // Additional named deposits and offshore platforms. These are map-only points:
+  // they do not create selectable countries or change ownership/economy data.
+  const namedResourceSites = [
+    { id:"platform-brent", type:"oil", siteType:"platform", name:"Brent Offshore Platform", region:"North Sea", description:"Offshore oil production zone in the northern North Sea.", lat:60.7, lng:1.7 },
+    { id:"platform-troll", type:"oil", siteType:"platform", name:"Troll Offshore Platform", region:"Norwegian Sea", description:"Offshore production zone west of Norway.", lat:60.6, lng:3.8 },
+    { id:"platform-safaniya", type:"oil", siteType:"platform", name:"Safaniya Offshore Field", region:"Persian Gulf", description:"Large offshore oil field along the Saudi Arabian coast.", lat:27.7, lng:49.8 },
+    { id:"platform-zakum", type:"oil", siteType:"platform", name:"Upper Zakum Platform", region:"Abu Dhabi Offshore", description:"Offshore oil field in the southern Persian Gulf.", lat:24.7, lng:53.5 },
+    { id:"platform-acg", type:"oil", siteType:"platform", name:"Azeri–Chirag–Gunashli Field", region:"Caspian Sea", description:"Offshore oil production area east of Azerbaijan.", lat:40.0, lng:51.4 },
+    { id:"platform-cantarell", type:"oil", siteType:"platform", name:"Cantarell Offshore Field", region:"Bay of Campeche", description:"Offshore oil field in the southern Gulf of Mexico.", lat:19.8, lng:-92.1 },
+    { id:"platform-perdido", type:"oil", siteType:"platform", name:"Perdido Offshore Hub", region:"Gulf of Mexico", description:"Deep-water oil production area in the western Gulf of Mexico.", lat:26.1, lng:-94.9 },
+    { id:"platform-jubilee", type:"oil", siteType:"platform", name:"Jubilee Offshore Field", region:"Gulf of Guinea", description:"Offshore oil field south of Ghana.", lat:4.8, lng:-2.8 },
+    { id:"platform-campos", type:"oil", siteType:"platform", name:"Campos Basin Platforms", region:"South Atlantic • Brazil", description:"Offshore oil production belt along southeastern Brazil.", lat:-22.5, lng:-39.8 },
+    { id:"platform-santos", type:"oil", siteType:"platform", name:"Santos Basin Platforms", region:"South Atlantic • Brazil", description:"Offshore production area southeast of Brazil.", lat:-25.1, lng:-43.0 },
+    { id:"platform-natuna", type:"oil", siteType:"platform", name:"Natuna Offshore Field", region:"Natuna Sea", description:"Offshore energy field north of the Indonesian islands.", lat:5.2, lng:108.2 },
+    { id:"platform-timor", type:"oil", siteType:"platform", name:"Timor Sea Offshore Field", region:"Timor Sea", description:"Offshore production zone between Australia and Timor.", lat:-10.1, lng:126.0 },
+    { id:"platform-bass", type:"oil", siteType:"platform", name:"Bass Strait Platforms", region:"Bass Strait • Australia", description:"Offshore production area between mainland Australia and Tasmania.", lat:-39.5, lng:147.2 },
+    { id:"platform-redsea", type:"oil", siteType:"platform", name:"Red Sea Offshore Field", region:"Red Sea", description:"Offshore energy zone in the Red Sea.", lat:21.0, lng:38.5 },
+
+    { id:"iron-kiruna", type:"iron", name:"Kiruna Iron Mine", region:"Swedish Lapland", description:"Major iron-ore mining district in northern Sweden.", lat:67.85, lng:20.23 },
+    { id:"iron-mesabi", type:"iron", name:"Mesabi Iron Range", region:"Minnesota • United States", description:"Historic iron-ore district in the Great Lakes region.", lat:47.5, lng:-92.5 },
+    { id:"iron-labrador", type:"iron", name:"Labrador Trough", region:"Quebec–Labrador • Canada", description:"Large iron-ore belt in eastern Canada.", lat:54.0, lng:-66.0 },
+    { id:"iron-kursk", type:"iron", name:"Kursk Magnetic Anomaly", region:"Western Russia", description:"Extensive iron-ore region southwest of Moscow.", lat:51.7, lng:36.3 },
+    { id:"iron-krivoy", type:"iron", name:"Kryvyi Rih Iron Basin", region:"Ukraine", description:"Long-established iron-ore mining region.", lat:47.9, lng:33.4 },
+    { id:"iron-lorraine", type:"iron", name:"Lorraine Iron Basin", region:"France • Luxembourg borderlands", description:"Historic iron-ore basin in northeastern France.", lat:49.3, lng:5.9 },
+    { id:"iron-carajas", type:"iron", name:"Carajás Iron Mine", region:"Pará • Brazil", description:"Large iron-ore district in northern Brazil.", lat:-6.0, lng:-50.3 },
+    { id:"iron-pilbara", type:"iron", name:"Pilbara Iron Range", region:"Western Australia", description:"Major iron-ore belt in northwestern Australia.", lat:-22.0, lng:118.5 },
+    { id:"iron-anshan", type:"iron", name:"Anshan Iron District", region:"Manchuria • China", description:"Important iron-ore region in northeastern China.", lat:41.1, lng:122.9 },
+    { id:"iron-odisha", type:"iron", name:"Odisha Iron Belt", region:"Eastern India", description:"Iron-ore mining belt in eastern India.", lat:21.0, lng:85.5 },
+    { id:"iron-thabazimbi", type:"iron", name:"Thabazimbi Iron Mine", region:"South Africa", description:"Iron-ore district in South Africa's northern interior.", lat:-24.6, lng:27.4 },
+
+    { id:"uranium-athabasca", type:"uranium", name:"Athabasca Uranium Basin", region:"Saskatchewan • Canada", description:"Uranium-bearing basin in northern Saskatchewan.", lat:58.2, lng:-106.0 },
+    { id:"uranium-colorado", type:"uranium", name:"Colorado Plateau Uranium Belt", region:"Southwestern United States", description:"Historic uranium-mining region of the Colorado Plateau.", lat:37.5, lng:-110.3 },
+    { id:"uranium-arlit", type:"uranium", name:"Arlit Uranium District", region:"Niger", description:"Uranium-bearing district in the Sahara.", lat:18.7, lng:8.0 },
+    { id:"uranium-rossing", type:"uranium", name:"Rössing Uranium Mine", region:"Namibia", description:"Uranium-mining district in western Namibia.", lat:-22.5, lng:15.0 },
+    { id:"uranium-olympic", type:"uranium", name:"Olympic Dam Deposit", region:"South Australia", description:"Major polymetallic and uranium-bearing deposit.", lat:-30.4, lng:136.9 },
+    { id:"uranium-kazakhstan", type:"uranium", name:"Central Kazakhstan Uranium Belt", region:"Kazakhstan", description:"Uranium-bearing mineral belt in central Kazakhstan.", lat:46.7, lng:62.0 },
+    { id:"uranium-jachymov", type:"uranium", name:"Jáchymov Uranium District", region:"Bohemia • Czech lands", description:"Historic uranium-bearing mining district in the Ore Mountains.", lat:50.36, lng:12.9 },
+    { id:"uranium-shinkolobwe", type:"uranium", name:"Shinkolobwe Uranium Mine", region:"Katanga • Central Africa", description:"Historic uranium deposit in the Central African Copperbelt.", lat:-10.9, lng:26.8 },
+    { id:"uranium-ranger", type:"uranium", name:"Ranger Uranium District", region:"Northern Territory • Australia", description:"Uranium-bearing district in Australia's Northern Territory.", lat:-12.7, lng:132.9 }
   ];
 
   let globe = null;
@@ -286,7 +346,21 @@
         });
       });
     }
+    namedResourceSites.forEach(item => result.push({
+      ...item, city:item.name, country:item.region, altitude:0.022
+    }));
     return result;
+  }
+
+  function markerIconMarkup(type) {
+    const icons = {
+      strait: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2.5 7.5c2.1-2 4.2-2 6.3 0s4.2 2 6.3 0 4.2-2 6.4 0M2.5 12c2.1-2 4.2-2 6.3 0s4.2 2 6.3 0 4.2-2 6.4 0M2.5 16.5c2.1-2 4.2-2 6.3 0s4.2 2 6.3 0 4.2-2 6.4 0" fill="none" stroke="#a9efff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+      oil: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h16M6 20l5-15h2l5 15M8 14h8M9.5 10h5M10.5 6h3M12 3V1.8M4.5 14h15M7 17h10" fill="none" stroke="#ffe0a2" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20v-3h4v3" fill="#ffb64f" stroke="#fff0c2" stroke-width=".8"/></svg>',
+      iron: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m3 9 4-5h10l4 5-4 4H7Z" fill="#f3c45d" stroke="#fff0b0" stroke-width="1.1" stroke-linejoin="round"/><path d="M7 13h10v5l-4 3H3v-6Z" fill="#b77b2d" stroke="#ffe4a0" stroke-width="1.1" stroke-linejoin="round"/><path d="m7 13-4 2m14-2 4-4v5l-4 4" fill="#8d5b22" stroke="#ffe4a0" stroke-width=".8"/></svg>'
+    };
+    if(icons[type]) return icons[type];
+    if(typeof globeResourceIcon==="function") return globeResourceIcon(type,18);
+    return '<span aria-hidden="true">☢</span>';
   }
 
   function makeElement(item) {
@@ -316,14 +390,10 @@
     } else if(item.type==="missile") {
       el.classList.add("waa-earth-marker-missile");
       el.innerHTML='<span class="waa-earth-marker-dot">'+(typeof globeMissileIcon==="function"?globeMissileIcon():"🚀")+'</span>';
-    } else if(item.type==="strait") {
-      el.innerHTML='<span class="waa-earth-marker-dot waa-earth-strait-icon">≋</span>';
-    } else if(item.type==="oil") {
-      el.innerHTML='<span class="waa-earth-marker-dot waa-earth-oil-icon">◆</span>';
-    } else if(item.type==="iron") {
-      el.innerHTML='<span class="waa-earth-marker-dot waa-earth-iron-icon">▰</span>';
+    } else if(["strait","oil","iron","uranium"].includes(item.type)) {
+      el.innerHTML='<span class="waa-earth-marker-dot waa-earth-marker-svg">'+markerIconMarkup(item.type)+'</span>';
     } else {
-      el.innerHTML='<span class="waa-earth-marker-dot waa-earth-uranium-icon">☢</span>';
+      el.innerHTML='<span class="waa-earth-marker-dot">•</span>';
     }
 
     el.addEventListener("click",event => {
@@ -347,24 +417,45 @@
     box.replaceChildren();
 
     const countryLabel=displayCountryName(item.country);
+    const category=item.type==="capital" ? "Capital" :
+      item.type==="garrison" ? "Ground Forces" :
+      item.type==="airfield" ? "Air Force" :
+      item.type==="missile" ? "Missile Depot" :
+      item.type==="strait" ? "International Strait" :
+      item.type==="oil" ? (item.siteType==="platform" ? "Offshore Oil Platform" : "Oil Field") :
+      item.type==="iron" ? "Iron Mine" : "Uranium Mine";
     const title=document.createElement("strong");
-    title.textContent=item.type==="capital" ? countryLabel+" • Capital" :
-      item.type==="garrison" ? countryLabel+" • Ground Forces" :
-      item.type==="airfield" ? countryLabel+" • Air Force" :
-      item.type==="missile" ? countryLabel+" • Missile Depot" :
-      item.type==="strait" ? item.name :
-      item.type==="oil" ? "Oil Platform • "+item.name :
-      item.type==="iron" ? "Iron Deposit • "+item.name : "Uranium Site • "+item.name;
+    title.textContent=item.type==="capital" ? countryLabel+" • "+category :
+      ["garrison","airfield","missile"].includes(item.type) ? countryLabel+" • "+category :
+      category+" • "+item.name;
     title.style.cssText="display:block;color:#ffe29a;font-size:15px;margin-bottom:8px;";
+
     const detail=document.createElement("div");
-    detail.textContent=item.type==="capital" ? "Geographic capital marker" :
-      item.type==="garrison" ? "Your country's ground forces marker" :
-      item.type==="airfield" ? "Your country's air force marker" :
-      item.type==="missile" ? "Your country's missile depot marker" :
-      item.type==="strait" ? "Sea passage and international strait" :
-      "Ocean resource marker";
-    detail.style.cssText="color:#e2f5ff;font-size:12px;line-height:2;";
+    const defaultDetails={
+      capital:"Geographic capital marker.",
+      garrison:"Your country's ground-forces marker.",
+      airfield:"Your country's airfield marker.",
+      missile:"Your country's strategic unit marker.",
+      strait:"A named maritime passage connecting major sea regions.",
+      oil:"Oil production and offshore platform region.",
+      iron:"Iron-ore mining and deposit region.",
+      uranium:"Uranium-bearing mineral district."
+    };
+    detail.textContent=item.description || defaultDetails[item.type] || "Geographic map marker.";
+    detail.style.cssText="color:#e2f5ff;font-size:12px;line-height:1.9;";
+
+    const meta=document.createElement("small");
+    const lat=Number(item.lat),lng=Number(item.lng);
+    const coord=(value,pos,neg)=>Math.abs(value).toFixed(2)+"° "+(value>=0?pos:neg);
+    const parts=[];
+    if(item.region) parts.push(item.region);
+    else if(item.country && !["International Waters","Ocean Region"].includes(item.country)) parts.push(item.country);
+    if(Number.isFinite(lat)&&Number.isFinite(lng)) parts.push(coord(lat,"N","S")+" · "+coord(lng,"E","W"));
+    meta.textContent=parts.join("  •  ");
+    meta.style.cssText="display:block;margin-top:8px;color:#92c9dc;font-size:10px;line-height:1.7;";
+
     box.append(title,detail);
+    if(meta.textContent) box.appendChild(meta);
   }
 
   function showCountryInfo(feature) {
@@ -389,7 +480,7 @@
     if(!feature || !globe) return;
     selectedFeature=feature;
     globe.polygonCapColor(f => f===selectedFeature ? "rgba(255,211,125,0.22)" : "rgba(4,22,39,0.025)");
-    globe.polygonStrokeColor(f => f===selectedFeature ? "rgba(255,224,145,0.98)" : "rgba(244,252,255,0.78)");
+    globe.polygonStrokeColor(f => f===selectedFeature ? "rgba(255,224,145,0.98)" : "rgba(250,254,255,0.90)");
     showCountryInfo(feature);
   }
 
@@ -535,7 +626,7 @@
       if(!globe) return;
       selectedFeature=null;
       globe.polygonCapColor(()=>"rgba(4,22,39,0.025)");
-      globe.polygonStrokeColor(()=>"rgba(244,252,255,0.78)");
+      globe.polygonStrokeColor(()=>"rgba(250,254,255,0.90)");
       globe.pointOfView({lat:20,lng:24,altitude:1.72},700);
       setTimeout(syncZoomLabel,720);
       const status=$("globeStatusText");
@@ -597,7 +688,7 @@
       host.replaceChildren();
       const waterStyle=document.createElement("style");
       waterStyle.id="waa-globe-deep-ocean-performance";
-      waterStyle.textContent="#mapPage #worldGlobe.waa-three-earth{background:radial-gradient(ellipse at 48% 42%,#07527d 0%,#06375d 42%,#031d38 76%,#010b19 100%)!important}#mapPage #worldGlobe.waa-three-earth canvas{filter:saturate(1.82) contrast(1.16) brightness(.79)!important}";
+      waterStyle.textContent="#mapPage #worldGlobe.waa-three-earth{background:radial-gradient(ellipse at 48% 42%,#0b5b8f 0%,#06436e 42%,#032746 76%,#010b19 100%)!important}#mapPage #worldGlobe.waa-three-earth canvas{filter:saturate(1.62) contrast(1.10) brightness(.98)!important}";
       if(!document.getElementById(waterStyle.id)) document.head.appendChild(waterStyle);
       globe=new Globe(host,{animateIn:false,waitForGlobeReady:true})
         .width(Math.max(280,host.clientWidth))
@@ -607,8 +698,8 @@
         .bumpImageUrl(BUMP_TEXTURE)
         .backgroundImageUrl(SKY_TEXTURE)
         .showAtmosphere(true)
-        .atmosphereColor("#55c9ff")
-        .atmosphereAltitude(0.17)
+        .atmosphereColor("#4fc3ff")
+        .atmosphereAltitude(0.20)
         .showGraticules(false)
         .polygonsData(features)
         .polygonGeoJsonGeometry(feature=>feature.geometry)
@@ -661,6 +752,8 @@
         globeRuntime.paused=false;
       }
 
+      const legendRows=host.parentElement?.querySelectorAll(".globe-legend");
+      if(legendRows?.length>1) legendRows[1].innerHTML='<span>🌊 International Straits</span><span>🛢️ Oil Platforms & Fields</span><span>🪙 Iron Mines</span><span>☢️ Uranium Mines</span>';
       bindControls();
       updateDimensions();
       scheduleCountryLabelLayout();
@@ -680,7 +773,7 @@
       const progress=$("globeProgressWrap");
       if(progress) progress.hidden=true;
       const resourceStatus=$("globeResourceStatus");
-      if(resourceStatus) resourceStatus.textContent=markers.length+" geographic markers • capitals, sea routes and ocean resources";
+      if(resourceStatus) resourceStatus.textContent=markers.length+" geographic markers • straits, oil platforms, iron and uranium mines";
       const info=$("globeCountryInfo");
       if(info) info.textContent="Rotate the globe. Select a country or marker to view its information.";
     } catch(errorValue) {
