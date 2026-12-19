@@ -1,5 +1,5 @@
 /* World at Arms — optimized interactive 3D Earth globe.
-   Country labels are English, anchored to their territory, and collision-filtered. */
+   Persian country labels are anchored to their territory and collision-filtered. */
 (() => {
   "use strict";
 
@@ -395,7 +395,7 @@
   }
 
   function makeElement(item) {
-    const el=document.createElement(item.type==="country" ? "div" : "button");
+    const el=document.createElement(["country","continent"].includes(item.type) ? "div" : "button");
     if(item.type==="country" || item.type==="continent") {
       el.className=item.type==="country" ? "waa-earth-country-label" : "waa-earth-continent-label";
       el.dataset.labelId=item.id;
