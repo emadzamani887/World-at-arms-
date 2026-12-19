@@ -20715,7 +20715,7 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 
 <nav class="bottom-nav" id="bottomNav" aria-label="منوی اصلی">
 <button class="nav-item" type="button" data-nav="communicationsPage" aria-label="ارتباطات"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v12H9l-5 3v-15Z"/></svg></span><small>ارتباطات</small></button>
-<button class="nav-item" type="button" aria-label="نقشه جهان" aria-disabled="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3Z"/></svg></span><small>نقشه جهان</small></button>
+<button class="nav-item" type="button" data-nav="mapPage" aria-label="نقشه جهان"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3Z"/></svg></span><small>نقشه جهان</small></button>
 <button class="nav-item" type="button" data-nav="managementPage" aria-label="خانه"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"/></svg></span><small>خانه</small></button>
 <button class="nav-item" type="button" data-nav="countryHubPage" aria-label="کشور"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h.01M16 10h.01"/></svg></span><small>کشور</small></button>
 <button class="nav-item" type="button" data-nav="shopPage" aria-label="فروشگاه"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><small>فروشگاه</small></button>
@@ -20954,12 +20954,49 @@ function renderGovernmentPage(){
 function openReligionChooser(){alert("بخش انتخاب دین اضافه شده است؛ فهرست ادیان و اثرات آن را در مرحله بعد طبق قوانین بازی تنظیم می‌کنیم.");}
 function showPolicyComingSoon(title){alert("بخش «"+title+"» اضافه شده است؛ جزئیات و قوانین آن را در مرحله بعد تنظیم می‌کنیم.");}
 
+function ensureWorldMapPage(){
+ const page=$("mapPage");
+ if(!page||page.dataset.worldGlobeMounted==="1")return;
+ page.innerHTML=`
+  <div class="banner">
+   <h2>🌐 نقشه جهان</h2>
+   <p>کره زمین سه‌بعدی • مرز کشورها • تنگه‌ها و منابع طبیعی</p>
+  </div>
+  <section class="globe-panel waa-three-earth-panel" aria-label="کره زمین سه‌بعدی">
+   <div class="globe-toolbar">
+    <div><strong>WORLD AT ARMS ATLAS</strong><br><small id="globeStatusText">در حال آماده‌سازی کره زمین...</small></div>
+    <span class="globe-live">● LIVE ATLAS</span>
+   </div>
+   <div id="globeProgressWrap" class="globe-progress" hidden>
+    <div class="globe-progress-track"><span style="display:block;width:45%;height:100%"></span></div>
+   </div>
+   <div id="worldGlobe" class="world-globe waa-three-earth" role="img" aria-label="کره زمین سه‌بعدی تعاملی با مرز کشورها و نشانگر منابع"></div>
+   <div class="globe-controls">
+    <div class="atlas-zoom-controls">
+     <button type="button" id="atlasZoomIn" aria-label="بزرگ‌نمایی">＋</button>
+     <button type="button" id="atlasZoomOut" aria-label="کوچک‌نمایی">－</button>
+     <button type="button" id="globeReset">نمای کلی</button>
+     <span id="atlasZoomValue">100%</span>
+    </div>
+   </div>
+   <div class="globe-legend">
+    <span>🌊 تنگه‌ها</span><span>🛢️ سکوهای نفتی</span><span>🪙 معادن آهن</span><span>☢️ معادن اورانیوم</span>
+   </div>
+   <div id="globeResourceStatus" class="globe-hint">در حال بارگذاری اطلاعات جغرافیایی...</div>
+   <div id="globeCountryInfo" class="globe-hint">برای چرخاندن کره آن را لمس و جابه‌جا کن؛ برای دیدن اطلاعات، یک کشور یا نشانگر را انتخاب کن.</div>
+   <div id="globeError" class="globe-error" hidden></div>
+  </section>`;
+ page.dataset.worldGlobeMounted="1";
+}
 function showPage(id){
-if(id==="mapPage")return; // World Map is intentionally retired; its bottom-nav icon is inert.
 document.querySelectorAll(".page").forEach(p=>{
 p.classList.toggle("active",p.id===id);
 });
 state.currentView=id;
+if(id==="mapPage"){
+ ensureWorldMapPage();
+ requestAnimationFrame(()=>window.initializeWorldGlobe?.());
+}
 refreshPendingCheckoutNotice();
 
 const nav=$("bottomNav");
