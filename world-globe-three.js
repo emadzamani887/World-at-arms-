@@ -338,11 +338,12 @@
 
     if (typeof globeOceanResourceLocations !== "undefined" && Array.isArray(globeOceanResourceLocations)) {
       globeOceanResourceLocations.forEach(item => {
-        const type = item.resourceType === "oil" ? "oil" :
-          item.resourceType === "iron" ? "iron" : "uranium";
+        // Keep ocean deposits offshore-only; iron and uranium mines are placed on land below.
+        if(item.resourceType !== "oil") return;
         result.push({
-          id:item.id, type, name:item.name, city:item.name,
-          country:"Ocean Region", lat:Number(item.lat), lng:Number(item.lng), altitude:0.022
+          id:item.id, type:"oil", name:item.name, city:item.name,
+          country:"Ocean Region", region:"Offshore resource zone",
+          siteType:"field", lat:Number(item.lat), lng:Number(item.lng), altitude:0.022
         });
       });
     }
