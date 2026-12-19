@@ -24099,6 +24099,7 @@ document.addEventListener("click",async event=>{
   if(target==="infrastructurePage"){showPage(target);try{await refreshInfrastructureState();}catch(e){alert("دریافت اطلاعات کشور ناموفق بود:\\n"+errorMessage(e));}return;}
   if(target==="worldInfoPage"){showPage(target);renderWorldInfo();return;}
   if(target==="worldPage"){showPage(target);await loadWorlds();return;}
+  if(target==="mapPage"){showPage(target);return;}
   if(target==="shopPage"){showPage(target);renderShopHome();return;}
   if(target==="communicationsPage"){showPage(target);selectCommunicationTab(state.activeWorld?.game_state==="waiting"?"messages":(state.commTab||"resolutions"));if(state.activeWorld?.game_state==="waiting"){selectPrivateTab("messages");await loadPrivateMessages();}else{await loadCommunications();}return;}
   return;
