@@ -314,6 +314,14 @@ function resize() {
 }
 resize();
 addEventListener("resize", resize);
+window.addEventListener("message", (event) => {
+  if (event.source !== parent || event.data?.type !== "waa-globe-resize") return;
+  resize();
+});
+if (typeof ResizeObserver !== "undefined") {
+  const globeResizeObserver = new ResizeObserver(() => resize());
+  globeResizeObserver.observe(canvas.parentElement || document.body);
+}
 
 function ndc(e) {
   const r = canvas.getBoundingClientRect();
