@@ -25142,7 +25142,7 @@ function renderAtlasSearchResults(query){
  }));
 }
 /* Legacy flat SVG world-map renderer removed. The map page is served exclusively by world-globe-three.js. */
-async function initializeWorldGlobe(){
+async async function initializeWorldGlobe(){
  if(globeRuntime.started||globeRuntime.loading)return;
  globeRuntime.loading=true;
  const progress=$("globeProgressWrap"),error=$("globeError"),host=$("worldGlobe");
