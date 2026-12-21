@@ -3917,7 +3917,7 @@ button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:3px}
   margin-top:2px!important;
 }
 
-</style>
+\n/* Integrated interactive globe in the World Map page */\n#mapPage .world-globe-frame{position:relative;width:100%;height:min(72vh,760px);min-height:420px;overflow:hidden;border:1px solid #70cfc5;border-radius:18px;background:#02040a;box-shadow:0 0 0 3px rgba(89,210,205,.12),0 14px 30px rgba(0,0,0,.42);}\n#mapPage #worldGlobeFrame{display:block;width:100%;height:100%;border:0;background:#02040a;}\n@media(max-width:600px){#mapPage .world-globe-frame{height:68vh;min-height:390px;border-radius:14px;}}\n</style>
 <style>
 #communicationsPage .comm-bg-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 #communicationsPage .comm-bg-choice[data-resolution-bg^="hist_"]{position:relative!important;display:block!important;min-height:112px!important;height:112px!important;padding:0!important;overflow:hidden!important;background:#263b49!important;border:2px solid #ffffff99!important}
@@ -6607,8 +6607,10 @@ body:has(#managementPage.active) .home-construction-panel .section-title small{c
 </section>
 
 <section id="mapPage" class="page">
-<div class="banner"><h2> نقشه جهان</h2><p>WorldInWar • HISTORICAL PAPER ATLAS</p></div>
-
+<div class="banner"><h2>🌍 نقشه جهان</h2><p>WORLD AT ARMS • INTERACTIVE 3D WORLD MAP</p></div>
+<div class="world-globe-frame" aria-label="Interactive 3D Earth globe">
+  <iframe id="worldGlobeFrame" src="world-globe.html" title="Interactive 3D World Globe" loading="eager" allow="fullscreen"></iframe>
+</div>
 </section>
 
 <section id="shopPage" class="page">
