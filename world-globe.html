@@ -63,10 +63,10 @@
   <canvas id="c"></canvas>
   <div id="tip"></div>
   <div id="hud">
-    <b>WORLD MAP</b><br>
-    Drag to rotate 360°<br>
-    Scroll / pinch to zoom<br>
-    Select a marker for details
+    <b>نقشه جهان</b><br>
+    برای چرخاندن کره، بکشید<br>
+    برای بزرگ‌نمایی، اسکرول یا دو انگشت را به‌کار ببرید<br>
+    برای دیدن جزئیات، یک نشانگر را انتخاب کنید
   </div>
 
   <script type="importmap">
@@ -203,75 +203,75 @@ const KIND = {
 
 /* resources — oil platforms in water */
 const NODES = [
-  { name: "Gulf of Mexico Oil Platform", kind: "oil", lat: 26.2, lng: -90.4, water: true },
-  { name: "Persian Gulf Oil Platform", kind: "oil", lat: 27.2, lng: 51.4, water: true },
-  { name: "Strait of Hormuz Oil Platform", kind: "oil", lat: 26.4, lng: 56.2, water: true },
-  { name: "Venezuela Oil Field", kind: "oil", lat: 10.4, lng: -64.5, water: true },
-  { name: "North Sea Oil Platform", kind: "oil", lat: 57.2, lng: 2.1, water: true },
-  { name: "Black Sea Oil Field", kind: "oil", lat: 43.6, lng: 34.2, water: true },
-  { name: "Gulf of Guinea Oil Platform", kind: "oil", lat: 3.6, lng: 6.4, water: true },
-  { name: "Java Sea Oil Platform", kind: "oil", lat: -5.6, lng: 110.8, water: true },
-  { name: "Caspian Sea Oil Field", kind: "oil", lat: 40.4, lng: 51.2, water: true },
+  { name: "سکوی نفتی خلیج مکزیک", kind: "oil", lat: 26.2, lng: -90.4, water: true },
+  { name: "سکوی نفتی خلیج فارس", kind: "oil", lat: 27.2, lng: 51.4, water: true },
+  { name: "سکوی نفتی تنگه هرمز", kind: "oil", lat: 26.4, lng: 56.2, water: true },
+  { name: "میدان نفتی ونزوئلا", kind: "oil", lat: 10.4, lng: -64.5, water: true },
+  { name: "سکوی نفتی دریای شمال", kind: "oil", lat: 57.2, lng: 2.1, water: true },
+  { name: "میدان نفتی دریای سیاه", kind: "oil", lat: 43.6, lng: 34.2, water: true },
+  { name: "سکوی نفتی خلیج گینه", kind: "oil", lat: 3.6, lng: 6.4, water: true },
+  { name: "سکوی نفتی دریای جاوه", kind: "oil", lat: -5.6, lng: 110.8, water: true },
+  { name: "میدان نفتی دریای خزر", kind: "oil", lat: 40.4, lng: 51.2, water: true },
 
-  { name: "Canada Uranium", kind: "uranium", lat: 56.4, lng: -106.2, water: false },
-  { name: "United States Uranium", kind: "uranium", lat: 37.6, lng: -109.4, water: false },
-  { name: "Congo Uranium", kind: "uranium", lat: -8.6, lng: 26.4, water: false },
-  { name: "Soviet Uranium", kind: "uranium", lat: 51.2, lng: 59.4, water: false },
-  { name: "Australia Uranium", kind: "uranium", lat: -23.4, lng: 133.2, water: false },
+  { name: "معدن اورانیوم کانادا", kind: "uranium", lat: 56.4, lng: -106.2, water: false },
+  { name: "معدن اورانیوم ایالات متحده", kind: "uranium", lat: 37.6, lng: -109.4, water: false },
+  { name: "معدن اورانیوم کنگو", kind: "uranium", lat: -8.6, lng: 26.4, water: false },
+  { name: "معدن اورانیوم شوروی", kind: "uranium", lat: 51.2, lng: 59.4, water: false },
+  { name: "معدن اورانیوم استرالیا", kind: "uranium", lat: -23.4, lng: 133.2, water: false },
 
-  { name: "United States Iron", kind: "iron", lat: 47.4, lng: -92.6, water: false },
-  { name: "Sweden Iron", kind: "iron", lat: 67.6, lng: 20.4, water: false },
-  { name: "Soviet Iron", kind: "iron", lat: 52.2, lng: 37.6, water: false },
-  { name: "Brazil Iron", kind: "iron", lat: -18.4, lng: -43.2, water: false },
-  { name: "China Iron", kind: "iron", lat: 39.8, lng: 118.2, water: false },
-  { name: "India Iron", kind: "iron", lat: 22.2, lng: 84.6, water: false },
-  { name: "Australia Iron", kind: "iron", lat: -28.6, lng: 121.4, water: false },
+  { name: "معدن آهن ایالات متحده", kind: "iron", lat: 47.4, lng: -92.6, water: false },
+  { name: "معدن آهن سوئد", kind: "iron", lat: 67.6, lng: 20.4, water: false },
+  { name: "معدن آهن شوروی", kind: "iron", lat: 52.2, lng: 37.6, water: false },
+  { name: "معدن آهن برزیل", kind: "iron", lat: -18.4, lng: -43.2, water: false },
+  { name: "معدن آهن چین", kind: "iron", lat: 39.8, lng: 118.2, water: false },
+  { name: "معدن آهن هند", kind: "iron", lat: 22.2, lng: 84.6, water: false },
+  { name: "معدن آهن استرالیا", kind: "iron", lat: -28.6, lng: 121.4, water: false },
 
-  { name: "United States Food", kind: "food", lat: 40.2, lng: -98.4, water: false },
-  { name: "Ukraine Food", kind: "food", lat: 49.2, lng: 32.4, water: false },
-  { name: "Argentina Food", kind: "food", lat: -34.6, lng: -62.2, water: false },
-  { name: "India Food", kind: "food", lat: 24.6, lng: 78.2, water: false },
-  { name: "China Food", kind: "food", lat: 34.2, lng: 113.4, water: false },
-  { name: "Australia Food", kind: "food", lat: -32.4, lng: 146.2, water: false },
-  { name: "Nile Food", kind: "food", lat: 26.4, lng: 31.6, water: false },
+  { name: "منبع غذایی ایالات متحده", kind: "food", lat: 40.2, lng: -98.4, water: false },
+  { name: "منبع غذایی اوکراین", kind: "food", lat: 49.2, lng: 32.4, water: false },
+  { name: "منبع غذایی آرژانتین", kind: "food", lat: -34.6, lng: -62.2, water: false },
+  { name: "منبع غذایی هند", kind: "food", lat: 24.6, lng: 78.2, water: false },
+  { name: "منبع غذایی چین", kind: "food", lat: 34.2, lng: 113.4, water: false },
+  { name: "منبع غذایی استرالیا", kind: "food", lat: -32.4, lng: 146.2, water: false },
+  { name: "منبع غذایی نیل", kind: "food", lat: 26.4, lng: 31.6, water: false },
 
-  { name: "Strait of Hormuz", kind: "strait", lat: 26.6, lng: 56.4, water: true },
-  { name: "Suez Canal", kind: "strait", lat: 30.4, lng: 32.4, water: true },
-  { name: "Strait of Malacca", kind: "strait", lat: 2.4, lng: 101.8, water: true },
-  { name: "Strait of Gibraltar", kind: "strait", lat: 35.95, lng: -5.5, water: true },
-  { name: "Bab el-Mandeb", kind: "strait", lat: 12.6, lng: 43.4, water: true },
-  { name: "Panama Canal", kind: "strait", lat: 9.1, lng: -79.7, water: true },
-  { name: "Bosphorus Strait", kind: "strait", lat: 41.1, lng: 29.05, water: true },
+  { name: "تنگه هرمز", kind: "strait", lat: 26.6, lng: 56.4, water: true },
+  { name: "کانال سوئز", kind: "strait", lat: 30.4, lng: 32.4, water: true },
+  { name: "تنگه مالاکا", kind: "strait", lat: 2.4, lng: 101.8, water: true },
+  { name: "تنگه جبل‌الطارق", kind: "strait", lat: 35.95, lng: -5.5, water: true },
+  { name: "تنگه باب‌المندب", kind: "strait", lat: 12.6, lng: 43.4, water: true },
+  { name: "کانال پاناما", kind: "strait", lat: 9.1, lng: -79.7, water: true },
+  { name: "تنگه بسفر", kind: "strait", lat: 41.1, lng: 29.05, water: true },
 ];
 
 const COUNTRIES = [
-  { name: "UNITED STATES", lat: 39, lng: -98 },
-  { name: "CANADA", lat: 58, lng: -100 },
-  { name: "MEXICO", lat: 23.5, lng: -102 },
-  { name: "BRAZIL", lat: -10, lng: -52 },
-  { name: "ARGENTINA", lat: -36, lng: -64 },
-  { name: "PERU", lat: -10, lng: -75 },
-  { name: "COLOMBIA", lat: 4, lng: -73 },
-  { name: "VENEZUELA", lat: 7, lng: -66 },
-  { name: "SOVIET UNION", lat: 58, lng: 70 },
-  { name: "GERMANY", lat: 51, lng: 10 },
-  { name: "FRANCE", lat: 47, lng: 2 },
-  { name: "ITALY", lat: 42.5, lng: 12.5 },
-  { name: "SPAIN", lat: 40, lng: -3.5 },
-  { name: "TURKEY", lat: 39, lng: 35 },
-  { name: "IRAN", lat: 32.5, lng: 54 },
-  { name: "IRAQ", lat: 33, lng: 44 },
-  { name: "SAUDI ARABIA", lat: 24, lng: 45 },
-  { name: "EGYPT", lat: 26, lng: 30 },
-  { name: "ETHIOPIA", lat: 9, lng: 39 },
-  { name: "CONGO", lat: -2, lng: 23 },
-  { name: "INDIA", lat: 22, lng: 79 },
-  { name: "CHINA", lat: 35, lng: 104 },
-  { name: "JAPAN", lat: 36, lng: 138 },
-  { name: "MANCHUKUO", lat: 45, lng: 126 },
-  { name: "SIAM", lat: 15, lng: 101 },
-  { name: "INDONESIA", lat: -2, lng: 118 },
-  { name: "AUSTRALIA", lat: -25, lng: 134 },
+  { name: "ایالات متحده", lat: 39, lng: -98 },
+  { name: "کانادا", lat: 58, lng: -100 },
+  { name: "مکزیک", lat: 23.5, lng: -102 },
+  { name: "برزیل", lat: -10, lng: -52 },
+  { name: "آرژانتین", lat: -36, lng: -64 },
+  { name: "پرو", lat: -10, lng: -75 },
+  { name: "کلمبیا", lat: 4, lng: -73 },
+  { name: "ونزوئلا", lat: 7, lng: -66 },
+  { name: "اتحاد جماهیر شوروی", lat: 58, lng: 70 },
+  { name: "آلمان", lat: 51, lng: 10 },
+  { name: "فرانسه", lat: 47, lng: 2 },
+  { name: "ایتالیا", lat: 42.5, lng: 12.5 },
+  { name: "اسپانیا", lat: 40, lng: -3.5 },
+  { name: "ترکیه", lat: 39, lng: 35 },
+  { name: "ایران", lat: 32.5, lng: 54 },
+  { name: "عراق", lat: 33, lng: 44 },
+  { name: "عربستان سعودی", lat: 24, lng: 45 },
+  { name: "مصر", lat: 26, lng: 30 },
+  { name: "اتیوپی", lat: 9, lng: 39 },
+  { name: "کنگو", lat: -2, lng: 23 },
+  { name: "هند", lat: 22, lng: 79 },
+  { name: "چین", lat: 35, lng: 104 },
+  { name: "ژاپن", lat: 36, lng: 138 },
+  { name: "مانچوکوئو", lat: 45, lng: 126 },
+  { name: "سیام", lat: 15, lng: 101 },
+  { name: "اندونزی", lat: -2, lng: 118 },
+  { name: "استرالیا", lat: -25, lng: 134 },
 ];
 
 const pickables = [];
@@ -352,7 +352,7 @@ canvas.addEventListener("pointerup", (e) => {
   while (o && !o.userData.title) o = o.parent;
   if (!o) return;
   const u = o.userData;
-  tipEl.textContent = `${u.title} · ${u.kind}${u.water ? " · at sea" : ""}`;
+  tipEl.textContent = `${u.title} · ${u.kind}${u.water ? " · در دریا" : ""}`;
   tipEl.classList.add("show");
 });
 canvas.addEventListener("wheel", (e) => {
