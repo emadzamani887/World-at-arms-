@@ -167,38 +167,61 @@ function makeLabel(text, color) {
   g.fillText(text, 160, 38);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
   spr.scale.set(0.48, 0.11, 1);
   return spr;
 }
 
-function makePin(color, water) {
-  const group = new THREE.Group();
-  const core = new THREE.Mesh(
-    new THREE.SphereGeometry(water ? 0.02 : 0.015, 14, 12),
-    new THREE.MeshBasicMaterial({ color })
-  );
-  const glow = new THREE.Mesh(
-    new THREE.SphereGeometry(water ? 0.038 : 0.028, 14, 12),
-    new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.32 })
-  );
-  group.add(glow, core);
-  if (water) {
-    const ring = new THREE.Mesh(
-      new THREE.RingGeometry(0.022, 0.032, 24),
-      new THREE.MeshBasicMaterial({ color: 0x7dd3fc, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
-    );
-    group.add(ring);
+function makeVectorBadge(kind, color) {
+  const c = document.createElement("canvas");
+  c.width = 128; c.height = 128;
+  const g = c.getContext("2d");
+  g.clearRect(0, 0, 128, 128);
+  g.beginPath(); g.arc(64, 64, 57, 0, Math.PI * 2);
+  g.fillStyle = "rgba(8,13,28,.94)"; g.fill();
+  g.lineWidth = 6; g.strokeStyle = color; g.stroke();
+  g.save(); g.translate(64, 64); g.strokeStyle = color; g.fillStyle = color;
+  g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round";
+  if (kind === "oil") {
+    g.beginPath(); g.moveTo(0,-37); g.bezierCurveTo(13,-17,27,-2,25,13); g.arc(0,13,25,0,Math.PI); g.bezierCurveTo(-27,-2,-13,-17,0,-37); g.fill();
+  } else if (kind === "iron") {
+    g.beginPath(); g.moveTo(-37,-13); g.lineTo(22,-13); g.lineTo(37,0); g.lineTo(25,27); g.lineTo(-29,27); g.closePath(); g.fill();
+    g.strokeStyle = "rgba(255,255,255,.65)"; g.lineWidth = 3; g.beginPath(); g.moveTo(-24,-5); g.lineTo(20,-5); g.stroke();
+  } else if (kind === "uranium") {
+    g.beginPath(); g.arc(0,0,9,0,Math.PI*2); g.fill();
+    for(let i=0;i<3;i++){ g.save(); g.rotate(i*Math.PI*2/3); g.beginPath(); g.moveTo(-8,-13); g.quadraticCurveTo(-31,-39,-9,-39); g.quadraticCurveTo(10,-36,8,-13); g.closePath(); g.fill(); g.restore(); }
+  } else if (kind === "food") {
+    g.beginPath(); g.moveTo(-3,39); g.quadraticCurveTo(0,0,3,-38); g.stroke();
+    for(let i=0;i<5;i++){ const y=20-i*13; g.beginPath(); g.ellipse(-10,y,7,13,-.65,0,Math.PI*2); g.ellipse(10,y-6,7,13,.65,0,Math.PI*2); g.fill(); }
+  } else if (kind === "strait") {
+    for(let j=-1;j<=1;j++){ g.beginPath(); for(let x=-38;x<=38;x+=4){ const y=j*17+Math.sin((x+38)/76*Math.PI*2)*6; if(x===-38)g.moveTo(x,y);else g.lineTo(x,y); } g.stroke(); }
+  } else if (kind === "tank") {
+    g.beginPath(); g.roundRect(-39,4,78,25,8); g.fill();
+    g.beginPath(); g.arc(-22,30,7,0,Math.PI*2); g.arc(22,30,7,0,Math.PI*2); g.fill();
+    g.beginPath(); g.roundRect(-19,-11,38,18,6); g.fill();
+    g.beginPath(); g.moveTo(0,-8); g.lineTo(0,-27); g.lineTo(34,-27); g.stroke();
+  } else if (kind === "anchor") {
+    g.beginPath(); g.arc(0,-25,8,0,Math.PI*2); g.stroke();
+    g.beginPath(); g.moveTo(0,-17); g.lineTo(0,34); g.moveTo(-28,3); g.lineTo(28,3); g.moveTo(-34,17); g.quadraticCurveTo(-24,43,0,43); g.quadraticCurveTo(24,43,34,17); g.stroke();
+  } else if (kind === "plane") {
+    g.beginPath(); g.moveTo(-42,2); g.lineTo(-8,-7); g.lineTo(0,-39); g.lineTo(10,-39); g.lineTo(15,-7); g.lineTo(42,2); g.lineTo(42,12); g.lineTo(15,9); g.lineTo(10,32); g.lineTo(0,37); g.lineTo(-8,9); g.lineTo(-42,12); g.closePath(); g.fill();
+  } else if (kind === "missile") {
+    g.beginPath(); g.moveTo(0,-43); g.quadraticCurveTo(21,-24,17,14); g.lineTo(0,34); g.lineTo(-17,14); g.quadraticCurveTo(-21,-24,0,-43); g.fill();
+    g.beginPath(); g.moveTo(-17,7); g.lineTo(-35,26); g.lineTo(-17,23); g.moveTo(17,7); g.lineTo(35,26); g.lineTo(17,23); g.stroke();
   }
-  return group;
+  g.restore();
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
+  spr.scale.set(0.145,0.145,1);
+  return spr;
 }
 
 const KIND = {
-  oil:     { color: 0xf5b942, label: "نفت" },
-  uranium: { color: 0xc084fc, label: "اورانیوم" },
-  iron:    { color: 0xfb7185, label: "آهن" },
-  food:    { color: 0xfacc15, label: "غذا" },
-  strait:  { color: 0x67e8f9, label: "تنگه" },
+  oil:     { color: "#ef4444", label: "نفت" },
+  uranium: { color: "#f97316", label: "اورانیوم" },
+  iron:    { color: "#c0c7d0", label: "آهن" },
+  food:    { color: "#eab308", label: "غذا" },
+  strait:  { color: "#258cff", label: "تنگه" },
 };
 
 /* resources — oil platforms in water */
@@ -267,16 +290,13 @@ const pickables = [];
 for (const n of NODES) {
   const r = n.water || n.kind === "strait" ? 1.02 : 1.012;
   const p = latLng(n.lat, n.lng, r);
-  const pin = makePin(KIND[n.kind].color, n.water || n.kind === "strait");
+  const pin = makeVectorBadge(n.kind, KIND[n.kind].color);
   pin.position.copy(p);
   pin.lookAt(p.clone().multiplyScalar(2));
   pin.userData = { title: n.name, kind: KIND[n.kind].label, water: n.water };
   earth.add(pin);
   pickables.push(pin);
 
-  const lab = makeLabel(n.name, "#f8fafc");
-  lab.position.copy(p.clone().normalize().multiplyScalar(n.water ? 1.09 : 1.07));
-  earth.add(lab);
 }
 
 for (const c of COUNTRIES) {
@@ -284,7 +304,24 @@ for (const c of COUNTRIES) {
   const lab = makeLabel(c.name, "#ffffff");
   lab.position.copy(p);
   lab.scale.set(0.55, 0.13, 1);
+  lab.userData.isCountryLabel = true;
   earth.add(lab);
+}
+
+// Four compact vector markers for every playable country, arranged separately near its capital.
+const militaryKinds = ["tank", "anchor", "plane", "missile"];
+const militaryColors = { tank: "#d7dce5", anchor: "#42b7ff", plane: "#a78bfa", missile: "#ff785e" };
+const militaryOffsets = [[-1.25,-1.45], [1.35,-0.65], [-1.15,1.35], [1.35,1.35]];
+for (const country of COUNTRIES) {
+  militaryKinds.forEach((kind, i) => {
+    const [dLat,dLng] = militaryOffsets[i];
+    const p = latLng(country.lat + dLat, country.lng + dLng, 1.035);
+    const marker = makeVectorBadge(kind, militaryColors[kind]);
+    marker.position.copy(p);
+    marker.userData = { country: country.name, kind };
+    earth.add(marker);
+    pickables.push(marker);
+  });
 }
 
 /* interaction */
@@ -370,6 +407,8 @@ function loop(t) {
   rot.y += (target.y - rot.y) * 0.12;
   earth.rotation.x = rot.x;
   earth.rotation.y = rot.y;
+  // Country labels disappear when zoomed out; depth testing hides labels and markers on the far side.
+  earth.children.forEach(child => { if (child.userData?.isCountryLabel) child.visible = camDist < 2.85; });
   const len = camera.position.length() || 1;
   camera.position.multiplyScalar(camDist / len);
   camera.lookAt(0, 0, 0);
