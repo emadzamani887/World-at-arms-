@@ -20956,36 +20956,8 @@ function showPolicyComingSoon(title){alert("بخش «"+title+"» اضافه شد
 
 function ensureWorldMapPage(){
  const page=$("mapPage");
- if(!page||page.dataset.worldGlobeMounted==="1")return;
- page.innerHTML=`
-  <div class="banner">
-   <h2>🌐 نقشه جهان</h2>
-   <p>کره زمین سه‌بعدی • مرز کشورها • تنگه‌ها و منابع طبیعی</p>
-  </div>
-  <section class="globe-panel waa-three-earth-panel" aria-label="کره زمین سه‌بعدی">
-   <div class="globe-toolbar">
-    <div><strong>WORLD AT ARMS ATLAS</strong><br><small id="globeStatusText">در حال آماده‌سازی کره زمین...</small></div>
-    <span class="globe-live">● LIVE ATLAS</span>
-   </div>
-   <div id="globeProgressWrap" class="globe-progress" hidden>
-    <div class="globe-progress-track"><span style="display:block;width:45%;height:100%"></span></div>
-   </div>
-   <div id="worldGlobe" class="world-globe waa-three-earth" role="img" aria-label="کره زمین سه‌بعدی تعاملی با مرز کشورها و نشانگر منابع"></div>
-   <div class="globe-controls">
-    <div class="atlas-zoom-controls">
-     <button type="button" id="atlasZoomIn" aria-label="بزرگ‌نمایی">＋</button>
-     <button type="button" id="atlasZoomOut" aria-label="کوچک‌نمایی">－</button>
-     <button type="button" id="globeReset">نمای کلی</button>
-     <span id="atlasZoomValue">100%</span>
-    </div>
-   </div>
-   <div class="globe-legend">
-    <span>🌊 تنگه‌ها</span><span>🛢️ سکوهای نفتی</span><span>🪙 معادن آهن</span><span>☢️ معادن اورانیوم</span>
-   </div>
-   <div id="globeResourceStatus" class="globe-hint">در حال بارگذاری اطلاعات جغرافیایی...</div>
-   <div id="globeCountryInfo" class="globe-hint">برای چرخاندن کره آن را لمس و جابه‌جا کن؛ برای دیدن اطلاعات، یک کشور یا نشانگر را انتخاب کن.</div>
-   <div id="globeError" class="globe-error" hidden></div>
-  </section>`;
+ if(!page)return;
+ page.innerHTML="";
  page.dataset.worldGlobeMounted="1";
 }
 function showPage(id){
@@ -20993,10 +20965,7 @@ document.querySelectorAll(".page").forEach(p=>{
 p.classList.toggle("active",p.id===id);
 });
 state.currentView=id;
-if(id==="mapPage"){
- ensureWorldMapPage();
- requestAnimationFrame(()=>window.initializeWorldGlobe?.());
-}
+if(id==="mapPage"){ ensureWorldMapPage(); }
 refreshPendingCheckoutNotice();
 
 const nav=$("bottomNav");
@@ -29820,8 +29789,7 @@ body:has(#communicationsPage.active) #communicationsPage #createAlliance:after{
  #mapPage .waa-earth-country-label{font-size:9px!important;padding:1px 3px!important}
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
-<script src="./world-globe-redesign.js?v=20261221-restore-classic-globe-markers"></script>
+<!-- Globe engines removed; world map section intentionally empty. -->
 
 <style id="waa-home-layout-final-fix-20261213">
 /* Final home layout override: place every header control in its own fixed zone. */
@@ -31359,48 +31327,4 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
 </style>
 
 
-<script id="waa-world-map-navigation-recovery-20261220">
-(() => {
-  "use strict";
-  function openWorldMapDirectly() {
-    const page = document.getElementById("mapPage");
-    if (!page) return;
-    if (typeof window.showPage === "function") window.showPage("mapPage");
-    document.querySelectorAll(".page").forEach(section => {
-      section.classList.toggle("active", section.id === "mapPage");
-    });
-    page.style.display = "block";
-    page.style.visibility = "visible";
-    page.style.minHeight = "calc(100vh - 120px)";
-    if (typeof window.ensureWorldMapPage === "function") window.ensureWorldMapPage();
-    if (!document.getElementById("worldGlobe")) {
-      page.dataset.worldGlobeMounted = "";
-      if (typeof window.ensureWorldMapPage === "function") window.ensureWorldMapPage();
-    }
-    const start = () => {
-      if (typeof window.initializeWorldGlobe === "function") {
-        window.initializeWorldGlobe();
-      } else {
-        const status = document.getElementById("globeStatusText");
-        if (status) status.textContent = "در حال بارگذاری موتور کره زمین...";
-        setTimeout(() => window.initializeWorldGlobe?.(), 250);
-      }
-    };
-    requestAnimationFrame(() => requestAnimationFrame(start));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-  function bindWorldMapButton() {
-    const button = document.querySelector('#bottomNav [data-nav="mapPage"]');
-    if (button && !button.dataset.waaMapRecoveryBound) {
-      button.dataset.waaMapRecoveryBound = "1";
-      button.addEventListener("click", openWorldMapDirectly, true);
-    }
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bindWorldMapButton, { once: true });
-  } else {
-    bindWorldMapButton();
-  }
-  window.addEventListener("load", bindWorldMapButton, { once: true });
-})();
-</script>
+
