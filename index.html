@@ -22260,11 +22260,9 @@ renderWorldInfo();
    Keep the original scenario roster and the explicitly requested additions;
    other newly imported directory entries stay out of player selection. */
 const WORLDINWAR_SELECTABLE_COUNTRIES = new Set([
- "آلمان","آمریکا","اتحاد جماهیر شوروی","اتریش","اسپانیا","ایتالیا","ایران",
- "بریتانیا","بلژیک","بلغارستان","ترکیه","چکسلواکی","چین","دانمارک","رومانی",
- "ژاپن","فرانسه","فنلاند","کانادا","لهستان","مجارستان","نروژ","هلند","یوگسلاوی","یونان",
- "آلبانی","هند","افغانستان","عربستان سعودی","عربستان","آرژانتین",
- "آفریقای جنوبی","آفریقا جنوبی","برزیل","ونزوئلا","استرالیا"
+ "ایران","آلبانی","بلغارستان","آمریکا","اتحاد جماهیر شوروی",
+ "چین","ژاپن","افغانستان","عراق","مصر","استرالیا","برزیل",
+ "کانادا","ونزوئلا","عربستان"
 ]);
 function isSelectableWorldCountry(country){
  return WORLDINWAR_SELECTABLE_COUNTRIES.has(String(country?.name||"").trim());
@@ -22356,6 +22354,8 @@ const HISTORICAL_FLAG_FILES={
 "کانادا":"Flag of Canada (1921–1957).svg",
 "آلبانی":"Flag of Albania (1939–1943).svg",
 "آلبانيا":"Flag of Albania (1939–1943).svg",
+"عراق":"Flag of Iraq (1924–1959).svg",
+"مصر":"Flag of Egypt (1922–1958).svg",
 "هند":"British Raj Red Ensign.svg",
 "افغانستان":"Flag of Afghanistan (1931–1973).svg",
 "عربستان":"Flag of Saudi Arabia.svg",
@@ -22524,6 +22524,8 @@ const HISTORICAL_BACKDROP_FILES={
 "آفریقا جنوبی":"Union Buildings, Pretoria, South Africa.JPG",
 "آفریقای جنوبی":"Union Buildings, Pretoria, South Africa.JPG",
 "افغانستان":"Darul Aman Palace in Kabul.jpg",
+"عراق":"Qishla of Baghdad.jpg",
+"مصر":"Cairo Citadel.jpg",
 "عربستان":"Masmak.JPG",
 "عربستان سعودی":"Masmak.JPG",
 "هند":"India gate new delhi.jpg",
