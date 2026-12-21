@@ -339,8 +339,9 @@
           id:"capital-"+country,type:"capital",name:"Capital • "+displayCountryName(country),
           city:"Capital",country,lat:Number(p[1]),lng:Number(p[2]),altitude:0.018
         });
-        // The current viewer sees the original game's military emblems on their own country.
-        if(own && normalize(country)===own) {
+        // Show the classic atlas military emblems for every country.
+        // These are map markers only and do not imply actual unit counts or ownership.
+        {
           result.push({
             id:"own-ground-forces-"+country,type:"garrison",name:"Ground Forces",
             city:"Garrison",country,lat:Number(p[1])+0.42,lng:Number(p[2])+0.42,altitude:0.026
