@@ -23123,6 +23123,7 @@ function showShopPackages(kind){
 function openWalletTopup(){
  state.shopKind="wallet_topup";state.shopPackage=null;
  $("shopWalletTopupAmount").value="";
+ document.querySelectorAll("[data-wallet-amount]").forEach(x=>x.classList.remove("active"));
  $("shopWalletTopupAmountWrap").classList.remove("hidden");
  setText("shopPurchaseTitle","👛 شارژ کیف پول");
  setText("shopPurchaseInfo","مبلغ دلخواه را به تومان وارد کن؛ مثلاً ۵۰٬۰۰۰ تومان.");
@@ -23137,7 +23138,7 @@ function openShopPurchase(kind,pkg){
  }
  state.shopKind=kind;state.shopPackage=pkg;
  $("shopWalletTopupAmountWrap").classList.add("hidden");
- setText("shopPurchaseTitle",kind==="diamonds"?"💎 درخواست خرید الماس":"💵 درخواست خرید پول");
+ setText("shopPurchaseTitle",kind==="diamonds"?"💎 درخواست خرید الماس":kind==="premium"?"👑 درخواست خرید پرمیوم":"💵 درخواست خرید پول");
  setText("shopPurchaseInfo",`${pkg.name} | مبلغ: ${fa(pkg.price)} تومان`);
  $("shopReceiptText").value="";
  $("shopReceiptImage").value="";
