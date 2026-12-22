@@ -63,7 +63,7 @@
   <canvas id="c"></canvas>
   <div id="tip"></div>
   <div id="hud">
-    <b>نقشه جهان · ۱۹۳۹</b><br>تاریخ مرزبندی: ۱ ژانویه ۱۹۳۹<br>
+    <b>نقشه جهان · ۱۹۳۹</b><br>تاریخ مرزبندی: ۱ سپتامبر ۱۹۳۹<br>
     برای چرخاندن کره، بکشید<br>
     برای بزرگ‌نمایی، اسکرول یا دو انگشت را به‌کار ببرید<br>
     برای دیدن جزئیات، یک نشانگر را انتخاب کنید
@@ -324,14 +324,14 @@ const COUNTRIES = [
   { name: "مجارستان", lat: 47.2, lng: 19.2 },
   { name: "نروژ", lat: 64, lng: 11 },
   { name: "هلند", lat: 52.1, lng: 5.3 },
-  { name: "هند", lat: 22, lng: 78 },
+  { name: "هند بریتانیا", lat: 22, lng: 78 },
   { name: "ونزوئلا", lat: 7, lng: -66 },
   { name: "یوگسلاوی", lat: 44, lng: 20 },
   { name: "یونان", lat: 39, lng: 22 },
-  { name: "کرواسی", lat: 45.1, lng: 15.2 },
+  { name: "کرواسی (در یوگسلاوی)", lat: 45.1, lng: 15.2 },
   { name: "اسلواکی", lat: 48.7, lng: 19.5 },
   { name: "نیوزیلند", lat: -41, lng: 174 },
-  { name: "اتیوپی", lat: 9, lng: 40 },
+  { name: "اتیوپی (اشغال ایتالیا)", lat: 9, lng: 40 },
   { name: "سوئیس", lat: 46.8, lng: 8.2 },
   { name: "سوئد", lat: 62, lng: 16 },
   { name: "پرتغال", lat: 39.5, lng: -8 },
@@ -380,7 +380,7 @@ for (const country of COUNTRIES) {
 /* Country borders with a rotating palette. */
 async function addCountryBorders() {
   try {
-    const response = await fetch("https://demo.ldproxy.net/cshapes/collections/boundary/items?datetime=1939-01-01&limit=500", { cache: "force-cache" });
+    const response = await fetch("https://demo.ldproxy.net/cshapes/collections/boundary/items?datetime=1939-09-01&limit=500", { cache: "force-cache" });
     if (!response.ok) throw new Error("country boundary data unavailable");
     const geo = await response.json();
     const palette = [0xffd166,0x65d6ff,0xe879f9,0x7ee787,0xff8a65,0xa5b4fc,0xf9a8d4,0x67e8a5];
