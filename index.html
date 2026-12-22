@@ -20701,7 +20701,7 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
 <div class="modal-actions"><button class="close-button" id="closePurchase">انصراف</button><button class="confirm-button" id="beginCountryCheckout">ثبت خرید و ادامه پرداخت</button></div></div></div>
 <div class="modal" id="shopPurchaseModal"><div class="modal-box">
 <div class="modal-title" id="shopPurchaseTitle">💳 درخواست خرید فروشگاه</div><div class="modal-info" id="shopPurchaseInfo"></div>
-<div id="shopWalletTopupAmountWrap" class="hidden" style="margin:14px 0"><label class="form-label" for="shopWalletTopupAmount">مبلغ شارژ به تومان</label><input id="shopWalletTopupAmount" class="field" type="number" inputmode="numeric" min="10000" max="1000000000" step="1000" placeholder="مثلاً ۵۰۰۰۰" dir="ltr"></div>
+<div id="shopWalletTopupAmountWrap" class="hidden" style="margin:14px 0"><label class="form-label" for="shopWalletTopupAmount">مبلغ شارژ به تومان</label><input id="shopWalletTopupAmount" class="field" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1000" placeholder="مثلاً ۵۰۰۰۰" dir="ltr"></div>
 <div class="notice">پس از ثبت خرید وارد صفحه پرداخت می‌شوی. برای تکمیل درخواست ۳۰ دقیقه فرصت داری؛ تا نهایی‌سازی، درخواستی برای مدیریت ارسال نمی‌شود.</div>
 <div class="modal-actions"><button class="close-button" id="closeShopPurchase">انصراف</button><button class="confirm-button" id="beginShopCheckout">ثبت خرید و ادامه پرداخت</button></div></div></div>
 <section id="checkoutPage" class="page"><div class="checkout-shell waa-unified-checkout">
@@ -24306,7 +24306,7 @@ $("beginCountryCheckout").addEventListener("click",()=>beginCheckout("country"))
 $("beginShopCheckout").addEventListener("click",()=>{
  if(state.shopKind==="wallet_topup"){
   const amount=Number($("shopWalletTopupAmount").value);
-  if(!Number.isSafeInteger(amount)||amount<10000||amount>1000000000){alert("مبلغ شارژ باید بین ۱۰٬۰۰۰ تا ۱٬۰۰۰٬۰۰۰٬۰۰۰ تومان باشد.");return;}
+  if(!Number.isSafeInteger(amount)||amount<1||amount>9007199254740991){alert("مبلغ شارژ باید یک عدد صحیح مثبت باشد.");return;}
   state.shopPackage={code:"wallet_topup",name:"شارژ کیف پول",amount,price:amount};
  }
  beginCheckout("shop");
