@@ -178,7 +178,7 @@ function makeLabel(text, color) {
   c.width = 320; c.height = 72;
   const g = c.getContext("2d");
   g.clearRect(0, 0, 320, 72);
-  g.font = "bold 28px Tahoma, sans-serif";
+  g.font = "bold 23px Tahoma, sans-serif";
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.lineWidth = 6;
@@ -189,8 +189,8 @@ function makeLabel(text, color) {
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
-  spr.scale.set(0.27, 0.062, 1);
-  spr.userData.baseScale = { x: 0.27, y: 0.062 };
+  spr.scale.set(0.19, 0.044, 1);
+  spr.userData.baseScale = { x: 0.19, y: 0.044 };
   zoomSprites.push(spr);
   return spr;
 }
@@ -296,46 +296,46 @@ const NODES = [
 const COUNTRIES = [
   { name: "آرژانتین", lat: -34, lng: -64 },
   { name: "آفریقا جنوبی", lat: -29, lng: 24 },
-  { name: "آلبانی", lat: 41, lng: 20 },
-  { name: "آلمان", lat: 51, lng: 10 },
+  { name: "آلبانی", lat: 41, lng: 20, labelLat: 39.5, labelLng: 18.5 },
+  { name: "آلمان", lat: 51, lng: 10, labelLat: 53.2, labelLng: 12.8 },
   { name: "آمریکا", lat: 39, lng: -98 },
   { name: "اتحاد جماهیر شوروی", lat: 58, lng: 70 },
-  { name: "اتریش", lat: 47.5, lng: 14.5 },
+  { name: "اتریش", lat: 47.5, lng: 14.5, labelLat: 45.8, labelLng: 17.5 },
   { name: "اسپانیا", lat: 40, lng: -4 },
   { name: "استرالیا", lat: -25, lng: 134 },
   { name: "افغانستان", lat: 33, lng: 66 },
-  { name: "ایتالیا", lat: 42.5, lng: 12.5 },
+  { name: "ایتالیا", lat: 42.5, lng: 12.5, labelLat: 39.7, labelLng: 10.5 },
   { name: "ایران", lat: 32.5, lng: 54 },
   { name: "برزیل", lat: -10, lng: -52 },
-  { name: "بریتانیا", lat: 54, lng: -2 },
-  { name: "بلژیک", lat: 50.5, lng: 4.7 },
-  { name: "بلغارستان", lat: 42.7, lng: 25.5 },
+  { name: "بریتانیا", lat: 54, lng: -2, labelLat: 55.8, labelLng: -7.5 },
+  { name: "بلژیک", lat: 50.5, lng: 4.7, labelLat: 50.2, labelLng: 0.2 },
+  { name: "بلغارستان", lat: 42.7, lng: 25.5, labelLat: 40.8, labelLng: 27.5 },
   { name: "ترکیه", lat: 39, lng: 35 },
-  { name: "چکسلواکی", lat: 49.8, lng: 15.5 },
+  { name: "چکسلواکی", lat: 49.8, lng: 15.5, labelLat: 51.3, labelLng: 19.5 },
   { name: "چین", lat: 35, lng: 104 },
-  { name: "دانمارک", lat: 56, lng: 9 },
-  { name: "رومانی", lat: 45.8, lng: 24.9 },
+  { name: "دانمارک", lat: 56, lng: 9, labelLat: 58.2, labelLng: 11.5 },
+  { name: "رومانی", lat: 45.8, lng: 24.9, labelLat: 44.1, labelLng: 29.5 },
   { name: "ژاپن", lat: 36, lng: 138 },
   { name: "عربستان", lat: 24, lng: 45 },
-  { name: "فرانسه", lat: 46.5, lng: 2.2 },
-  { name: "فنلاند", lat: 64, lng: 26 },
+  { name: "فرانسه", lat: 46.5, lng: 2.2, labelLat: 45.3, labelLng: -2.5 },
+  { name: "فنلاند", lat: 64, lng: 26, labelLat: 67, labelLng: 30 },
   { name: "کانادا", lat: 58, lng: -100 },
-  { name: "لهستان", lat: 52, lng: 19 },
-  { name: "مجارستان", lat: 47.2, lng: 19.2 },
-  { name: "نروژ", lat: 64, lng: 11 },
-  { name: "هلند", lat: 52.1, lng: 5.3 },
+  { name: "لهستان", lat: 52, lng: 19, labelLat: 54.2, labelLng: 23 },
+  { name: "مجارستان", lat: 47.2, lng: 19.2, labelLat: 46.2, labelLng: 23 },
+  { name: "نروژ", lat: 64, lng: 11, labelLat: 66.5, labelLng: 7 },
+  { name: "هلند", lat: 52.1, lng: 5.3, labelLat: 53.3, labelLng: 1.5 },
   { name: "هند بریتانیا", lat: 22, lng: 78 },
   { name: "ونزوئلا", lat: 7, lng: -66 },
-  { name: "یوگسلاوی", lat: 44, lng: 20 },
-  { name: "یونان", lat: 39, lng: 22 },
-  { name: "کرواسی (در یوگسلاوی)", lat: 45.1, lng: 15.2 },
-  { name: "اسلواکی", lat: 48.7, lng: 19.5 },
+  { name: "یوگسلاوی", lat: 44, lng: 20, labelLat: 42.2, labelLng: 17.5 },
+  { name: "یونان", lat: 39, lng: 22, labelLat: 37, labelLng: 23.5 },
+  { name: "کرواسی (در یوگسلاوی)", lat: 45.1, lng: 15.2, labelLat: 43.8, labelLng: 12.2 },
+  { name: "اسلواکی", lat: 48.7, lng: 19.5, labelLat: 50.2, labelLng: 24 },
   { name: "نیوزیلند", lat: -41, lng: 174 },
   { name: "اتیوپی (اشغال ایتالیا)", lat: 9, lng: 40 },
-  { name: "سوئیس", lat: 46.8, lng: 8.2 },
-  { name: "سوئد", lat: 62, lng: 16 },
-  { name: "پرتغال", lat: 39.5, lng: -8 },
-  { name: "ایرلند", lat: 53, lng: -8 },
+  { name: "سوئیس", lat: 46.8, lng: 8.2, labelLat: 44.8, labelLng: 5.2 },
+  { name: "سوئد", lat: 62, lng: 16, labelLat: 64.5, labelLng: 19 },
+  { name: "پرتغال", lat: 39.5, lng: -8, labelLat: 37.5, labelLng: -12 },
+  { name: "ایرلند", lat: 53, lng: -8, labelLat: 51, labelLng: -12 },
 ];
 
 const pickables = [];
@@ -355,7 +355,7 @@ for (const n of NODES) {
 // Persian country names are displayed at their approximate geographic centers.
 for (const country of COUNTRIES) {
   const label = makeLabel(country.name, "#f4f8ff");
-  label.position.copy(latLng(country.lat, country.lng, 1.012));
+  label.position.copy(latLng(country.labelLat ?? country.lat, country.labelLng ?? country.lng, 1.02));
   label.userData.isCountryLabel = true;
   earth.add(label);
 }
@@ -391,11 +391,12 @@ async function addCountryBorders() {
       if (geom.type === "Polygon") rings.push(...geom.coordinates);
       if (geom.type === "MultiPolygon") geom.coordinates.forEach(poly => rings.push(...poly));
       for (const ring of rings) {
-        const points = ring.map(([lng, lat]) => latLng(lat, lng, 1.004));
+        const points = ring.map(([lng, lat]) => latLng(lat, lng, 1.022));
         if (points.length < 2) continue;
         const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
-          new THREE.LineBasicMaterial({ color: palette[index % palette.length], transparent: true, opacity: 0.88, depthTest: true }));
+          new THREE.LineBasicMaterial({ color: palette[index % palette.length], transparent: true, opacity: 1, depthTest: false }));
         line.userData.isCountryBorder = true;
+        line.renderOrder = 20;
         earth.add(line);
       }
     });
