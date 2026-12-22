@@ -352,7 +352,7 @@ for (const country of COUNTRIES) {
 /* Country borders with a rotating palette. */
 async function addCountryBorders() {
   try {
-    const response = await fetch("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson", { cache: "force-cache" });
+    const response = await fetch("https://demo.ldproxy.net/cshapes/collections/boundary/items?datetime=1939-01-01&limit=200", { cache: "force-cache" });
     if (!response.ok) throw new Error("country boundary data unavailable");
     const geo = await response.json();
     const palette = [0xffd166,0x65d6ff,0xe879f9,0x7ee787,0xff8a65,0xa5b4fc,0xf9a8d4,0x67e8a5];
