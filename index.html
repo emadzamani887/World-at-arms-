@@ -20924,13 +20924,25 @@ return String(v??"").replace(/[&<>"']/g,c=>({
 }[c]));
 }
 
-/* خطای جاوااسکریپت را با خطای واقعی شبکه اشتباه نمی‌گیریم. */
+/* پیام خطا برای بازیکن؛ جزئیات فنی فقط در کنسول باقی می‌ماند. */
 function errorMessage(e){
-const message=String(e?.message||"");
-if(e instanceof TypeError&&/failed to fetch|fetch failed|networkerror|load failed|network request failed/i.test(message)){
-return "ارتباط با سرور برقرار نشد. اینترنت یا دسترسی تابع را بررسی کن.";
+const raw=String(e?.message||"");
+if(e instanceof TypeError&&/failed to fetch|fetch failed|networkerror|load failed|network request failed/i.test(raw)){
+return "ارتباط با سرور برقرار نشد. اینترنت خود را بررسی کنید و دوباره تلاش کنید.";
 }
-return message||"خطای نامشخص رخ داد.";
+let payload=null;
+try{payload=JSON.parse(raw);}catch(_){}
+const dbMessage=String(payload?.message||payload?.error||raw);
+if(/یک درخواست شارژ کیف پول در انتظار بررسی داری|درخواست شارژ کیف پول.*در انتظار بررسی/i.test(dbMessage)){
+return "شما یک درخواست شارژ کیف پول در انتظار بررسی دارید. لطفاً تا مشخص شدن نتیجه آن صبر کنید.";
+}
+if(/درخواست.*در انتظار بررسی|درخواست.*pending/i.test(dbMessage)){
+return "شما یک درخواست قبلی در انتظار بررسی دارید. لطفاً ابتدا منتظر نتیجه آن بمانید.";
+}
+if(payload&&(payload.code||payload.details||payload.hint)||/\b(?:P0001|23505|23514|22P02|42501|PGRST\d+)\b/i.test(raw)){
+return "ثبت درخواست با مشکل مواجه شد. لطفاً کمی بعد دوباره تلاش کنید.";
+}
+return dbMessage||"خطای نامشخص رخ داد.";
 }
 
 function setBox(id,msg,error=false){
