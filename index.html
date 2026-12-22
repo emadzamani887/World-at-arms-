@@ -20970,9 +20970,11 @@ function beginCheckout(type){
  if(type==="shop"){
   $("shopPaymentChoices")?.classList.remove("hidden");
   $("shopDirectPaymentFields")?.classList.add("hidden");
-  $("checkoutTimer")?.closest(".checkout-timer-card")?.classList.add("hidden");
-  if(state.shopKind==="wallet_topup")$("shopPaymentChoices")?.classList.add("hidden");
-  else $("checkoutTimer")?.closest(".checkout-timer-card")?.classList.remove("hidden");
+  $("checkoutTimer")?.closest(".checkout-timer-card")?.classList.remove("hidden");
+  if(state.shopKind==="wallet_topup"){
+   $("shopPaymentChoices")?.classList.add("hidden");
+   $("shopDirectPaymentFields")?.classList.remove("hidden");
+  }
   const icon=state.shopKind==="diamonds"?"💎":state.shopKind==="premium"?"👑":state.shopKind==="wallet_topup"?"👛":"💵";
   setText("shopCheckoutTitle",state.shopKind==="wallet_topup"?"👛 شارژ کیف پول":icon+" خرید "+(state.shopPackage?.name||"بسته"));
   setText("shopCheckoutAmount",fa(amount)+" تومان");
