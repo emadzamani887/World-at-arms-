@@ -115,11 +115,12 @@ scene.add(fill);
 
 const earth = new THREE.Group();
 scene.add(earth);
+const zoomSprites = [];
 
 const sphereMat = new THREE.MeshPhongMaterial({
-  color: 0x1b5fb0,
-  shininess: 34,
-  specular: new THREE.Color(0x4d91c9),
+  color: 0x0756c4,
+  shininess: 78,
+  specular: new THREE.Color(0x65baff),
 });
 const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), sphereMat);
 earth.add(sphere);
@@ -137,7 +138,8 @@ new THREE.TextureLoader().load(
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
     sphereMat.map = tex;
-    sphereMat.color.set(0xffffff);
+    // A cool blue tint keeps the oceans vivid while preserving the satellite land texture.
+    sphereMat.color.set(0xa8d4ff);
     sphereMat.needsUpdate = true;
   }
 );
@@ -187,7 +189,9 @@ function makeLabel(text, color) {
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
-  spr.scale.set(0.48, 0.11, 1);
+  spr.scale.set(0.27, 0.062, 1);
+  spr.userData.baseScale = { x: 0.27, y: 0.062 };
+  zoomSprites.push(spr);
   return spr;
 }
 
@@ -231,7 +235,9 @@ function makeVectorBadge(kind, color) {
   g.restore();
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
-  spr.scale.set(0.145,0.145,1);
+  spr.scale.set(0.064,0.064,1);
+  spr.userData.baseScale = { x: 0.064, y: 0.064 };
+  zoomSprites.push(spr);
   return spr;
 }
 
@@ -318,7 +324,13 @@ for (const n of NODES) {
 
 }
 
-// Country names are intentionally hidden; borders remain visible for a clean strategic map.
+// Persian country names are displayed at their approximate geographic centers.
+for (const country of COUNTRIES) {
+  const label = makeLabel(country.name, "#f4f8ff");
+  label.position.copy(latLng(country.lat, country.lng, 1.012));
+  label.userData.isCountryLabel = true;
+  earth.add(label);
+}
 
 // Four compact vector markers for every playable country, arranged separately near its capital.
 const militaryKinds = ["tank", "anchor", "plane", "missile"];
@@ -462,6 +474,12 @@ function loop(t) {
   earth.rotation.x = rot.x;
   earth.rotation.y = rot.y;
   clouds.rotation.y += dt * 0.003;
+  // Markers and Persian country labels stay compact at default zoom and grow smoothly as the camera moves closer.
+  const zoomScale = THREE.MathUtils.clamp(Math.pow(2.6 / camDist, 0.88), 0.62, 1.85);
+  for (const sprite of zoomSprites) {
+    const base = sprite.userData.baseScale;
+    if (base) sprite.scale.set(base.x * zoomScale, base.y * zoomScale, 1);
+  }
   // Depth testing naturally hides markers on the far side of the globe.
   const len = camera.position.length() || 1;
   camera.position.multiplyScalar(camDist / len);
