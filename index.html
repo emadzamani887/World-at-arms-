@@ -4742,6 +4742,32 @@ body:after{
 #communicationsPage .resolution-form-section{border-color:#d9bd7a2c!important}
 #communicationsPage .comm-field{background:#0d1b20!important;border-color:#60756a!important;color:#f0eee3!important}
 #communicationsPage .resolution-create-trigger{border-radius:12px!important;min-height:43px!important}
+/* Wallet card inside Store */
+#shopPage .shop-wallet-card{
+ position:relative;overflow:hidden;margin:0 0 15px;padding:17px;border-radius:20px;
+ border:1px solid rgba(226,194,126,.62);
+ background:radial-gradient(circle at 8% 0%,rgba(221,185,112,.25),transparent 42%),
+ linear-gradient(135deg,#382c25 0%,#26372f 52%,#172b31 100%);
+ color:#f7ecd4;box-shadow:0 13px 30px #0005,inset 0 1px #fff2
+}
+#shopPage .shop-wallet-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#shopPage .shop-wallet-kicker{font-size:10px;letter-spacing:.7px;color:#d9c49b}
+#shopPage .shop-wallet-title{font-size:19px;font-weight:900;color:#ffe4a8;margin-top:3px}
+#shopPage .shop-wallet-emblem{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#b38a4b,#e3c77e);color:#2c241b;font-size:25px;box-shadow:0 5px 15px #0004}
+#shopPage .shop-wallet-balances{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 13px}
+#shopPage .shop-wallet-balance{padding:12px;border:1px solid #d5bd8047;border-radius:13px;background:#071b1c55}
+#shopPage .shop-wallet-balance small{display:block;color:#d6c9aa;font-size:10px}
+#shopPage .shop-wallet-balance strong{display:block;margin-top:5px;color:#ffe2a0;font-size:17px;font-variant-numeric:tabular-nums}
+#shopPage .shop-wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#shopPage .shop-wallet-actions button{min-height:42px;border-radius:12px;font-weight:900;font-size:11px}
+#shopPage .shop-wallet-charge{border:1px solid #f1d89b;background:linear-gradient(120deg,#c59b55,#f0d48d);color:#292319}
+#shopPage .shop-wallet-history{border:1px solid #819b91;background:#203d3b;color:#f0e7d0}
+#shopPage .shop-wallet-transactions{margin:12px 0 16px;padding:12px;border:1px solid #8a79514d;border-radius:14px;background:#102328;color:#e8e1d1}
+#shopPage .shop-wallet-tx{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff16;font-size:11px}
+#shopPage .shop-wallet-tx:last-child{border-bottom:0}
+#shopPage .shop-wallet-tx strong{color:#f3d48e;white-space:nowrap}
+#shopPage .shop-wallet-muted{color:#b6b6a8;font-size:10px}
+@media(max-width:420px){#shopPage .shop-wallet-card{padding:13px}#shopPage .shop-wallet-balance strong{font-size:14px}}
 /* Store and checkout */
 #shopPage .shop-panel{background:linear-gradient(145deg,#1c3032,#132328)!important}
 #shopPage .shop-balance{
@@ -20788,20 +20814,26 @@ if(tg){
 
 /* بازیابی امن داده امضاشده تلگرام؛ در صورت نبودن SDK از پارامتر tgWebAppData استفاده می‌شود. */
 function getTelegramInitData(){
-const sdkData=typeof tg?.initData==="string"?tg.initData.trim():"";
-if(sdkData)return sdkData;
+let signedData=typeof tg?.initData==="string"?tg.initData.trim():"";
 try{
+if(!signedData){
 const hash=String(window.location.hash||"").replace(/^#/,"");
 const search=String(window.location.search||"").replace("?","");
 for(const source of [hash,search]){
 const params=new URLSearchParams(source);
 const data=params.get("tgWebAppData");
-if(typeof data==="string"&&data.trim())return data.trim();
+if(typeof data==="string"&&data.trim()){signedData=data.trim();break;}
 }
-return "";
+}
+if(signedData){
+const rawUser=new URLSearchParams(signedData).get("user");
+const currentUser=rawUser?JSON.parse(rawUser):null;
+if(currentUser?.id&&typeof state!=="undefined")state.player=currentUser;
+}
+return signedData;
 }catch(e){
 console.warn("TELEGRAM INIT DATA",e);
-return "";
+return signedData||"";
 }
 }
 
@@ -22947,12 +22979,72 @@ function premiumRemainingLabel(){
  const hours=Math.floor((ms%86400000)/3600000);
  return days+" روز"+(days<=1?" و "+hours+" ساعت":"");
 }
+async function loadWalletOverview(){
+ const box=$("shopWalletTransactions");
+ try{
+  const result=await postFunction(PURCHASE_URL,{action:"wallet_overview",initData:getTelegramInitData()});
+  if(result?.success!==true)throw new Error(result?.error||"دریافت کیف پول ناموفق بود.");
+  const country=result.country||{};
+  if(state.myCountry){
+   state.myCountry.balance=Number(country.balance||0);
+   state.myCountry.diamonds=Number(country.diamonds||0);
+   state.myCountry.player_telegram_id=String(state.player?.id||state.myCountry.player_telegram_id||"");
+   if(state.player?.username)state.myCountry.player_telegram_username=state.player.username;
+  }
+  setText("shopWalletMoney",fa(country.balance||0));
+  setText("shopWalletDiamonds",fa(country.diamonds||0));
+  setText("shopWalletIncome",fa(country.daily_income||0));
+  if(box&&box.dataset.open==="true")renderWalletTransactions(result.transactions||[]);
+  return result;
+ }catch(e){
+  console.warn("WALLET OVERVIEW",e);
+  setText("shopWalletMoney",fa(state.myCountry?.balance||0));
+  setText("shopWalletDiamonds",fa(getDiamondBalance()));
+  setText("shopWalletIncome",fa(state.myCountry?.daily_income||0));
+  if(box&&box.dataset.open==="true")box.innerHTML='<div class="shop-wallet-muted">دریافت تاریخچه تراکنش‌ها ناموفق بود. دوباره تلاش کن.</div>';
+  return null;
+ }
+}
+function renderWalletTransactions(rows){
+ const box=$("shopWalletTransactions");if(!box)return;
+ box.dataset.open="true";
+ if(!Array.isArray(rows)||!rows.length){
+  box.innerHTML='<div class="shop-wallet-muted">هنوز تراکنشی برای این کشور ثبت نشده است.</div>';
+  return;
+ }
+ box.innerHTML=rows.map(tx=>{
+  const date=tx.created_at?new Date(tx.created_at).toLocaleString("fa-IR",{dateStyle:"short",timeStyle:"short"}):"";
+  const amount=Number(tx.amount||0);
+  const sign=amount>0?"+":amount<0?"−":"";
+  return '<div class="shop-wallet-tx"><div><b>'+escapeHTML(tx.reason||tx.transaction_type||"تراکنش")+'</b><div class="shop-wallet-muted">'+escapeHTML(date)+'</div></div><strong>'+sign+fa(Math.abs(amount))+'</strong></div>';
+ }).join("");
+}
+function toggleWalletTransactions(){
+ const box=$("shopWalletTransactions");if(!box)return;
+ const open=box.dataset.open!=="true";
+ box.dataset.open=open?"true":"false";
+ box.classList.toggle("hidden",!open);
+ if(open)loadWalletOverview();
+}
 function renderShopHome(){
  refreshPremiumStatus().then(active=>{const card=$("shopPremiumCategory");if(card&&active){card.classList.add("purchased");const sub=card.querySelector("small");if(sub)sub.textContent="خریداری شده • "+premiumRemainingLabel()+" باقی‌مانده";const price=card.querySelector(".shop-premium-price");if(price)price.textContent="✓ فعال";}});
  setText("shopDiamonds",fa(getDiamondBalance()));
  state.shopKind=null;state.shopPackage=null;
  const root=$("shopContent");if(!root)return;
  root.innerHTML=`
+  <section class="shop-wallet-card" aria-label="کیف پول بازی">
+   <div class="shop-wallet-top"><div><div class="shop-wallet-kicker">WORLDINWAR • DIGITAL WALLET</div><div class="shop-wallet-title">کیف پول من</div></div><div class="shop-wallet-emblem">👛</div></div>
+   <div class="shop-wallet-balances">
+    <div class="shop-wallet-balance"><small>💰 موجودی خزانه</small><strong id="shopWalletMoney">${fa(state.myCountry?.balance||0)}</strong></div>
+    <div class="shop-wallet-balance"><small>💎 موجودی الماس</small><strong id="shopWalletDiamonds">${fa(getDiamondBalance())}</strong></div>
+   </div>
+   <div class="shop-wallet-muted">درآمد روزانه: <b id="shopWalletIncome">${fa(state.myCountry?.daily_income||0)}</b></div>
+   <div class="shop-wallet-actions" style="margin-top:12px">
+    <button type="button" class="shop-wallet-charge" id="shopWalletCharge">＋ شارژ کیف پول</button>
+    <button type="button" class="shop-wallet-history" id="shopWalletHistory">↻ تراکنش‌ها</button>
+   </div>
+  </section>
+  <div id="shopWalletTransactions" class="shop-wallet-transactions hidden" data-open="false"></div>
   <div id="shopCategoryGrid" class="shop-category-grid">
    <button class="shop-category-card shop-money-category" type="button" data-shop-kind="money"><span class="shop-category-icon">💵</span><strong>پول</strong><small>بسته‌های دلار برای خزانه کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span></button>
    <button class="shop-category-card shop-diamond-category" type="button" data-shop-kind="diamonds"><span class="shop-category-icon">💎</span><strong>الماس</strong><small>خرید الماس برای حساب کشور</small><span class="shop-category-arrow">مشاهده بسته‌ها ←</span></button>
@@ -22960,7 +23052,10 @@ function renderShopHome(){
   </div>
   <div id="shopPackagePanel" class="hidden"><div class="shop-package-heading"><button id="shopBackCategories" type="button" class="btn btn-quiet">→ بازگشت</button><strong id="shopPackageTitle">بسته‌ها</strong></div><div id="shopPackageGrid" class="shop-package-grid"></div></div>
   <p class="shop-purchase-note">اعتبار فقط پس از بررسی و تأیید درخواست توسط مدیریت به کشور افزوده می‌شود.</p>`;
+ root.querySelector("#shopWalletCharge")?.addEventListener("click",()=>showShopPackages("money"));
+ root.querySelector("#shopWalletHistory")?.addEventListener("click",toggleWalletTransactions);
  root.querySelectorAll("[data-shop-kind]").forEach(b=>b.addEventListener("click",()=>showShopPackages(b.dataset.shopKind)));
+ void loadWalletOverview();
 }
 function showShopPackages(kind){
  if(!SHOP_PACKAGES[kind])return;
