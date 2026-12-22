@@ -20973,13 +20973,16 @@ state.currentView=id;
 if(id==="mapPage"){
  const frame=$("worldGlobeFrame");
  if(frame){
+  const ownerName=state.myCountry?.country_name||state.myCountry?.name||state.myCountry?.countryName||"";
+  const sendOwner=()=>{try{frame.contentWindow?.postMessage({type:"waa-globe-owner",countryName:ownerName},"*");}catch(_){}};
   const resizeFrame=()=>{try{frame.contentWindow?.postMessage({type:"waa-globe-resize"},"*");}catch(_){}};
   if(frame.dataset.started!=="1"){
    frame.dataset.started="1";
-   frame.addEventListener("load",()=>requestAnimationFrame(resizeFrame),{once:true});
+   frame.addEventListener("load",()=>{requestAnimationFrame(resizeFrame);sendOwner();},{once:true});
    frame.src=frame.dataset.src||"./world-globe.html";
   }
   requestAnimationFrame(resizeFrame);
+  sendOwner();
  }
 }
 refreshPendingCheckoutNotice();
