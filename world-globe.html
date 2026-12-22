@@ -399,7 +399,32 @@ async function addCountryBorders() {
         earth.add(line);
       }
     });
-  } catch (error) { console.warn("Country borders could not be loaded", error); }
+  } catch (error) {
+    console.warn("Historical country borders unavailable; loading visible fallback borders", error);
+    try {
+      const fallbackResponse = await fetch("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson", { cache: "force-cache" });
+      if (!fallbackResponse.ok) throw new Error("fallback country boundaries unavailable");
+      const fallbackGeo = await fallbackResponse.json();
+      const fallbackPalette = [0xffd166,0x65d6ff,0xe879f9,0x7ee787,0xff8a65,0xa5b4fc,0xf9a8d4,0x67e8a5];
+      fallbackGeo.features.forEach((feature, index) => {
+        const geom = feature.geometry;
+        if (!geom) return;
+        const rings = [];
+        if (geom.type === "Polygon") rings.push(...geom.coordinates);
+        if (geom.type === "MultiPolygon") geom.coordinates.forEach(poly => rings.push(...poly));
+        for (const ring of rings) {
+          const points = ring.map(([lng, lat]) => latLng(lat, lng, 1.004));
+          if (points.length < 2) continue;
+          const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
+            new THREE.LineBasicMaterial({ color: fallbackPalette[index % fallbackPalette.length], transparent: true, opacity: 0.88, depthTest: true }));
+          line.userData.isCountryBorder = true;
+          earth.add(line);
+        }
+      });
+    } catch (fallbackError) {
+      console.warn("Country border fallback also failed", fallbackError);
+    }
+  }
 }
 addCountryBorders();
 
