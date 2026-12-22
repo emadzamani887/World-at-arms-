@@ -20933,6 +20933,12 @@ return "شما یک درخواست شارژ کیف پول در انتظار بر
 if(/درخواست.*در انتظار بررسی|درخواست.*pending/i.test(dbMessage)){
 return "شما یک درخواست قبلی در انتظار بررسی دارید. لطفاً ابتدا منتظر نتیجه آن بمانید.";
 }
+if(/موجودی کیف پول.*کافی نیست|insufficient.*(wallet|balance)|wallet.*balance.*insufficient/i.test(dbMessage+" "+raw)){
+return "موجودی کیف پول برای خرید این بسته کافی نیست. موجودی فعلی و مبلغ بسته انتخابی را بررسی کنید.";
+}
+if(/کشور فعال شما.*پیدا نشد|کشور.*این جهان.*پیدا نشد/i.test(dbMessage)){
+return dbMessage;
+}
 if(payload&&(payload.code||payload.details||payload.hint)||/\b(?:P0001|23505|23514|22P02|42501|PGRST\d+)\b/i.test(raw)){
 return "ثبت درخواست با مشکل مواجه شد. لطفاً کمی بعد دوباره تلاش کنید.";
 }
