@@ -391,12 +391,12 @@ async function addCountryBorders() {
       if (geom.type === "Polygon") rings.push(...geom.coordinates);
       if (geom.type === "MultiPolygon") geom.coordinates.forEach(poly => rings.push(...poly));
       for (const ring of rings) {
-        const points = ring.map(([lng, lat]) => latLng(lat, lng, 1.022));
+        const points = ring.map(([lng, lat]) => latLng(lat, lng, 1.006));
         if (points.length < 2) continue;
         const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
-          new THREE.LineBasicMaterial({ color: palette[index % palette.length], transparent: true, opacity: 1, depthTest: false }));
+          new THREE.LineBasicMaterial({ color: palette[index % palette.length], transparent: true, opacity: 0.96, depthTest: true, depthWrite: false }));
         line.userData.isCountryBorder = true;
-        line.renderOrder = 20;
+        line.renderOrder = 2;
         earth.add(line);
       }
     });
@@ -414,10 +414,10 @@ async function addCountryBorders() {
         if (geom.type === "Polygon") rings.push(...geom.coordinates);
         if (geom.type === "MultiPolygon") geom.coordinates.forEach(poly => rings.push(...poly));
         for (const ring of rings) {
-          const points = ring.map(([lng, lat]) => latLng(lat, lng, 1.004));
+          const points = ring.map(([lng, lat]) => latLng(lat, lng, 1.006));
           if (points.length < 2) continue;
           const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
-            new THREE.LineBasicMaterial({ color: fallbackPalette[index % fallbackPalette.length], transparent: true, opacity: 0.88, depthTest: true }));
+            new THREE.LineBasicMaterial({ color: fallbackPalette[index % fallbackPalette.length], transparent: true, opacity: 0.96, depthTest: true, depthWrite: false }));
           line.userData.isCountryBorder = true;
           earth.add(line);
         }
