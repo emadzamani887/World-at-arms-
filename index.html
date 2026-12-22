@@ -6541,7 +6541,17 @@ body:has(#managementPage.active) .home-construction-panel .section-title small{c
 }
 </style>
 
-</head>
+<style id="wallet-confirm-style">
+#shopCheckoutPanel .shop-wallet-confirm{margin:14px 0;padding:18px;border:1px solid rgba(226,194,126,.55);border-radius:18px;background:linear-gradient(145deg,#263a35,#17272d);color:#f4ead3;box-shadow:0 12px 26px #0004}
+#shopCheckoutPanel .shop-wallet-confirm-icon{font-size:30px;text-align:center}
+#shopCheckoutPanel .shop-wallet-confirm h3{text-align:center;color:#ffe1a0;margin:8px 0}
+#shopCheckoutPanel .shop-wallet-confirm p{text-align:center;color:#d4d7cb;font-size:12px;line-height:1.9}
+#shopCheckoutPanel .shop-wallet-confirm-row{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #ffffff20;font-size:13px}
+#shopCheckoutPanel .shop-wallet-confirm-row strong{color:#f7e5b7}
+#shopCheckoutPanel .shop-wallet-confirm-row.total strong{font-size:17px;color:#ffdc88}
+#shopCheckoutPanel .shop-wallet-confirm-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:9px;margin-top:16px}
+#shopCheckoutPanel .shop-wallet-confirm-actions button{min-height:44px;border-radius:12px;font-weight:800}
+</style></head>
 
 <body>
 <div class="container">
@@ -20735,6 +20745,17 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
  <button type="button" class="shop-payment-choice direct" id="chooseDirectShopPayment"><span class="shop-payment-choice-icon">💳</span><span><strong>پرداخت مستقیم</strong><small>ثبت رسید و تأیید توسط مدیریت، مثل روش فعلی</small></span><b>←</b></button>
  <button type="button" class="shop-payment-choice wallet" id="chooseWalletShopPayment"><span class="shop-payment-choice-icon">👛</span><span><strong>پرداخت از کیف پول</strong><small>کسر خودکار موجودی و تأیید فوری خرید</small></span><b>←</b></button>
 </div>
+<div id="shopWalletConfirmPanel" class="shop-wallet-confirm hidden">
+ <div class="shop-wallet-confirm-icon">👛</div>
+ <h3>تأیید پرداخت از کیف پول</h3>
+ <p>با تأیید شما، مبلغ زیر از موجودی کیف پول کسر و خرید فوراً انجام می‌شود.</p>
+ <div class="shop-wallet-confirm-row"><span>بسته انتخابی</span><strong id="walletConfirmPackage">—</strong></div>
+ <div class="shop-wallet-confirm-row total"><span>مبلغ قابل پرداخت</span><strong id="walletConfirmAmount">— تومان</strong></div>
+ <div class="shop-wallet-confirm-actions">
+  <button type="button" id="cancelWalletConfirmation" class="checkout-back-button">بازگشت</button>
+  <button type="button" id="confirmWalletShopPurchase" class="checkout-finalize">تأیید و پرداخت</button>
+ </div>
+</div>
 <div id="shopDirectPaymentFields" class="hidden">
 <div class="checkout-order-summary"><div class="checkout-order-status"><span class="checkout-status-dot"></span> در انتظار پرداخت و ارسال رسید</div><div class="checkout-amount-box"><small>مبلغ قابل پرداخت</small><strong id="shopCheckoutAmount">— تومان</strong></div><div class="checkout-order-meta"><div><small>شماره سفارش</small><strong id="shopCheckoutOrder">WW-00000</strong></div><div><small>شروع سفارش</small><strong id="shopCheckoutStartedAt">—</strong></div></div></div>
 <div class="checkout-coupon"><div class="checkout-coupon-title"><span>🏷️ کد تخفیف داری؟</span><small>اعمال تخفیف</small></div><div class="checkout-coupon-row"><input id="shopDiscountCode" class="field" type="text" maxlength="40" placeholder="کد تخفیف را وارد کن" autocomplete="off"><button type="button" id="shopApplyDiscount" class="checkout-coupon-button">اعمال کد</button></div><small class="checkout-coupon-hint">بخش کد تخفیف به‌زودی فعال می‌شود.</small></div>
@@ -20954,6 +20975,7 @@ function beginCheckout(type){
  $("countryCheckoutPanel").classList.toggle("hidden",type!=="country");
  if(type==="shop"){
   $("shopPaymentChoices")?.classList.remove("hidden");
+  $("shopWalletConfirmPanel")?.classList.add("hidden");
   $("shopDirectPaymentFields")?.classList.add("hidden");
   $("checkoutTimer")?.closest(".checkout-timer-card")?.classList.remove("hidden");
   if(state.shopKind==="wallet_topup"){
@@ -23141,14 +23163,29 @@ function chooseDirectShopPayment(){
  $("shopPaymentChoices")?.classList.add("hidden");
  $("shopDirectPaymentFields")?.classList.remove("hidden");
 }
-async function payShopWithWallet(){
+function payShopWithWallet(){
  if(state.purchasing)return;
  const kind=state.shopKind,pkg=state.shopPackage;
  if(!pkg||!SHOP_PACKAGES[kind]?.some(x=>x.code===pkg.code))return alert("بسته انتخاب‌شده معتبر نیست.");
  if(!state.myCountry?.world_id)return alert("کشور فعال شما پیدا نشد.");
- const button=$("chooseWalletShopPayment");
+ setText("walletConfirmPackage",pkg.name);
+ setText("walletConfirmAmount",fa(pkg.price)+" تومان");
+ $("shopPaymentChoices")?.classList.add("hidden");
+ $("shopWalletConfirmPanel")?.classList.remove("hidden");
+}
+function cancelWalletConfirmation(){
+ if(state.purchasing)return;
+ $("shopWalletConfirmPanel")?.classList.add("hidden");
+ $("shopPaymentChoices")?.classList.remove("hidden");
+}
+async function confirmWalletShopPurchase(){
+ if(state.purchasing)return;
+ const kind=state.shopKind,pkg=state.shopPackage;
+ if(!pkg||!SHOP_PACKAGES[kind]?.some(x=>x.code===pkg.code))return alert("بسته انتخاب‌شده معتبر نیست.");
+ if(!state.myCountry?.world_id)return alert("کشور فعال شما پیدا نشد.");
+ const button=$("confirmWalletShopPurchase");
  state.purchasing=true;
- if(button){button.disabled=true;button.querySelector("small").textContent="در حال بررسی موجودی و ثبت خرید...";}
+ if(button){button.disabled=true;button.textContent="در حال بررسی موجودی...";}
  try{
   const result=await postFunction(PURCHASE_URL,{action:"wallet_shop_purchase",initData:getTelegramInitData(),world_id:state.myCountry.world_id,purchase_type:kind,package_code:pkg.code});
   if(result?.success!==true)throw new Error(result?.error||"پرداخت از کیف پول انجام نشد.");
@@ -23156,7 +23193,7 @@ async function payShopWithWallet(){
   state.shopPackage=null;
   await loadWalletOverview();
   if(kind==="premium")await refreshPremiumStatus();
-  alert("خرید با موفقیت تأیید شد. مبلغ از کیف پول کسر شد و نیازی به تأیید مدیریت نیست.\nموجودی جدید: "+fa(result.balance)+" تومان");
+  alert("خرید با موفقیت انجام شد. مبلغ از کیف پول کسر شد.\nموجودی جدید: "+fa(result.balance)+" تومان");
   showPage("shopPage");
   renderShopHome();
  }catch(e){
@@ -23164,7 +23201,7 @@ async function payShopWithWallet(){
   alert("پرداخت از کیف پول انجام نشد:\n"+errorMessage(e));
  }finally{
   state.purchasing=false;
-  if(button){button.disabled=false;const small=button.querySelector("small");if(small)small.textContent="کسر خودکار موجودی و تأیید فوری خرید";}
+  if(button){button.disabled=false;button.textContent="تأیید و پرداخت";}
  }
 }
 
@@ -24374,6 +24411,8 @@ $("beginShopCheckout").addEventListener("click",()=>{
 });
 $("chooseDirectShopPayment")?.addEventListener("click",chooseDirectShopPayment);
 $("chooseWalletShopPayment")?.addEventListener("click",payShopWithWallet);
+$("cancelWalletConfirmation")?.addEventListener("click",cancelWalletConfirmation);
+$("confirmWalletShopPurchase")?.addEventListener("click",confirmWalletShopPurchase);
 document.querySelectorAll("[data-wallet-amount]").forEach(b=>b.addEventListener("click",()=>{
  $("shopWalletTopupAmount").value=b.dataset.walletAmount;
  document.querySelectorAll("[data-wallet-amount]").forEach(x=>x.classList.toggle("active",x===b));
