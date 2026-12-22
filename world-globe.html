@@ -381,12 +381,12 @@ for (const country of COUNTRIES) {
 async function addCountryBorders() {
   const palette = [0xffd166,0x65d6ff,0xe879f9,0x7ee787,0xff8a65,0xa5b4fc,0xf9a8d4,0x67e8a5];
   try {
-    const url = "https://demo.ldproxy.net/cshapes/collections/boundary/items?datetime=1939-09-01&limit=500&f=json";
+    const url = "https://demo.ldproxy.net/cshapes/collections/boundary/items?datetime=1939-09-01&limit=200";
     const response = await fetch(url, {
       method: "GET",
       mode: "cors",
       cache: "no-cache",
-      headers: { "Accept": "application/geo+json, application/json" }
+      headers: { "Accept": "application/geo+json" }
     });
     if (!response.ok) throw new Error("CShapes request failed: HTTP " + response.status);
 
