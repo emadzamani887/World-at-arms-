@@ -536,7 +536,7 @@ async function addCountryBorders() {
       if (index % 8 === 0) await new Promise(resolve => requestAnimationFrame(resolve));
       const feature = features[index];
       const geom = feature && feature.geometry;
-      if (!geom || !Array.isArray(geom.coordinates)) return;
+      if (!geom || !Array.isArray(geom.coordinates)) continue;
       const props = feature.properties || {};
       const status = Number(props.status ?? props.STATUS ?? 1);
       const ruledBy = Number(props.ruledby ?? props.RULEDBY ?? 0);
