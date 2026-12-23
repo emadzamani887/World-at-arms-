@@ -20,9 +20,8 @@
       width: 100%;
       height: 100%;
       touch-action: none;
-      cursor: grab;
+      cursor: default;
     }
-    #c:active { cursor: grabbing; }
     #hud {
       position: fixed;
       left: 12px;
@@ -65,7 +64,6 @@
   <div id="tip"></div>
   <div id="hud">
     <b>نقشه جهان · ۱۹۳۹</b><br>تاریخ مرزبندی: ۱ سپتامبر ۱۹۳۹<br>
-    برای چرخاندن کره، بکشید<br>
     برای بزرگ‌نمایی، اسکرول یا دو انگشت را به‌کار ببرید<br>
     برای دیدن جزئیات، یک نشانگر را انتخاب کنید
   </div>
@@ -126,12 +124,6 @@ const sphereMat = new THREE.MeshPhongMaterial({
 const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), sphereMat);
 earth.add(sphere);
 
-const atmos = new THREE.Mesh(
-  new THREE.SphereGeometry(1.055, 80, 48),
-  new THREE.MeshBasicMaterial({ color: 0x48baff, transparent: true, opacity: 0.28, side: THREE.BackSide })
-);
-earth.add(atmos);
-
 /* load earth texture — if fails, solid ocean stays (never black) */
 new THREE.TextureLoader().load(
   "https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg",
@@ -149,7 +141,7 @@ new THREE.TextureLoader().load(
 const cloudMaterial = new THREE.MeshPhongMaterial({
   color: 0xffffff,
   transparent: true,
-  opacity: 0.29,
+  opacity: 0.42,
   depthWrite: false
 });
 const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 64), cloudMaterial);
@@ -378,7 +370,7 @@ for (const country of COUNTRIES) {
 
 /* Historical country borders: CShapes snapshot for 1 September 1939. */
 async function addCountryBorders() {
-  const palette = [0x9bb7df,0xb7c9a8,0xd7b48c,0xa9c8c0,0xc3b3d9,0xd6c58e,0x9eb8c9,0xd3a6a1,0xa8c5a0,0xb8b1d5,0xd1b7a0,0x91bfc0];
+  const palette = [0xffd166,0x65d6ff,0xe879f9,0x7ee787,0xff8a65,0xa5b4fc,0xf9a8d4,0x67e8a5];
   // Historical Germany polygon (1938): includes Austria after the Anschluss
   // and the Sudetenland after the Munich Agreement; Prague/Bohemia remain outside.
   // Source: aourednik/historical-basemaps, GPL-3.0, geojson/world_1938.geojson.
@@ -655,9 +647,7 @@ async function addCountryBorders() {
 addCountryBorders();
 
 /* interaction */
-const rot = { x: 0.22, y: -0.55 };
-const target = { x: 0.22, y: -0.55 };
-let dragging = false, moved = 0, lx = 0, ly = 0;
+let dragging = false, moved = 0;
 const ray = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
@@ -698,16 +688,11 @@ function ndc(e) {
 }
 
 canvas.addEventListener("pointerdown", (e) => {
-  dragging = true; moved = 0; lx = e.clientX; ly = e.clientY;
+  dragging = true; moved = 0;
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove", (e) => {
-  if (!dragging) return;
-  const dx = e.clientX - lx, dy = e.clientY - ly;
-  moved += Math.abs(dx) + Math.abs(dy);
-  lx = e.clientX; ly = e.clientY;
-  target.y += dx * 0.005;
-  target.x = Math.max(-1.2, Math.min(1.2, target.x + dy * 0.004));
+  if (dragging) moved += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0);
 });
 canvas.addEventListener("pointerup", (e) => {
   dragging = false;
@@ -747,12 +732,8 @@ let last = performance.now();
 function loop(t) {
   const dt = Math.min((t - last) / 1000, 0.05);
   last = t;
-  if (!dragging) target.y += dt * 0.07;
-  rot.x += (target.x - rot.x) * 0.12;
-  rot.y += (target.y - rot.y) * 0.12;
-  earth.rotation.x = rot.x;
-  earth.rotation.y = rot.y;
-  clouds.rotation.y += dt * 0.003;
+  // The globe remains fixed; only the cloud layer drifts very slowly for a natural atmosphere.
+  clouds.rotation.y += dt * 0.0012;
   // Country labels and all map markers stay compact; they shrink as the camera zooms in and grow as it zooms out.
   const zoomScale = THREE.MathUtils.clamp(Math.pow(camDist / 2.6, 0.62), 0.68, 1.48);
   for (const sprite of zoomSprites) {
