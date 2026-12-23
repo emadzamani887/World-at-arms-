@@ -141,8 +141,8 @@ new THREE.TextureLoader().load(
 const cloudMaterial = new THREE.MeshPhongMaterial({
   color: 0xffffff,
   transparent: true,
-  opacity: 0.38,
-  alphaTest: 0.015,
+  opacity: 0.48,
+  alphaTest: 0.045,
   depthWrite: false
 });
 const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 128, 96), cloudMaterial);
@@ -563,9 +563,10 @@ async function addCountryBorders() {
           }
         }
       }
-      const hex = 0xf4f7fb; // Uniform white borders; no country fill colors.
-      // Give each sovereign country a soft, distinct surface tint; dependencies keep their administering power's tint.
-      // Country surfaces are intentionally left unpainted to preserve the satellite Earth texture.
+      // Restore subtle country colors while keeping the satellite terrain visible.
+      const surfaceHex = isDependency ? ownerHex : palette[index % palette.length];
+      if (polygons.length && ruledBy !== 255) appendSurface(polygons, surfaceHex, 1.0025);
+      const hex = 0xf4f7fb;
       const cr = ((hex >> 16) & 255) / 255;
       const cg = ((hex >> 8) & 255) / 255;
       const cb = (hex & 255) / 255;
@@ -610,7 +611,7 @@ async function addCountryBorders() {
         new THREE.MeshBasicMaterial({
           vertexColors: true,
           transparent: true,
-          opacity: 0.60,
+          opacity: 0.24,
           depthTest: true,
           depthWrite: false,
           side: THREE.DoubleSide
@@ -647,12 +648,16 @@ addCountryBorders();
 
 /* interaction: single-finger drag rotates; two-finger pinch only zooms */
 let dragging = false, moved = 0, lastPointerX = 0, lastPointerY = 0;
-const activePointers = new Set();
+const activePointers = new Map();
+let pinchDistance = 0;
 const ray = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
 function resize() {
-  const w = innerWidth, h = innerHeight;
+  const host = canvas.parentElement || document.body;
+  const rect = host.getBoundingClientRect();
+  const w = Math.max(1, Math.round(rect.width || innerWidth));
+  const h = Math.max(1, Math.round(rect.height || innerHeight));
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
@@ -688,17 +693,27 @@ function ndc(e) {
 }
 
 canvas.addEventListener("pointerdown", (e) => {
-  activePointers.add(e.pointerId);
+  activePointers.set(e.pointerId, {x:e.clientX,y:e.clientY});
   if (activePointers.size === 1) {
     dragging = true; moved = 0;
     lastPointerX = e.clientX; lastPointerY = e.clientY;
   } else {
-    // A multi-touch gesture is reserved exclusively for zooming.
+    // Pinch zoom is handled here only (not by a second touch listener).
     dragging = false;
+    const pts = [...activePointers.values()];
+    pinchDistance = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
   }
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove", (e) => {
+  if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, {x:e.clientX,y:e.clientY});
+  if (activePointers.size >= 2) {
+    const pts = [...activePointers.values()];
+    const nextDistance = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+    if (pinchDistance > 0) camDist = THREE.MathUtils.clamp(camDist * Math.pow(pinchDistance / Math.max(1,nextDistance), 0.012), 1.55, 4.2);
+    pinchDistance = nextDistance;
+    return;
+  }
   if (!dragging || activePointers.size !== 1) return;
   const dx = e.clientX - lastPointerX;
   const dy = e.clientY - lastPointerY;
@@ -711,6 +726,7 @@ canvas.addEventListener("pointermove", (e) => {
 });
 canvas.addEventListener("pointerup", (e) => {
   activePointers.delete(e.pointerId);
+  pinchDistance = 0;
   dragging = false;
   if (activePointers.size > 0 || moved > 8) return;
   ndc(e);
@@ -726,32 +742,16 @@ canvas.addEventListener("pointerup", (e) => {
 });
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
-  camDist = Math.max(1.55, Math.min(4.2, camDist + e.deltaY * 0.002));
+  camDist = THREE.MathUtils.clamp(camDist * Math.exp(e.deltaY * 0.001), 1.55, 4.2);
 }, { passive: false });
-
-let pinch = 0;
-canvas.addEventListener("touchmove", (e) => {
-  e.preventDefault();
-  if (e.touches.length >= 2) {
-    dragging = false;
-    const d = Math.hypot(
-      e.touches[0].clientX - e.touches[1].clientX,
-      e.touches[0].clientY - e.touches[1].clientY
-    );
-    if (pinch) camDist = Math.max(1.55, Math.min(4.2, camDist + (pinch - d) * 0.01));
-    pinch = d;
-  }
-}, { passive: false });
-canvas.addEventListener("touchend", () => { pinch = 0; });
-canvas.addEventListener("touchcancel", () => { pinch = 0; });
 
 let last = performance.now();
 function loop(t) {
   const dt = Math.min((t - last) / 1000, 0.05);
   last = t;
   // Very slow continuous rotation, with an independent gentle drift of the cloud layer.
-  earth.rotation.y += dt * 0.025;
-  clouds.rotation.y += dt * 0.006;
+  earth.rotation.y += dt * 0.018;
+  clouds.rotation.y += dt * 0.010;
   // Country labels and all map markers stay compact; they shrink as the camera zooms in and grow as it zooms out.
   const zoomScale = THREE.MathUtils.clamp(Math.pow(camDist / 2.6, 0.62), 0.68, 1.48);
   for (const sprite of zoomSprites) {
