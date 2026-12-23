@@ -89,6 +89,7 @@ renderer.setClearColor(0x010611, 1);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
 let camDist = 2.6;
+let targetCamDist = 2.6;
 camera.position.set(0, 0.12, camDist);
 
 scene.add(new THREE.AmbientLight(0xd0e5ff, 0.82));
@@ -611,7 +612,7 @@ async function addCountryBorders() {
         new THREE.MeshBasicMaterial({
           vertexColors: true,
           transparent: true,
-          opacity: 0.24,
+          opacity: 0.48,
           depthTest: true,
           depthWrite: false,
           side: THREE.DoubleSide
@@ -710,7 +711,7 @@ canvas.addEventListener("pointermove", (e) => {
   if (activePointers.size >= 2) {
     const pts = [...activePointers.values()];
     const nextDistance = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
-    if (pinchDistance > 0) camDist = THREE.MathUtils.clamp(camDist * Math.pow(pinchDistance / Math.max(1,nextDistance), 0.012), 1.55, 4.2);
+    if (pinchDistance > 0) targetCamDist = THREE.MathUtils.clamp(targetCamDist * Math.pow(pinchDistance / Math.max(1,nextDistance), 0.012), 1.55, 4.2);
     pinchDistance = nextDistance;
     return;
   }
@@ -742,14 +743,16 @@ canvas.addEventListener("pointerup", (e) => {
 });
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
-  camDist = THREE.MathUtils.clamp(camDist * Math.exp(e.deltaY * 0.001), 1.55, 4.2);
+  targetCamDist = THREE.MathUtils.clamp(targetCamDist * Math.exp(e.deltaY * 0.001), 1.55, 4.2);
 }, { passive: false });
 
 let last = performance.now();
 function loop(t) {
   const dt = Math.min((t - last) / 1000, 0.05);
   last = t;
-  // Very slow continuous rotation, with an independent gentle drift of the cloud layer.
+  // Smooth camera zoom prevents the globe and labels from jumping during touch or wheel input.
+  camDist += (targetCamDist - camDist) * Math.min(1, dt * 11);
+  // Slow continuous rotation, with an independent gentle drift of the cloud layer.
   earth.rotation.y += dt * 0.018;
   clouds.rotation.y += dt * 0.010;
   // Country labels and all map markers stay compact; they shrink as the camera zooms in and grow as it zooms out.
