@@ -92,11 +92,11 @@ let camDist = 2.9;
 let targetCamDist = 2.9;
 camera.position.set(0, 0.12, camDist);
 
-scene.add(new THREE.AmbientLight(0xd0e5ff, 0.82));
-const sun = new THREE.DirectionalLight(0xfff2dc, 1.68);
+scene.add(new THREE.AmbientLight(0xffffff, 0.58));
+const sun = new THREE.DirectionalLight(0xffffff, 1.55);
 sun.position.set(5, 2.2, 3);
 scene.add(sun);
-const fill = new THREE.DirectionalLight(0x78baff, 0.48);
+const fill = new THREE.DirectionalLight(0x8fcaff, 0.28);
 fill.position.set(-4, -1, -3);
 scene.add(fill);
 
@@ -125,111 +125,60 @@ const sphereMat = new THREE.MeshPhongMaterial({
 const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), sphereMat);
 earth.add(sphere);
 
-/* High-detail NASA Blue Marble surface with a vivid blue-ocean grade. */
-function finishEarthTexture(tex) {
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  try {
-    const source = tex.image;
-    const canvasTexture = document.createElement("canvas");
-    canvasTexture.width = source.naturalWidth || source.width;
-    canvasTexture.height = source.naturalHeight || source.height;
-    const ctx = canvasTexture.getContext("2d", { willReadFrequently: true });
-    ctx.drawImage(source, 0, 0, canvasTexture.width, canvasTexture.height);
-    const image = ctx.getImageData(0, 0, canvasTexture.width, canvasTexture.height);
-    const px = image.data;
-    const smooth = (a, b, x) => {
-      const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1);
-      return t * t * (3 - 2 * t);
-    };
-    for (let i = 0; i < px.length; i += 4) {
-      const r = px[i], g = px[i + 1], b = px[i + 2];
-      const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      const blueLead = b - Math.max(r, g);
-      // Deep-water pixels get a saturated Atlantic-blue grade; bright snow and land stay natural.
-      const ocean = smooth(5, 30, blueLead) * (1 - smooth(112, 190, luminance));
-      const targetR = 4 + r * 0.28;
-      const targetG = 76 + g * 0.38;
-      const targetB = 166 + b * 0.52;
-      px[i]     = r * (1 - ocean * 0.88) + targetR * ocean * 0.88;
-      px[i + 1] = g * (1 - ocean * 0.88) + targetG * ocean * 0.88;
-      px[i + 2] = b * (1 - ocean * 0.88) + targetB * ocean * 0.88;
-      // A restrained contrast/saturation lift preserves the satellite terrain detail.
-      const l = 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
-      px[i]     = THREE.MathUtils.clamp((l + (px[i] - l) * 1.10) * 1.035, 0, 255);
-      px[i + 1] = THREE.MathUtils.clamp((l + (px[i + 1] - l) * 1.10) * 1.035, 0, 255);
-      px[i + 2] = THREE.MathUtils.clamp((l + (px[i + 2] - l) * 1.10) * 1.035, 0, 255);
-    }
-    ctx.putImageData(image, 0, 0);
-    tex.image = canvasTexture;
-  } catch (gradeError) {
-    console.warn("Earth color grading skipped; original satellite texture will be used.", gradeError);
-  }
-  sphereMat.map = tex;
-  sphereMat.color.set(0xffffff);
-  sphereMat.needsUpdate = true;
-}
-const earthLoader = new THREE.TextureLoader();
-earthLoader.load(
-  "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png",
-  finishEarthTexture,
+/* Reliable Blue Marble equirectangular texture, pinned to a known package version. */
+const textureLoader = new THREE.TextureLoader();
+textureLoader.setCrossOrigin("anonymous");
+textureLoader.load(
+  "https://cdn.jsdelivr.net/npm/three-globe@2.24.5/example/img/earth-blue-marble.jpg",
+  tex => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = Math.min(12, renderer.capabilities.getMaxAnisotropy());
+    sphereMat.map = tex;
+    sphereMat.color.set(0xffffff);
+    sphereMat.needsUpdate = true;
+  },
   undefined,
-  () => {
-    // Network fallback, so the globe still has a textured surface if NASA is unavailable.
-    earthLoader.load("https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg", finishEarthTexture);
-  }
+  error => console.error("Blue Marble texture failed to load:", error)
 );
 
-// Soft cloud layer above the terrain, with slow independent drift.
-const cloudMaterial = new THREE.MeshBasicMaterial({
+// Distinct, animated cloud shell. Use the same pinned CDN as the Blue Marble texture.
+const cloudMaterial = new THREE.MeshPhongMaterial({
   color: 0xffffff,
   transparent: true,
-  opacity: 0.62,
-  alphaTest: 0.035,
+  opacity: 0.82,
+  alphaTest: 0.015,
   depthWrite: false,
   side: THREE.FrontSide
 });
-const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 128, 96), cloudMaterial);
+const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.014, 128, 96), cloudMaterial);
 earth.add(clouds);
 
-// Thin blue atmospheric rim, visible mainly at the edge of the globe.
-const atmosphere = new THREE.Mesh(
-  new THREE.SphereGeometry(1.028, 96, 64),
-  new THREE.ShaderMaterial({
-    vertexShader: `
-      varying vec3 vNormal;
-      varying vec3 vViewPosition;
-      void main() {
-        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewPosition = -mvPosition.xyz;
-        gl_Position = projectionMatrix * mvPosition;
-      }
-    `,
-    fragmentShader: `
-      varying vec3 vNormal;
-      varying vec3 vViewPosition;
-      void main() {
-        float rim = pow(1.0 - max(dot(normalize(vNormal), normalize(vViewPosition)), 0.0), 3.0);
-        gl_FragColor = vec4(0.08, 0.43, 1.0, rim * 0.62);
-      }
-    `,
-    transparent: true,
-    blending: THREE.AdditiveBlending,
-    side: THREE.BackSide,
-    depthWrite: false
-  })
-);
-earth.add(atmosphere);
-new THREE.TextureLoader().load(
-  "https://unpkg.com/three-globe@2.31.1/example/img/earth-clouds.png",
+textureLoader.load(
+  "https://cdn.jsdelivr.net/npm/three-globe@2.24.5/example/img/earth-clouds.png",
   tex => {
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
+    tex.anisotropy = Math.min(12, renderer.capabilities.getMaxAnisotropy());
     cloudMaterial.map = tex;
     cloudMaterial.needsUpdate = true;
-  }
+  },
+  undefined,
+  error => console.error("Earth cloud texture failed to load:", error)
 );
+
+// Fine topographic relief from the matching Blue Marble asset set.
+textureLoader.load(
+  "https://cdn.jsdelivr.net/npm/three-globe@2.24.5/example/img/earth-topology.png",
+  tex => {
+    tex.colorSpace = THREE.NoColorSpace;
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    sphereMat.bumpMap = tex;
+    sphereMat.bumpScale = 0.012;
+    sphereMat.needsUpdate = true;
+  },
+  undefined,
+  error => console.warn("Topography texture unavailable:", error)
+);
+
 
 function latLng(lat, lng, r) {
   const phi = (90 - lat) * Math.PI / 180;
@@ -784,7 +733,7 @@ canvas.addEventListener("pointermove", (e) => {
   if (activePointers.size >= 2) {
     const pts = [...activePointers.values()];
     const nextDistance = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
-    if (pinchDistance > 0) targetCamDist = THREE.MathUtils.clamp(targetCamDist * (pinchDistance / Math.max(1,nextDistance)), 1.35, 5.0);
+    if (pinchDistance > 0) targetCamDist = THREE.MathUtils.clamp(targetCamDist * (pinchDistance / Math.max(1,nextDistance)), 1.12, 6.0);
     pinchDistance = nextDistance;
     return;
   }
@@ -816,7 +765,7 @@ canvas.addEventListener("pointerup", (e) => {
 });
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
-  targetCamDist = THREE.MathUtils.clamp(targetCamDist * Math.exp(e.deltaY * 0.0016), 1.25, 5.2);
+  targetCamDist = THREE.MathUtils.clamp(targetCamDist * Math.exp(e.deltaY * 0.0016), 1.12, 6.0);
 }, { passive: false });
 
 let last = performance.now();
@@ -824,7 +773,7 @@ function loop(t) {
   const dt = Math.min((t - last) / 1000, 0.05);
   last = t;
   // Smooth camera zoom prevents the globe and labels from jumping during touch or wheel input.
-  camDist += (targetCamDist - camDist) * Math.min(1, dt * 18);
+  camDist += (targetCamDist - camDist) * Math.min(1, dt * 14);
   // Slow continuous rotation, with an independent gentle drift of the cloud layer.
   earth.rotation.y += dt * 0.018;
   clouds.rotation.y += dt * 0.010;
