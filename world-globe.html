@@ -88,8 +88,8 @@ renderer.setClearColor(0x010611, 1);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-let camDist = 2.6;
-let targetCamDist = 2.6;
+let camDist = 2.9;
+let targetCamDist = 2.9;
 camera.position.set(0, 0.12, camDist);
 
 scene.add(new THREE.AmbientLight(0xd0e5ff, 0.82));
@@ -117,10 +117,8 @@ const earth = new THREE.Group();
 scene.add(earth);
 const zoomSprites = [];
 
-const sphereMat = new THREE.MeshPhongMaterial({
-  color: 0xb9ddff,
-  shininess: 24,
-  specular: new THREE.Color(0x20384f),
+const sphereMat = new THREE.MeshBasicMaterial({
+  color: 0xffffff,
 });
 const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), sphereMat);
 earth.add(sphere);
@@ -133,7 +131,7 @@ new THREE.TextureLoader().load(
     tex.anisotropy = 8;
     sphereMat.map = tex;
     // A cool blue tint keeps the oceans vivid while preserving the satellite land texture.
-    sphereMat.color.set(0xe0efff);
+    sphereMat.color.set(0xffffff);
     sphereMat.needsUpdate = true;
   }
 );
@@ -142,12 +140,42 @@ new THREE.TextureLoader().load(
 const cloudMaterial = new THREE.MeshPhongMaterial({
   color: 0xffffff,
   transparent: true,
-  opacity: 0.48,
+  opacity: 0.34,
   alphaTest: 0.045,
   depthWrite: false
 });
 const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 128, 96), cloudMaterial);
 earth.add(clouds);
+
+// Thin blue atmospheric rim, visible mainly at the edge of the globe.
+const atmosphere = new THREE.Mesh(
+  new THREE.SphereGeometry(1.028, 96, 64),
+  new THREE.ShaderMaterial({
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vViewPosition;
+      void main() {
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewPosition = -mvPosition.xyz;
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vNormal;
+      varying vec3 vViewPosition;
+      void main() {
+        float rim = pow(1.0 - max(dot(normalize(vNormal), normalize(vViewPosition)), 0.0), 3.0);
+        gl_FragColor = vec4(0.12, 0.48, 1.0, rim * 0.48);
+      }
+    `,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    side: THREE.BackSide,
+    depthWrite: false
+  })
+);
+earth.add(atmosphere);
 new THREE.TextureLoader().load(
   "https://unpkg.com/three-globe@2.31.1/example/img/earth-clouds.png",
   tex => {
@@ -711,7 +739,7 @@ canvas.addEventListener("pointermove", (e) => {
   if (activePointers.size >= 2) {
     const pts = [...activePointers.values()];
     const nextDistance = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
-    if (pinchDistance > 0) targetCamDist = THREE.MathUtils.clamp(targetCamDist * Math.pow(pinchDistance / Math.max(1,nextDistance), 0.012), 1.55, 4.2);
+    if (pinchDistance > 0) targetCamDist = THREE.MathUtils.clamp(targetCamDist * (pinchDistance / Math.max(1,nextDistance)), 1.35, 5.0);
     pinchDistance = nextDistance;
     return;
   }
@@ -743,7 +771,7 @@ canvas.addEventListener("pointerup", (e) => {
 });
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
-  targetCamDist = THREE.MathUtils.clamp(targetCamDist * Math.exp(e.deltaY * 0.001), 1.55, 4.2);
+  targetCamDist = THREE.MathUtils.clamp(targetCamDist * Math.exp(e.deltaY * 0.00135), 1.35, 5.0);
 }, { passive: false });
 
 let last = performance.now();
