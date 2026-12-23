@@ -141,7 +141,7 @@ new THREE.TextureLoader().load(
 const cloudMaterial = new THREE.MeshPhongMaterial({
   color: 0xffffff,
   transparent: true,
-  opacity: 0.58,
+  opacity: 0.38,
   alphaTest: 0.015,
   depthWrite: false
 });
@@ -496,11 +496,9 @@ async function addCountryBorders() {
 
     // Merge Austria and the Sudetenland into the German Reich outline; keep
     // the Protectorate of Bohemia and Moravia separately shaded as German-controlled.
-    appendSurface(germanReichPolygons, 0xffd166, 1.0028);
-    appendOutline(germanReichPolygons, 0xffd166, 1.0033);
+    appendOutline(germanReichPolygons, 0xf4f7fb, 1.0033);
     if (protectoratePolygons.length) {
-      appendSurface(protectoratePolygons, 0xe5a34b, 1.00285);
-      appendOutline(protectoratePolygons, 0xe5a34b, 1.00335);
+      appendOutline(protectoratePolygons, 0xf4f7fb, 1.00335);
     }
 
     const protectorateBounds = polygonBounds(protectoratePolygons);
@@ -539,7 +537,7 @@ async function addCountryBorders() {
         ? Math.abs(ruledBy) % dependencyPalette.length
         : index % dependencyPalette.length;
       const ownerHex = ownerColors.get(ruledBy) ?? dependencyPalette[ownerColorIndex];
-      if (isDependency && polygons.length && ruledBy !== 255) {
+      if (false && isDependency && polygons.length && ruledBy !== 255) {
         const cr = ((ownerHex >> 16) & 255) / 255;
         const cg = ((ownerHex >> 8) & 255) / 255;
         const cb = (ownerHex & 255) / 255;
@@ -565,9 +563,9 @@ async function addCountryBorders() {
           }
         }
       }
-      const hex = isDependency ? ownerHex : palette[index % palette.length];
+      const hex = 0xf4f7fb; // Uniform white borders; no country fill colors.
       // Give each sovereign country a soft, distinct surface tint; dependencies keep their administering power's tint.
-      if (!isDependency && polygons.length) appendSurface(polygons, hex, 1.00245);
+      // Country surfaces are intentionally left unpainted to preserve the satellite Earth texture.
       const cr = ((hex >> 16) & 255) / 255;
       const cg = ((hex >> 8) & 255) / 255;
       const cb = (hex & 255) / 255;
@@ -647,8 +645,9 @@ async function addCountryBorders() {
 }
 addCountryBorders();
 
-/* interaction: manual globe rotation only; no automatic planet or cloud spin */
+/* interaction: single-finger drag rotates; two-finger pinch only zooms */
 let dragging = false, moved = 0, lastPointerX = 0, lastPointerY = 0;
+const activePointers = new Set();
 const ray = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
@@ -689,12 +688,18 @@ function ndc(e) {
 }
 
 canvas.addEventListener("pointerdown", (e) => {
-  dragging = true; moved = 0;
-  lastPointerX = e.clientX; lastPointerY = e.clientY;
+  activePointers.add(e.pointerId);
+  if (activePointers.size === 1) {
+    dragging = true; moved = 0;
+    lastPointerX = e.clientX; lastPointerY = e.clientY;
+  } else {
+    // A multi-touch gesture is reserved exclusively for zooming.
+    dragging = false;
+  }
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove", (e) => {
-  if (!dragging) return;
+  if (!dragging || activePointers.size !== 1) return;
   const dx = e.clientX - lastPointerX;
   const dy = e.clientY - lastPointerY;
   lastPointerX = e.clientX; lastPointerY = e.clientY;
@@ -705,8 +710,9 @@ canvas.addEventListener("pointermove", (e) => {
   earth.rotation.x = THREE.MathUtils.clamp(earth.rotation.x + dy * 0.006, -Math.PI * 0.48, Math.PI * 0.48);
 });
 canvas.addEventListener("pointerup", (e) => {
+  activePointers.delete(e.pointerId);
   dragging = false;
-  if (moved > 8) return;
+  if (activePointers.size > 0 || moved > 8) return;
   ndc(e);
   ray.setFromCamera(pointer, camera);
   const hits = ray.intersectObjects(pickables, true);
@@ -726,7 +732,8 @@ canvas.addEventListener("wheel", (e) => {
 let pinch = 0;
 canvas.addEventListener("touchmove", (e) => {
   e.preventDefault();
-  if (e.touches.length === 2) {
+  if (e.touches.length >= 2) {
+    dragging = false;
     const d = Math.hypot(
       e.touches[0].clientX - e.touches[1].clientX,
       e.touches[0].clientY - e.touches[1].clientY
@@ -742,7 +749,9 @@ let last = performance.now();
 function loop(t) {
   const dt = Math.min((t - last) / 1000, 0.05);
   last = t;
-  // No automatic rotation: the globe moves only when the user drags it.
+  // Very slow continuous rotation, with an independent gentle drift of the cloud layer.
+  earth.rotation.y += dt * 0.025;
+  clouds.rotation.y += dt * 0.006;
   // Country labels and all map markers stay compact; they shrink as the camera zooms in and grow as it zooms out.
   const zoomScale = THREE.MathUtils.clamp(Math.pow(camDist / 2.6, 0.62), 0.68, 1.48);
   for (const sprite of zoomSprites) {
