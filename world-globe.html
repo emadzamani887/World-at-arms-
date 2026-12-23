@@ -423,9 +423,17 @@ async function addCountryBorders() {
     // while greatly reducing draw calls and scene-object overhead.
     const positions = [];
     const colors = [];
+    const territoryPositions = [];
+    const territoryColors = [];
     let segmentCount = 0;
     let dependencyFeatureCount = 0;
-    const dependencyPalette = [0xffb454,0x55c7e8,0xe58ad6,0x91cf70,0xb6a1ff,0xf08062,0x72d6b2,0xe2c45b];
+    const dependencyPalette = [0xffb454,0x55c7e8,0xe879f9,0x91cf70,0xb6a1ff,0xf08062,0x72d6b2,0xe2c45b];
+    // CShapes Gleditsch-Ward codes for the principal administering powers.
+    const ownerColors = new Map([
+      [2,0x55c7e8], [200,0xffb454], [210,0x91cf70], [211,0xe2c45b],
+      [220,0x6da9ff], [230,0xe2c45b], [235,0x91cf70], [255,0xb6a1ff],
+      [325,0x72d6b2], [365,0xf08062], [740,0xe879f9]
+    ]);
 
     features.forEach((feature, index) => {
       const geom = feature && feature.geometry;
@@ -436,20 +444,47 @@ async function addCountryBorders() {
       const isDependency = status >= 2 && status <= 4;
       if (isDependency) dependencyFeatureCount++;
 
+      const polygons = geom.type === "Polygon"
+        ? [geom.coordinates]
+        : geom.type === "MultiPolygon" ? geom.coordinates : [];
       const rings = [];
       if (geom.type === "Polygon") rings.push(...geom.coordinates);
       else if (geom.type === "MultiPolygon") geom.coordinates.forEach(poly => rings.push(...poly));
       else if (geom.type === "LineString") rings.push(geom.coordinates);
       else if (geom.type === "MultiLineString") rings.push(...geom.coordinates);
 
-      // Colonies, protectorates and leased territories share a stable color
-      // by administering power; independent-state borders keep the old palette.
+      // Add actual colony/dependency land areas as a translucent surface,
+      // not merely a differently colored outline.
       const ownerColorIndex = Number.isFinite(ruledBy) && ruledBy !== 0
         ? Math.abs(ruledBy) % dependencyPalette.length
         : index % dependencyPalette.length;
-      const hex = isDependency
-        ? dependencyPalette[ownerColorIndex]
-        : palette[index % palette.length];
+      const ownerHex = ownerColors.get(ruledBy) ?? dependencyPalette[ownerColorIndex];
+      if (isDependency && polygons.length) {
+        const cr = ((ownerHex >> 16) & 255) / 255;
+        const cg = ((ownerHex >> 8) & 255) / 255;
+        const cb = (ownerHex & 255) / 255;
+        for (const polygon of polygons) {
+          if (!Array.isArray(polygon) || !polygon.length) continue;
+          const cleanRing = ring => {
+            const coords = ring.filter(c => Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1]));
+            if (coords.length > 1 && coords[0][0] === coords[coords.length - 1][0] && coords[0][1] === coords[coords.length - 1][1]) coords.pop();
+            return coords.map(c => new THREE.Vector2(c[0], c[1]));
+          };
+          const contour = cleanRing(polygon[0]);
+          const holes = polygon.slice(1).map(cleanRing).filter(r => r.length >= 3);
+          if (contour.length < 3) continue;
+          const vertices = contour.concat(...holes);
+          const triangles = THREE.ShapeUtils.triangulateShape(contour, holes);
+          for (const tri of triangles) {
+            for (const vertexIndex of tri) {
+              const v = vertices[vertexIndex];
+              const point = latLng(v.y, v.x, 1.0025);
+              territoryPositions.push(point.x, point.y, point.z);
+              territoryColors.push(cr, cg, cb);
+            }
+          }
+        }
+      }
       const cr = ((hex >> 16) & 255) / 255;
       const cg = ((hex >> 8) & 255) / 255;
       const cb = (hex & 255) / 255;
@@ -475,6 +510,26 @@ async function addCountryBorders() {
 
     if (segmentCount === 0) {
       throw new Error("CShapes response contained no supported boundary segments");
+    }
+
+    if (territoryPositions.length) {
+      const territoryGeometry = new THREE.BufferGeometry();
+      territoryGeometry.setAttribute("position", new THREE.Float32BufferAttribute(territoryPositions, 3));
+      territoryGeometry.setAttribute("color", new THREE.Float32BufferAttribute(territoryColors, 3));
+      const territoryMesh = new THREE.Mesh(
+        territoryGeometry,
+        new THREE.MeshBasicMaterial({
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.30,
+          depthTest: true,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        })
+      );
+      territoryMesh.userData.isColonialTerritory = true;
+      territoryMesh.renderOrder = 1;
+      earth.add(territoryMesh);
     }
 
     const borderGeometry = new THREE.BufferGeometry();
