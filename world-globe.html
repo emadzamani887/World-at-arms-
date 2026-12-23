@@ -392,17 +392,29 @@ for (const country of COUNTRIES) {
 async function addCountryBorders() {
   const palette = [0xffd166,0x65d6ff,0xe879f9,0x7ee787,0xff8a65,0xa5b4fc,0xf9a8d4,0x67e8a5];
   try {
-    const url = "https://demo.ldproxy.net/cshapes/collections/boundary/items?datetime=1939-09-01&limit=200";
-    const response = await fetch(url, {
-      method: "GET",
-      mode: "cors",
-      cache: "no-cache",
-      headers: { "Accept": "application/geo+json" }
-    });
-    if (!response.ok) throw new Error("CShapes request failed: HTTP " + response.status);
-
-    const geo = await response.json();
-    if (!geo || !Array.isArray(geo.features) || geo.features.length === 0) {
+    // Load the complete 1939 snapshot, following OGC API pagination so
+    // dependent territories are not silently omitted after the first page.
+    let pageUrl = "https://demo.ldproxy.net/cshapes/collections/boundary/items?datetime=1939-09-01&limit=1000";
+    const allFeatures = [];
+    let pageCount = 0;
+    while (pageUrl && pageCount < 20) {
+      const response = await fetch(pageUrl, {
+        method: "GET",
+        mode: "cors",
+        cache: "no-cache",
+        headers: { "Accept": "application/geo+json" }
+      });
+      if (!response.ok) throw new Error("CShapes request failed: HTTP " + response.status);
+      const page = await response.json();
+      if (page && Array.isArray(page.features)) allFeatures.push(...page.features);
+      const nextLink = Array.isArray(page && page.links)
+        ? page.links.find(link => link && link.rel === "next" && link.href)
+        : null;
+      pageUrl = nextLink ? new URL(nextLink.href, pageUrl).toString() : null;
+      pageCount++;
+    }
+    const features = allFeatures;
+    if (features.length === 0) {
       throw new Error("CShapes returned no historical features for 1939-09-01");
     }
 
@@ -412,10 +424,17 @@ async function addCountryBorders() {
     const positions = [];
     const colors = [];
     let segmentCount = 0;
+    let dependencyFeatureCount = 0;
+    const dependencyPalette = [0xffb454,0x55c7e8,0xe58ad6,0x91cf70,0xb6a1ff,0xf08062,0x72d6b2,0xe2c45b];
 
-    geo.features.forEach((feature, index) => {
+    features.forEach((feature, index) => {
       const geom = feature && feature.geometry;
       if (!geom || !Array.isArray(geom.coordinates)) return;
+      const props = feature.properties || {};
+      const status = Number(props.status ?? props.STATUS ?? 1);
+      const ruledBy = Number(props.ruledby ?? props.RULEDBY ?? 0);
+      const isDependency = status >= 2 && status <= 4;
+      if (isDependency) dependencyFeatureCount++;
 
       const rings = [];
       if (geom.type === "Polygon") rings.push(...geom.coordinates);
@@ -423,7 +442,14 @@ async function addCountryBorders() {
       else if (geom.type === "LineString") rings.push(geom.coordinates);
       else if (geom.type === "MultiLineString") rings.push(...geom.coordinates);
 
-      const hex = palette[index % palette.length];
+      // Colonies, protectorates and leased territories share a stable color
+      // by administering power; independent-state borders keep the old palette.
+      const ownerColorIndex = Number.isFinite(ruledBy) && ruledBy !== 0
+        ? Math.abs(ruledBy) % dependencyPalette.length
+        : index % dependencyPalette.length;
+      const hex = isDependency
+        ? dependencyPalette[ownerColorIndex]
+        : palette[index % palette.length];
       const cr = ((hex >> 16) & 255) / 255;
       const cg = ((hex >> 8) & 255) / 255;
       const cb = (hex & 255) / 255;
@@ -468,7 +494,7 @@ async function addCountryBorders() {
     borderLines.renderOrder = 2;
     earth.add(borderLines);
 
-    console.info("Loaded optimized historical CShapes borders for 1939-09-01:", segmentCount, "segments from", geo.features.length, "features");
+    console.info("Loaded optimized historical CShapes borders for 1939-09-01:", segmentCount, "segments from", features.length, "features;", dependencyFeatureCount, "dependent territories");
   } catch (error) {
     console.error("Historical 1939 country borders could not be loaded; modern borders were intentionally not used.", error);
   }
