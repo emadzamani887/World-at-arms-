@@ -647,8 +647,8 @@ async function addCountryBorders() {
 }
 addCountryBorders();
 
-/* interaction */
-let dragging = false, moved = 0;
+/* interaction: manual globe rotation only; no automatic planet or cloud spin */
+let dragging = false, moved = 0, lastPointerX = 0, lastPointerY = 0;
 const ray = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
@@ -690,10 +690,19 @@ function ndc(e) {
 
 canvas.addEventListener("pointerdown", (e) => {
   dragging = true; moved = 0;
+  lastPointerX = e.clientX; lastPointerY = e.clientY;
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove", (e) => {
-  if (dragging) moved += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0);
+  if (!dragging) return;
+  const dx = e.clientX - lastPointerX;
+  const dy = e.clientY - lastPointerY;
+  lastPointerX = e.clientX; lastPointerY = e.clientY;
+  moved += Math.abs(dx) + Math.abs(dy);
+  // Horizontal rotation is unrestricted, allowing a full 360-degree turn.
+  earth.rotation.y += dx * 0.006;
+  // Keep vertical rotation comfortable and prevent the globe from flipping upside down.
+  earth.rotation.x = THREE.MathUtils.clamp(earth.rotation.x + dy * 0.006, -Math.PI * 0.48, Math.PI * 0.48);
 });
 canvas.addEventListener("pointerup", (e) => {
   dragging = false;
@@ -733,8 +742,7 @@ let last = performance.now();
 function loop(t) {
   const dt = Math.min((t - last) / 1000, 0.05);
   last = t;
-  // The globe remains fixed; only the cloud layer drifts very slowly for a natural atmosphere.
-  clouds.rotation.y += dt * 0.0012;
+  // No automatic rotation: the globe moves only when the user drags it.
   // Country labels and all map markers stay compact; they shrink as the camera zooms in and grow as it zooms out.
   const zoomScale = THREE.MathUtils.clamp(Math.pow(camDist / 2.6, 0.62), 0.68, 1.48);
   for (const sprite of zoomSprites) {
