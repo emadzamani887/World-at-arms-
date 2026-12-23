@@ -362,7 +362,14 @@ for (const country of COUNTRIES) {
   const label = makeLabel(country.name, "#f4f8ff");
   const labelPosition = latLng(country.lat, country.lng, 1.006);
   label.position.copy(labelPosition);
-  label.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), labelPosition.clone().normalize());
+  const normal = labelPosition.clone().normalize();
+  const north = new THREE.Vector3(0, 1, 0);
+  const up = north.clone().addScaledVector(normal, -north.dot(normal)).normalize();
+  if (up.lengthSq() < 0.0001) up.set(0, 0, 1);
+  const right = up.clone().cross(normal).normalize();
+  up.copy(normal).cross(right).normalize();
+  const labelBasis = new THREE.Matrix4().makeBasis(right, up, normal);
+  label.quaternion.setFromRotationMatrix(labelBasis);
   label.userData.isCountryLabel = true;
   earth.add(label);
 }
