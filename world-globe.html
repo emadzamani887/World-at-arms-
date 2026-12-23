@@ -485,6 +485,7 @@ async function addCountryBorders() {
           }
         }
       }
+      const hex = isDependency ? ownerHex : palette[index % palette.length];
       const cr = ((hex >> 16) & 255) / 255;
       const cg = ((hex >> 8) & 255) / 255;
       const cb = (hex & 255) / 255;
