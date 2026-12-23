@@ -449,51 +449,6 @@ async function addCountryBorders() {
       throw new Error("CShapes response contained no supported boundary geometries");
     }
 
-    // Germany's 1939 playable territory: include Austria and the Czech lands.
-    // This is a local visual overlay; the rest of the globe and border source stay unchanged.
-    const germanyTerritory = [
-      [5.9,55.0],[7.2,55.0],[8.5,54.9],[9.8,54.8],[11.2,54.5],
-      [12.4,54.1],[13.2,53.6],[14.2,53.0],[14.7,52.4],[14.7,51.5],
-      [14.4,51.0],[14.1,50.8],[14.0,50.3],[13.6,50.1],[13.3,49.8],
-      [13.1,49.5],[13.5,49.1],[13.8,48.8],[13.9,48.5],[13.6,48.2],
-      [13.3,48.0],[13.0,47.8],[12.7,47.6],[12.2,47.5],[11.7,47.5],
-      [11.2,47.4],[10.7,47.4],[10.2,47.4],[9.7,47.5],[9.2,47.5],
-      [8.7,47.6],[8.2,47.6],[7.7,47.7],[7.2,47.8],[6.8,48.0],
-      [6.4,48.1],[6.1,48.4],[6.0,49.0],[6.1,49.6],[6.0,50.2],
-      [6.0,50.8],[5.9,51.4],[6.0,52.0],[6.0,52.7],[5.9,53.4],
-      [5.9,54.1],[5.9,55.0]
-    ];
-    const territoryShape = new THREE.Shape();
-    territoryShape.moveTo(germanyTerritory[0][0], germanyTerritory[0][1]);
-    germanyTerritory.slice(1).forEach(([lng, lat]) => territoryShape.lineTo(lng, lat));
-    const territoryGeometry = new THREE.ShapeGeometry(territoryShape, 2);
-    const territoryPositions = territoryGeometry.attributes.position;
-    for (let i = 0; i < territoryPositions.count; i++) {
-      const point = latLng(territoryPositions.getY(i), territoryPositions.getX(i), 1.008);
-      territoryPositions.setXYZ(i, point.x, point.y, point.z);
-    }
-    territoryPositions.needsUpdate = true;
-    territoryGeometry.computeVertexNormals();
-    const territoryFill = new THREE.Mesh(
-      territoryGeometry,
-      new THREE.MeshBasicMaterial({
-        color: 0x9ca3af, transparent: true, opacity: 0.30,
-        side: THREE.DoubleSide, depthTest: true, depthWrite: false
-      })
-    );
-    territoryFill.userData.isGermanyTerritory = true;
-    territoryFill.renderOrder = 8;
-    earth.add(territoryFill);
-
-    const territoryOutlinePoints = germanyTerritory.map(([lng, lat]) => latLng(lat, lng, 1.012));
-    const territoryOutline = new THREE.LineLoop(
-      new THREE.BufferGeometry().setFromPoints(territoryOutlinePoints),
-      new THREE.LineBasicMaterial({ color: 0x10131a, transparent: true, opacity: 0.98, depthTest: true, depthWrite: false })
-    );
-    territoryOutline.userData.isGermanyTerritory = true;
-    territoryOutline.renderOrder = 9;
-    earth.add(territoryOutline);
-
     console.info("Loaded historical CShapes borders for 1939-09-01:", borderCount, "segments from", geo.features.length, "features");
   } catch (error) {
     // Do not substitute modern borders: an empty map is preferable to showing incorrect 1939 borders.
