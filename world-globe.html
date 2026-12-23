@@ -360,7 +360,9 @@ for (const n of NODES) {
 // Country names are anchored directly to each country's map coordinate.
 for (const country of COUNTRIES) {
   const label = makeLabel(country.name, "#f4f8ff");
-  const labelPosition = latLng(country.lat, country.lng, 1.006);\n  label.position.copy(labelPosition);\n  label.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), labelPosition.clone().normalize());
+  const labelPosition = latLng(country.lat, country.lng, 1.006);
+  label.position.copy(labelPosition);
+  label.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), labelPosition.clone().normalize());
   label.userData.isCountryLabel = true;
   earth.add(label);
 }
