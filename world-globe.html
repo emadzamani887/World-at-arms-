@@ -189,8 +189,8 @@ function makeLabel(text, color) {
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
-  spr.scale.set(0.19, 0.044, 1);
-  spr.userData.baseScale = { x: 0.19, y: 0.044 };
+  spr.scale.set(0.145, 0.034, 1);
+  spr.userData.baseScale = { x: 0.145, y: 0.034 };
   zoomSprites.push(spr);
   return spr;
 }
@@ -235,8 +235,8 @@ function makeVectorBadge(kind, color) {
   g.restore();
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
-  spr.scale.set(0.064,0.064,1);
-  spr.userData.baseScale = { x: 0.064, y: 0.064 };
+  spr.scale.set(0.050,0.050,1);
+  spr.userData.baseScale = { x: 0.050, y: 0.050 };
   zoomSprites.push(spr);
   return spr;
 }
@@ -544,8 +544,8 @@ function loop(t) {
   earth.rotation.x = rot.x;
   earth.rotation.y = rot.y;
   clouds.rotation.y += dt * 0.003;
-  // Markers and Persian country labels stay compact at default zoom and grow smoothly as the camera moves closer.
-  const zoomScale = THREE.MathUtils.clamp(Math.pow(2.6 / camDist, 0.88), 0.62, 1.85);
+  // Country labels and all map markers stay compact; they shrink as the camera zooms in and grow as it zooms out.
+  const zoomScale = THREE.MathUtils.clamp(Math.pow(camDist / 2.6, 0.62), 0.68, 1.48);
   for (const sprite of zoomSprites) {
     const base = sprite.userData.baseScale;
     if (base) sprite.scale.set(base.x * zoomScale, base.y * zoomScale, 1);
