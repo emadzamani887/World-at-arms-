@@ -93,8 +93,8 @@ const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
 let camDist = 2.6;
 camera.position.set(0, 0.12, camDist);
 
-scene.add(new THREE.AmbientLight(0xc0dcff, 0.72));
-const sun = new THREE.DirectionalLight(0xfff3df, 1.55);
+scene.add(new THREE.AmbientLight(0xd0e5ff, 0.82));
+const sun = new THREE.DirectionalLight(0xfff2dc, 1.68);
 sun.position.set(5, 2.2, 3);
 scene.add(sun);
 const fill = new THREE.DirectionalLight(0x78baff, 0.48);
@@ -128,7 +128,7 @@ earth.add(sphere);
 
 const atmos = new THREE.Mesh(
   new THREE.SphereGeometry(1.055, 80, 48),
-  new THREE.MeshBasicMaterial({ color: 0x48b8ff, transparent: true, opacity: 0.25, side: THREE.BackSide })
+  new THREE.MeshBasicMaterial({ color: 0x48baff, transparent: true, opacity: 0.28, side: THREE.BackSide })
 );
 earth.add(atmos);
 
@@ -140,7 +140,7 @@ new THREE.TextureLoader().load(
     tex.anisotropy = 8;
     sphereMat.map = tex;
     // A cool blue tint keeps the oceans vivid while preserving the satellite land texture.
-    sphereMat.color.set(0xc7e4ff);
+    sphereMat.color.set(0xe0efff);
     sphereMat.needsUpdate = true;
   }
 );
@@ -149,7 +149,7 @@ new THREE.TextureLoader().load(
 const cloudMaterial = new THREE.MeshPhongMaterial({
   color: 0xffffff,
   transparent: true,
-  opacity: 0.25,
+  opacity: 0.29,
   depthWrite: false
 });
 const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 64), cloudMaterial);
