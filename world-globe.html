@@ -406,52 +406,70 @@ async function addCountryBorders() {
       throw new Error("CShapes returned no historical features for 1939-09-01");
     }
 
-    let borderCount = 0;
+    // Build every border into one GPU geometry instead of creating hundreds/thousands
+    // of separate THREE.Line objects. This preserves the existing border paths/colors
+    // while greatly reducing draw calls and scene-object overhead.
+    const positions = [];
+    const colors = [];
+    let segmentCount = 0;
+
     geo.features.forEach((feature, index) => {
       const geom = feature && feature.geometry;
       if (!geom || !Array.isArray(geom.coordinates)) return;
 
       const rings = [];
-      if (geom.type === "Polygon") {
-        rings.push(...geom.coordinates);
-      } else if (geom.type === "MultiPolygon") {
-        geom.coordinates.forEach(poly => rings.push(...poly));
-      } else if (geom.type === "LineString") {
-        rings.push(geom.coordinates);
-      } else if (geom.type === "MultiLineString") {
-        rings.push(...geom.coordinates);
-      }
+      if (geom.type === "Polygon") rings.push(...geom.coordinates);
+      else if (geom.type === "MultiPolygon") geom.coordinates.forEach(poly => rings.push(...poly));
+      else if (geom.type === "LineString") rings.push(geom.coordinates);
+      else if (geom.type === "MultiLineString") rings.push(...geom.coordinates);
+
+      const hex = palette[index % palette.length];
+      const cr = ((hex >> 16) & 255) / 255;
+      const cg = ((hex >> 8) & 255) / 255;
+      const cb = (hex & 255) / 255;
 
       for (const ring of rings) {
-        if (!Array.isArray(ring)) continue;
-        const points = ring
-          .filter(coord => Array.isArray(coord) && Number.isFinite(coord[0]) && Number.isFinite(coord[1]))
-          .map(([lng, lat]) => latLng(lat, lng, 1.006));
-        if (points.length < 2) continue;
-        const line = new THREE.Line(
-          new THREE.BufferGeometry().setFromPoints(points),
-          new THREE.LineBasicMaterial({
-            color: palette[index % palette.length],
-            transparent: true,
-            opacity: 0.96,
-            depthTest: true,
-            depthWrite: false
-          })
-        );
-        line.userData.isCountryBorder = true;
-        line.renderOrder = 2;
-        earth.add(line);
-        borderCount++;
+        if (!Array.isArray(ring) || ring.length < 2) continue;
+        let previous = null;
+        for (const coord of ring) {
+          if (!Array.isArray(coord) || !Number.isFinite(coord[0]) || !Number.isFinite(coord[1])) {
+            previous = null;
+            continue;
+          }
+          const point = latLng(coord[1], coord[0], 1.006);
+          if (previous) {
+            positions.push(previous.x, previous.y, previous.z, point.x, point.y, point.z);
+            colors.push(cr, cg, cb, cr, cg, cb);
+            segmentCount++;
+          }
+          previous = point;
+        }
       }
     });
 
-    if (borderCount === 0) {
-      throw new Error("CShapes response contained no supported boundary geometries");
+    if (segmentCount === 0) {
+      throw new Error("CShapes response contained no supported boundary segments");
     }
 
-    console.info("Loaded historical CShapes borders for 1939-09-01:", borderCount, "segments from", geo.features.length, "features");
+    const borderGeometry = new THREE.BufferGeometry();
+    borderGeometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    borderGeometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    const borderLines = new THREE.LineSegments(
+      borderGeometry,
+      new THREE.LineBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.96,
+        depthTest: true,
+        depthWrite: false
+      })
+    );
+    borderLines.userData.isCountryBorder = true;
+    borderLines.renderOrder = 2;
+    earth.add(borderLines);
+
+    console.info("Loaded optimized historical CShapes borders for 1939-09-01:", segmentCount, "segments from", geo.features.length, "features");
   } catch (error) {
-    // Do not substitute modern borders: an empty map is preferable to showing incorrect 1939 borders.
     console.error("Historical 1939 country borders could not be loaded; modern borders were intentionally not used.", error);
   }
 }
