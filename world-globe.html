@@ -116,9 +116,10 @@ scene.add(fill);
 const earth = new THREE.Group();
 scene.add(earth);
 const zoomSprites = [];
+const countryLabels = [];
 
 const sphereMat = new THREE.MeshPhongMaterial({
-  color: 0xb9ddff,
+  color: 0x78baff,
   shininess: 24,
   specular: new THREE.Color(0x20384f),
 });
@@ -170,17 +171,18 @@ function latLng(lat, lng, r) {
 
 function makeLabel(text, color) {
   const c = document.createElement("canvas");
-  c.width = 320; c.height = 72;
+  c.width = 512; c.height = 112;
   const g = c.getContext("2d");
   g.clearRect(0, 0, 320, 72);
-  g.font = "600 27px Vazirmatn, IRANSans, Tahoma, sans-serif";
+  g.font = "700 42px Vazirmatn, IRANSans, Tahoma, sans-serif";
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.lineWidth = 6;
+  g.lineWidth = 8;
   g.strokeStyle = "rgba(0,0,0,0.8)";
-  g.strokeText(text, 160, 38);
+  const textWidth = g.measureText(text).width;
+  g.strokeText(text, 256, 58);
   g.fillStyle = color;
-  g.fillText(text, 160, 38);
+  g.fillText(text, 256, 58);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   // Country labels are surface-attached planes, not camera-facing sprites.
@@ -189,8 +191,9 @@ function makeLabel(text, color) {
     new THREE.PlaneGeometry(1, 1),
     new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false, side: THREE.FrontSide })
   );
-  label.scale.set(0.17, 0.04, 1);
-  label.userData.baseScale = { x: 0.17, y: 0.04 };
+  label.scale.set(0.38, 0.085, 1);
+  label.userData.baseScale = { x: 0.38, y: 0.085 };
+  label.userData.textWidthRatio = Math.min(0.92, (textWidth + 34) / 512);
   zoomSprites.push(label);
   return label;
 }
@@ -364,6 +367,7 @@ for (const country of COUNTRIES) {
   const labelBasis = new THREE.Matrix4().makeBasis(right, up, normal);
   label.quaternion.setFromRotationMatrix(labelBasis);
   label.userData.isCountryLabel = true;
+  countryLabels.push(label);
   earth.add(label);
 }
 
@@ -760,6 +764,23 @@ function loop(t) {
   for (const sprite of zoomSprites) {
     const base = sprite.userData.baseScale;
     if (base) sprite.scale.set(base.x * zoomScale, base.y * zoomScale, 1);
+  }
+  // Keep country names readable at the default view, while suppressing labels that collide on screen.
+  const viewHeight = 2 * camDist * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+  const pixelsPerWorldUnit = renderer.domElement.clientHeight / Math.max(0.001, viewHeight);
+  const occupied = [];
+  const orderedLabels = countryLabels.slice().sort((a,b) => (a.userData.textWidthRatio || 0) - (b.userData.textWidthRatio || 0));
+  for (const label of orderedLabels) {
+    const projected = label.getWorldPosition(new THREE.Vector3()).project(camera);
+    if (projected.z < -1 || projected.z > 1 || Math.abs(projected.x) > 1.08 || Math.abs(projected.y) > 1.08) { label.visible = false; continue; }
+    const sx = (projected.x * 0.5 + 0.5) * renderer.domElement.clientWidth;
+    const sy = (-projected.y * 0.5 + 0.5) * renderer.domElement.clientHeight;
+    const w = Math.max(24, label.scale.x * (label.userData.textWidthRatio || 0.35) * pixelsPerWorldUnit) + 10;
+    const h = Math.max(16, label.scale.y * 0.58 * pixelsPerWorldUnit) + 8;
+    const box = { l:sx-w/2, r:sx+w/2, t:sy-h/2, b:sy+h/2 };
+    const collides = occupied.some(o => box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t);
+    label.visible = !collides;
+    if (!collides) occupied.push(box);
   }
   // Depth testing naturally hides markers on the far side of the globe.
   const len = camera.position.length() || 1;
