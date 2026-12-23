@@ -88,15 +88,15 @@ renderer.setClearColor(0x010611, 1);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-let camDist = 2.9;
-let targetCamDist = 2.9;
+let camDist = 2.6;
+let targetCamDist = 2.6;
 camera.position.set(0, 0.12, camDist);
 
-scene.add(new THREE.AmbientLight(0xffffff, 0.58));
-const sun = new THREE.DirectionalLight(0xffffff, 1.55);
+scene.add(new THREE.AmbientLight(0xd0e5ff, 0.82));
+const sun = new THREE.DirectionalLight(0xfff2dc, 1.68);
 sun.position.set(5, 2.2, 3);
 scene.add(sun);
-const fill = new THREE.DirectionalLight(0x8fcaff, 0.28);
+const fill = new THREE.DirectionalLight(0x78baff, 0.48);
 fill.position.set(-4, -1, -3);
 scene.add(fill);
 
@@ -118,67 +118,45 @@ scene.add(earth);
 const zoomSprites = [];
 
 const sphereMat = new THREE.MeshPhongMaterial({
-  color: 0xffffff,
-  shininess: 8,
-  specular: new THREE.Color(0x102b49),
+  color: 0xb9ddff,
+  shininess: 24,
+  specular: new THREE.Color(0x20384f),
 });
 const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), sphereMat);
 earth.add(sphere);
 
-/* Reliable Blue Marble equirectangular texture, pinned to a known package version. */
-const textureLoader = new THREE.TextureLoader();
-textureLoader.setCrossOrigin("anonymous");
-textureLoader.load(
-  "https://cdn.jsdelivr.net/npm/three-globe@2.24.5/example/img/earth-blue-marble.jpg",
-  tex => {
+/* load earth texture — if fails, solid ocean stays (never black) */
+new THREE.TextureLoader().load(
+  "https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg",
+  (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = Math.min(12, renderer.capabilities.getMaxAnisotropy());
+    tex.anisotropy = 8;
     sphereMat.map = tex;
-    sphereMat.color.set(0xffffff);
+    // A cool blue tint keeps the oceans vivid while preserving the satellite land texture.
+    sphereMat.color.set(0xe0efff);
     sphereMat.needsUpdate = true;
-  },
-  undefined,
-  error => console.error("Blue Marble texture failed to load:", error)
+  }
 );
 
-// Distinct, animated cloud shell. Use the same pinned CDN as the Blue Marble texture.
+// Soft cloud layer above the terrain, with slow independent drift.
 const cloudMaterial = new THREE.MeshPhongMaterial({
   color: 0xffffff,
   transparent: true,
-  opacity: 0.82,
-  alphaTest: 0.015,
-  depthWrite: false,
-  side: THREE.FrontSide
+  opacity: 0.48,
+  alphaTest: 0.045,
+  depthWrite: false
 });
-const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.014, 128, 96), cloudMaterial);
+const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 128, 96), cloudMaterial);
 earth.add(clouds);
-
-textureLoader.load(
-  "https://cdn.jsdelivr.net/npm/three-globe@2.24.5/example/img/earth-clouds.png",
+new THREE.TextureLoader().load(
+  "https://unpkg.com/three-globe@2.31.1/example/img/earth-clouds.png",
   tex => {
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = Math.min(12, renderer.capabilities.getMaxAnisotropy());
+    tex.anisotropy = 8;
     cloudMaterial.map = tex;
     cloudMaterial.needsUpdate = true;
-  },
-  undefined,
-  error => console.error("Earth cloud texture failed to load:", error)
+  }
 );
-
-// Fine topographic relief from the matching Blue Marble asset set.
-textureLoader.load(
-  "https://cdn.jsdelivr.net/npm/three-globe@2.24.5/example/img/earth-topology.png",
-  tex => {
-    tex.colorSpace = THREE.NoColorSpace;
-    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    sphereMat.bumpMap = tex;
-    sphereMat.bumpScale = 0.012;
-    sphereMat.needsUpdate = true;
-  },
-  undefined,
-  error => console.warn("Topography texture unavailable:", error)
-);
-
 
 function latLng(lat, lng, r) {
   const phi = (90 - lat) * Math.PI / 180;
@@ -588,7 +566,7 @@ async function addCountryBorders() {
       }
       // Restore subtle country colors while keeping the satellite terrain visible.
       const surfaceHex = isDependency ? ownerHex : palette[index % palette.length];
-      // Keep the satellite land texture untouched; render historical borders without a tinted country-fill layer.
+      if (polygons.length && ruledBy !== 255) appendSurface(polygons, surfaceHex, 1.0025);
       const hex = 0xf4f7fb;
       const cr = ((hex >> 16) & 255) / 255;
       const cg = ((hex >> 8) & 255) / 255;
@@ -733,7 +711,7 @@ canvas.addEventListener("pointermove", (e) => {
   if (activePointers.size >= 2) {
     const pts = [...activePointers.values()];
     const nextDistance = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
-    if (pinchDistance > 0) targetCamDist = THREE.MathUtils.clamp(targetCamDist * (pinchDistance / Math.max(1,nextDistance)), 1.12, 6.0);
+    if (pinchDistance > 0) targetCamDist = THREE.MathUtils.clamp(targetCamDist * Math.pow(pinchDistance / Math.max(1,nextDistance), 0.012), 1.55, 4.2);
     pinchDistance = nextDistance;
     return;
   }
@@ -765,7 +743,7 @@ canvas.addEventListener("pointerup", (e) => {
 });
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
-  targetCamDist = THREE.MathUtils.clamp(targetCamDist * Math.exp(e.deltaY * 0.0016), 1.12, 6.0);
+  targetCamDist = THREE.MathUtils.clamp(targetCamDist * Math.exp(e.deltaY * 0.001), 1.55, 4.2);
 }, { passive: false });
 
 let last = performance.now();
@@ -773,7 +751,7 @@ function loop(t) {
   const dt = Math.min((t - last) / 1000, 0.05);
   last = t;
   // Smooth camera zoom prevents the globe and labels from jumping during touch or wheel input.
-  camDist += (targetCamDist - camDist) * Math.min(1, dt * 14);
+  camDist += (targetCamDist - camDist) * Math.min(1, dt * 11);
   // Slow continuous rotation, with an independent gentle drift of the cloud layer.
   earth.rotation.y += dt * 0.018;
   clouds.rotation.y += dt * 0.010;
