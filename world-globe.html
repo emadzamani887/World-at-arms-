@@ -93,11 +93,11 @@ const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
 let camDist = 2.6;
 camera.position.set(0, 0.12, camDist);
 
-scene.add(new THREE.AmbientLight(0xa8c4ff, 0.55));
-const sun = new THREE.DirectionalLight(0xfff1d6, 1.4);
+scene.add(new THREE.AmbientLight(0xc0dcff, 0.72));
+const sun = new THREE.DirectionalLight(0xfff3df, 1.55);
 sun.position.set(5, 2.2, 3);
 scene.add(sun);
-const fill = new THREE.DirectionalLight(0x6ea8ff, 0.35);
+const fill = new THREE.DirectionalLight(0x78baff, 0.48);
 fill.position.set(-4, -1, -3);
 scene.add(fill);
 
@@ -119,16 +119,16 @@ scene.add(earth);
 const zoomSprites = [];
 
 const sphereMat = new THREE.MeshPhongMaterial({
-  color: 0x0756c4,
-  shininess: 78,
-  specular: new THREE.Color(0x65baff),
+  color: 0xb9ddff,
+  shininess: 92,
+  specular: new THREE.Color(0x8bd4ff),
 });
 const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), sphereMat);
 earth.add(sphere);
 
 const atmos = new THREE.Mesh(
   new THREE.SphereGeometry(1.055, 80, 48),
-  new THREE.MeshBasicMaterial({ color: 0x269cff, transparent: true, opacity: 0.19, side: THREE.BackSide })
+  new THREE.MeshBasicMaterial({ color: 0x48b8ff, transparent: true, opacity: 0.25, side: THREE.BackSide })
 );
 earth.add(atmos);
 
@@ -140,7 +140,7 @@ new THREE.TextureLoader().load(
     tex.anisotropy = 8;
     sphereMat.map = tex;
     // A cool blue tint keeps the oceans vivid while preserving the satellite land texture.
-    sphereMat.color.set(0xa8d4ff);
+    sphereMat.color.set(0xc7e4ff);
     sphereMat.needsUpdate = true;
   }
 );
@@ -149,7 +149,7 @@ new THREE.TextureLoader().load(
 const cloudMaterial = new THREE.MeshPhongMaterial({
   color: 0xffffff,
   transparent: true,
-  opacity: 0.20,
+  opacity: 0.25,
   depthWrite: false
 });
 const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 64), cloudMaterial);
@@ -378,7 +378,7 @@ for (const country of COUNTRIES) {
 
 /* Historical country borders: CShapes snapshot for 1 September 1939. */
 async function addCountryBorders() {
-  const palette = [0xffd166,0x65d6ff,0xe879f9,0x7ee787,0xff8a65,0xa5b4fc,0xf9a8d4,0x67e8a5];
+  const palette = [0x9bb7df,0xb7c9a8,0xd7b48c,0xa9c8c0,0xc3b3d9,0xd6c58e,0x9eb8c9,0xd3a6a1,0xa8c5a0,0xb8b1d5,0xd1b7a0,0x91bfc0];
   // Historical Germany polygon (1938): includes Austria after the Anschluss
   // and the Sudetenland after the Munich Agreement; Prague/Bohemia remain outside.
   // Source: aourednik/historical-basemaps, GPL-3.0, geojson/world_1938.geojson.
@@ -420,7 +420,7 @@ async function addCountryBorders() {
     const territoryColors = [];
     let segmentCount = 0;
     let dependencyFeatureCount = 0;
-    const dependencyPalette = [0xffb454,0x55c7e8,0xe879f9,0x91cf70,0xb6a1ff,0xf08062,0x72d6b2,0xe2c45b];
+    const dependencyPalette = [0xd9a66f,0x78b8c9,0xb59acb,0x9dbb83,0xaaa0d1,0xd18d7d,0x78b6a4,0xc8b16f];
     const protectoratePolygons = [];
     // Precompute bounding boxes so most border segments avoid expensive polygon tests.
     const polygonBounds = polygons => polygons.map(poly => {
@@ -573,6 +573,8 @@ async function addCountryBorders() {
         }
       }
       const hex = isDependency ? ownerHex : palette[index % palette.length];
+      // Give each sovereign country a soft, distinct surface tint; dependencies keep their administering power's tint.
+      if (!isDependency && polygons.length) appendSurface(polygons, hex, 1.00245);
       const cr = ((hex >> 16) & 255) / 255;
       const cg = ((hex >> 8) & 255) / 255;
       const cb = (hex & 255) / 255;
@@ -617,7 +619,7 @@ async function addCountryBorders() {
         new THREE.MeshBasicMaterial({
           vertexColors: true,
           transparent: true,
-          opacity: 0.30,
+          opacity: 0.46,
           depthTest: true,
           depthWrite: false,
           side: THREE.DoubleSide
