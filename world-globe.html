@@ -515,11 +515,11 @@ async function addCountryBorders() {
 
     // Merge Austria and the Sudetenland into the German Reich outline; keep
     // the Protectorate of Bohemia and Moravia separately shaded as German-controlled.
-    appendSurface(germanReichPolygons, 0xffd166, 1.003);
-    appendOutline(germanReichPolygons, 0xffd166, 1.008);
+    appendSurface(germanReichPolygons, 0xffd166, 1.0002);
+    appendOutline(germanReichPolygons, 0xffd166, 1.0012);
     if (protectoratePolygons.length) {
-      appendSurface(protectoratePolygons, 0xe5a34b, 1.004);
-      appendOutline(protectoratePolygons, 0xe5a34b, 1.009);
+      appendSurface(protectoratePolygons, 0xe5a34b, 1.00025);
+      appendOutline(protectoratePolygons, 0xe5a34b, 1.00125);
     }
 
     const protectorateBounds = polygonBounds(protectoratePolygons);
