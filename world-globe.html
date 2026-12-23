@@ -188,11 +188,16 @@ function makeLabel(text, color) {
   g.fillText(text, 160, 38);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
-  spr.scale.set(0.145, 0.034, 1);
-  spr.userData.baseScale = { x: 0.145, y: 0.034 };
-  zoomSprites.push(spr);
-  return spr;
+  // Country labels are surface-attached planes, not camera-facing sprites.
+  // Their orientation follows the globe so they cannot swivel or appear to float.
+  const label = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false, side: THREE.FrontSide })
+  );
+  label.scale.set(0.145, 0.034, 1);
+  label.userData.baseScale = { x: 0.145, y: 0.034 };
+  zoomSprites.push(label);
+  return label;
 }
 
 function makeVectorBadge(kind, color) {
@@ -355,7 +360,7 @@ for (const n of NODES) {
 // Country names are anchored directly to each country's map coordinate.
 for (const country of COUNTRIES) {
   const label = makeLabel(country.name, "#f4f8ff");
-  label.position.copy(latLng(country.lat, country.lng, 1.02));
+  const labelPosition = latLng(country.lat, country.lng, 1.006);\n  label.position.copy(labelPosition);\n  label.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), labelPosition.clone().normalize());
   label.userData.isCountryLabel = true;
   earth.add(label);
 }
