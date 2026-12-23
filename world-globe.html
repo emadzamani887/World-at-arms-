@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>World at Arms — World Map</title>
   <style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;600;700&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
       width: 100%;
@@ -178,7 +179,7 @@ function makeLabel(text, color) {
   c.width = 320; c.height = 72;
   const g = c.getContext("2d");
   g.clearRect(0, 0, 320, 72);
-  g.font = "bold 23px Tahoma, sans-serif";
+  g.font = "600 23px Vazirmatn, IRANSans, Tahoma, sans-serif";
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.lineWidth = 6;
@@ -299,48 +300,46 @@ const NODES = [
 
 // Playable countries in World 1, labelled at their approximate 1939 locations.
 const COUNTRIES = [
-  { name: "Argentina", ownerName: "آرژانتین", lat: -34, lng: -64 },
-  { name: "South Africa", ownerName: "آفریقا جنوبی", lat: -29, lng: 24 },
-  { name: "Albania", ownerName: "آلبانی", lat: 41, lng: 20 },
-  { name: "Germany", ownerName: "آلمان", lat: 51, lng: 10 },
-  { name: "United States", ownerName: "آمریکا", lat: 39, lng: -98 },
-  { name: "Soviet Union", ownerName: "اتحاد جماهیر شوروی", lat: 58, lng: 70 },
-  { name: "Austria", ownerName: "اتریش", lat: 47.5, lng: 14.5 },
-  { name: "Spain", ownerName: "اسپانیا", lat: 40, lng: -4 },
-  { name: "Australia", ownerName: "استرالیا", lat: -25, lng: 134 },
-  { name: "Afghanistan", ownerName: "افغانستان", lat: 33, lng: 66 },
-  { name: "Italy", ownerName: "ایتالیا", lat: 42.5, lng: 12.5 },
-  { name: "Iran", ownerName: "ایران", lat: 32.5, lng: 54 },
-  { name: "Brazil", ownerName: "برزیل", lat: -10, lng: -52 },
-  { name: "United Kingdom", ownerName: "بریتانیا", lat: 54, lng: -2 },
-  { name: "Belgium", ownerName: "بلژیک", lat: 50.5, lng: 4.7 },
-  { name: "Bulgaria", ownerName: "بلغارستان", lat: 42.7, lng: 25.5 },
-  { name: "Turkey", ownerName: "ترکیه", lat: 39, lng: 35 },
-  { name: "Czechoslovakia", ownerName: "چکسلواکی", lat: 49.8, lng: 15.5 },
-  { name: "China", ownerName: "چین", lat: 35, lng: 104 },
-  { name: "Denmark", ownerName: "دانمارک", lat: 56, lng: 9 },
-  { name: "Romania", ownerName: "رومانی", lat: 45.8, lng: 24.9 },
-  { name: "Japan", ownerName: "ژاپن", lat: 36, lng: 138 },
-  { name: "Saudi Arabia", ownerName: "عربستان", lat: 24, lng: 45 },
-  { name: "France", ownerName: "فرانسه", lat: 46.5, lng: 2.2 },
-  { name: "Finland", ownerName: "فنلاند", lat: 64, lng: 26 },
-  { name: "Canada", ownerName: "کانادا", lat: 58, lng: -100 },
-  { name: "Poland", ownerName: "لهستان", lat: 52, lng: 19 },
-  { name: "Hungary", ownerName: "مجارستان", lat: 47.2, lng: 19.2 },
-  { name: "Norway", ownerName: "نروژ", lat: 64, lng: 11 },
-  { name: "Netherlands", ownerName: "هلند", lat: 52.1, lng: 5.3 },
-  { name: "British India", ownerName: "هند بریتانیا", lat: 22, lng: 78 },
-  { name: "Venezuela", ownerName: "ونزوئلا", lat: 7, lng: -66 },
-  { name: "Yugoslavia", ownerName: "یوگسلاوی", lat: 44, lng: 20 },
-  { name: "Greece", ownerName: "یونان", lat: 39, lng: 22 },
-  { name: "کرواسی (در یوگسلاوی)", lat: 45.1, lng: 15.2 },
-  { name: "Slovakia", ownerName: "اسلواکی", lat: 48.7, lng: 19.5 },
-  { name: "New Zealand", ownerName: "نیوزیلند", lat: -41, lng: 174 },
+  { name: "Argentina", label: "آرژانتین", ownerName: "آرژانتین", lat: -34, lng: -64 },
+  { name: "South Africa", label: "آفریقای جنوبی", ownerName: "آفریقا جنوبی", lat: -29, lng: 24 },
+  { name: "Albania", label: "آلبانی", ownerName: "آلبانی", lat: 41, lng: 20 },
+  { name: "Germany", label: "آلمان", ownerName: "آلمان", lat: 51, lng: 10 },
+  { name: "United States", label: "آمریکا", ownerName: "آمریکا", lat: 39, lng: -98 },
+  { name: "Soviet Union", label: "اتحاد شوروی", ownerName: "اتحاد جماهیر شوروی", lat: 58, lng: 70 },
+  { name: "Austria", label: "اتریش", ownerName: "اتریش", lat: 47.5, lng: 14.5 },
+  { name: "Spain", label: "اسپانیا", ownerName: "اسپانیا", lat: 40, lng: -4 },
+  { name: "Australia", label: "استرالیا", ownerName: "استرالیا", lat: -25, lng: 134 },
+  { name: "Afghanistan", label: "افغانستان", ownerName: "افغانستان", lat: 33, lng: 66 },
+  { name: "Italy", label: "ایتالیا", ownerName: "ایتالیا", lat: 42.5, lng: 12.5 },
+  { name: "Iran", label: "ایران", ownerName: "ایران", lat: 32.5, lng: 54 },
+  { name: "Brazil", label: "برزیل", ownerName: "برزیل", lat: -10, lng: -52 },
+  { name: "United Kingdom", label: "بریتانیا", ownerName: "بریتانیا", lat: 54, lng: -2 },
+  { name: "Belgium", label: "بلژیک", ownerName: "بلژیک", lat: 50.5, lng: 4.7 },
+  { name: "Bulgaria", label: "بلغارستان", ownerName: "بلغارستان", lat: 42.7, lng: 25.5 },
+  { name: "Turkey", label: "ترکیه", ownerName: "ترکیه", lat: 39, lng: 35 },
+  { name: "Czechoslovakia", label: "چکسلواکی", ownerName: "چکسلواکی", lat: 49.8, lng: 15.5 },
+  { name: "China", label: "چین", ownerName: "چین", lat: 35, lng: 104 },
+  { name: "Denmark", label: "دانمارک", ownerName: "دانمارک", lat: 56, lng: 9 },
+  { name: "Romania", label: "رومانی", ownerName: "رومانی", lat: 45.8, lng: 24.9 },
+  { name: "Japan", label: "ژاپن", ownerName: "ژاپن", lat: 36, lng: 138 },
+  { name: "Saudi Arabia", label: "عربستان", ownerName: "عربستان", lat: 24, lng: 45 },
+  { name: "France", label: "فرانسه", ownerName: "فرانسه", lat: 46.5, lng: 2.2 },
+  { name: "Finland", label: "فنلاند", ownerName: "فنلاند", lat: 64, lng: 26 },
+  { name: "Canada", label: "کانادا", ownerName: "کانادا", lat: 58, lng: -100 },
+  { name: "Poland", label: "لهستان", ownerName: "لهستان", lat: 52, lng: 19 },
+  { name: "Hungary", label: "مجارستان", ownerName: "مجارستان", lat: 47.2, lng: 19.2 },
+  { name: "Norway", label: "نروژ", ownerName: "نروژ", lat: 64, lng: 11 },
+  { name: "Netherlands", label: "هلند", ownerName: "هلند", lat: 52.1, lng: 5.3 },
+  { name: "Venezuela", label: "ونزوئلا", ownerName: "ونزوئلا", lat: 7, lng: -66 },
+  { name: "Yugoslavia", label: "یوگسلاوی", ownerName: "یوگسلاوی", lat: 44, lng: 20 },
+  { name: "Greece", label: "یونان", ownerName: "یونان", lat: 39, lng: 22 },
+  { name: "Slovakia", label: "اسلواکی", ownerName: "اسلواکی", lat: 48.7, lng: 19.5 },
+  { name: "New Zealand", label: "نیوزیلند", ownerName: "نیوزیلند", lat: -41, lng: 174 },
   { name: "اتیوپی (اشغال ایتالیا)", lat: 9, lng: 40 },
-  { name: "Switzerland", ownerName: "سوئیس", lat: 46.8, lng: 8.2 },
-  { name: "Sweden", ownerName: "سوئد", lat: 62, lng: 16 },
-  { name: "Portugal", ownerName: "پرتغال", lat: 39.5, lng: -8 },
-  { name: "Ireland", ownerName: "ایرلند", lat: 53, lng: -8 },
+  { name: "Switzerland", label: "سوئیس", ownerName: "سوئیس", lat: 46.8, lng: 8.2 },
+  { name: "Sweden", label: "سوئد", ownerName: "سوئد", lat: 62, lng: 16 },
+  { name: "Portugal", label: "پرتغال", ownerName: "پرتغال", lat: 39.5, lng: -8 },
+  { name: "Ireland", label: "ایرلند", ownerName: "ایرلند", lat: 53, lng: -8 },
 ];
 
 const pickables = [];
@@ -359,7 +358,7 @@ for (const n of NODES) {
 
 // Country names are anchored directly to each country's map coordinate.
 for (const country of COUNTRIES) {
-  const label = makeLabel(country.name, "#f4f8ff");
+  const label = makeLabel(country.label || country.ownerName || country.name, "#f4f8ff");
   const labelPosition = latLng(country.lat, country.lng, 1.006);
   label.position.copy(labelPosition);
   const normal = labelPosition.clone().normalize();
