@@ -371,22 +371,8 @@ for (const country of COUNTRIES) {
   earth.add(label);
 }
 
-// Four compact vector markers for every playable country, arranged separately near its capital.
-const militaryKinds = ["tank", "anchor", "plane", "missile"];
-const militaryColors = { tank: "#d7dce5", anchor: "#42b7ff", plane: "#a78bfa", missile: "#ff785e" };
-const militaryOffsets = [[-1.25,-1.45], [1.35,-0.65], [-1.15,1.35], [1.35,1.35]];
-for (const country of COUNTRIES) {
-  militaryKinds.forEach((kind, i) => {
-    const [dLat,dLng] = militaryOffsets[i];
-    const p = latLng(country.lat + dLat, country.lng + dLng, 1.035);
-    const marker = makeVectorBadge(kind, militaryColors[kind]);
-    marker.position.copy(p);
-    marker.userData = { title: country.name + " · " + kind, kind: kind === "tank" ? "نیروی زمینی" : kind === "anchor" ? "بندر" : kind === "plane" ? "نیروی هوایی" : "موشک", country: country.ownerName || country.name, countryEnglish: country.name, isOwnerMarker: true };
-    marker.visible = false;
-    earth.add(marker);
-    pickables.push(marker);
-  });
-}
+// Country military markers (tank, port, aircraft, missile) are intentionally disabled globally.
+
 
 /* Historical country borders: CShapes snapshot for 1 September 1939. */
 async function addCountryBorders() {
