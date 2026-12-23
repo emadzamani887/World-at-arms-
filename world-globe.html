@@ -206,10 +206,12 @@ function makeVectorBadge(kind, color) {
   c.width = 128; c.height = 128;
   const g = c.getContext("2d");
   g.clearRect(0, 0, 128, 128);
-  g.beginPath(); g.arc(64, 64, 57, 0, Math.PI * 2);
+  g.beginPath(); g.arc(64, 64, 61, 0, Math.PI * 2);
+  g.lineWidth = 5; g.strokeStyle = "#258cff"; g.stroke();
+  g.beginPath(); g.arc(64, 64, 52, 0, Math.PI * 2);
   g.fillStyle = "rgba(8,13,28,.94)"; g.fill();
-  g.lineWidth = 6; g.strokeStyle = color; g.stroke();
-  g.save(); g.translate(64, 64); g.strokeStyle = color; g.fillStyle = color;
+  g.lineWidth = 4; g.strokeStyle = color; g.stroke();
+  g.save(); g.translate(64, 64); g.scale(0.72, 0.72); g.strokeStyle = color; g.fillStyle = color;
   g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round";
   if (kind === "oil") {
     g.beginPath(); g.moveTo(0,-37); g.bezierCurveTo(13,-17,27,-2,25,13); g.arc(0,13,25,0,Math.PI); g.bezierCurveTo(-27,-2,-13,-17,0,-37); g.fill();
@@ -241,8 +243,8 @@ function makeVectorBadge(kind, color) {
   g.restore();
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
-  spr.scale.set(0.050,0.050,1);
-  spr.userData.baseScale = { x: 0.050, y: 0.050 };
+  spr.scale.set(0.038,0.038,1);
+  spr.userData.baseScale = { x: 0.038, y: 0.038 };
   zoomSprites.push(spr);
   return spr;
 }
@@ -258,8 +260,8 @@ const KIND = {
 /* resources — oil platforms in water */
 const NODES = [
   { name: "سکوی نفتی خلیج مکزیک", kind: "oil", lat: 26.2, lng: -90.4, water: true },
-  { name: "سکوی نفتی خلیج فارس", kind: "oil", lat: 27.2, lng: 51.4, water: true },
-  { name: "سکوی نفتی تنگه هرمز", kind: "oil", lat: 26.4, lng: 56.2, water: true },
+  { name: "سکوی نفتی خلیج فارس", kind: "oil", lat: 27.2, lng: 50.8, water: true },
+  { name: "سکوی نفتی خلیج فارس شرقی", kind: "oil", lat: 26.3, lng: 53.0, water: true },
   { name: "میدان نفتی ونزوئلا", kind: "oil", lat: 10.4, lng: -64.5, water: true },
   { name: "سکوی نفتی دریای شمال", kind: "oil", lat: 57.2, lng: 2.1, water: true },
   { name: "میدان نفتی دریای سیاه", kind: "oil", lat: 43.6, lng: 34.2, water: true },
