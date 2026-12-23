@@ -141,10 +141,11 @@ new THREE.TextureLoader().load(
 const cloudMaterial = new THREE.MeshPhongMaterial({
   color: 0xffffff,
   transparent: true,
-  opacity: 0.42,
+  opacity: 0.58,
+  alphaTest: 0.015,
   depthWrite: false
 });
-const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 64), cloudMaterial);
+const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 128, 96), cloudMaterial);
 earth.add(clouds);
 new THREE.TextureLoader().load(
   "https://unpkg.com/three-globe@2.31.1/example/img/earth-clouds.png",
@@ -611,7 +612,7 @@ async function addCountryBorders() {
         new THREE.MeshBasicMaterial({
           vertexColors: true,
           transparent: true,
-          opacity: 0.46,
+          opacity: 0.60,
           depthTest: true,
           depthWrite: false,
           side: THREE.DoubleSide
