@@ -434,6 +434,19 @@ async function addCountryBorders() {
     let dependencyFeatureCount = 0;
     const dependencyPalette = [0xffb454,0x55c7e8,0xe879f9,0x91cf70,0xb6a1ff,0xf08062,0x72d6b2,0xe2c45b];
     const protectoratePolygons = [];
+    // Precompute bounding boxes so most border segments avoid expensive polygon tests.
+    const polygonBounds = polygons => polygons.map(poly => {
+      const ring = poly && poly[0];
+      if (!Array.isArray(ring) || !ring.length) return null;
+      let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+      for (const c of ring) {
+        if (!Array.isArray(c) || !Number.isFinite(c[0]) || !Number.isFinite(c[1])) continue;
+        minX=Math.min(minX,c[0]); minY=Math.min(minY,c[1]);
+        maxX=Math.max(maxX,c[0]); maxY=Math.max(maxY,c[1]);
+      }
+      return {minX,minY,maxX,maxY};
+    });
+    const germanyBounds = polygonBounds(germanReichPolygons);
     const pointInRing = (point, ring) => {
       let inside = false;
       for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -443,9 +456,12 @@ async function addCountryBorders() {
       }
       return inside;
     };
-    const pointInPolygons = (point, polygons) => polygons.some(poly =>
-      poly.length && pointInRing(point, poly[0]) && !poly.slice(1).some(hole => pointInRing(point, hole))
-    );
+    const pointInPolygons = (point, polygons, bounds) => polygons.some((poly, i) => {
+      const box = bounds && bounds[i];
+      if (!poly.length || !box || point[0] < box.minX || point[0] > box.maxX ||
+          point[1] < box.minY || point[1] > box.maxY) return false;
+      return pointInRing(point, poly[0]) && !poly.slice(1).some(hole => pointInRing(point, hole));
+    });
     const appendSurface = (polygons, color, radius) => {
       const cr = ((color >> 16) & 255) / 255, cg = ((color >> 8) & 255) / 255, cb = (color & 255) / 255;
       for (const polygon of polygons) {
@@ -506,6 +522,8 @@ async function addCountryBorders() {
       appendOutline(protectoratePolygons, 0xe5a34b, 1.009);
     }
 
+    const protectorateBounds = polygonBounds(protectoratePolygons);
+
     // CShapes Gleditsch-Ward codes for the principal administering powers.
     const ownerColors = new Map([
       [2,0x55c7e8], [200,0xffb454], [210,0x91cf70], [211,0xe2c45b],
@@ -513,7 +531,10 @@ async function addCountryBorders() {
       [325,0x72d6b2], [365,0xf08062], [740,0xe879f9]
     ]);
 
-    features.forEach((feature, index) => {
+    for (let index = 0; index < features.length; index++) {
+      // Yield regularly so large historical datasets never lock the mobile browser.
+      if (index % 8 === 0) await new Promise(resolve => requestAnimationFrame(resolve));
+      const feature = features[index];
       const geom = feature && feature.geometry;
       if (!geom || !Array.isArray(geom.coordinates)) return;
       const props = feature.properties || {};
@@ -581,8 +602,8 @@ async function addCountryBorders() {
           const point = latLng(coord[1], coord[0], 1.006);
           if (previous) {
             const midpoint = [(previousCoord[0] + coord[0]) / 2, (previousCoord[1] + coord[1]) / 2];
-            const insideMergedGermany = pointInPolygons(midpoint, germanReichPolygons);
-            const insideProtectorate = pointInPolygons(midpoint, protectoratePolygons);
+            const insideMergedGermany = pointInPolygons(midpoint, germanReichPolygons, germanyBounds);
+            const insideProtectorate = pointInPolygons(midpoint, protectoratePolygons, protectorateBounds);
             if (!insideMergedGermany && !insideProtectorate) {
               positions.push(previous.x, previous.y, previous.z, point.x, point.y, point.z);
               colors.push(cr, cg, cb, cr, cg, cb);
@@ -593,7 +614,7 @@ async function addCountryBorders() {
           previousCoord = coord;
         }
       }
-    });
+    }
 
     if (segmentCount === 0) {
       throw new Error("CShapes response contained no supported boundary segments");
