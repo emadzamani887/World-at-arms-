@@ -556,8 +556,9 @@ async function addCountryBorders() {
             // Avoid drawing false world-spanning edges across the antimeridian.
             if (Math.abs(b[0] - a[0]) > 180) continue;
             if (isGermanLandSegment(a,b)) continue;
-            const p1 = latLng(a[1],a[0],1.006);
-            const p2 = latLng(b[1],b[0],1.006);
+            // Keep country borders slightly above the translucent country fills.
+            const p1 = latLng(a[1],a[0],1.020);
+            const p2 = latLng(b[1],b[0],1.020);
             borderPositions.push(p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);
             borderSegments++;
           }
