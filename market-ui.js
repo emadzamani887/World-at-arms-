@@ -41,6 +41,7 @@ icbm:'<path d="M32 6c-9 11-13 24-13 39h26C45 30 41 17 32 6Z"/><path d="m19 37-8 
 };
 const $=id=>document.getElementById(id),money=n=>"$"+Number(n||0).toLocaleString("en-US"),fa=n=>Number(n||0).toLocaleString("fa-IR");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const getGameState=()=>window.state&&typeof window.state==="object"?window.state:null;
 let selected=items[0],side="buy",pct=0,book="sell",scope="resource",itemPanelOpen=false,orders=[],trades=[],unitInventory=[];
 function iconSVG(key){return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+(drawings[key]||drawings.iron)+'</svg>';}
 function sparkSVG(key){
@@ -141,7 +142,7 @@ const vals=selected.type==="unit"?[100,500,1000,"max"]:[100000,500000,1000000,"m
 const labels=selected.type==="unit"?["۱۰۰ یگان","۵۰۰ یگان","۱۰۰۰ یگان","حداکثر"]:["۱۰۰ هزار","۵۰۰ هزار","۱ میلیون","حداکثر"];
 document.querySelectorAll("#marketPage [data-qty]").forEach((b,i)=>{b.dataset.qty=vals[i];b.textContent=labels[i];});
 }
-async function call(action,extra={}){if(!state.myCountry?.id)throw Error("کشور انتخاب‌شده پیدا نشد.");return postFunction("https://hgaliwladnrtfdkwbtzz.supabase.co/functions/v1/world-market",{initData:getTelegramInitData(),country_id:state.myCountry.id,action,...extra});}
+async function call(action,extra={}){const gameState=getGameState();if(!gameState?.myCountry?.id)throw Error("کشور انتخاب‌شده پیدا نشد یا بازی هنوز آماده نشده است.");return postFunction("https://hgaliwladnrtfdkwbtzz.supabase.co/functions/v1/world-market",{initData:getTelegramInitData(),country_id:gameState.myCountry.id,action,...extra});}
 function itemList(){
 let last="";
 const shown=items.filter(x=>scope==="resource"?x.type==="resource":x.type==="unit");
@@ -156,21 +157,24 @@ return head+'<button class="market-item '+(itemPanelOpen&&x.key===selected.key?"
 }).join("");
 document.querySelectorAll("#marketPage [data-scope]").forEach(b=>b.classList.toggle("active",b.dataset.scope===scope));
 }
-function orderHTML(o){const own=o.country_id===state.myCountry?.id;return '<div class="order"><div class="row"><b>'+(o.flag_emoji||"🏳️")+' '+esc(o.country_name)+'</b><b style="direction:ltr">'+money(o.unit_price)+'</b></div><small>'+(o.side==="buy"?"خریدار":"فروشنده")+' • '+esc(o.item_name)+' • باقی‌مانده '+fa(o.quantity_remaining)+'</small>'+(own?'<button data-cancel="'+o.id+'">لغو و بازگشت وجه / موجودی</button>':'<button data-fill="'+o.id+'" data-max="'+o.quantity_remaining+'">'+(o.side==="sell"?"خرید از این کشور":"فروش به این کشور")+'</button>')+'</div>';}
+function orderHTML(o){const own=o.country_id===getGameState()?.myCountry?.id;return '<div class="order"><div class="row"><b>'+(o.flag_emoji||"🏳️")+' '+esc(o.country_name)+'</b><b style="direction:ltr">'+money(o.unit_price)+'</b></div><small>'+(o.side==="buy"?"خریدار":"فروشنده")+' • '+esc(o.item_name)+' • باقی‌مانده '+fa(o.quantity_remaining)+'</small>'+(own?'<button data-cancel="'+o.id+'">لغو و بازگشت وجه / موجودی</button>':'<button data-fill="'+o.id+'" data-max="'+o.quantity_remaining+'">'+(o.side==="sell"?"خرید از این کشور":"فروش به این کشور")+'</button>')+'</div>';}
 function render(){
+const gameState=getGameState(),countryId=gameState?.myCountry?.id;
 const list=orders.filter(o=>o.item_key===selected.key&&o.side===book);
 $("marketBook").innerHTML=list.length?list.map(orderHTML).join(""):'<div class="empty">هنوز سفارشی ثبت نشده است.</div>';
-const mine=orders.filter(o=>o.country_id===state.myCountry?.id);
+const mine=orders.filter(o=>o.country_id===countryId);
 $("marketMine").innerHTML='<div class="mp"><b>سفارش‌های کشور شما</b>'+(mine.length?mine.map(orderHTML).join(""):'<div class="empty">سفارشی ندارید.</div>')+'</div>';
-const hist=trades.filter(t=>t.buyer_country_id===state.myCountry?.id||t.seller_country_id===state.myCountry?.id);
+const hist=trades.filter(t=>t.buyer_country_id===countryId||t.seller_country_id===countryId);
 $("marketHistory").innerHTML='<div class="mp"><b>معاملات انجام‌شده</b>'+(hist.length?hist.map(t=>'<div class="order"><b>'+esc(t.item_name)+' • '+fa(t.quantity)+'</b><small>خریدار: '+esc(t.buyer_name)+' | فروشنده: '+esc(t.seller_name)+' | '+money(t.total_price)+'</small></div>').join(""):'<div class="empty">معامله‌ای انجام نشده است.</div>')+'</div>';
 document.querySelectorAll("#marketPage [data-book]").forEach(b=>b.classList.toggle("active",b.dataset.book===book));
 itemList();
 }
 async function refresh(){
+const gameState=getGameState();
+if(!gameState?.myCountry?.id)throw Error("کشور انتخاب‌شده پیدا نشد یا بازی هنوز آماده نشده است.");
 const d=await call("list");orders=d.orders||[];trades=d.trades||[];
-try{unitInventory=await dbGet("country_units?select=unit_key,quantity&country_id=eq."+encodeURIComponent(state.myCountry.id));}catch(e){unitInventory=[];}
-if(d.country?.balance!==undefined){state.myCountry={...state.myCountry,balance:d.country.balance};if(state.snapshot?.country)state.snapshot.country={...state.snapshot.country,balance:d.country.balance};}
+try{unitInventory=await dbGet("country_units?select=unit_key,quantity&country_id=eq."+encodeURIComponent(gameState.myCountry.id));}catch(e){unitInventory=[];}
+if(d.country?.balance!==undefined){gameState.myCountry={...gameState.myCountry,balance:d.country.balance};if(gameState.snapshot?.country)gameState.snapshot.country={...gameState.snapshot.country,balance:d.country.balance};}
 $("marketCash").textContent=money(d.country?.balance??getCountryData().balance??0);
 itemList();render();
 }
