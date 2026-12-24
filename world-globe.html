@@ -672,64 +672,87 @@ addCountryBorders();
  * borders remain the separate, stronger CShapes layer above.
  */
 async function addHistoricalProvinceBorders() {
-  const countries = [
-    ["ARG","Argentina"],["ZAF","South Africa"],["ALB","Albania"],["DEU","Germany"],
-    ["USA","United States"],["RUS","Soviet Union"],["ESP","Spain"],["AUS","Australia"],
-    ["AFG","Afghanistan"],["ITA","Italy"],["IRN","Iran"],["BRA","Brazil"],
-    ["GBR","United Kingdom"],["BEL","Belgium"],["BGR","Bulgaria"],["TUR","Turkey"],
-    ["CHN","China"],["DNK","Denmark"],["ROU","Romania"],["JPN","Japan"],
-    ["SAU","Saudi Arabia"],["FRA","France"],["FIN","Finland"],["CAN","Canada"],
-    ["POL","Poland"],["HUN","Hungary"],["NOR","Norway"],["NLD","Netherlands"],
-    ["VEN","Venezuela"],["SRB","Yugoslavia"],["GRC","Greece"],["SVK","Slovakia"],
-    ["NZL","New Zealand"],["ETH","Ethiopia"],["CHE","Switzerland"],["SWE","Sweden"],
-    ["PRT","Portugal"],["IRL","Ireland"]
+  // Historical layers only. Never substitute present-day ADM1 data for 1939.
+  const historicalSources = [
+    {
+      country: "Poland",
+      year: 1934,
+      url: "https://data.atlasfontium.pl/geoserver/ows?outputFormat=json&request=GetFeature&service=WFS&srs=EPSG%3A4326&srsName=EPSG%3A4326&typename=geonode%3Aa__1934_rp_wojewodztwa&version=1.0.0"
+    }
   ];
-  const cacheKey = "waa-adm1-geoboundaries-v1";
-  const cacheRead = key => {
-    try { const x=JSON.parse(localStorage.getItem(key)||"null"); return x && x.data ? x.data : null; }
-    catch (_) { return null; }
+  const cacheKey = "waa-historical-provinces-v2";
+  const cacheRead = () => {
+    try {
+      const value = JSON.parse(localStorage.getItem(cacheKey) || "null");
+      return value && value.data ? value.data : {};
+    } catch (_) { return {}; }
   };
-  const cacheWrite = (key,data) => {
-    try { localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data})); }
+  const cacheWrite = data => {
+    try { localStorage.setItem(cacheKey, JSON.stringify({savedAt:Date.now(),data})); }
     catch (_) {}
   };
-  const allPositions = [];
+  const cache = cacheRead();
+  const positions = [];
   let loadedCountries = 0, loadedFeatures = 0, labelCount = 0;
-  const addRing = ring => {
-    if (!Array.isArray(ring) || ring.length < 2) return;
-    for (let i=1;i<ring.length;i++) {
-      const a=ring[i-1], b=ring[i];
-      if (!Array.isArray(a) || !Array.isArray(b) ||
-          !Number.isFinite(a[0]) || !Number.isFinite(a[1]) ||
-          !Number.isFinite(b[0]) || !Number.isFinite(b[1])) continue;
-      if (Math.abs(b[0]-a[0]) > 180) continue;
-      const p1=latLng(a[1],a[0],1.020);
-      const p2=latLng(b[1],b[0],1.020);
-      allPositions.push(p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);
-    }
-  };
+
   const ringsFor = geometry => {
     if (!geometry) return [];
     if (geometry.type === "Polygon") return geometry.coordinates || [];
     if (geometry.type === "MultiPolygon") return (geometry.coordinates || []).flat();
     return [];
   };
-  const labelFeature = feature => {
+  const getName = properties => {
+    const p = properties || {};
+    const preferred = ["name","NAME","NAME_1","ADM1_NAME","shapeName","wojewodztwo","woj","nazwa","NAZWA","Nazwa","JPT_NAZWA_"];
+    for (const key of preferred) {
+      if (typeof p[key] === "string" && p[key].trim()) return p[key].trim();
+    }
+    for (const [key,value] of Object.entries(p)) {
+      if (typeof value === "string" && value.trim() &&
+          /(name|nazwa|woj|province|region)/i.test(key) &&
+          !/(id|code|type|source)/i.test(key)) return value.trim();
+    }
+    return "";
+  };
+  const addRing = ring => {
+    if (!Array.isArray(ring) || ring.length < 2) return;
+    for (let i=1;i<ring.length;i++) {
+      const a=ring[i-1], b=ring[i];
+      if (!Array.isArray(a) || !Array.isArray(b) ||
+          !Number.isFinite(a[0]) || !Number.isFinite(a[1]) ||
+          !Number.isFinite(b[0]) || !Number.isFinite(b[1]) ||
+          Math.abs(b[0]-a[0])>180) continue;
+      const p1=latLng(a[1],a[0],1.021);
+      const p2=latLng(b[1],b[0],1.021);
+      positions.push(p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);
+    }
+  };
+  const addLabel = feature => {
     const rings=ringsFor(feature.geometry);
-    if (!rings.length || !rings[0]?.length) return;
-    const props=feature.properties || {};
-    const name=String(props.shapeName || props.ADM1_NAME || props.name || props.NAME_1 || "").trim();
+    const ring=rings.find(r=>Array.isArray(r) && r.length>=4);
+    if (!ring) return;
+    const name=getName(feature.properties);
     if (!name) return;
-    const ring=rings[0];
-    const center=ring.reduce((sum,p)=>[sum[0]+p[0],sum[1]+p[1]],[0,0]);
-    const lng=center[0]/ring.length, lat=center[1]/ring.length;
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    // Polygon centroid (shoelace); fall back to averaged vertices for degenerate rings.
+    let area=0, cx=0, cy=0;
+    for(let i=0;i<ring.length-1;i++){
+      const cross=ring[i][0]*ring[i+1][1]-ring[i+1][0]*ring[i][1];
+      area+=cross; cx+=(ring[i][0]+ring[i+1][0])*cross; cy+=(ring[i][1]+ring[i+1][1])*cross;
+    }
+    let lng,lat;
+    if(Math.abs(area)>1e-8){lng=cx/(3*area);lat=cy/(3*area);}
+    else {
+      const pts=ring.slice(0,-1);
+      lng=pts.reduce((s,p)=>s+p[0],0)/pts.length;
+      lat=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+    }
+    if(!Number.isFinite(lat)||!Number.isFinite(lng)) return;
     const label=makeLabel(name,"#b9c6d8");
-    label.position.copy(latLng(lat,lng,1.021));
+    label.position.copy(latLng(lat,lng,1.022));
     const normal=label.position.clone().normalize();
     const north=new THREE.Vector3(0,1,0);
     const up=north.clone().addScaledVector(normal,-north.dot(normal)).normalize();
-    if (up.lengthSq()<0.0001) up.set(0,0,1);
+    if(up.lengthSq()<0.0001) up.set(0,0,1);
     const right=up.clone().cross(normal).normalize();
     up.copy(normal).cross(right).normalize();
     label.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,normal));
@@ -740,57 +763,41 @@ async function addHistoricalProvinceBorders() {
     earth.add(label);
     labelCount++;
   };
-  const fetchCountry = async ([iso]) => {
-    const key=cacheKey+"-"+iso;
-    const cached=cacheRead(key);
-    if (cached?.features?.length) return cached;
-    const metaResponse=await fetch("https://www.geoboundaries.org/api/current/gbOpen/"+iso+"/ADM1/",{
-      mode:"cors",cache:"no-cache",headers:{"Accept":"application/json"}
-    });
-    if (!metaResponse.ok) throw new Error(iso+" metadata HTTP "+metaResponse.status);
-    const meta=await metaResponse.json();
-    const geoUrl=meta.gjDownloadURL || meta.gjDownloadUrl;
-    if (!geoUrl) throw new Error(iso+" has no GeoJSON download URL");
-    const geoResponse=await fetch(geoUrl,{mode:"cors",cache:"force-cache",headers:{"Accept":"application/geo+json, application/json"}});
-    if (!geoResponse.ok) throw new Error(iso+" GeoJSON HTTP "+geoResponse.status);
-    const geo=await geoResponse.json();
-    if (!Array.isArray(geo.features) || !geo.features.length) throw new Error(iso+" returned no ADM1 features");
-    cacheWrite(key,geo);
-    return geo;
-  };
-  for (let i=0;i<countries.length;i+=4) {
-    const batch=countries.slice(i,i+4);
-    const results=await Promise.allSettled(batch.map(fetchCountry));
-    for (let j=0;j<results.length;j++) {
-      const result=results[j], country=countries[i+j];
-      if (result.status!=="fulfilled") {
-        console.warn("ADM1 boundaries unavailable for "+country[1]+":",result.reason);
-        continue;
+
+  for (const source of historicalSources) {
+    try {
+      let geo=cache[source.country];
+      if (!geo || !Array.isArray(geo.features) || !geo.features.length) {
+        const response=await fetch(source.url,{mode:"cors",cache:"no-cache",headers:{"Accept":"application/geo+json, application/json"}});
+        if(!response.ok) throw new Error("HTTP "+response.status);
+        geo=await response.json();
+        if(!Array.isArray(geo.features)||!geo.features.length) throw new Error("GeoJSON has no features");
+        cache[source.country]=geo;
+        cacheWrite(cache);
       }
-      const features=result.value.features;
-      for (const feature of features) {
-        for (const ring of ringsFor(feature.geometry)) addRing(ring);
-        labelFeature(feature);
+      for(const feature of geo.features){
+        for(const ring of ringsFor(feature.geometry)) addRing(ring);
+        addLabel(feature);
       }
       loadedCountries++;
-      loadedFeatures+=features.length;
+      loadedFeatures+=geo.features.length;
+      console.info("Historical province boundaries loaded:",source.country,source.year,geo.features.length);
+    } catch(error) {
+      console.warn("Historical province boundaries unavailable:",source.country,error);
     }
   }
-  if (!allPositions.length) {
-    console.error("No ADM1 boundary data could be loaded for playable countries.");
-    return;
+
+  if(positions.length){
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+    const lines=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({
+      color:0xb8c5d8,transparent:true,opacity:0.34,depthTest:true,depthWrite:false
+    }));
+    lines.userData.isHistoricalProvinceBorder=true;
+    lines.renderOrder=1.5;
+    earth.add(lines);
   }
-  const geometry=new THREE.BufferGeometry();
-  geometry.setAttribute("position",new THREE.Float32BufferAttribute(allPositions,3));
-  const lines=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({
-    color:0xb8c5d8,transparent:true,opacity:0.34,
-    depthTest:true,depthWrite:false
-  }));
-  lines.userData.isHistoricalProvinceBorder=true;
-  lines.renderOrder=1.5;
-  earth.add(lines);
-  console.info("Loaded ADM1 boundaries:",loadedCountries,"of",countries.length,
-    "countries;",loadedFeatures,"features;",labelCount,"labels. Source: geoBoundaries ADM1.");
+  console.info("Historical ADM1 layers:",loadedCountries,"countries;",loadedFeatures,"features;",labelCount,"labels. No modern-boundary fallback is used.");
 }
 addHistoricalProvinceBorders();
 
