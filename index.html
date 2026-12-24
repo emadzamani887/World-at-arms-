@@ -21321,11 +21321,27 @@ throw e;
 }
 
 async function dbGet(path){
-const r=await fetchWithTimeout(SUPABASE_URL+"/rest/v1/"+path,{
-headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,Accept:"application/json"},
+const url=SUPABASE_URL+"/rest/v1/"+path;
+const options={
+headers:{apikey:SUPABASE_KEY,Accept:"application/json"},
 cache:"no-store"
-},22000);
-return readResponse(r);
+};
+/* Publishable keys belong in apikey only; they are not JWT access tokens.
+   A fake Bearer token can make PostgREST reject an otherwise valid request. */
+let lastError=null;
+for(let attempt=0;attempt<2;attempt++){
+ try{
+  const response=await fetchWithTimeout(url,options,18000);
+  return await readResponse(response);
+ }catch(error){
+  lastError=error;
+  const message=String(error?.message||error);
+  const retryable=error?.name==="TypeError"||message.includes("پاسخ سرور بیش از ۱۸ ثانیه");
+  if(!retryable||attempt===1)throw error;
+  await new Promise(resolve=>setTimeout(resolve,350));
+ }
+}
+throw lastError||new Error("دریافت اطلاعات ناموفق بود.");
 }
 
 async function postFunction(url,payload){
@@ -22586,9 +22602,14 @@ function isSelectableWorldCountry(country){
 async function loadWorlds(){
 setBox("worldList","در حال دریافت جهان‌ها...");
 try{
-state.worlds=await dbGet("worlds?select=id,name,description,status,created_at,game_state,is_listed,game_started_at,game_finished_at&status=eq.active&is_listed=eq.true&game_state=neq.finished&order=created_at.desc");
-const rows=await dbGet("countries?select=id,world_id,player_telegram_id,season");
-renderWorlds(rows);
+/* دریافت فهرست ورلدها و کشورها موازی است تا دو رفت‌وبرگشت شبکه پشت‌سرهم
+   صفحه انتخاب ورلد را بی‌دلیل معطل نکنند. */
+const [worldRows,countryRows]=await Promise.all([
+ dbGet("worlds?select=id,name,description,status,created_at,game_state,is_listed,game_started_at,game_finished_at&status=eq.active&is_listed=eq.true&game_state=neq.finished&order=created_at.desc"),
+ dbGet("countries?select=id,world_id,player_telegram_id,season")
+]);
+state.worlds=worldRows||[];
+renderWorlds(countryRows||[]);
 }catch(e){
 console.error(e);
 setBox("worldList","دریافت جهان‌ها ناموفق بود: "+errorMessage(e),true);
