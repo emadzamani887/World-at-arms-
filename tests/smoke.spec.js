@@ -33,5 +33,5 @@ test('market UI does not use an undeclared bare state binding', async ({ request
   const source = await response.text();
 
   expect(source).toContain('window.state');
-  expect(source).not.toMatch(/(^|[^.\\w$])state\\s*\\./m);
+  expect(source).not.toMatch(/(^|[^.\w$])state\s*\./m);
 });
