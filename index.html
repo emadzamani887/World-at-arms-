@@ -21435,7 +21435,7 @@ async function postFunction(url,payload){
 const r=await fetchWithTimeout(url,{
 method:"POST",
 cache:"no-store",
-headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY,"Cache-Control":"no-cache, no-store, must-revalidate","Pragma":"no-cache"},
+headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY},
 body:JSON.stringify(payload)
 },18000);
 return readResponse(r);
