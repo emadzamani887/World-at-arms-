@@ -678,6 +678,11 @@ async function addHistoricalProvinceBorders() {
       country: "Poland",
       year: 1934,
       url: "https://data.atlasfontium.pl/geoserver/ows?outputFormat=json&request=GetFeature&service=WFS&srs=EPSG%3A4326&srsName=EPSG%3A4326&typename=geonode%3Aa__1934_rp_wojewodztwa&version=1.0.0"
+    },
+    {
+      country: "Argentina",
+      year: 1943,
+      url: "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/3/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson"
     }
   ];
   const cacheKey = "waa-historical-provinces-v2";
