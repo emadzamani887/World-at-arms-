@@ -228,5 +228,5 @@ if(card&&!card.dataset.marketBound){card.dataset.marketBound="1";card.addEventLi
 form();itemList();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
-window.addEventListener("focus",()=>{if(state.currentView==="marketPage")refresh().catch(()=>{});});
+window.addEventListener("focus",()=>{if(window.state?.currentView==="marketPage")refresh().catch(()=>{});});
 })();
