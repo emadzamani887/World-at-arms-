@@ -499,7 +499,7 @@ async function addCountryBorders() {
     let borderSegments = 0;
     let polygonCount = 0;
 
-    const appendSurface = (polygon, hex, radius=1.003) => {
+    const appendSurface = (polygon, hex, radius=1.004) => {
       if (!Array.isArray(polygon) || !polygon.length) return;
       // Unwrap longitude before triangulation. Large countries that cross the
       // +/-180 degree meridian (notably Russia, Canada and the USA) otherwise
@@ -605,8 +605,8 @@ async function addCountryBorders() {
     // Overlay the historical German Reich, including Austria and the Sudetenland.
     // The Protectorate of Bohemia and Moravia is shaded identically so Czech lands
     // visually join Germany; Slovakia remains separate.
-    for (const polygon of germanReichPolygons) appendSurface(polygon,0xffd166,1.003);
-    for (const polygon of protectoratePolygons) appendSurface(polygon,0xffd166,1.003);
+    for (const polygon of germanReichPolygons) appendSurface(polygon,0xffd166,1.004);
+    for (const polygon of protectoratePolygons) appendSurface(polygon,0xffd166,1.004);
     const addGermanOutline = polygons => {
       for (const polygon of polygons) for (const ring of polygon) {
         if (!Array.isArray(ring)||ring.length<2) continue;
