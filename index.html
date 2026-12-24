@@ -21434,7 +21434,6 @@ throw lastError||new Error("دریافت اطلاعات ناموفق بود.");
 async function postFunction(url,payload){
 const r=await fetchWithTimeout(url,{
 method:"POST",
-cache:"no-store",
 headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY},
 body:JSON.stringify(payload)
 },18000);
