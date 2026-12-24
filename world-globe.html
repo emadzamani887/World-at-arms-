@@ -475,7 +475,7 @@ async function addCountryBorders() {
     let borderSegments = 0;
     let polygonCount = 0;
 
-    const appendSurface = (polygon, hex, radius=1.0145) => {
+    const appendSurface = (polygon, hex, radius=1.018) => {
       if (!Array.isArray(polygon) || !polygon.length) return;
       const cleanRing = ring => {
         if (!Array.isArray(ring)) return [];
@@ -546,15 +546,15 @@ async function addCountryBorders() {
     // Overlay the historical German Reich, including Austria and the Sudetenland.
     // The Protectorate of Bohemia and Moravia is shaded identically so Czech lands
     // visually join Germany; Slovakia remains separate.
-    for (const polygon of germanReichPolygons) appendSurface(polygon,0xffd166,1.015);
-    for (const polygon of protectoratePolygons) appendSurface(polygon,0xffd166,1.0028);
+    for (const polygon of germanReichPolygons) appendSurface(polygon,0xffd166,1.018);
+    for (const polygon of protectoratePolygons) appendSurface(polygon,0xffd166,1.018);
     const addGermanOutline = polygons => {
       for (const polygon of polygons) for (const ring of polygon) {
         if (!Array.isArray(ring)||ring.length<2) continue;
         for (let i=1;i<ring.length;i++) {
           const a=ring[i-1], b=ring[i];
           if (!Array.isArray(a)||!Array.isArray(b)) continue;
-          const p1=latLng(a[1],a[0],1.016), p2=latLng(b[1],b[0],1.016);
+          const p1=latLng(a[1],a[0],1.019), p2=latLng(b[1],b[0],1.019);
           specialBorderPositions.push(p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);
         }
       }
@@ -591,7 +591,7 @@ async function addCountryBorders() {
       const specialGeometry = new THREE.BufferGeometry();
       specialGeometry.setAttribute("position",new THREE.Float32BufferAttribute(specialBorderPositions,3));
       const specialLines = new THREE.LineSegments(specialGeometry,new THREE.LineBasicMaterial({
-        color:0xffd166,transparent:true,opacity:0.98,depthTest:true,depthWrite:false
+        color:0xffffff,transparent:true,opacity:0.98,depthTest:true,depthWrite:false
       }));
       specialLines.userData.isGermanHistoricalOutline = true;
       specialLines.renderOrder = 3;
