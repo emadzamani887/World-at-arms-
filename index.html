@@ -21029,6 +21029,45 @@ body.world-waiting #bottomNav [data-nav="communicationsPage"]{display:flex!impor
 </style>
 
 <script>
+/* Early boot guard: this runs before the large game script so a parse/load failure
+   cannot leave the Telegram loading screen silently spinning forever. */
+(function(){
+ "use strict";
+ var started=Date.now(),finished=false,timer=null;
+ function host(){return document.querySelector("#loadingPage .loading-cosmos");}
+ function show(title,detail){
+  var h=host();if(!h)return;
+  var box=document.getElementById("waaEarlyBootError");
+  if(!box){
+   box=document.createElement("div");box.id="waaEarlyBootError";
+   box.style.cssText="position:absolute;left:18px;right:18px;bottom:58px;z-index:20;padding:12px 14px;border:1px solid rgba(255,110,130,.65);border-radius:14px;background:rgba(25,10,35,.96);color:#fff;font:700 12px/1.8 Tahoma,sans-serif;text-align:center;direction:rtl;white-space:normal";
+   h.appendChild(box);
+  }
+  box.textContent=title+" — "+detail;
+ }
+ function clear(){finished=true;if(timer)clearTimeout(timer);}
+ window.__waaEarlyBootFinish=clear;
+ window.addEventListener("error",function(e){
+  if(finished)return;
+  var msg=e&&e.message?String(e.message):"بارگذاری یکی از فایل‌های جاوااسکریپت ناموفق بود";
+  if(e&&e.filename)msg+=" ("+e.filename.split("/").pop()+":"+e.lineno+")";
+  show("خطای اجرای اولیه بازی",msg.slice(0,500));
+ },true);
+ window.addEventListener("unhandledrejection",function(e){
+  if(finished)return;
+  var reason=e&&e.reason, msg=reason&&(reason.message||reason.toString)?(reason.message||reason.toString()):"درخواست ناموفق";
+  show("خطای ارتباط یا ورود",String(msg).slice(0,500));
+ });
+ document.addEventListener("DOMContentLoaded",function(){
+  var label=document.querySelector("#loadingPage .loading-message");
+  if(label)label.textContent="در حال آماده‌سازی بازی...";
+  timer=setTimeout(function(){
+   if(!finished)show("بازی هنوز راه‌اندازی نشده","اسکریپت اصلی اجرا نشد یا پاسخ اولیه دریافت نشد. صفحه را یک‌بار ببند و دوباره از داخل ربات باز کن.");
+  },22000);
+ });
+})();
+</script>
+<script>
 "use strict";
 let __waaStartupResolved=false,__waaStartupTimedOut=false,__waaStartupStage="بارگذاری کد بازی";
 function __waaShowStartupError(title,detail){
@@ -21040,7 +21079,7 @@ function __waaShowStartupError(title,detail){
  h.textContent=title;body.textContent=detail;retry.type="button";retry.textContent="تلاش دوباره";retry.onclick=()=>location.reload();
  box.append(h,body,retry);box.style.display="block";
 }
-function __waaFinishStartup(){__waaStartupResolved=true;clearTimeout(__waaStartupWatchdog);}
+function __waaFinishStartup(){__waaStartupResolved=true;clearTimeout(__waaStartupWatchdog);try{window.__waaEarlyBootFinish?.();}catch(e){}}
 const __waaStartupWatchdog=setTimeout(()=>{
  if(__waaStartupResolved)return;
  __waaStartupTimedOut=true;
