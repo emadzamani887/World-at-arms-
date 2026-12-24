@@ -499,7 +499,7 @@ async function addCountryBorders() {
     let borderSegments = 0;
     let polygonCount = 0;
 
-    const appendSurface = (polygon, hex, radius=1.018) => {
+    const appendSurface = (polygon, hex, radius=1.003) => {
       if (!Array.isArray(polygon) || !polygon.length) return;
       const cleanRing = ring => {
         if (!Array.isArray(ring)) return [];
@@ -557,8 +557,8 @@ async function addCountryBorders() {
             if (Math.abs(b[0] - a[0]) > 180) continue;
             if (isGermanLandSegment(a,b)) continue;
             // Keep country borders slightly above the translucent country fills.
-            const p1 = latLng(a[1],a[0],1.020);
-            const p2 = latLng(b[1],b[0],1.020);
+            const p1 = latLng(a[1],a[0],1.006);
+            const p2 = latLng(b[1],b[0],1.006);
             borderPositions.push(p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);
             borderSegments++;
           }
@@ -571,15 +571,15 @@ async function addCountryBorders() {
     // Overlay the historical German Reich, including Austria and the Sudetenland.
     // The Protectorate of Bohemia and Moravia is shaded identically so Czech lands
     // visually join Germany; Slovakia remains separate.
-    for (const polygon of germanReichPolygons) appendSurface(polygon,0xffd166,1.018);
-    for (const polygon of protectoratePolygons) appendSurface(polygon,0xffd166,1.018);
+    for (const polygon of germanReichPolygons) appendSurface(polygon,0xffd166,1.003);
+    for (const polygon of protectoratePolygons) appendSurface(polygon,0xffd166,1.003);
     const addGermanOutline = polygons => {
       for (const polygon of polygons) for (const ring of polygon) {
         if (!Array.isArray(ring)||ring.length<2) continue;
         for (let i=1;i<ring.length;i++) {
           const a=ring[i-1], b=ring[i];
           if (!Array.isArray(a)||!Array.isArray(b)) continue;
-          const p1=latLng(a[1],a[0],1.019), p2=latLng(b[1],b[0],1.019);
+          const p1=latLng(a[1],a[0],1.007), p2=latLng(b[1],b[0],1.007);
           specialBorderPositions.push(p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);
         }
       }
