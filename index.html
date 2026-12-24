@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101d2b">
 <title>WorldInWar 1936</title>
-<script src="https://telegram.org/js/telegram-web-app.js?66" onload="try{const app=window.Telegram&&window.Telegram.WebApp;if(app){app.ready();try{app.expand()}catch(e){}}}catch(e){console.warn('Telegram early initialization failed',e)}" onerror="console.error('Telegram WebApp SDK failed to load')"></script>
+<script async src="https://telegram.org/js/telegram-web-app.js?66" onload="try{const app=window.Telegram&&window.Telegram.WebApp;if(app){app.ready();try{app.expand()}catch(e){}}}catch(e){console.warn('Telegram early initialization failed',e)}" onerror="console.error('Telegram WebApp SDK failed to load')"></script>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
@@ -21101,7 +21101,7 @@ const COMM_URL=`${SUPABASE_URL}/functions/v1/communications-command`;
 const BOT_URL=`${SUPABASE_URL}/functions/v1/waa-bot`;
 const BUG_SUPPORT_URL=`${SUPABASE_URL}/functions/v1/bug-support`;
 
-const tg=window.Telegram?.WebApp??null;
+let tg=window.Telegram?.WebApp??null;
 // Telegram SDK methods may throw in restricted WebViews; never let that stop game boot.
 if(tg){
  try{if(typeof tg.ready==="function")tg.ready();}catch(e){console.warn("TELEGRAM READY FAILED; continuing startup",e);}
@@ -21109,6 +21109,24 @@ if(tg){
 }
 
 /* بازیابی امن داده امضاشده تلگرام؛ در صورت نبودن SDK از پارامتر tgWebAppData استفاده می‌شود. */
+async function waitForTelegramWebApp(timeoutMs=12000){
+ if(window.Telegram?.WebApp){tg=window.Telegram.WebApp;return tg;}
+ await new Promise((resolve,reject)=>{
+  const started=Date.now();
+  const check=()=>{
+   const app=window.Telegram?.WebApp;
+   if(app){tg=app;resolve();return;}
+   if(Date.now()-started>=timeoutMs){
+    reject(new Error("بارگذاری ابزار اتصال تلگرام بیش از ۱۲ ثانیه طول کشید. مینی‌اپ را دوباره از داخل ربات باز کن."));
+    return;
+   }
+   setTimeout(check,120);
+  };
+  check();
+ });
+ return tg;
+}
+
 function getTelegramInitData(){
 let signedData=typeof tg?.initData==="string"?tg.initData.trim():"";
 try{
@@ -25876,8 +25894,13 @@ if(!__waaStartupTimedOut)__waaFinishStartup();
 }
 async function init(){
 showPage("loadingPage");
-let stage="آماده‌سازی ورود تلگرام";
+let stage="بارگذاری ابزار اتصال تلگرام";
 try{
+setLoadingStatus("در حال آماده‌سازی اتصال تلگرام...");
+await waitForTelegramWebApp();
+try{tg.ready?.();}catch(e){console.warn("TELEGRAM READY",e);}
+try{tg.expand?.();}catch(e){console.warn("TELEGRAM EXPAND",e);}
+stage="آماده‌سازی ورود تلگرام";
 setLoadingStatus(stage+"...");
 const telegramInitData=getTelegramInitData();
 const telegramUser=getTelegramUser();
