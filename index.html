@@ -22443,21 +22443,35 @@ function renderCommunications(){
 
 let diplomacyRequestsData={countries:[],requests:[]},diplomacyRequestFilter="all";
 const diplomacyTypes={
- deploy_ground:{title:"استقرار زمینی",description:"استقرار نیرو زمینی و اعزام از خاک متحد"},
- deploy_air:{title:"استقرار هوایی",description:"استقرار هواپیما در فرودگاه متحد و امکان اعزام مأموریت"},
- deploy_naval:{title:"استقرار دریایی",description:"پهلوگیری نیروی دریایی در بندر متحد"},
- deploy_missile:{title:"استقرار موشکی",description:"استقرار و حمله موشک در خاک متحد"},
+ missile:{key:"deploy_missile",title:"همکاری موشکی",description:"استقرار و حمله موشک در خاک متحد"},
+ naval:{key:"deploy_naval",title:"همکاری دریایی",description:"پهلوگیری نیرو دریایی در بندر متحد"},
+ air:{key:"deploy_air",title:"همکاری هوایی",description:"استقرار هواپیما در فرودگاه متحد و امکان اعزام مأموریت"},
+ ground:{key:"deploy_ground",title:"همکاری زمینی",description:"استقرار نیرو زمینی و اعزام از خاک متحد"},
+ deploy_ground:{title:"همکاری زمینی",description:"استقرار نیرو زمینی و اعزام از خاک متحد"},
+ deploy_air:{title:"همکاری هوایی",description:"استقرار هواپیما در فرودگاه متحد و امکان اعزام مأموریت"},
+ deploy_naval:{title:"همکاری دریایی",description:"پهلوگیری نیرو دریایی در بندر متحد"},
+ deploy_missile:{title:"همکاری موشکی",description:"استقرار و حمله موشک در خاک متحد"},
  temporary_transit:{title:"عبور موقت نیرو",description:"عبور موقت نیرو از قلمرو کشور متحد با مدت اعتبار مشخص"}
 };
 async function loadDiplomacyRequests(){
- const box=$("diplomacyRequestsList");if(box)box.innerHTML='<div class="comm-empty">در حال دریافت درخواست‌ها...</div>';
- const r=await communicationsApi("deployment_state");
- if(r?.success!==true)throw new Error(r?.error||"دریافت درخواست‌های دیپلماتیک ناموفق بود.");
- diplomacyRequestsData={countries:Array.isArray(r.countries)?r.countries:[],requests:Array.isArray(r.requests)?r.requests:[]};
- renderDiplomacyCountries();
- const select=$("diplomacyTargetCountry");
- if(select)select.innerHTML='<option value="">کشور مقصد را انتخاب کن</option>'+diplomacyRequestsData.countries.map(c=>'<option value="'+escapeHTML(c.id)+'">'+escapeHTML(c.flag_emoji||"🏳️")+' '+escapeHTML(c.name)+'</option>').join("");
- renderDiplomacyRequests();
+ const box=$("diplomacyCountriesList"),requestBox=$("diplomacyRequestsList");
+ if(box)box.innerHTML='<div class="comm-empty">در حال دریافت فهرست کشورها...</div>';
+ if(requestBox)requestBox.innerHTML='<div class="comm-empty">در حال دریافت درخواست‌ها...</div>';
+ try{
+  const r=await communicationsApi("deployment_state");
+  if(r?.success!==true)throw new Error(r?.error||"دریافت فهرست کشورها ناموفق بود.");
+  diplomacyRequestsData={countries:Array.isArray(r.countries)?r.countries:[],requests:Array.isArray(r.requests)?r.requests:[]};
+  const select=$("diplomacyTargetCountry");
+  if(select)select.innerHTML='<option value="">کشور مقصد را انتخاب کن</option>'+diplomacyRequestsData.countries.map(c=>'<option value="'+escapeHTML(c.id)+'">'+escapeHTML(c.flag_emoji||"🏳️")+' '+escapeHTML(c.name)+'</option>').join("");
+  renderDiplomacyCountries();
+  renderDiplomacyRequests();
+  return true;
+ }catch(error){
+  const message=escapeHTML(errorMessage(error));
+  if(box)box.innerHTML='<div class="comm-empty diplomacy-load-error">دریافت کشورها ناموفق بود: '+message+'<br><button type="button" class="diplomacy-retry-button" id="retryDiplomacyCountries">تلاش دوباره</button></div>';
+  if(requestBox)requestBox.innerHTML='<div class="comm-empty">اطلاعات درخواست‌ها دریافت نشد.</div>';
+  throw error;
+ }
 }
 function diplomacyCountryHasActivePact(country){
  const status=String(country?.pact_status||country?.treaty_status||country?.relation_status||country?.diplomatic_status||"").trim().toLowerCase();
@@ -22511,13 +22525,15 @@ async function submitDiplomacyRequest(event){
  finally{if(button){button.disabled=false;button.innerHTML='ارسال درخواست رسمی <span>↗</span>';}}
 }
 document.addEventListener("click",async event=>{
+ const retryCountries=event.target.closest("#retryDiplomacyCountries");
+ if(retryCountries){retryCountries.disabled=true;retryCountries.textContent="در حال تلاش...";try{await loadDiplomacyRequests();}catch(e){alert("دریافت کشورها ناموفق بود:\\n"+errorMessage(e));}return;}
  const countryCard=event.target.closest("[data-diplomacy-country]");
  if(countryCard){openDiplomacyCountry(countryCard.dataset.diplomacyCountry);return;}
  if(event.target.closest("#backDiplomacyCountries")){closeDiplomacyCountry();return;}
  const start=event.target.closest("[data-deploy-type]");
  if(start){
   const type=start.dataset.deployType,meta=diplomacyTypes[type];if(!meta)return;
-  $("diplomacyRequestType").value=type;$("diplomacyComposerTitle").textContent=meta.title;$("diplomacyComposerDescription").textContent=meta.description;
+  $("diplomacyRequestType").value=meta.key||type;$("diplomacyComposerTitle").textContent=meta.title;$("diplomacyComposerDescription").textContent=meta.description;
   $("diplomacyRequestComposer").hidden=false;$("diplomacyRequestComposer").scrollIntoView({behavior:"smooth",block:"start"});return;
  }
  if(event.target.closest("#closeDiplomacyComposer")){$("diplomacyRequestComposer").hidden=true;return;}
