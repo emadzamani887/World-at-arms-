@@ -670,18 +670,31 @@ addCountryBorders();
  * Province lines are deliberately thinner and lower than national borders.
  */
 async function addHistoricalProvinceBorders() {
-  const url = "https://data.atlasfontium.pl/geoserver/ows?outputFormat=json&request=GetFeature&service=WFS&srs=EPSG%3A4326&srsName=EPSG%3A4326&typename=geonode%3Aa__1934_rp_wojewodztwa&version=1.0.0";
+  const provinceDataUrls = [
+    "https://data.atlasfontium.pl/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Aa__1934_rp_wojewodztwa&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+    "https://data.atlasfontium.pl/geoserver/ows?outputFormat=json&request=GetFeature&service=WFS&srs=EPSG%3A4326&srsName=EPSG%3A4326&typename=geonode%3Aa__1934_rp_wojewodztwa&version=1.0.0"
+  ];
   try {
-    const response = await fetch(url, {
-      method: "GET", mode: "cors", cache: "force-cache",
-      headers: { "Accept": "application/json" }
-    });
-    if (!response.ok) throw new Error("Historical province data HTTP " + response.status);
-    const collection = await response.json();
-    if (!Array.isArray(collection?.features) || !collection.features.length) {
-      throw new Error("Historical Poland province dataset returned no features");
+    let collection = null;
+    let lastError = null;
+    for (const url of provinceDataUrls) {
+      try {
+        const response = await fetch(url, {
+          method: "GET", mode: "cors", cache: "no-cache",
+          headers: { "Accept": "application/geo+json, application/json" }
+        });
+        if (!response.ok) throw new Error("Historical province data HTTP " + response.status);
+        const payload = await response.json();
+        if (!Array.isArray(payload?.features) || !payload.features.length) {
+          throw new Error("Historical province service returned no GeoJSON features");
+        }
+        collection = payload;
+        break;
+      } catch (error) {
+        lastError = error;
+      }
     }
-
+    if (!collection) throw lastError || new Error("Historical province source unavailable");
     const positions = [];
     const provinceLabels = [];
     const persianNames = {
