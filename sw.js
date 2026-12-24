@@ -2,7 +2,7 @@
    App HTML is always fetched from the network; static assets use stale-while-revalidate. */
 "use strict";
 
-const WAA_CACHE_NAME = "waa-static-assets-v2";
+const WAA_CACHE_NAME = "waa-static-assets-v3";
 const WAA_ASSET_PATTERN = /\.(?:avif|css|gif|ico|jpeg|jpg|js|json|map|png|svg|webp|woff2?|ttf|geojson)$/i;
 
 self.addEventListener("install", event => {
