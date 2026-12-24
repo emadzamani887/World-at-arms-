@@ -1,0 +1,55 @@
+/* Foreign Affairs visual refresh — reference-matched, isolated to diplomacyPage */
+#diplomacyPage{color:#f4eafa;padding-bottom:30px}
+#diplomacyPage .back-button,#diplomacyPage #backDiplomacy{border:1px solid #4b3760!important;border-radius:28px!important;background:linear-gradient(120deg,#21172f,#120d1b)!important;color:#d9b8f3!important;padding:12px 20px!important}
+#diplomacyPage .diplomacy-hero{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:88px;margin:12px 0 15px;padding:18px 22px 18px 92px;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:right}
+#diplomacyPage .diplomacy-hero:before{content:"🌐";position:absolute;right:15px;top:50%;transform:translateY(-50%);width:62px;height:62px;display:grid;place-items:center;border:2px solid #c9a36c;border-radius:50%;background:radial-gradient(circle,#314a72,#111827 70%);font-size:34px;box-shadow:0 0 0 5px #c9a36c22,0 0 18px #9a6bd455}
+#diplomacyPage .diplomacy-kicker{display:none}
+#diplomacyPage .diplomacy-hero h2{font-size:26px;margin:0;color:#f2e6ff}
+#diplomacyPage .diplomacy-hero p{font-size:12px;color:#b9a7cb;margin-top:5px}
+#diplomacyPage .diplomacy-country-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#diplomacyPage .diplomacy-country-strip>div{border:1px solid #40304f;border-radius:20px;background:linear-gradient(145deg,#1d1728,#100d18);padding:14px 10px;min-height:68px;justify-content:center;text-align:center}
+#diplomacyPage .diplomacy-country-strip small{font-size:10px;color:#a994bc}
+#diplomacyPage .diplomacy-country-strip strong{font-size:14px;color:#d7b4f4}
+#diplomacyPage .diplomacy-feature-panel{border:1px solid #453251;border-radius:24px;background:linear-gradient(145deg,#1b1426,#100d17 78%);box-shadow:0 9px 24px #0005;padding:16px;margin:14px 0}
+#diplomacyPage .diplomacy-section-head{align-items:center;margin-bottom:14px}
+#diplomacyPage .diplomacy-section-head>div>span{display:none}
+#diplomacyPage .diplomacy-section-head h3{font-size:19px;color:#f0d7a1;margin:0 0 5px}
+#diplomacyPage .diplomacy-section-head p{font-size:11px;color:#b8a8c6}
+#diplomacyPage .diplomacy-head-mark{border-radius:16px;background:#281a38;border-color:#604078;color:#d2a7f4}
+#diplomacyPage .diplomacy-country-list{gap:9px}
+#diplomacyPage .diplomacy-country-option{min-height:82px;padding:13px 15px;border:1px solid #4d3a5e;border-radius:21px;background:linear-gradient(110deg,#261a35,#15101e 75%);box-shadow:inset 0 1px #fff1,0 6px 16px #0004}
+#diplomacyPage .diplomacy-country-option-flag{width:54px;height:54px;flex-basis:54px;border-color:#6b507e;background:#21182c;font-size:30px}
+#diplomacyPage .diplomacy-country-option-copy strong{font-size:16px}
+#diplomacyPage .diplomacy-country-option-copy small{font-size:11px;color:#b6a5c5}
+#diplomacyPage .diplomacy-country-option-arrow{font-size:26px;color:#d0a2f1}
+#diplomacyPage .diplomacy-country-detail-head{display:flex;align-items:center;gap:14px;padding:15px;margin-bottom:14px;border:1px solid #4d3b5f;border-radius:22px;background:linear-gradient(120deg,#2b1d3c,#17111f)}
+#diplomacyPage .diplomacy-country-detail-flag{width:70px;height:70px;flex:0 0 70px;display:grid;place-items:center;border-radius:50%;border:2px solid #8a6ca2;background:#21172c;font-size:42px}
+#diplomacyPage .diplomacy-country-detail-head small{color:#bba8ca;font-size:11px}
+#diplomacyPage .diplomacy-country-detail-head h3{margin:5px 0;color:#fff;font-size:20px}
+#diplomacyPage .diplomacy-country-back{width:100%;border:1px solid #4d3a60;border-radius:16px;background:#21172e;color:#cdb0e8;padding:12px;text-align:right}
+#diplomacyPage .diplomacy-detail-grid{gap:10px}
+#diplomacyPage .diplomacy-deploy-card{min-height:170px;border:1px solid #604878;border-radius:20px;background:linear-gradient(145deg,#291d39,#15101e 80%);padding:13px;box-shadow:inset 0 1px #fff1,0 7px 17px #0004}
+#diplomacyPage .diplomacy-card-icon{width:48px;height:48px;border-radius:16px;background:#39244d;border-color:#76538e;color:#dfb7fa}
+#diplomacyPage .diplomacy-card-copy strong{font-size:16px;color:#f2e8fa}
+#diplomacyPage .diplomacy-card-copy p{font-size:11px;line-height:1.9;color:#cdbbd9}
+#diplomacyPage .diplomacy-request-tabs{padding:5px;border:1px solid #493456;border-radius:18px;background:#100c17}
+#diplomacyPage .diplomacy-request-tabs button{min-height:40px;border-radius:13px;font-size:12px}
+#diplomacyPage .diplomacy-request-tabs button.active{background:linear-gradient(120deg,#633b83,#39234f);box-shadow:0 0 15px #a35ee755;color:white}
+#diplomacyPage .diplomacy-request-item{border:1px solid #4b385b;border-radius:18px;background:linear-gradient(145deg,#21172d,#120e19);padding:15px}
+#diplomacyPage .diplomacy-request-status{border-radius:20px}
+#diplomacyPage .diplomacy-request-form{border-color:#76528e}
+#diplomacyPage .diplomacy-submit{border-radius:16px;background:linear-gradient(100deg,#bd8be6,#8050b5);box-shadow:0 7px 20px #9c62c655}
+#diplomacyPage .diplomacy-transit-card{border-radius:20px}
+#diplomacyPage [hidden]{display:none!important}
+@media(max-width:430px){
+ #diplomacyPage .diplomacy-hero{min-height:78px;padding:14px 82px 14px 8px}
+ #diplomacyPage .diplomacy-hero:before{right:10px;width:56px;height:56px;font-size:30px}
+ #diplomacyPage .diplomacy-hero h2{font-size:23px}
+ #diplomacyPage .diplomacy-country-strip{gap:6px}
+ #diplomacyPage .diplomacy-country-strip>div{padding:11px 6px;min-height:62px}
+ #diplomacyPage .diplomacy-country-strip strong{font-size:12px}
+ #diplomacyPage .diplomacy-feature-panel{padding:13px;border-radius:21px}
+ #diplomacyPage .diplomacy-deploy-card{min-height:158px;padding:11px}
+ #diplomacyPage .diplomacy-card-copy strong{font-size:14px}
+ #diplomacyPage .diplomacy-card-copy p{font-size:10px}
+}
