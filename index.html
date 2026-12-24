@@ -23452,6 +23452,9 @@ async function loadWalletOverview(){
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden&&$("shopPage")?.classList.contains("active"))void loadWalletOverview();
 });
+window.addEventListener("pageshow",()=>{
+ if($("shopPage")?.classList.contains("active"))void loadWalletOverview();
+});
 function renderWalletTransactions(rows){
  const box=$("shopWalletTransactions");if(!box)return;
  box.dataset.open="true";
@@ -23486,7 +23489,7 @@ function renderShopHome(){
    </div>
    <div class="shop-wallet-balance-main">
     <small>موجودی قابل استفاده</small>
-    <strong><span id="shopWalletMoney">۰</span><em>تومان</em></strong>
+    <strong><span id="shopWalletMoney">—</span><em>تومان</em></strong>
    </div>
    <div class="shop-wallet-actions">
     <button type="button" class="shop-wallet-charge" id="shopWalletCharge">＋ شارژ کیف پول</button>
