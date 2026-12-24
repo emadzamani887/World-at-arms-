@@ -501,22 +501,56 @@ async function addCountryBorders() {
 
     const appendSurface = (polygon, hex, radius=1.003) => {
       if (!Array.isArray(polygon) || !polygon.length) return;
-      const cleanRing = ring => {
+      // Unwrap longitude before triangulation. Large countries that cross the
+      // +/-180 degree meridian (notably Russia, Canada and the USA) otherwise
+      // become self-intersecting flat polygons and Earcut drops large regions.
+      const cleanRing = (ring, referenceLng = null) => {
         if (!Array.isArray(ring)) return [];
-        const coords = ring.filter(c => Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1]));
+        const coords = ring.filter(c => Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1]))
+          .map(c => [c[0], c[1]]);
         if (coords.length > 1 && coords[0][0] === coords[coords.length-1][0] && coords[0][1] === coords[coords.length-1][1]) coords.pop();
-        return coords.map(c => new THREE.Vector2(c[0], c[1]));
+        if (coords.length < 3) return [];
+        const unwrapped = [];
+        let previousLng = referenceLng;
+        for (const coord of coords) {
+          let lng = coord[0];
+          if (previousLng !== null) {
+            while (lng - previousLng > 180) lng -= 360;
+            while (lng - previousLng < -180) lng += 360;
+          }
+          unwrapped.push(new THREE.Vector2(lng, coord[1]));
+          previousLng = lng;
+        }
+        return unwrapped;
       };
       const contour = cleanRing(polygon[0]);
-      const holes = polygon.slice(1).map(cleanRing).filter(r => r.length >= 3);
       if (contour.length < 3) return;
+      const contourCenter = contour.reduce((sum, p) => sum + p.x, 0) / contour.length;
+      const holes = polygon.slice(1).map(ring => {
+        const hole = cleanRing(ring, contourCenter);
+        if (!hole.length) return hole;
+        const center = hole.reduce((sum, p) => sum + p.x, 0) / hole.length;
+        const shift = Math.round((contourCenter - center) / 360) * 360;
+        if (shift) for (const point of hole) point.x += shift;
+        return hole;
+      }).filter(r => r.length >= 3);
       const vertices = contour.concat(...holes);
       const cr = ((hex >> 16) & 255) / 255;
       const cg = ((hex >> 8) & 255) / 255;
       const cb = (hex & 255) / 255;
-      for (const tri of THREE.ShapeUtils.triangulateShape(contour, holes)) {
+      let triangles = [];
+      try { triangles = THREE.ShapeUtils.triangulateShape(contour, holes); }
+      catch (error) { console.warn("Country fill triangulation retrying without interior rings.", error); }
+      // Some source polygons contain malformed or extremely complex interior
+      // rings. Preserve the country's outer landmass rather than losing its fill.
+      if (!triangles.length && holes.length) {
+        try { triangles = THREE.ShapeUtils.triangulateShape(contour, []); }
+        catch (error) { console.warn("Country outer-ring triangulation failed.", error); }
+      }
+      for (const tri of triangles) {
         for (const vertexIndex of tri) {
           const v = vertices[vertexIndex];
+          if (!v) continue;
           const p = latLng(v.y, v.x, radius);
           fillPositions.push(p.x,p.y,p.z);
           fillColors.push(cr,cg,cb);
