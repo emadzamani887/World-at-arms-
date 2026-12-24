@@ -23432,22 +23432,38 @@ function premiumRemainingLabel(){
  const hours=Math.floor((ms%86400000)/3600000);
  return days+" روز"+(days<=1?" و "+hours+" ساعت":"");
 }
+let walletOverviewRequestId=0;
 async function loadWalletOverview(){
+ const requestId=++walletOverviewRequestId;
  const box=$("shopWalletTransactions");
- try{
-  const result=await postFunction(PURCHASE_URL,{action:"wallet_overview",initData:getTelegramInitData()});
-  if(result?.success!==true)throw new Error(result?.error||"دریافت کیف پول ناموفق بود.");
-  const wallet=result.wallet||{};
-  setText("shopWalletMoney",fa(wallet.balance||0));
-  if(box&&box.dataset.open==="true")renderWalletTransactions(result.transactions||[]);
-  return result;
- }catch(e){
-  console.warn("WALLET OVERVIEW",e);
-  const balanceNode=$("shopWalletMoney");
-  if(balanceNode&&!balanceNode.textContent.trim())setText("shopWalletMoney","—");
-  if(box&&box.dataset.open==="true")box.innerHTML='<div class="shop-wallet-muted">دریافت تاریخچه تراکنش‌ها ناموفق بود. دوباره تلاش کن.</div>';
-  return null;
+ const balanceNode=$("shopWalletMoney");
+ if(balanceNode&&!balanceNode.textContent.trim())setText("shopWalletMoney","در حال دریافت…");
+ let lastError=null;
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const initData=getTelegramInitData();
+   if(!initData)throw new Error("اطلاعات ورود تلگرام هنوز آماده نیست.");
+   const result=await postFunction(PURCHASE_URL,{action:"wallet_overview",initData,_wallet_refresh:Date.now()+"-"+requestId+"-"+attempt});
+   if(requestId!==walletOverviewRequestId)return result;
+   if(result?.success!==true)throw new Error(result?.error||"دریافت کیف پول ناموفق بود.");
+   const rawBalance=result.wallet?.balance??result.balance??result.wallet_balance;
+   const balance=Number(rawBalance);
+   if(!Number.isFinite(balance)||balance<0)throw new Error("موجودی دریافتی از سرور معتبر نیست.");
+   setText("shopWalletMoney",fa(balance));
+   if(box&&box.dataset.open==="true")renderWalletTransactions(result.transactions||[]);
+   const refresh=$("shopWalletRefresh");if(refresh){refresh.disabled=false;refresh.textContent="↻ به‌روزرسانی";}
+   return result;
+  }catch(e){
+   lastError=e;
+   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
+  }
  }
+ if(requestId!==walletOverviewRequestId)return null;
+ console.warn("WALLET OVERVIEW",lastError);
+ if(balanceNode&&!balanceNode.textContent.trim())setText("shopWalletMoney","—");
+ if(box&&box.dataset.open==="true")box.innerHTML='<div class="shop-wallet-muted">دریافت تاریخچه تراکنش‌ها ناموفق بود. دوباره تلاش کن.</div>';
+ const refresh=$("shopWalletRefresh");if(refresh){refresh.disabled=false;refresh.textContent="↻ تلاش دوباره";}
+ return null;
 }
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden&&$("shopPage")?.classList.contains("active"))void loadWalletOverview();
@@ -23455,6 +23471,9 @@ document.addEventListener("visibilitychange",()=>{
 window.addEventListener("pageshow",()=>{
  if($("shopPage")?.classList.contains("active"))void loadWalletOverview();
 });
+setInterval(()=>{
+ if(!document.hidden&&$("shopPage")?.classList.contains("active"))void loadWalletOverview();
+},15000);
 function renderWalletTransactions(rows){
  const box=$("shopWalletTransactions");if(!box)return;
  box.dataset.open="true";
@@ -23493,7 +23512,7 @@ function renderShopHome(){
    </div>
    <div class="shop-wallet-actions">
     <button type="button" class="shop-wallet-charge" id="shopWalletCharge">＋ شارژ کیف پول</button>
-    <button type="button" class="shop-wallet-history" id="shopWalletHistory">↻ تراکنش‌ها</button>
+    <button type="button" class="shop-wallet-history" id="shopWalletHistory">▤ تراکنش‌ها</button><button type="button" class="shop-wallet-history" id="shopWalletRefresh">↻ به‌روزرسانی</button>
    </div>
    <div class="shop-wallet-note">اعتبار کیف پول به شناسه تلگرام شما متصل است و مستقل از خزانه و الماس کشور باقی می‌ماند.</div>
   </section>
@@ -23507,6 +23526,7 @@ function renderShopHome(){
   <p class="shop-purchase-note">اعتبار خریدهای کشور فقط پس از بررسی و تأیید درخواست توسط مدیریت اعمال می‌شود.</p>`;
  root.querySelector("#shopWalletCharge")?.addEventListener("click",openWalletTopup);
  root.querySelector("#shopWalletHistory")?.addEventListener("click",toggleWalletTransactions);
+ root.querySelector("#shopWalletRefresh")?.addEventListener("click",async()=>{const b=$("shopWalletRefresh");if(b){b.disabled=true;b.textContent="در حال دریافت…";}await loadWalletOverview();});
  root.querySelectorAll("[data-shop-kind]").forEach(b=>b.addEventListener("click",()=>showShopPackages(b.dataset.shopKind)));
  void loadWalletOverview();
 }
