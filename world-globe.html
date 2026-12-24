@@ -665,111 +665,132 @@ async function addCountryBorders() {
 }
 addCountryBorders();
 
-/* Historical internal divisions: verified pre-war datasets only.
- * Poland: voivodeships circa 1934 (Tomasz Panecki / Atlas Fontium, CC BY 4.0).
- * Province lines are deliberately thinner and lower than national borders.
+/* Subnational divisions for every playable country.
+ * Primary global source: geoBoundaries ADM1 open GeoJSON (2020-era snapshot).
+ * Where a verified historical ADM1 layer exists, it should replace this
+ * nearest globally complete fallback country-by-country. The 1939 national
+ * borders remain the separate, stronger CShapes layer above.
  */
 async function addHistoricalProvinceBorders() {
-  const provinceDataUrls = [
-    "https://data.atlasfontium.pl/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Aa__1934_rp_wojewodztwa&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
-    "https://data.atlasfontium.pl/geoserver/ows?outputFormat=json&request=GetFeature&service=WFS&srs=EPSG%3A4326&srsName=EPSG%3A4326&typename=geonode%3Aa__1934_rp_wojewodztwa&version=1.0.0"
+  const countries = [
+    ["ARG","Argentina"],["ZAF","South Africa"],["ALB","Albania"],["DEU","Germany"],
+    ["USA","United States"],["RUS","Soviet Union"],["ESP","Spain"],["AUS","Australia"],
+    ["AFG","Afghanistan"],["ITA","Italy"],["IRN","Iran"],["BRA","Brazil"],
+    ["GBR","United Kingdom"],["BEL","Belgium"],["BGR","Bulgaria"],["TUR","Turkey"],
+    ["CHN","China"],["DNK","Denmark"],["ROU","Romania"],["JPN","Japan"],
+    ["SAU","Saudi Arabia"],["FRA","France"],["FIN","Finland"],["CAN","Canada"],
+    ["POL","Poland"],["HUN","Hungary"],["NOR","Norway"],["NLD","Netherlands"],
+    ["VEN","Venezuela"],["SRB","Yugoslavia"],["GRC","Greece"],["SVK","Slovakia"],
+    ["NZL","New Zealand"],["ETH","Ethiopia"],["CHE","Switzerland"],["SWE","Sweden"],
+    ["PRT","Portugal"],["IRL","Ireland"]
   ];
-  try {
-    let collection = null;
-    let lastError = null;
-    for (const url of provinceDataUrls) {
-      try {
-        const response = await fetch(url, {
-          method: "GET", mode: "cors", cache: "no-cache",
-          headers: { "Accept": "application/geo+json, application/json" }
-        });
-        if (!response.ok) throw new Error("Historical province data HTTP " + response.status);
-        const payload = await response.json();
-        if (!Array.isArray(payload?.features) || !payload.features.length) {
-          throw new Error("Historical province service returned no GeoJSON features");
-        }
-        collection = payload;
-        break;
-      } catch (error) {
-        lastError = error;
-      }
+  const cacheKey = "waa-adm1-geoboundaries-v1";
+  const cacheRead = key => {
+    try { const x=JSON.parse(localStorage.getItem(key)||"null"); return x && x.data ? x.data : null; }
+    catch (_) { return null; }
+  };
+  const cacheWrite = (key,data) => {
+    try { localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data})); }
+    catch (_) {}
+  };
+  const allPositions = [];
+  let loadedCountries = 0, loadedFeatures = 0, labelCount = 0;
+  const addRing = ring => {
+    if (!Array.isArray(ring) || ring.length < 2) return;
+    for (let i=1;i<ring.length;i++) {
+      const a=ring[i-1], b=ring[i];
+      if (!Array.isArray(a) || !Array.isArray(b) ||
+          !Number.isFinite(a[0]) || !Number.isFinite(a[1]) ||
+          !Number.isFinite(b[0]) || !Number.isFinite(b[1])) continue;
+      if (Math.abs(b[0]-a[0]) > 180) continue;
+      const p1=latLng(a[1],a[0],1.020);
+      const p2=latLng(b[1],b[0],1.020);
+      allPositions.push(p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);
     }
-    if (!collection) throw lastError || new Error("Historical province source unavailable");
-    const positions = [];
-    const provinceLabels = [];
-    const persianNames = {
-      "warszawskie":"مازوویتسکی", "łódzkie":"ووجی", "kieleckie":"کِلتسه",
-      "lubelskie":"لوبلین", "białostockie":"بیالیستوک", "wileńskie":"ویلنو",
-      "nowogródzkie":"نووگرودک", "poleskie":"پولسیه", "wołyńskie":"وولین",
-      "lwowskie":"لووف", "stanisławowskie":"استانیسواوو", "tarnopolskie":"ترنوپول",
-      "krakowskie":"کراکوف", "śląskie":"سیلزی", "poznańskie":"پوزنان",
-      "pomorskie":"پومرانی"
-    };
-    const addRing = ring => {
-      if (!Array.isArray(ring) || ring.length < 2) return;
-      for (let i=1;i<ring.length;i++) {
-        const a=ring[i-1], b=ring[i];
-        if (!Array.isArray(a) || !Array.isArray(b) ||
-            !Number.isFinite(a[0]) || !Number.isFinite(a[1]) ||
-            !Number.isFinite(b[0]) || !Number.isFinite(b[1])) continue;
-        // Skip discontinuities at the antimeridian.
-        if (Math.abs(b[0]-a[0]) > 180) continue;
-        const p1=latLng(a[1],a[0],1.020);
-        const p2=latLng(b[1],b[0],1.020);
-        positions.push(p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);
+  };
+  const ringsFor = geometry => {
+    if (!geometry) return [];
+    if (geometry.type === "Polygon") return geometry.coordinates || [];
+    if (geometry.type === "MultiPolygon") return (geometry.coordinates || []).flat();
+    return [];
+  };
+  const labelFeature = feature => {
+    const rings=ringsFor(feature.geometry);
+    if (!rings.length || !rings[0]?.length) return;
+    const props=feature.properties || {};
+    const name=String(props.shapeName || props.ADM1_NAME || props.name || props.NAME_1 || "").trim();
+    if (!name) return;
+    const ring=rings[0];
+    const center=ring.reduce((sum,p)=>[sum[0]+p[0],sum[1]+p[1]],[0,0]);
+    const lng=center[0]/ring.length, lat=center[1]/ring.length;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    const label=makeLabel(name,"#b9c6d8");
+    label.position.copy(latLng(lat,lng,1.021));
+    const normal=label.position.clone().normalize();
+    const north=new THREE.Vector3(0,1,0);
+    const up=north.clone().addScaledVector(normal,-north.dot(normal)).normalize();
+    if (up.lengthSq()<0.0001) up.set(0,0,1);
+    const right=up.clone().cross(normal).normalize();
+    up.copy(normal).cross(right).normalize();
+    label.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,normal));
+    label.scale.set(0.17,0.038,1);
+    label.userData.baseScale={x:0.17,y:0.038};
+    label.userData.isProvinceLabel=true;
+    label.renderOrder=1.6;
+    earth.add(label);
+    labelCount++;
+  };
+  const fetchCountry = async ([iso]) => {
+    const key=cacheKey+"-"+iso;
+    const cached=cacheRead(key);
+    if (cached?.features?.length) return cached;
+    const metaResponse=await fetch("https://www.geoboundaries.org/api/current/gbOpen/"+iso+"/ADM1/",{
+      mode:"cors",cache:"no-cache",headers:{"Accept":"application/json"}
+    });
+    if (!metaResponse.ok) throw new Error(iso+" metadata HTTP "+metaResponse.status);
+    const meta=await metaResponse.json();
+    const geoUrl=meta.gjDownloadURL || meta.gjDownloadUrl;
+    if (!geoUrl) throw new Error(iso+" has no GeoJSON download URL");
+    const geoResponse=await fetch(geoUrl,{mode:"cors",cache:"force-cache",headers:{"Accept":"application/geo+json, application/json"}});
+    if (!geoResponse.ok) throw new Error(iso+" GeoJSON HTTP "+geoResponse.status);
+    const geo=await geoResponse.json();
+    if (!Array.isArray(geo.features) || !geo.features.length) throw new Error(iso+" returned no ADM1 features");
+    cacheWrite(key,geo);
+    return geo;
+  };
+  for (let i=0;i<countries.length;i+=4) {
+    const batch=countries.slice(i,i+4);
+    const results=await Promise.allSettled(batch.map(fetchCountry));
+    for (let j=0;j<results.length;j++) {
+      const result=results[j], country=countries[i+j];
+      if (result.status!=="fulfilled") {
+        console.warn("ADM1 boundaries unavailable for "+country[1]+":",result.reason);
+        continue;
       }
-    };
-    const getRings = geometry => {
-      if (!geometry) return [];
-      if (geometry.type === "Polygon") return geometry.coordinates || [];
-      if (geometry.type === "MultiPolygon") return (geometry.coordinates || []).flat();
-      return [];
-    };
-    for (const feature of collection.features) {
-      const rings=getRings(feature.geometry);
-      for (const ring of rings) addRing(ring);
-      const outer=rings[0];
-      if (!outer || !outer.length) continue;
-      const name=String(feature.properties?.nazwa || feature.properties?.name || "").trim();
-      if (!name) continue;
-      const normalized=name.toLocaleLowerCase("pl").replace(/^woj\.?\s*/,"").trim();
-      const labelText=persianNames[normalized] || name;
-      // Average of the outer ring is sufficient for compact voivodeship labels.
-      const center=outer.reduce((sum,p)=>[sum[0]+p[0],sum[1]+p[1]],[0,0]);
-      const lng=center[0]/outer.length, lat=center[1]/outer.length;
-      const label=makeLabel(labelText,"#b9c6d8");
-      label.position.copy(latLng(lat,lng,1.021));
-      const normal=label.position.clone().normalize();
-      const north=new THREE.Vector3(0,1,0);
-      const up=north.clone().addScaledVector(normal,-north.dot(normal)).normalize();
-      if (up.lengthSq()<0.0001) up.set(0,0,1);
-      const right=up.clone().cross(normal).normalize();
-      up.copy(normal).cross(right).normalize();
-      label.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,normal));
-      label.scale.set(0.17,0.038,1);
-      label.userData.baseScale={x:0.17,y:0.038};
-      label.userData.isProvinceLabel=true;
-      label.renderOrder=1.6;
-      earth.add(label);
-      provinceLabels.push(label);
+      const features=result.value.features;
+      for (const feature of features) {
+        for (const ring of ringsFor(feature.geometry)) addRing(ring);
+        labelFeature(feature);
+      }
+      loadedCountries++;
+      loadedFeatures+=features.length;
     }
-
-    if (!positions.length) throw new Error("No historical province boundary segments were parsed");
-    const geometry=new THREE.BufferGeometry();
-    geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
-    const lines=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({
-      color:0xb8c5d8,transparent:true,opacity:0.42,
-      depthTest:true,depthWrite:false
-    }));
-    lines.userData.isHistoricalProvinceBorder=true;
-    lines.renderOrder=1.5;
-    earth.add(lines);
-    console.info("Loaded circa-1934 historical Polish voivodeships:",
-      collection.features.length,"features;",positions.length/6,"boundary segments;",
-      provinceLabels.length,"labels");
-  } catch (error) {
-    console.error("Historical province boundaries could not be loaded.",error);
   }
+  if (!allPositions.length) {
+    console.error("No ADM1 boundary data could be loaded for playable countries.");
+    return;
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute("position",new THREE.Float32BufferAttribute(allPositions,3));
+  const lines=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({
+    color:0xb8c5d8,transparent:true,opacity:0.34,
+    depthTest:true,depthWrite:false
+  }));
+  lines.userData.isHistoricalProvinceBorder=true;
+  lines.renderOrder=1.5;
+  earth.add(lines);
+  console.info("Loaded ADM1 boundaries:",loadedCountries,"of",countries.length,
+    "countries;",loadedFeatures,"features;",labelCount,"labels. Source: geoBoundaries ADM1.");
 }
 addHistoricalProvinceBorders();
 
