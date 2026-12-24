@@ -6796,6 +6796,7 @@ body:has(#worldPage.active) .topbar,body:has(#countryPage.active) .topbar{
 .diplomacy-country-detail-head small{color:#ae9bbb;font-size:11px}
 .diplomacy-country-detail-head h3{margin:3px 0 0;color:#f5eafa;font-size:19px}
 .diplomacy-detail-grid .diplomacy-deploy-card{min-height:145px;justify-content:flex-start}
+.diplomacy-detail-grid .diplomacy-deploy-card{cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.diplomacy-detail-grid .diplomacy-deploy-card:focus-visible{outline:2px solid #9edcf0;outline-offset:3px}.diplomacy-detail-grid .diplomacy-deploy-card small{display:block;color:#bba8cc;font-size:10px;line-height:1.7}.diplomacy-detail-grid .diplomacy-deploy-card:hover{transform:translateY(-2px);border-color:var(--deploy-accent);box-shadow:0 10px 24px #0005}
 .diplomacy-detail-grid .diplomacy-card-copy p{min-height:unset;margin-bottom:0}
 .diplomacy-detail-grid .diplomacy-deploy-card button{display:none}
 @media(max-width:390px){.diplomacy-detail-grid .diplomacy-deploy-card{min-height:145px}}
@@ -20858,21 +20859,18 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
  <section class="diplomacy-feature-panel diplomacy-country-detail" id="diplomacyCountryDetail" hidden>
   <button type="button" class="diplomacy-country-back" id="backDiplomacyCountries">← بازگشت به کشورها</button>
   <div class="diplomacy-country-detail-head"><span class="diplomacy-country-detail-flag" id="diplomacySelectedFlag">🏳️</span><div><small>همکاری با کشور انتخاب‌شده</small><h3 id="diplomacySelectedCountry">—</h3></div></div>
-  <div class="diplomacy-section-head"><div><span>02 • COOPERATION</span><h3>درخواست استقرار نیرو</h3><p>نوع همکاری موردنظر را انتخاب کن.</p></div><span class="diplomacy-head-mark">✦</span></div>
+  <div class="diplomacy-section-head"><div><span>02 • COOPERATION</span><h3>انواع همکاری نظامی</h3><p>یکی از چهار نوع همکاری را انتخاب کن تا درخواست آن ثبت شود.</p></div><span class="diplomacy-head-mark">✦</span></div>
   <div class="diplomacy-deploy-grid diplomacy-detail-grid">
-   <article class="diplomacy-deploy-card missile"><div class="diplomacy-card-icon">🚀</div><div class="diplomacy-card-copy"><strong>موشکی</strong><p>استقرار و حمله موشک در خاک متحد</p></div></article>
-   <article class="diplomacy-deploy-card naval"><div class="diplomacy-card-icon">⚓</div><div class="diplomacy-card-copy"><strong>دریایی</strong><p>پهلوگیری نیرو دریایی در بندر متحد</p></div></article>
-   <article class="diplomacy-deploy-card air"><div class="diplomacy-card-icon">✈</div><div class="diplomacy-card-copy"><strong>هوایی</strong><p>استقرار هواپیما در فرودگاه متحد و امکان اعزام مأموریت</p></div></article>
-   <article class="diplomacy-deploy-card ground"><div class="diplomacy-card-icon">♜</div><div class="diplomacy-card-copy"><strong>زمینی</strong><p>استقرار نیرو زمینی و اعزام از خاک متحد</p></div></article>
+   <article role="button" tabindex="0" data-deploy-type="missile" class="diplomacy-deploy-card missile"><div class="diplomacy-card-icon">🚀</div><div class="diplomacy-card-copy"><strong>موشکی</strong><p>استقرار و حمله موشک در خاک متحد</p><small>ثبت درخواست همکاری موشکی</small></div></article>
+   <article role="button" tabindex="0" data-deploy-type="naval" class="diplomacy-deploy-card naval"><div class="diplomacy-card-icon">⚓</div><div class="diplomacy-card-copy"><strong>دریایی</strong><p>پهلوگیری نیرو دریایی در بندر متحد</p><small>ثبت درخواست همکاری دریایی</small></div></article>
+   <article role="button" tabindex="0" data-deploy-type="air" class="diplomacy-deploy-card air"><div class="diplomacy-card-icon">✈️</div><div class="diplomacy-card-copy"><strong>هوایی</strong><p>استقرار هواپیما در فرودگاه متحد و امکان اعزام مأموریت</p><small>ثبت درخواست همکاری هوایی</small></div></article>
+   <article role="button" tabindex="0" data-deploy-type="ground" class="diplomacy-deploy-card ground"><div class="diplomacy-card-icon">♜</div><div class="diplomacy-card-copy"><strong>زمینی</strong><p>استقرار نیرو زمینی و اعزام از خاک متحد</p><small>ثبت درخواست همکاری زمینی</small></div></article>
   </div>
- </section>
- <section class="diplomacy-feature-panel transit-panel"><div class="diplomacy-section-head"><div><span>02 • TEMPORARY ACCESS</span><h3>درخواست عبور موقت نیرو</h3><p>برای عبور موقت نیروها از قلمرو یک کشور دیگر، مجوز رسمی دریافت کن.</p></div><span class="diplomacy-head-mark">⇢</span></div><article class="diplomacy-transit-card"><div class="diplomacy-card-icon">⌁</div><div><strong>مجوز عبور موقت</strong><p>درخواست اجازه عبور نیرو از خاک کشور متحد با مدت اعتبار مشخص و قابل پیگیری.</p></div><button type="button" data-deploy-type="temporary_transit">ثبت درخواست عبور <span>←</span></button></article></section>
- <section class="diplomacy-feature-panel diplomacy-request-form" id="diplomacyRequestComposer" hidden><div class="diplomacy-section-head"><div><span>03 • NEW REQUEST</span><h3 id="diplomacyComposerTitle">ثبت درخواست جدید</h3><p id="diplomacyComposerDescription">اطلاعات درخواست را تکمیل کن.</p></div><button type="button" class="diplomacy-close" id="closeDiplomacyComposer">✕</button></div>
-  <form id="diplomacyRequestForm"><input type="hidden" id="diplomacyRequestType"><label for="diplomacyTargetCountry">کشور مقصد</label><select id="diplomacyTargetCountry" required><option value="">در حال دریافت کشورها...</option></select><div class="diplomacy-form-row"><div><label for="diplomacyDuration">مدت اعتبار</label><select id="diplomacyDuration"><option value="24">۲۴ ساعت</option><option value="72">۳ روز</option><option value="168">۷ روز</option><option value="336">۱۴ روز</option><option value="720">۳۰ روز</option></select></div><div><label for="diplomacyRequestNote">توضیحات (اختیاری)</label><input id="diplomacyRequestNote" maxlength="500" placeholder="توضیح کوتاه درخواست"></div></div><button type="submit" class="diplomacy-submit">ارسال درخواست رسمی <span>↗</span></button><p class="diplomacy-form-hint">درخواست پس از ارسال برای کشور مقصد نمایش داده می‌شود و تا زمان پاسخ، در وضعیت انتظار باقی می‌ماند.</p></form>
- </section>
- <section class="diplomacy-feature-panel"><div class="diplomacy-section-head"><div><span>04 • REQUEST CENTER</span><h3>مرکز درخواست‌های نظامی</h3><p>درخواست‌های ارسالی و دریافتی شما در این بخش نگهداری می‌شوند.</p></div><span class="diplomacy-head-mark">✉</span></div><div class="diplomacy-request-tabs"><button type="button" class="active" data-diplomacy-filter="all">همه</button><button type="button" data-diplomacy-filter="received">دریافتی</button><button type="button" data-diplomacy-filter="sent">ارسالی</button></div><div id="diplomacyRequestsList"><div class="comm-empty">در حال دریافت درخواست‌ها...</div></div></section>
- <div class="diplomacy-map-note">نمایش محل استقرار نیروها روی نقشه جهان در مرحله بعد، با اتصال همین درخواست‌های تأییدشده به نقشه اضافه خواهد شد.</div>
-</section>
+  <section class="diplomacy-feature-panel diplomacy-request-form" id="diplomacyRequestComposer" hidden><div class="diplomacy-section-head"><div><span>03 • NEW REQUEST</span><h3 id="diplomacyComposerTitle">ثبت درخواست جدید</h3><p id="diplomacyComposerDescription">اطلاعات درخواست را تکمیل کن.</p></div><button type="button" class="diplomacy-close" id="closeDiplomacyComposer">✕</button></div>
+   <form id="diplomacyRequestForm"><input type="hidden" id="diplomacyRequestType"><label for="diplomacyTargetCountry">کشور مقصد</label><select id="diplomacyTargetCountry" required><option value="">در حال دریافت کشورها...</option></select><div class="diplomacy-form-row"><div><label for="diplomacyDuration">مدت اعتبار</label><select id="diplomacyDuration"><option value="24">۲۴ ساعت</option><option value="72">۳ روز</option><option value="168">۷ روز</option><option value="336">۱۴ روز</option><option value="720">۳۰ روز</option></select></div><div><label for="diplomacyRequestNote">توضیحات (اختیاری)</label><input id="diplomacyRequestNote" maxlength="500" placeholder="توضیح کوتاه درخواست"></div></div><button type="submit" class="diplomacy-submit">ارسال درخواست رسمی <span>↗</span></button><p class="diplomacy-form-hint">درخواست پس از ارسال برای کشور مقصد نمایش داده می‌شود و تا زمان پاسخ، در وضعیت انتظار باقی می‌ماند.</p></form>
+  </section>
+  <section class="diplomacy-feature-panel"><div class="diplomacy-section-head"><div><span>04 • REQUEST CENTER</span><h3>مرکز درخواست‌های نظامی</h3><p>درخواست‌های ارسالی و دریافتی شما در این بخش نگهداری می‌شوند.</p></div><span class="diplomacy-head-mark">✉</span></div><div class="diplomacy-request-tabs"><button type="button" class="active" data-diplomacy-filter="all">همه</button><button type="button" data-diplomacy-filter="received">دریافتی</button><button type="button" data-diplomacy-filter="sent">ارسالی</button></div><div id="diplomacyRequestsList"><div class="comm-empty">در حال دریافت درخواست‌ها...</div></div></section>
+ </section>>
 
 <section id="communicationsPage" class="page">
   <button class="comm-back" id="backCommunications">← بازگشت به خانه</button>
@@ -22477,6 +22475,7 @@ function openDiplomacyCountry(countryId){
  $("diplomacyCountryDetail").hidden=false;
  setText("diplomacySelectedCountry",country.name||"کشور انتخاب‌شده");
  setText("diplomacySelectedFlag",country.flag_emoji||"🏳️");
+ const destination=$("diplomacyTargetCountry");if(destination)destination.value=String(country.id);
  $("diplomacyCountryDetail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function closeDiplomacyCountry(){
