@@ -6725,6 +6725,38 @@ body:has(#worldPage.active) .topbar,body:has(#countryPage.active) .topbar{
  #countryPage #countryList .country-card .country-owner,#countryPage #countryList .country-card .country-status{font-size:9px!important}
 }
 </style>
+
+<style id="waa-world-list-final-reference-20261224">
+#worldPage{background:radial-gradient(ellipse at 50% 0%,#251b38 0%,#10091a 58%,#0d0713 100%)!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:18px 14px 34px!important;min-height:calc(100vh - 120px)}
+#worldPage>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+#worldPage .section-title{display:flex!important;flex-direction:column!important;gap:8px!important;margin:8px 0 24px!important}
+#worldPage .section-title h2{color:#f5effb!important;font-size:26px!important;letter-spacing:0!important}
+#worldPage .section-title:before{content:"◎";display:grid;place-items:center;width:78px;height:78px;border:1px solid #a68bd1;border-radius:50%;font-size:42px;color:#bba0e6;box-shadow:0 0 30px #9464c455,inset 0 0 22px #9464c433;margin-bottom:8px}
+#worldPage .section-title:after{content:"یک دنیا را انتخاب کن؛ بازیکنان و پیشرفت هر دنیا جداست."!important;color:#b9afc5!important;font-size:13px!important}
+#worldPage #worldList.world-list{display:flex!important;flex-direction:column!important;gap:20px!important}
+#worldPage .world-status-group{width:100%}
+#worldPage .world-status-heading{display:flex;align-items:center;gap:12px;color:#c9bdd6;margin:0 2px 12px;font-size:15px}
+#worldPage .world-status-heading i{height:1px;flex:1;background:linear-gradient(90deg,#51415f,transparent)}
+#worldPage .world-status-number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#30253b;color:#e5d9ef;font-weight:800}
+#worldPage .world-status-cards{display:flex;flex-direction:column;gap:12px}
+#worldPage .world-oval-card{position:relative!important;display:flex!important;align-items:center!important;gap:12px!important;min-height:164px!important;padding:20px 16px 24px!important;border:1px solid #66517a!important;border-radius:25px!important;background:linear-gradient(125deg,#2b1d3b 0%,#21162e 60%,#281b39 100%)!important;box-shadow:0 8px 24px #0005,inset 0 1px #ffffff12!important;overflow:hidden!important;cursor:pointer}
+#worldPage .world-oval-card:before{content:none!important}
+#worldPage .world-info{flex:1!important;min-width:0!important}
+#worldPage .world-info h4{font-size:17px!important;color:#f5effb!important;margin:0 0 7px!important}
+#worldPage .world-info p{font-size:12px!important;color:#b8a9c7!important;line-height:1.7!important}
+#worldPage .world-oval-stats{display:flex!important;flex-wrap:wrap!important;gap:5px!important;margin-top:8px!important}
+#worldPage .world-oval-stat{background:transparent!important;border:0!important;padding:0 3px!important;color:#bdb0c9!important;font-size:11px!important}
+#worldPage .world-oval-stat strong{color:#eee4f6!important}
+#worldPage .world-symbol-box{width:66px;height:66px;flex:0 0 66px;border-radius:20px;background:#26313b;border:1px solid #4f7580;display:grid;place-items:center;color:#72d7bd}
+#worldPage .world-symbol{font-size:35px!important;color:#6ed7bd!important;filter:none!important}
+#worldPage .world-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:12px}
+#worldPage .world-open-link{color:#69d9c0;font-weight:900}
+#worldPage .world-free-count{color:#b7a9c6}
+#worldPage .world-progress{position:absolute;bottom:0;left:0;right:0;height:5px;background:#3c2a50}
+#worldPage .world-progress span{display:block;height:100%;background:linear-gradient(90deg,#66d7b8,#a978d3)}
+#worldPage .world-empty{padding:18px;color:#b9a9c9;text-align:center;border:1px dashed #5d496d;border-radius:16px}
+@media(max-width:520px){#worldPage{padding:16px 14px 30px!important}#worldPage .world-oval-card{min-height:164px!important;padding:17px 13px 23px!important}#worldPage .world-symbol-box{width:58px;height:58px;flex-basis:58px}#worldPage .world-info h4{font-size:16px!important}}
+</style>
 </head>
 
 <body>
@@ -22536,7 +22568,7 @@ function isSelectableWorldCountry(country){
 async function loadWorlds(){
 setBox("worldList","در حال دریافت جهان‌ها...");
 try{
-state.worlds=await dbGet("worlds?select=id,name,description,status,created_at,game_state,is_listed&status=eq.active&is_listed=eq.true&order=created_at.desc");
+state.worlds=await dbGet("worlds?select=id,name,description,status,created_at,game_state,is_listed,game_started_at,game_finished_at&status=eq.active&is_listed=eq.true&game_state=neq.finished&order=created_at.desc");
 const rows=await dbGet("countries?select=id,world_id,player_telegram_id,season");
 renderWorlds(rows);
 }catch(e){
@@ -22546,36 +22578,42 @@ setBox("worldList","دریافت جهان‌ها ناموفق بود: "+errorMes
 }
 
 function renderWorlds(rows=[]){
-if(!state.worlds.length){
-setBox("worldList","در حال حاضر هیچ جهان فعالی وجود ندارد.");
-return;
-}
-const box=$("worldList");
-if(!box)return;
+const box=$("worldList");if(!box)return;
 box.className="world-list";
-box.innerHTML=state.worlds.map(w=>{
-const list=rows.filter(c=>String(c.world_id)===String(w.id)&&isSelectableWorldCountry(c));
-const selected=list.filter(c=>Boolean(c.player_telegram_id)).length;
-const free=list.length-selected;
-const season=w.game_state==="waiting"?"شروع نشده":w.game_state==="finished"?"پایان یافته":(list.find(c=>c.season)?.season||w.season||"نامشخص");
-return `
-<article class="world-oval-card">
-
-<div class="world-info">
-<h4>${escapeHTML(w.name)}</h4>
-<p>${escapeHTML(w.game_state==="waiting"?"در انتظار فعال‌سازی توسط مدیریت؛ فعلاً فقط ارتباط خصوصی فعال است.":(w.description||"سناریوی استراتژیک"))}</p>
-<div class="world-oval-stats">
-<span class="world-oval-stat">🏳️ انتخاب‌شده: <strong>${fa(selected)}</strong></span>
-<span class="world-oval-stat">${w.game_state==="waiting"?"🕓 وضعیت:":"🍂 فصل:"} <strong>${escapeHTML(season)}</strong></span>
-<span class="world-oval-stat">🟢 آزاد: <strong>${fa(free)}</strong></span>
-</div>
-</div>
-<button class="btn btn-primary world-enter" data-world="${escapeHTML(w.id)}">ورود ←</button>
-</article>`;
-}).join("");
-
-box.querySelectorAll("[data-world]").forEach(b=>{
-b.addEventListener("click",()=>openWorld(b.dataset.world));
+const waiting=state.worlds.filter(w=>w.game_state==="waiting");
+const playing=state.worlds.filter(w=>w.game_state==="active");
+const renderGroup=(items,title,emoji,number)=>`
+<section class="world-status-group">
+ <header class="world-status-heading"><span class="world-status-number">${number}</span><strong>${emoji} ${title}</strong><i></i></header>
+ <div class="world-status-cards">${items.length?items.map(w=>{
+  const list=rows.filter(c=>String(c.world_id)===String(w.id)&&isSelectableWorldCountry(c));
+  const selected=list.filter(c=>Boolean(c.player_telegram_id)).length;
+  const free=list.length-selected;
+  const started=w.game_started_at?new Date(w.game_started_at):null;
+  const end=started?new Date(started.getTime()+31*24*60*60*1000):null;
+  const remaining=end?Math.max(0,Math.ceil((end.getTime()-Date.now())/86400000)):31;
+  const status=w.game_state==="waiting"?"منتظر شروع توسط مدیریت":"روز "+fa(Math.min(31,Math.max(1,32-remaining)))+" از ۳۱";
+  const subtitle=w.game_state==="waiting"?"هنوز شروع نشده · چت جهان در دسترس است":(w.description||"سناریوی استراتژیک");
+  return `<article class="world-oval-card">
+   <div class="world-info">
+    <h4>${escapeHTML(w.name)}</h4>
+    <p>${escapeHTML(subtitle)}</p>
+    <div class="world-oval-stats">
+     <span class="world-oval-stat">🌍 از ${fa(list.length)} کشور</span>
+     <span class="world-oval-stat">👥 ${fa(selected)} بازیکن</span>
+     <span class="world-oval-stat">🕒 ${escapeHTML(status)}</span>
+     ${w.game_state==="active"?`<span class="world-oval-stat">⏳ ${fa(remaining)} روز باقی‌مانده</span>`:""}
+    </div>
+    <div class="world-card-bottom"><span class="world-open-link">ورود و انتخاب کشور ›</span><span class="world-free-count">${fa(free)} کشور آزاد</span></div>
+   </div>
+   <div class="world-symbol-box"><span class="world-symbol">◎</span></div>
+   <div class="world-progress"><span style="width:${w.game_state==="active"?Math.min(100,((31-remaining)/31)*100):0}%"></span></div>
+  </article>`;
+ }).join(""):`<div class="world-empty">فعلاً ورلدی در این بخش وجود ندارد.</div>`}</div>
+</section>`;
+box.innerHTML=renderGroup(waiting,"هنوز شروع نشده","⌛","1")+renderGroup(playing,"در حال بازی","⚔️","2");
+box.querySelectorAll(".world-oval-card").forEach((card,i)=>{
+ const items=[...waiting,...playing];card.addEventListener("click",()=>openWorld(items[i].id));
 });
 }
 
