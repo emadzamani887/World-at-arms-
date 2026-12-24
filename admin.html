@@ -1144,12 +1144,12 @@ async function activateWorld(id){
  const w=worlds.find(x=>x.id===id);if(!w)return;
  if(w.game_state==='active')return toast('این ورلد قبلاً فعال شده و تایمرش ادامه دارد.');
  if(w.game_state==='finished')return toast('این ورلد به پایان رسیده است؛ برای شروع مجدد باید ریست شود.');
- if(!ask(`ورلد «${w.name}» فعال شود؟ با این کار تقویم از بهار ۱۹۳۶ شروع می‌شود و تایمر ۲۴ ساعته آغاز خواهد شد.`))return;
+ if(!ask(`ورلد «${w.name}» فعال شود؟ تقویم از بهار ۱۹۳۶ شروع می‌شود و مدت عمر این ورلد دقیقاً ۳۱ روز است. پس از پایان، همه بازیکنان آزاد و ورلد خودکار بسته می‌شود.`))return;
  const {data,error}=await db.rpc('waa_admin_activate_world',{p_world_id:id});
  if(error)throw error;
  if(data?.success!==true)throw new Error('فعال‌سازی ورلد تأیید نشد.');
  await logAction('world_activated','ورلد '+w.name+' فعال شد و تقویم از بهار ۱۹۳۶ آغاز شد.',id);
- toast('ورلد فعال شد؛ تایمر فصل از سرور آغاز شد.');
+ toast('ورلد فعال شد؛ مهلت ۳۱ روزه از سرور آغاز شد.');
  await renderPage('worlds');
 }
 async function toggleWorldListing(id){
