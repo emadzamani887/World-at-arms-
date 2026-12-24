@@ -30835,208 +30835,7 @@ body:has(#managementPage.active) header.topbar.waa-reference-topbar .home-header
 @media(max-width:420px){#shopPage .shop-wallet-card{padding:14px}#shopPage .shop-wallet-balance-main strong{font-size:25px}}
 </style>
 
-<style id="waa-world-country-selection-reference-20261224">
-/* World + country selection screens — match the supplied dark violet mobile reference. */
-body:has(#worldPage.active),body:has(#countryPage.active){
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(92,54,132,.22),transparent 42%),
-    linear-gradient(160deg,#171022 0%,#0d0815 58%,#120b1c 100%)!important;
-  color:#eee7f7!important;
-}
-#worldPage,#countryPage{
-  min-height:calc(100dvh - 90px)!important;
-  padding:12px 14px 28px!important;
-  background:transparent!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-#worldPage .selection-cosmos,#countryPage .selection-cosmos{display:none!important}
-#worldPage:before{
-  content:"🌐\A W O R L D  A T  A R M S";
-  display:block;
-  white-space:pre;
-  text-align:center;
-  color:#bba1e5;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:2px;
-  line-height:1.9;
-  padding:20px 0 18px;
-  text-shadow:0 0 18px rgba(173,125,225,.35);
-}
-#worldPage>.panel,#countryPage>.panel{
-  margin:0 0 14px!important;
-  padding:18px 15px!important;
-  border:1px solid rgba(164,125,201,.28)!important;
-  border-radius:25px!important;
-  background:linear-gradient(145deg,rgba(39,25,55,.96),rgba(22,14,33,.98))!important;
-  box-shadow:0 12px 32px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.045)!important;
-  color:#eee6f8!important;
-}
-#worldPage .section-title,#countryPage .section-title{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex-wrap:wrap!important;
-  gap:8px 12px!important;
-  margin:0 0 18px!important;
-  text-align:center!important;
-}
-#worldPage .section-title h2,#countryPage .section-title h2{
-  width:100%;
-  margin:0!important;
-  color:#f4edf9!important;
-  font-size:23px!important;
-  font-weight:900!important;
-  text-shadow:0 2px 15px rgba(174,130,220,.16);
-}
-#worldPage .section-title small{display:none!important}
-#worldPage .section-title:after{
-  content:"یک دنیا را انتخاب کن؛ بازیکنان و پیشرفت هر دنیا جداست.";
-  display:block;width:100%;margin-top:0;
-  color:#b9a9c9;font-size:12px;font-weight:500;
-}
-#worldPage #worldList.world-list{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  gap:12px!important;
-}
-#worldPage .world-oval-card{
-  position:relative!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:12px!important;
-  min-width:0!important;
-  min-height:108px!important;
-  padding:15px 16px!important;
-  overflow:hidden!important;
-  border:1px solid rgba(169,130,205,.42)!important;
-  border-radius:23px!important;
-  background:linear-gradient(145deg,rgba(52,34,73,.98),rgba(31,20,47,.99))!important;
-  box-shadow:0 7px 20px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.055)!important;
-  transition:transform .18s ease,border-color .18s ease!important;
-}
-#worldPage .world-oval-card:before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 100% 0%,rgba(156,111,205,.12),transparent 46%);
-}
-#worldPage .world-info{position:relative;z-index:1;flex:1;min-width:0}
-#worldPage .world-info h4{
-  margin:0 0 4px!important;color:#f5effb!important;
-  font-size:16px!important;font-weight:900!important;
-}
-#worldPage .world-info p{margin:0!important;color:#b9a9c9!important;font-size:11px!important;line-height:1.8}
-#worldPage .world-oval-stats{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:8px!important}
-#worldPage .world-oval-stat{
-  display:inline-flex!important;align-items:center!important;gap:4px!important;
-  padding:4px 8px!important;border-radius:999px!important;
-  background:rgba(255,255,255,.055)!important;
-  border:1px solid rgba(205,179,229,.13)!important;
-  color:#cbbbd9!important;font-size:9px!important;white-space:nowrap!important;
-}
-#worldPage .world-oval-stat strong{color:#e9ddf6!important;font-size:10px!important}
-#worldPage .world-enter{
-  position:relative!important;z-index:1;flex:0 0 auto!important;
-  padding:8px 12px!important;border-radius:13px!important;
-  background:linear-gradient(120deg,#7650a0,#523477)!important;
-  border:1px solid rgba(190,151,226,.48)!important;
-  color:#f5eafa!important;font-size:11px!important;font-weight:900!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.18)!important;
-}
-#worldPage .state-box,#countryPage .state-box{
-  background:rgba(255,255,255,.035)!important;
-  border:1px dashed rgba(190,157,225,.22)!important;
-  color:#cbbbd9!important;border-radius:15px!important;
-}
-#countryPage .section-title{
-  justify-content:space-between!important;
-  margin-bottom:16px!important;
-}
-#countryPage .section-title h2{width:auto!important;flex:1;text-align:center!important}
-#countryPage #backWorld{
-  flex:0 0 auto!important;
-  background:rgba(255,255,255,.055)!important;
-  color:#d9c9e8!important;border:1px solid rgba(190,157,225,.22)!important;
-  border-radius:12px!important;
-}
-#countryPage .toolbar{gap:8px!important;margin:0 0 14px!important}
-#countryPage .search{
-  background:#171020!important;color:#f3eafa!important;
-  border:1px solid rgba(174,137,209,.28)!important;border-radius:13px!important;
-}
-#countryPage .search::placeholder{color:#9e8cac!important}
-#countryPage .countries{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  align-items:stretch!important;gap:10px!important;
-}
-#countryPage .country-card{
-  position:relative!important;isolation:isolate!important;
-  display:flex!important;flex-direction:column!important;
-  align-items:stretch!important;justify-content:space-between!important;
-  gap:9px!important;min-width:0!important;min-height:180px!important;
-  padding:13px 12px!important;border-radius:22px!important;
-  background:linear-gradient(145deg,rgba(49,31,69,.98),rgba(30,19,44,.99))!important;
-  border:1px solid rgba(166,127,201,.38)!important;
-  box-shadow:0 7px 19px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.05)!important;
-  color:#f0e8f8!important;
-}
-#countryPage .country-card:after{
-  content:"";position:absolute;inset:6px;z-index:-1;
-  border:1px solid rgba(255,255,255,.035);border-radius:16px;pointer-events:none;
-}
-#countryPage .country-card .country-title{
-  display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  gap:8px!important;min-width:0!important;
-}
-#countryPage .country-card .flag{
-  width:43px!important;height:43px!important;flex:0 0 43px!important;
-  border:2px solid rgba(198,166,224,.55)!important;
-  background:#21172d!important;box-shadow:0 3px 10px rgba(0,0,0,.28)!important;
-}
-#countryPage .country-card .country-name{
-  color:#f5edf9!important;font-size:14px!important;font-weight:900!important;
-  line-height:1.5!important;overflow-wrap:anywhere;
-}
-#countryPage .country-card .country-status,
-#countryPage .country-card .country-owner{
-  color:#bbaacb!important;font-size:10px!important;line-height:1.8!important;
-}
-#countryPage .country-card .country-status{font-weight:800!important}
-#countryPage .country-card .country-status.taken{color:#e6a1a8!important}
-#countryPage .country-card .country-status.premium{color:#f0cb75!important}
-#countryPage .country-card .btn{
-  align-self:flex-start!important;max-width:100%!important;
-  padding:7px 12px!important;border-radius:999px!important;
-  background:linear-gradient(120deg,#76509e,#513474)!important;
-  border:1px solid rgba(190,151,226,.48)!important;
-  color:#f4eafa!important;font-size:10px!important;font-weight:900!important;
-}
-#countryPage .country-card .btn:disabled{
-  background:rgba(255,255,255,.07)!important;color:#b8a9c7!important;
-  border-color:rgba(190,157,225,.18)!important;opacity:.72!important;
-}
-#countryPage .notice{
-  background:rgba(255,255,255,.045)!important;
-  border:1px solid rgba(190,157,225,.2)!important;
-  color:#cbbbd9!important;border-radius:13px!important;
-}
-@media(max-width:390px){
-  #worldPage,#countryPage{padding:9px 10px 24px!important}
-  #worldPage:before{padding:14px 0 13px;font-size:11px}
-  #worldPage>.panel,#countryPage>.panel{padding:15px 11px!important;border-radius:21px!important}
-  #worldPage .world-oval-card{min-height:102px!important;padding:12px!important;gap:8px!important}
-  #worldPage .world-info h4{font-size:14px!important}
-  #worldPage .world-info p{font-size:9px!important}
-  #worldPage .world-oval-stat{font-size:8px!important;padding:4px 6px!important}
-  #worldPage .world-enter{font-size:9px!important;padding:7px 9px!important}
-  #countryPage .countries{gap:8px!important}
-  #countryPage .country-card{min-height:174px!important;padding:11px 9px!important;border-radius:19px!important}
-  #countryPage .country-card .flag{width:38px!important;height:38px!important;flex-basis:38px!important}
-  #countryPage .country-card .country-name{font-size:12px!important}
-  #countryPage .country-card .country-owner,#countryPage .country-card .country-status{font-size:9px!important}
-}
-</style>
+
 
 </body>
 </html>
@@ -31558,5 +31357,205 @@ body:has(#worldPage.active),body:has(#countryPage.active){
 }
 </style>
 
-
-
+<style id="waa-world-country-selection-reference-20261224">
+/* World + country selection screens — match the supplied dark violet mobile reference. */
+body:has(#worldPage.active),body:has(#countryPage.active){
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(92,54,132,.22),transparent 42%),
+    linear-gradient(160deg,#171022 0%,#0d0815 58%,#120b1c 100%)!important;
+  color:#eee7f7!important;
+}
+#worldPage,#countryPage{
+  min-height:calc(100dvh - 90px)!important;
+  padding:12px 14px 28px!important;
+  background:transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#worldPage .selection-cosmos,#countryPage .selection-cosmos{display:none!important}
+#worldPage:before{
+  content:"🌐\A W O R L D  A T  A R M S";
+  display:block;
+  white-space:pre;
+  text-align:center;
+  color:#bba1e5;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  line-height:1.9;
+  padding:20px 0 18px;
+  text-shadow:0 0 18px rgba(173,125,225,.35);
+}
+#worldPage>.panel,#countryPage>.panel{
+  margin:0 0 14px!important;
+  padding:18px 15px!important;
+  border:1px solid rgba(164,125,201,.28)!important;
+  border-radius:25px!important;
+  background:linear-gradient(145deg,rgba(39,25,55,.96),rgba(22,14,33,.98))!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.045)!important;
+  color:#eee6f8!important;
+}
+#worldPage .section-title,#countryPage .section-title{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:wrap!important;
+  gap:8px 12px!important;
+  margin:0 0 18px!important;
+  text-align:center!important;
+}
+#worldPage .section-title h2,#countryPage .section-title h2{
+  width:100%;
+  margin:0!important;
+  color:#f4edf9!important;
+  font-size:23px!important;
+  font-weight:900!important;
+  text-shadow:0 2px 15px rgba(174,130,220,.16);
+}
+#worldPage .section-title small{display:none!important}
+#worldPage .section-title:after{
+  content:"یک دنیا را انتخاب کن؛ بازیکنان و پیشرفت هر دنیا جداست.";
+  display:block;width:100%;margin-top:0;
+  color:#b9a9c9;font-size:12px;font-weight:500;
+}
+#worldPage #worldList.world-list{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+}
+#worldPage .world-oval-card{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  min-width:0!important;
+  min-height:108px!important;
+  padding:15px 16px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(169,130,205,.42)!important;
+  border-radius:23px!important;
+  background:linear-gradient(145deg,rgba(52,34,73,.98),rgba(31,20,47,.99))!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.055)!important;
+  transition:transform .18s ease,border-color .18s ease!important;
+}
+#worldPage .world-oval-card:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 100% 0%,rgba(156,111,205,.12),transparent 46%);
+}
+#worldPage .world-info{position:relative;z-index:1;flex:1;min-width:0}
+#worldPage .world-info h4{
+  margin:0 0 4px!important;color:#f5effb!important;
+  font-size:16px!important;font-weight:900!important;
+}
+#worldPage .world-info p{margin:0!important;color:#b9a9c9!important;font-size:11px!important;line-height:1.8}
+#worldPage .world-oval-stats{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:8px!important}
+#worldPage .world-oval-stat{
+  display:inline-flex!important;align-items:center!important;gap:4px!important;
+  padding:4px 8px!important;border-radius:999px!important;
+  background:rgba(255,255,255,.055)!important;
+  border:1px solid rgba(205,179,229,.13)!important;
+  color:#cbbbd9!important;font-size:9px!important;white-space:nowrap!important;
+}
+#worldPage .world-oval-stat strong{color:#e9ddf6!important;font-size:10px!important}
+#worldPage .world-enter{
+  position:relative!important;z-index:1;flex:0 0 auto!important;
+  padding:8px 12px!important;border-radius:13px!important;
+  background:linear-gradient(120deg,#7650a0,#523477)!important;
+  border:1px solid rgba(190,151,226,.48)!important;
+  color:#f5eafa!important;font-size:11px!important;font-weight:900!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.18)!important;
+}
+#worldPage .state-box,#countryPage .state-box{
+  background:rgba(255,255,255,.035)!important;
+  border:1px dashed rgba(190,157,225,.22)!important;
+  color:#cbbbd9!important;border-radius:15px!important;
+}
+#countryPage .section-title{
+  justify-content:space-between!important;
+  margin-bottom:16px!important;
+}
+#countryPage .section-title h2{width:auto!important;flex:1;text-align:center!important}
+#countryPage #backWorld{
+  flex:0 0 auto!important;
+  background:rgba(255,255,255,.055)!important;
+  color:#d9c9e8!important;border:1px solid rgba(190,157,225,.22)!important;
+  border-radius:12px!important;
+}
+#countryPage .toolbar{gap:8px!important;margin:0 0 14px!important}
+#countryPage .search{
+  background:#171020!important;color:#f3eafa!important;
+  border:1px solid rgba(174,137,209,.28)!important;border-radius:13px!important;
+}
+#countryPage .search::placeholder{color:#9e8cac!important}
+#countryPage .countries{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:10px!important;
+}
+#countryPage .country-card{
+  position:relative!important;isolation:isolate!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:space-between!important;
+  gap:9px!important;min-width:0!important;min-height:180px!important;
+  padding:13px 12px!important;border-radius:22px!important;
+  background:linear-gradient(145deg,rgba(49,31,69,.98),rgba(30,19,44,.99))!important;
+  border:1px solid rgba(166,127,201,.38)!important;
+  box-shadow:0 7px 19px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.05)!important;
+  color:#f0e8f8!important;
+}
+#countryPage .country-card:after{
+  content:"";position:absolute;inset:6px;z-index:-1;
+  border:1px solid rgba(255,255,255,.035);border-radius:16px;pointer-events:none;
+}
+#countryPage .country-card .country-title{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:8px!important;min-width:0!important;
+}
+#countryPage .country-card .flag{
+  width:43px!important;height:43px!important;flex:0 0 43px!important;
+  border:2px solid rgba(198,166,224,.55)!important;
+  background:#21172d!important;box-shadow:0 3px 10px rgba(0,0,0,.28)!important;
+}
+#countryPage .country-card .country-name{
+  color:#f5edf9!important;font-size:14px!important;font-weight:900!important;
+  line-height:1.5!important;overflow-wrap:anywhere;
+}
+#countryPage .country-card .country-status,
+#countryPage .country-card .country-owner{
+  color:#bbaacb!important;font-size:10px!important;line-height:1.8!important;
+}
+#countryPage .country-card .country-status{font-weight:800!important}
+#countryPage .country-card .country-status.taken{color:#e6a1a8!important}
+#countryPage .country-card .country-status.premium{color:#f0cb75!important}
+#countryPage .country-card .btn{
+  align-self:flex-start!important;max-width:100%!important;
+  padding:7px 12px!important;border-radius:999px!important;
+  background:linear-gradient(120deg,#76509e,#513474)!important;
+  border:1px solid rgba(190,151,226,.48)!important;
+  color:#f4eafa!important;font-size:10px!important;font-weight:900!important;
+}
+#countryPage .country-card .btn:disabled{
+  background:rgba(255,255,255,.07)!important;color:#b8a9c7!important;
+  border-color:rgba(190,157,225,.18)!important;opacity:.72!important;
+}
+#countryPage .notice{
+  background:rgba(255,255,255,.045)!important;
+  border:1px solid rgba(190,157,225,.2)!important;
+  color:#cbbbd9!important;border-radius:13px!important;
+}
+@media(max-width:390px){
+  #worldPage,#countryPage{padding:9px 10px 24px!important}
+  #worldPage:before{padding:14px 0 13px;font-size:11px}
+  #worldPage>.panel,#countryPage>.panel{padding:15px 11px!important;border-radius:21px!important}
+  #worldPage .world-oval-card{min-height:102px!important;padding:12px!important;gap:8px!important}
+  #worldPage .world-info h4{font-size:14px!important}
+  #worldPage .world-info p{font-size:9px!important}
+  #worldPage .world-oval-stat{font-size:8px!important;padding:4px 6px!important}
+  #worldPage .world-enter{font-size:9px!important;padding:7px 9px!important}
+  #countryPage .countries{gap:8px!important}
+  #countryPage .country-card{min-height:174px!important;padding:11px 9px!important;border-radius:19px!important}
+  #countryPage .country-card .flag{width:38px!important;height:38px!important;flex-basis:38px!important}
+  #countryPage .country-card .country-name{font-size:12px!important}
+  #countryPage .country-card .country-owner,#countryPage .country-card .country-status{font-size:9px!important}
+}
+</style>
