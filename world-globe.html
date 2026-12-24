@@ -683,6 +683,11 @@ async function addHistoricalProvinceBorders() {
       country: "Argentina",
       year: 1943,
       url: "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/3/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson"
+    },
+    {
+      country: "Italy",
+      year: 1936,
+      url: "https://demopast.it/data/geojson/province_1936.geojson"
     }
   ];
   const cacheKey = "waa-historical-provinces-v2";
@@ -708,7 +713,7 @@ async function addHistoricalProvinceBorders() {
   };
   const getName = properties => {
     const p = properties || {};
-    const preferred = ["name","NAME","NAME_1","ADM1_NAME","shapeName","DEN_PROV","wojewodztwo","woj","nazwa","NAZWA","Nazwa","JPT_NAZWA_"];
+    const preferred = ["name","NAME","NAME_1","ADM1_NAME","shapeName","DEN_PROV","Detalle","detail","wojewodztwo","woj","nazwa","NAZWA","Nazwa","JPT_NAZWA_"];
     for (const key of preferred) {
       if (typeof p[key] === "string" && p[key].trim()) return p[key].trim();
     }
