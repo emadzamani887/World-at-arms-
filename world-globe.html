@@ -203,11 +203,24 @@ function makeVectorBadge(kind, color) {
   c.width = 128; c.height = 128;
   const g = c.getContext("2d");
   g.clearRect(0, 0, 128, 128);
+  // Layered enamel-style rim, subtle metallic highlight and deep navy center.
+  g.save();
+  g.shadowColor = color; g.shadowBlur = 12;
   g.beginPath(); g.arc(64, 64, 61, 0, Math.PI * 2);
-  g.lineWidth = 5; g.strokeStyle = "#258cff"; g.stroke();
-  g.beginPath(); g.arc(64, 64, 52, 0, Math.PI * 2);
-  g.fillStyle = "rgba(8,13,28,.94)"; g.fill();
-  g.lineWidth = 4; g.strokeStyle = color; g.stroke();
+  g.lineWidth = 5; g.strokeStyle = color; g.stroke();
+  g.shadowBlur = 0;
+  g.beginPath(); g.arc(64, 64, 55, 0, Math.PI * 2);
+  g.lineWidth = 2; g.strokeStyle = "rgba(255,255,255,.62)"; g.stroke();
+  const badgeFill = g.createRadialGradient(48, 42, 4, 64, 64, 58);
+  badgeFill.addColorStop(0, "rgba(35,51,78,.98)");
+  badgeFill.addColorStop(0.62, "rgba(9,16,31,.98)");
+  badgeFill.addColorStop(1, "rgba(3,7,17,1)");
+  g.beginPath(); g.arc(64, 64, 51, 0, Math.PI * 2);
+  g.fillStyle = badgeFill; g.fill();
+  g.lineWidth = 3; g.strokeStyle = color; g.stroke();
+  g.beginPath(); g.arc(64, 64, 45, Math.PI * 1.12, Math.PI * 1.88);
+  g.lineWidth = 1.5; g.strokeStyle = "rgba(255,255,255,.24)"; g.stroke();
+  g.restore();
   g.save(); g.translate(64, 64); g.scale(0.72, 0.72); g.strokeStyle = color; g.fillStyle = color;
   g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round";
   if (kind === "oil") {
@@ -408,7 +421,7 @@ const MILITARY_SITES = [
 ["Greece",37.98,23.72,37.94,23.95,37.94,23.64,39.00,22.00],
 ["Slovakia",48.15,17.10,48.17,17.21,48.14,17.12,48.70,19.50],
 ["New Zealand",-41.29,174.78,-41.33,174.80,-41.28,174.78,-41.00,174.00],
-["اتیوپی (اشغال ایتالیا)",9.03,38.74,8.98,38.80,8.98,38.80,9.00,40.00],
+["اتیوپی (اشغال ایتالیا)",9.03,38.74,8.98,38.80,8.59,39.12,9.00,40.00],
 ["Switzerland",46.95,7.45,46.91,7.50,47.56,7.59,46.80,8.20],
 ["Sweden",59.33,18.07,59.65,17.92,57.70,11.97,62.00,16.00],
 ["Portugal",38.72,-9.14,38.77,-9.13,38.70,-9.14,39.50,-8.00],
