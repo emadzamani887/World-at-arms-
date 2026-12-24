@@ -670,7 +670,7 @@ addCountryBorders();
  * Province lines are deliberately thinner and lower than national borders.
  */
 async function addHistoricalProvinceBorders() {
-  const url = "https://data.atlasfontium.pl/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=datafontium_data:geonode:a__1934_rp_wojewodztwa&outputFormat=application/json";
+  const url = "https://data.atlasfontium.pl/geoserver/ows?outputFormat=json&request=GetFeature&service=WFS&srs=EPSG%3A4326&srsName=EPSG%3A4326&typename=geonode%3Aa__1934_rp_wojewodztwa&version=1.0.0";
   try {
     const response = await fetch(url, {
       method: "GET", mode: "cors", cache: "force-cache",
