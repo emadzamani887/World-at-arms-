@@ -22365,7 +22365,7 @@ function renderDiplomacyRequests(){
   const other=incoming?r.requester:r.target;
   const status=r.status==="pending"?"در انتظار پاسخ":r.status==="accepted"?"پذیرفته‌شده":r.status==="rejected"?"ردشده":"لغوشده";
   const actions=incoming&&r.status==="pending"?'<div class="diplomacy-request-actions"><button class="diplomacy-accept" data-diplomacy-response="accepted" data-request-id="'+escapeHTML(r.id)+'">✓ قبول</button><button class="diplomacy-reject" data-diplomacy-response="rejected" data-request-id="'+escapeHTML(r.id)+'">رد درخواست</button></div>':"";
-  return '<article class="diplomacy-request-item"><div class="diplomacy-request-item-head"><strong>'+escapeHTML(meta.title)+'</strong><span class="diplomacy-request-status '+escapeHTML(r.status)+'">'+status+'</span></div><small>'+(incoming?"از طرف ":"به مقصد ")+escapeHTML(other?.flag_emoji||"🏳️")+" "+escapeHTML(other?.name||"کشور")+" • "+fa(r.duration_hours)+" ساعت</small><p style="margin:8px 0;color:#c7b8d1;font-size:12px;line-height:1.8">'+escapeHTML(r.message||meta.description)+'</p><small>'+privateDate(r.created_at)+'</small>'+actions+'</article>';
+  return '<article class="diplomacy-request-item"><div class="diplomacy-request-item-head"><strong>'+escapeHTML(meta.title)+'</strong><span class="diplomacy-request-status '+escapeHTML(r.status)+'">'+status+'</span></div><small>'+(incoming?"از طرف ":"به مقصد ")+escapeHTML(other?.flag_emoji||"🏳️")+" "+escapeHTML(other?.name||"کشور")+" • "+fa(r.duration_hours)+" ساعت</small><p style='margin:8px 0;color:#c7b8d1;font-size:12px;line-height:1.8'>'+escapeHTML(r.message||meta.description)+'</p><small>'+privateDate(r.created_at)+'</small>'+actions+'</article>';
  }).join("");
 }
 async function submitDiplomacyRequest(event){
