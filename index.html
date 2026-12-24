@@ -6780,6 +6780,26 @@ body:has(#worldPage.active) .topbar,body:has(#countryPage.active) .topbar{
 .wallet-topup-presets button.active{border-color:#f0d48d;background:linear-gradient(120deg,#70563d,#51405f);color:#fff0bd}
 @media(max-width:360px){.wallet-topup-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="diplomacy-country-selection-styles">
+.diplomacy-country-list{display:grid;grid-template-columns:1fr;gap:10px}
+.diplomacy-country-option{width:100%;display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid #59416c;border-radius:18px;background:linear-gradient(120deg,#292039,#17121f);color:#f3eafa;text-align:right;cursor:pointer;box-shadow:inset 0 1px #ffffff0a,0 7px 18px #0003}
+.diplomacy-country-option:active{transform:scale(.99);border-color:#a979d2}
+.diplomacy-country-option-flag{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:50%;background:#30223f;border:1px solid #6b4d83;font-size:27px}
+.diplomacy-country-option-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.diplomacy-country-option-copy strong{font-size:15px;color:#f4eafa}
+.diplomacy-country-option-copy small{font-size:11px;color:#aa9ab7}
+.diplomacy-country-option-arrow{color:#c69be9;font-size:22px}
+.diplomacy-country-detail[hidden]{display:none!important}
+.diplomacy-country-back{margin:0 0 15px;padding:9px 14px;border:1px solid #654d79;border-radius:22px;background:#2a1d39;color:#dfc4f5;font-weight:800}
+.diplomacy-country-detail-head{display:flex;align-items:center;gap:12px;padding:13px;margin-bottom:17px;border:1px solid #59416c;border-radius:18px;background:linear-gradient(120deg,#2c203c,#17121f)}
+.diplomacy-country-detail-flag{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#30223f;border:1px solid #6b4d83;font-size:29px}
+.diplomacy-country-detail-head small{color:#ae9bbb;font-size:11px}
+.diplomacy-country-detail-head h3{margin:3px 0 0;color:#f5eafa;font-size:19px}
+.diplomacy-detail-grid .diplomacy-deploy-card{min-height:145px;justify-content:flex-start}
+.diplomacy-detail-grid .diplomacy-card-copy p{min-height:unset;margin-bottom:0}
+.diplomacy-detail-grid .diplomacy-deploy-card button{display:none}
+@media(max-width:390px){.diplomacy-detail-grid .diplomacy-deploy-card{min-height:145px}}
+</style>
 </head>
 
 <body>
@@ -20831,12 +20851,19 @@ SHRP2BhGoAAAAABJRU5ErkJggg==
  <button class="back-button" id="backDiplomacy">← بازگشت به مدیریت کشور</button>
  <div class="diplomacy-hero"><span class="diplomacy-kicker">WORLDINWAR • FOREIGN AFFAIRS</span><h2>وزارت خارجه</h2><p>مرکز پیمان‌ها، روابط بین‌الملل و همکاری میان کشورهای جهان</p></div>
  <div class="diplomacy-country-strip"><div><small>کشور شما</small><strong id="diplomacyMyCountry">—</strong></div><div><small>وضعیت اتحادیه</small><strong id="diplomacyAllianceStatus">—</strong></div><div><small>اتحادیه‌های جهان</small><strong id="diplomacyAllianceCount">۰</strong></div></div>
- <section class="diplomacy-feature-panel"><div class="diplomacy-section-head"><div><span>01 • ALLIED COOPERATION</span><h3>همکاری با کشورهای متحد</h3><p>نوع همکاری موردنظر را انتخاب کن و برای کشور متحد درخواست بفرست.</p></div><span class="diplomacy-head-mark">✦</span></div>
-  <div class="diplomacy-deploy-grid">
-   <article class="diplomacy-deploy-card missile"><div class="diplomacy-card-icon">🚀</div><div class="diplomacy-card-copy"><strong>همکاری موشکی</strong><p>استقرار و حمله موشک در خاک متحد</p></div><button type="button" data-deploy-type="deploy_missile">ثبت درخواست <span>←</span></button></article>
-   <article class="diplomacy-deploy-card naval"><div class="diplomacy-card-icon">⚓</div><div class="diplomacy-card-copy"><strong>همکاری دریایی</strong><p>پهلوگیری نیروی دریایی در بندر متحد</p></div><button type="button" data-deploy-type="deploy_naval">ثبت درخواست <span>←</span></button></article>
-   <article class="diplomacy-deploy-card air"><div class="diplomacy-card-icon">✈</div><div class="diplomacy-card-copy"><strong>همکاری هوایی</strong><p>استقرار هواپیما در فرودگاه متحد و امکان اعزام مأموریت</p></div><button type="button" data-deploy-type="deploy_air">ثبت درخواست <span>←</span></button></article>
-   <article class="diplomacy-deploy-card ground"><div class="diplomacy-card-icon">♜</div><div class="diplomacy-card-copy"><strong>همکاری زمینی</strong><p>استقرار نیرو زمینی و اعزام از خاک متحد</p></div><button type="button" data-deploy-type="deploy_ground">ثبت درخواست <span>←</span></button></article>
+ <section class="diplomacy-feature-panel" id="diplomacyCountriesPanel">
+  <div class="diplomacy-section-head"><div><span>01 • COUNTRIES</span><h3>کشورها</h3><p>کشورهای بدون پیمان را انتخاب کن تا صفحه همکاری با آن کشور باز شود.</p></div><span class="diplomacy-head-mark">◎</span></div>
+  <div id="diplomacyCountriesList" class="diplomacy-country-list"><div class="comm-empty">در حال دریافت فهرست کشورها...</div></div>
+ </section>
+ <section class="diplomacy-feature-panel diplomacy-country-detail" id="diplomacyCountryDetail" hidden>
+  <button type="button" class="diplomacy-country-back" id="backDiplomacyCountries">← بازگشت به کشورها</button>
+  <div class="diplomacy-country-detail-head"><span class="diplomacy-country-detail-flag" id="diplomacySelectedFlag">🏳️</span><div><small>همکاری با کشور انتخاب‌شده</small><h3 id="diplomacySelectedCountry">—</h3></div></div>
+  <div class="diplomacy-section-head"><div><span>02 • COOPERATION</span><h3>درخواست استقرار نیرو</h3><p>نوع همکاری موردنظر را انتخاب کن.</p></div><span class="diplomacy-head-mark">✦</span></div>
+  <div class="diplomacy-deploy-grid diplomacy-detail-grid">
+   <article class="diplomacy-deploy-card missile"><div class="diplomacy-card-icon">🚀</div><div class="diplomacy-card-copy"><strong>موشکی</strong><p>استقرار و حمله موشک در خاک متحد</p></div></article>
+   <article class="diplomacy-deploy-card naval"><div class="diplomacy-card-icon">⚓</div><div class="diplomacy-card-copy"><strong>دریایی</strong><p>پهلوگیری نیرو دریایی در بندر متحد</p></div></article>
+   <article class="diplomacy-deploy-card air"><div class="diplomacy-card-icon">✈</div><div class="diplomacy-card-copy"><strong>هوایی</strong><p>استقرار هواپیما در فرودگاه متحد و امکان اعزام مأموریت</p></div></article>
+   <article class="diplomacy-deploy-card ground"><div class="diplomacy-card-icon">♜</div><div class="diplomacy-card-copy"><strong>زمینی</strong><p>استقرار نیرو زمینی و اعزام از خاک متحد</p></div></article>
   </div>
  </section>
  <section class="diplomacy-feature-panel transit-panel"><div class="diplomacy-section-head"><div><span>02 • TEMPORARY ACCESS</span><h3>درخواست عبور موقت نیرو</h3><p>برای عبور موقت نیروها از قلمرو یک کشور دیگر، مجوز رسمی دریافت کن.</p></div><span class="diplomacy-head-mark">⇢</span></div><article class="diplomacy-transit-card"><div class="diplomacy-card-icon">⌁</div><div><strong>مجوز عبور موقت</strong><p>درخواست اجازه عبور نیرو از خاک کشور متحد با مدت اعتبار مشخص و قابل پیگیری.</p></div><button type="button" data-deploy-type="temporary_transit">ثبت درخواست عبور <span>←</span></button></article></section>
@@ -22429,9 +22456,33 @@ async function loadDiplomacyRequests(){
  const r=await communicationsApi("deployment_state");
  if(r?.success!==true)throw new Error(r?.error||"دریافت درخواست‌های دیپلماتیک ناموفق بود.");
  diplomacyRequestsData={countries:Array.isArray(r.countries)?r.countries:[],requests:Array.isArray(r.requests)?r.requests:[]};
+ renderDiplomacyCountries();
  const select=$("diplomacyTargetCountry");
  if(select)select.innerHTML='<option value="">کشور مقصد را انتخاب کن</option>'+diplomacyRequestsData.countries.map(c=>'<option value="'+escapeHTML(c.id)+'">'+escapeHTML(c.flag_emoji||"🏳️")+' '+escapeHTML(c.name)+'</option>').join("");
  renderDiplomacyRequests();
+}
+function diplomacyCountryHasActivePact(country){
+ const status=String(country?.pact_status||country?.treaty_status||country?.relation_status||country?.diplomatic_status||"").trim().toLowerCase();
+ return country?.has_pact===true||country?.pact_active===true||country?.has_active_pact===true||country?.is_ally===true||["allied","alliance","active_pact","treaty_active","اتحاد","پیمان فعال"].includes(status);
+}
+function renderDiplomacyCountries(){
+ const box=$("diplomacyCountriesList");if(!box)return;
+ const countries=(diplomacyRequestsData.countries||[]).filter(c=>!diplomacyCountryHasActivePact(c));
+ if(!countries.length){box.innerHTML='<div class="comm-empty">کشور بدون پیمانی برای نمایش وجود ندارد.</div>';return;}
+ box.innerHTML=countries.map(c=>'<button type="button" class="diplomacy-country-option" data-diplomacy-country="'+escapeHTML(c.id)+'"><span class="diplomacy-country-option-flag">'+escapeHTML(c.flag_emoji||"🏳️")+'</span><span class="diplomacy-country-option-copy"><strong>'+escapeHTML(c.name||"کشور")+'</strong><small>مشاهده گزینه‌های همکاری</small></span><span class="diplomacy-country-option-arrow">‹</span></button>').join("");
+}
+function openDiplomacyCountry(countryId){
+ const country=(diplomacyRequestsData.countries||[]).find(c=>String(c.id)===String(countryId));if(!country)return;
+ $("diplomacyCountriesPanel").hidden=true;
+ $("diplomacyCountryDetail").hidden=false;
+ setText("diplomacySelectedCountry",country.name||"کشور انتخاب‌شده");
+ setText("diplomacySelectedFlag",country.flag_emoji||"🏳️");
+ $("diplomacyCountryDetail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeDiplomacyCountry(){
+ $("diplomacyCountryDetail").hidden=true;
+ $("diplomacyCountriesPanel").hidden=false;
+ $("diplomacyCountriesPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function renderDiplomacyRequests(){
  const box=$("diplomacyRequestsList");if(!box)return;
@@ -22461,6 +22512,9 @@ async function submitDiplomacyRequest(event){
  finally{if(button){button.disabled=false;button.innerHTML='ارسال درخواست رسمی <span>↗</span>';}}
 }
 document.addEventListener("click",async event=>{
+ const countryCard=event.target.closest("[data-diplomacy-country]");
+ if(countryCard){openDiplomacyCountry(countryCard.dataset.diplomacyCountry);return;}
+ if(event.target.closest("#backDiplomacyCountries")){closeDiplomacyCountry();return;}
  const start=event.target.closest("[data-deploy-type]");
  if(start){
   const type=start.dataset.deployType,meta=diplomacyTypes[type];if(!meta)return;
