@@ -399,20 +399,37 @@ async function addCountryBorders() {
     [325,0x72d6b2], [365,0xf08062], [740,0xe879f9]
   ]);
   try {
-    let pageUrl = "https://demo.ldproxy.net/cshapes/collections/boundary/items?datetime=1939-09-01&limit=1000";
-    const features = [];
-    let pageCount = 0;
-    while (pageUrl && pageCount < 20) {
-      const response = await fetch(pageUrl, {
-        method: "GET", mode: "cors", cache: "no-cache",
-        headers: { "Accept": "application/geo+json" }
-      });
-      if (!response.ok) throw new Error("CShapes request failed: HTTP " + response.status);
-      const page = await response.json();
-      if (Array.isArray(page?.features)) features.push(...page.features);
-      const next = Array.isArray(page?.links) ? page.links.find(x => x?.rel === "next" && x.href) : null;
-      pageUrl = next ? new URL(next.href, pageUrl).toString() : null;
-      pageCount++;
+    const cacheRead = key => {
+      try {
+        const saved = localStorage.getItem(key);
+        if (!saved) return null;
+        const parsed = JSON.parse(saved);
+        return parsed && Array.isArray(parsed.data) ? parsed.data : null;
+      } catch (_) { return null; }
+    };
+    const cacheWrite = (key, data) => {
+      try { localStorage.setItem(key, JSON.stringify({savedAt:Date.now(),data})); }
+      catch (error) { console.info("Map data cache unavailable; continuing with network data.",error); }
+    };
+    const featureCacheKey = "waa-cshapes-1939-v1";
+    let features = cacheRead(featureCacheKey);
+    if (!features || !features.length) {
+      let pageUrl = "https://demo.ldproxy.net/cshapes/collections/boundary/items?datetime=1939-09-01&limit=1000";
+      features = [];
+      let pageCount = 0;
+      while (pageUrl && pageCount < 20) {
+        const response = await fetch(pageUrl, {
+          method: "GET", mode: "cors", cache: "force-cache",
+          headers: { "Accept": "application/geo+json" }
+        });
+        if (!response.ok) throw new Error("CShapes request failed: HTTP " + response.status);
+        const page = await response.json();
+        if (Array.isArray(page?.features)) features.push(...page.features);
+        const next = Array.isArray(page?.links) ? page.links.find(x => x?.rel === "next" && x.href) : null;
+        pageUrl = next ? new URL(next.href, pageUrl).toString() : null;
+        pageCount++;
+      }
+      if (features.length) cacheWrite(featureCacheKey,features);
     }
     if (!features.length) throw new Error("CShapes returned no features for 1939-09-01");
 
@@ -452,16 +469,23 @@ async function addCountryBorders() {
     const germanyBounds = polygonBounds(germanReichPolygons);
     let specialBorderPositions = [];
     try {
-      const protectorateUrl = "https://services1.arcgis.com/LPm07959azIAvFRD/arcgis/rest/services/Protectorate_of_Bohemia_and_Moravia/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson";
-      const protectorateResponse = await fetch(protectorateUrl,{mode:"cors",cache:"no-cache"});
-      if (!protectorateResponse.ok) throw new Error("Protectorate GIS request failed: HTTP "+protectorateResponse.status);
-      const protectorateData = await protectorateResponse.json();
-      for (const feature of (protectorateData.features||[])) {
-        const geometry=feature && feature.geometry;
-        if (!geometry || !Array.isArray(geometry.coordinates)) continue;
-        if (geometry.type==="Polygon") protectoratePolygons.push(geometry.coordinates);
-        else if (geometry.type==="MultiPolygon") protectoratePolygons.push(...geometry.coordinates);
+      const protectorateCacheKey = "waa-protectorate-1939-v1";
+      let protectorateCoordinates = cacheRead(protectorateCacheKey);
+      if (!protectorateCoordinates || !protectorateCoordinates.length) {
+        const protectorateUrl = "https://services1.arcgis.com/LPm07959azIAvFRD/arcgis/rest/services/Protectorate_of_Bohemia_and_Moravia/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson";
+        const protectorateResponse = await fetch(protectorateUrl,{mode:"cors",cache:"force-cache"});
+        if (!protectorateResponse.ok) throw new Error("Protectorate GIS request failed: HTTP "+protectorateResponse.status);
+        const protectorateData = await protectorateResponse.json();
+        protectorateCoordinates = [];
+        for (const feature of (protectorateData.features||[])) {
+          const geometry=feature && feature.geometry;
+          if (!geometry || !Array.isArray(geometry.coordinates)) continue;
+          if (geometry.type==="Polygon") protectorateCoordinates.push(geometry.coordinates);
+          else if (geometry.type==="MultiPolygon") protectorateCoordinates.push(...geometry.coordinates);
+        }
+        if (protectorateCoordinates.length) cacheWrite(protectorateCacheKey,protectorateCoordinates);
       }
+      protectoratePolygons.push(...protectorateCoordinates);
     } catch (error) {
       console.warn("Bohemia-Moravia historical overlay unavailable; Austria and Sudetenland remain merged.",error);
     }
