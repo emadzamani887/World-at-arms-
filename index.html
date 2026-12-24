@@ -24823,7 +24823,10 @@ document.addEventListener("click",async event=>{
  }else if(card.id==="openDiplomacy"){
   showPage("diplomacyPage");
   setText("diplomacyMyCountry",state.myCountry?.name||"—");
-  try{await loadCommunications();renderDiplomacyOverview();await loadDiplomacyRequests();}catch(e){alert("دریافت اطلاعات دیپلماسی ناموفق بود:\n"+errorMessage(e));}
+  const diplomacyLoads=await Promise.allSettled([loadCommunications(),loadDiplomacyRequests()]);
+  renderDiplomacyOverview();
+  const failed=diplomacyLoads.find(x=>x.status==="rejected");
+  if(failed)alert("بخشی از اطلاعات وزارت خارجه دریافت نشد:\n"+errorMessage(failed.reason));
  }
 },true);
 
