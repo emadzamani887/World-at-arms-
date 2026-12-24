@@ -240,8 +240,9 @@ function makeVectorBadge(kind, color) {
   g.restore();
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
-  spr.scale.set(0.038,0.038,1);
-  spr.userData.baseScale = { x: 0.038, y: 0.038 };
+  const badgeSize = ["tank","anchor","plane","missile"].includes(kind) ? 0.066 : 0.038;
+  spr.scale.set(badgeSize,badgeSize,1);
+  spr.userData.baseScale = { x: badgeSize, y: badgeSize };
   zoomSprites.push(spr);
   return spr;
 }
@@ -371,7 +372,68 @@ for (const country of COUNTRIES) {
   earth.add(label);
 }
 
-// Country military markers (tank, port, aircraft, missile) are intentionally disabled globally.
+// Four strategic UI markers per playable country. Coordinates are real capital/airport/port locations;
+// landlocked states use established inland river or logistics ports where available.
+const MILITARY_SITES = [
+["Argentina", -34.61,-58.38, -34.82,-58.54, -34.60,-58.37, -37.0,-64.0],
+["South Africa",-25.75,28.19,-26.14,28.25,-29.87,31.05,-28.7,24.7],
+["Albania",41.33,19.82,41.41,19.72,41.32,19.45,41.10,20.10],
+["Germany",52.52,13.40,52.36,13.50,53.55,9.99,51.30,9.50],
+["United States",38.90,-77.04,38.95,-77.45,40.70,-74.00,39.50,-98.35],
+["Soviet Union",55.75,37.62,55.97,37.41,43.12,131.89,56.80,60.60],
+["Spain",40.42,-3.70,40.47,-3.56,41.38,2.18,37.39,-5.99],
+["Australia",-35.28,149.13,-33.94,151.18,-33.86,151.20,-25.0,134.0],
+["Afghanistan",34.53,69.17,34.56,69.21,37.18,67.17,32.0,66.0],
+["Italy",41.90,12.50,41.80,12.25,44.40,8.94,42.80,12.90],
+["Iran",35.69,51.39,35.69,51.31,27.18,56.27,32.00,54.00],
+["Brazil",-15.79,-47.88,-15.87,-47.92,-23.96,-46.30,-10.0,-52.0],
+["United Kingdom",51.50,-0.12,51.47,-0.45,50.90,-1.40,53.0,-2.0],
+["Belgium",50.85,4.35,50.90,4.48,51.26,4.40,50.50,5.50],
+["Bulgaria",42.70,23.32,42.70,23.41,43.20,27.91,42.00,25.00],
+["Turkey",39.93,32.85,40.12,32.99,41.00,29.00,38.00,35.00],
+["China",39.90,116.40,40.08,116.58,31.23,121.50,35.00,104.00],
+["Denmark",55.68,12.57,55.62,12.65,55.70,12.60,56.00,9.00],
+["Romania",44.43,26.10,44.57,26.10,44.17,28.65,46.00,25.00],
+["Japan",35.68,139.69,35.55,139.78,35.45,139.64,36.00,138.00],
+["Saudi Arabia",24.71,46.67,24.96,46.70,21.48,39.17,24.00,45.00],
+["France",48.86,2.35,49.00,2.55,43.30,5.37,46.50,2.20],
+["Finland",60.17,24.94,60.32,24.96,60.16,24.96,64.00,26.00],
+["Canada",45.42,-75.70,45.32,-75.67,49.28,-123.12,58.00,-100.00],
+["Poland",52.23,21.01,52.17,20.97,54.35,18.65,52.00,19.00],
+["Hungary",47.50,19.04,47.43,19.26,47.50,19.04,46.80,19.50],
+["Norway",59.91,10.75,60.19,11.10,59.90,10.70,64.00,11.00],
+["Netherlands",52.37,4.90,52.31,4.76,51.95,4.14,52.10,5.30],
+["Venezuela",10.48,-66.90,10.60,-66.99,10.60,-66.93,7.00,-66.00],
+["Yugoslavia",44.80,20.46,44.82,20.30,44.82,20.45,44.00,20.00],
+["Greece",37.98,23.72,37.94,23.95,37.94,23.64,39.00,22.00],
+["Slovakia",48.15,17.10,48.17,17.21,48.14,17.12,48.70,19.50],
+["New Zealand",-41.29,174.78,-41.33,174.80,-41.28,174.78,-41.00,174.00],
+["اتیوپی (اشغال ایتالیا)",9.03,38.74,8.98,38.80,8.98,38.80,9.00,40.00],
+["Switzerland",46.95,7.45,46.91,7.50,47.56,7.59,46.80,8.20],
+["Sweden",59.33,18.07,59.65,17.92,57.70,11.97,62.00,16.00],
+["Portugal",38.72,-9.14,38.77,-9.13,38.70,-9.14,39.50,-8.00],
+["Ireland",53.35,-6.26,53.42,-6.27,53.35,-6.20,53.00,-8.00]
+];
+const siteByCountry = new Map(MILITARY_SITES.map(row => [row[0], row.slice(1)]));
+for (const country of COUNTRIES) {
+  const site = siteByCountry.get(country.name);
+  if (!site) continue;
+  const [capLat,capLng,airLat,airLng,portLat,portLng,missileLat,missileLng] = site;
+  const specs = [
+    {kind:"tank", title:"یگان زرهی · " + (country.label || country.name), lat:capLat, lng:capLng, color:"#f2c14e", offset:0},
+    {kind:"plane", title:"پایگاه هوایی · " + (country.label || country.name), lat:airLat, lng:airLng, color:"#54c8ff", offset:0},
+    {kind:"anchor", title:"بندر / پایانه دریایی · " + (country.label || country.name), lat:portLat, lng:portLng, color:"#54c8ff", offset:0},
+    {kind:"missile", title:"نشان موشکی · " + (country.label || country.name), lat:missileLat, lng:missileLng, color:"#f0b84b", offset:0}
+  ];
+  for (const spec of specs) {
+    const marker = makeVectorBadge(spec.kind, spec.color);
+    const pos = latLng(spec.lat, spec.lng, 1.018);
+    marker.position.copy(pos);
+    marker.userData = {title:spec.title, kind:spec.kind, country:country.name, isMilitaryMarker:true};
+    earth.add(marker);
+    pickables.push(marker);
+  }
+}
 
 
 /* Historical country borders: CShapes 2.0 snapshot for 1 September 1939.
@@ -514,6 +576,8 @@ addCountryBorders();
 let dragging = false, moved = 0, lastPointerX = 0, lastPointerY = 0;
 const activePointers = new Map();
 let pinchDistance = 0;
+let angularVelocityX = 0, angularVelocityY = 0, lastDragTime = 0;
+const inertiaDamping = 4.8;
 const ray = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
@@ -561,6 +625,8 @@ canvas.addEventListener("pointerdown", (e) => {
   if (activePointers.size === 1) {
     dragging = true; moved = 0;
     lastPointerX = e.clientX; lastPointerY = e.clientY;
+    lastDragTime = performance.now();
+    angularVelocityX = 0; angularVelocityY = 0;
   } else {
     // Pinch zoom is handled here only (not by a second touch listener).
     dragging = false;
@@ -583,10 +649,15 @@ canvas.addEventListener("pointermove", (e) => {
   const dy = e.clientY - lastPointerY;
   lastPointerX = e.clientX; lastPointerY = e.clientY;
   moved += Math.abs(dx) + Math.abs(dy);
-  // Horizontal rotation is unrestricted, allowing a full 360-degree turn.
-  earth.rotation.y += dx * 0.006;
-  // Keep vertical rotation comfortable and prevent the globe from flipping upside down.
-  earth.rotation.x = THREE.MathUtils.clamp(earth.rotation.x + dy * 0.006, -Math.PI * 0.48, Math.PI * 0.48);
+  const now = performance.now();
+  const moveDt = Math.max(0.008, Math.min(0.06, (now - lastDragTime) / 1000));
+  lastDragTime = now;
+  const deltaX = dx * 0.0048, deltaY = dy * 0.0048;
+  earth.rotation.y += deltaX;
+  earth.rotation.x = THREE.MathUtils.clamp(earth.rotation.x + deltaY, -Math.PI * 0.48, Math.PI * 0.48);
+  const blend = 1 - Math.exp(-moveDt * 18);
+  angularVelocityX += (deltaX / moveDt - angularVelocityX) * blend;
+  angularVelocityY += (deltaY / moveDt - angularVelocityY) * blend;
 });
 canvas.addEventListener("pointerup", (e) => {
   activePointers.delete(e.pointerId);
@@ -615,8 +686,18 @@ function loop(t) {
   last = t;
   // Smooth camera zoom prevents the globe and labels from jumping during touch or wheel input.
   camDist += (targetCamDist - camDist) * Math.min(1, dt * 18);
-  // Slow continuous rotation, with an independent gentle drift of the cloud layer.
-  earth.rotation.y += dt * 0.018;
+  // Smooth inertial glide after a drag; velocity fades instead of stopping abruptly.
+  if (!dragging && activePointers.size === 0) {
+    earth.rotation.y += angularVelocityX * dt;
+    earth.rotation.x = THREE.MathUtils.clamp(earth.rotation.x + angularVelocityY * dt, -Math.PI * 0.48, Math.PI * 0.48);
+    const damping = Math.exp(-inertiaDamping * dt);
+    angularVelocityX *= damping;
+    angularVelocityY *= damping;
+    if (Math.abs(angularVelocityX) < 0.0008) angularVelocityX = 0;
+    if (Math.abs(angularVelocityY) < 0.0008) angularVelocityY = 0;
+  }
+  // Gentle idle turn and independent slow cloud drift.
+  if (!dragging && activePointers.size === 0 && angularVelocityX === 0) earth.rotation.y += dt * 0.008;
   clouds.rotation.y += dt * 0.010;
   // Country labels and all map markers stay compact; they shrink as the camera zooms in and grow as it zooms out.
   const zoomScale = THREE.MathUtils.clamp(Math.pow(camDist / 2.6, 0.62), 0.68, 1.48);
