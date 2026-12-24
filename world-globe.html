@@ -253,7 +253,7 @@ function makeVectorBadge(kind, color) {
   g.restore();
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
-  const badgeSize = ["tank","anchor","plane","missile"].includes(kind) ? 0.066 : 0.038;
+  const badgeSize = ["tank","anchor","plane","missile"].includes(kind) ? 0.026 : 0.038;
   spr.scale.set(badgeSize,badgeSize,1);
   spr.userData.baseScale = { x: badgeSize, y: badgeSize };
   zoomSprites.push(spr);
@@ -361,7 +361,7 @@ for (const n of NODES) {
   const pin = makeVectorBadge(n.kind, KIND[n.kind].color);
   pin.position.copy(p);
   pin.lookAt(p.clone().multiplyScalar(2));
-  pin.userData = { title: n.name, kind: KIND[n.kind].label, water: n.water };
+  pin.userData = { title: n.name, kind: KIND[n.kind].label, water: n.water, isMapNodeMarker: true };
   earth.add(pin);
   pickables.push(pin);
 
@@ -442,7 +442,8 @@ for (const country of COUNTRIES) {
     const marker = makeVectorBadge(spec.kind, spec.color);
     const pos = latLng(spec.lat, spec.lng, 1.018);
     marker.position.copy(pos);
-    marker.userData = {title:spec.title, kind:spec.kind, country:country.name, isMilitaryMarker:true};
+    marker.userData = {title:spec.title, kind:spec.kind, country:country.name, countryEnglish:country.name, countryLabel:country.label || country.name, countryOwnerName:country.ownerName || country.label || country.name, isMilitaryMarker:true, ownerVisible:false};
+    marker.visible = false;
     earth.add(marker);
     pickables.push(marker);
   }
@@ -620,7 +621,11 @@ function normalizeCountryName(value) {
 function applyOwnerCountry(value) {
   const owner = normalizeCountryName(value);
   earth.children.forEach(child => {
-    if (child.userData?.isOwnerMarker) child.visible = Boolean(owner) && (normalizeCountryName(child.userData.country) === owner || normalizeCountryName(child.userData.countryEnglish) === owner);
+    if (!child.userData?.isMilitaryMarker) return;
+    const names = [child.userData.country, child.userData.countryEnglish, child.userData.countryLabel, child.userData.countryOwnerName]
+      .map(normalizeCountryName).filter(Boolean);
+    child.userData.ownerVisible = Boolean(owner) && names.includes(owner);
+    child.visible = child.userData.ownerVisible;
   });
 }
 window.addEventListener("message", event => {
@@ -717,6 +722,31 @@ function loop(t) {
   for (const sprite of zoomSprites) {
     const base = sprite.userData.baseScale;
     if (base) sprite.scale.set(base.x * zoomScale, base.y * zoomScale, 1);
+  }
+  // Keep strategic icons discreet and prevent them from covering resources/straits or each other.
+  const occupiedMarkerPoints = [];
+  const projectMarker = (marker) => {
+    const p = marker.getWorldPosition(new THREE.Vector3()).project(camera);
+    return {x:(p.x * 0.5 + 0.5) * renderer.domElement.clientWidth, y:(-p.y * 0.5 + 0.5) * renderer.domElement.clientHeight, z:p.z};
+  };
+  for (const marker of earth.children) {
+    if (marker.userData?.isMapNodeMarker && marker.visible) {
+      const p = projectMarker(marker);
+      if (p.z >= -1 && p.z <= 1) occupiedMarkerPoints.push({x:p.x,y:p.y,r:12});
+    }
+  }
+  const strategicMarkers = earth.children.filter(marker => marker.userData?.isMilitaryMarker && marker.userData.ownerVisible);
+  strategicMarkers.sort((a,b) => ({tank:0,plane:1,anchor:2,missile:3}[a.userData.kind] ?? 4) - ({tank:0,plane:1,anchor:2,missile:3}[b.userData.kind] ?? 4));
+  for (const marker of strategicMarkers) {
+    const p = projectMarker(marker);
+    let show = p.z >= -1 && p.z <= 1;
+    if (show) {
+      for (const other of occupiedMarkerPoints) {
+        if (Math.hypot(p.x-other.x,p.y-other.y) < 17) { show = false; break; }
+      }
+    }
+    marker.visible = show;
+    if (show) occupiedMarkerPoints.push({x:p.x,y:p.y,r:8});
   }
   // Keep country names readable at the default view, while suppressing labels that collide on screen.
   const viewHeight = 2 * camDist * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
