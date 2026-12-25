@@ -906,12 +906,14 @@ async function renderPage(page){
     <div><span>بازیکن</span><strong>${esc(c.player_telegram_username||c.player_telegram_id||'آزاد')}</strong></div>
     <div><span>موجودی</span><strong>${fa(c.balance)}</strong></div>
     <div><span>الماس</span><strong class="diamond-value">💎 ${fa(c.diamonds)}</strong></div>
+    <div><span>دسته‌بندی تاریخی</span><strong>${c.is_major?'کشور اصلی':'کشور فرعی'}</strong></div>
     <div><span>نوع کشور</span><strong>${countryPremiumLabel(countryPremiumTier(c))}</strong></div>
     <div><span>قیمت کشور</span><strong>${fa(c.price)}</strong></div>
     <div><span>وضعیت قفل</span><strong>${c.is_locked?'🔒 قفل':'🔓 باز'}</strong></div>
    </div>
    <div class="country-admin-actions">
     <button class="btn small" data-edit-country="${c.id}">ویرایش</button>
+    <button class="btn small" data-toggle-major="${c.id}">${c.is_major?'تبدیل به فرعی':'تبدیل به اصلی'}</button>
     <button class="btn small" data-balance="${c.id}">موجودی</button>
     <button class="btn small gold" data-diamonds="${c.id}">💎 مدیریت الماس</button>
     <button class="btn small gold" data-reset-country="${c.id}">آزادسازی</button>
@@ -920,7 +922,7 @@ async function renderPage(page){
    </div>
   </article>`;
   const countryGrid=list=>`<div class="country-admin-grid">${list.length?list.map(countryCard).join(''):'<div class="country-admin-empty">کشوری در این بخش وجود ندارد.</div>'}</div>`;
-  html=panel('افزودن کشور',`<div class="grid2"><div class="field"><label>جهان</label>${worldSelect('newCountryWorld')}</div><div class="field"><label>نام کشور</label><input id="newCountryName" placeholder="نام کشور"></div><div class="field"><label>فرمانروا</label><input id="newCountryRuler" placeholder="نام فرمانروا"></div><div class="field"><label>موجودی اولیه</label><input id="newCountryBalance" type="number" value="0" min="0"></div><div class="field"><label>قیمت کشور پولی</label><input id="newCountryPrice" type="number" value="500000" min="0"></div><div class="field"><label>نوع کشور</label><select id="newCountryPremium"><option value="none">عادی</option><option value="premium">Premium</option><option value="premium_plus">Premium Plus</option></select></div></div><button class="btn primary" id="createCountry">+ افزودن کشور</button>`);
+  html=panel('افزودن کشور',`<div class="grid2"><div class="field"><label>جهان</label>${worldSelect('newCountryWorld')}</div><div class="field"><label>نام کشور</label><input id="newCountryName" placeholder="نام کشور"></div><div class="field"><label>فرمانروا</label><input id="newCountryRuler" placeholder="نام فرمانروا"></div><div class="field"><label>موجودی اولیه</label><input id="newCountryBalance" type="number" value="0" min="0"></div><div class="field"><label>قیمت کشور پولی</label><input id="newCountryPrice" type="number" value="500000" min="0"></div><div class="field"><label>نوع تاریخی</label><select id="newCountryMajor"><option value="true">کشور اصلی</option><option value="false" selected>کشور فرعی</option></select></div><div class="field"><label>نوع کشور</label><select id="newCountryPremium"><option value="none">عادی</option><option value="premium">Premium</option><option value="premium_plus">Premium Plus</option></select></div></div><button class="btn primary" id="createCountry">+ افزودن کشور</button>`);
   html+=panel('فهرست کشورها',`<input class="search" id="countrySearch" placeholder="جستجوی کشور، جهان، فرمانروا یا بازیکن..." style="width:100%;margin-bottom:14px">`+
    `<section class="country-admin-section"><div class="country-admin-section-title"><h3>کشورهای فعال</h3><span>${fa(activeCountries.length)} کشور</span></div>${countryGrid(activeCountries)}</section>`+
    `<section class="country-admin-section"><div class="country-admin-section-title"><h3>سایر کشورها</h3><span>${fa(freeCountries.length)} کشور</span></div>${countryGrid(freeCountries)}</section>`);
@@ -1188,20 +1190,31 @@ async function createCountry(){
   world_id,name,ruler:$('#newCountryRuler').value.trim(),
   balance:Math.max(0,Number($('#newCountryBalance').value)||0),
   price:Math.max(0,Number($('#newCountryPrice').value)||0),
+  is_major:$('#newCountryMajor').value==='true',
   is_premium:$('#newCountryPremium').value!=='none',premium_tier:$('#newCountryPremium').value,is_locked:false
  };
  const {data,error}=await db.from('countries').insert(payload).select().single();
  if(error)throw error;await logAction('country_created','کشور ساخته شد: '+name,world_id,data.id);
  toast('کشور اضافه شد.');await renderPage('countries');
 }
+async function toggleCountryMajor(id){
+ const c=countries.find(x=>x.id===id);if(!c)return;
+ const next=!Boolean(c.is_major);
+ const {error}=await db.from('countries').update({is_major:next}).eq('id',id);
+ if(error)throw error;
+ await logAction('country_classification_updated','دسته‌بندی تاریخی کشور '+c.name+' به '+(next?'اصلی':'فرعی')+' تغییر کرد.',c.world_id,id);
+ toast(next?'کشور به فهرست اصلی‌ها منتقل شد.':'کشور به فهرست فرعی‌ها منتقل شد.');
+ await renderPage('countries');
+}
 async function editCountry(id){
  const c=countries.find(x=>x.id===id);if(!c)return;
- modal('ویرایش کشور',`<div class="field"><label>نام کشور</label><input id="mCountryName" value="${esc(c.name)}"></div><div class="field"><label>فرمانروا</label><input id="mCountryRuler" value="${esc(c.ruler)}"></div><div class="field"><label>قیمت</label><input id="mCountryPrice" type="number" value="${c.price}"></div><div class="field"><label>نوع کشور</label><select id="mCountryPremium"><option value="none" ${countryPremiumTier(c)==='none'?'selected':''}>عادی</option><option value="premium" ${countryPremiumTier(c)==='premium'?'selected':''}>Premium</option><option value="premium_plus" ${countryPremiumTier(c)==='premium_plus'?'selected':''}>Premium Plus</option></select></div>`);
+ modal('ویرایش کشور',`<div class="field"><label>نام کشور</label><input id="mCountryName" value="${esc(c.name)}"></div><div class="field"><label>فرمانروا</label><input id="mCountryRuler" value="${esc(c.ruler)}"></div><div class="field"><label>قیمت</label><input id="mCountryPrice" type="number" value="${c.price}"></div><div class="field"><label>نوع تاریخی</label><select id="mCountryMajor"><option value="true" ${c.is_major?'selected':''}>کشور اصلی</option><option value="false" ${!c.is_major?'selected':''}>کشور فرعی</option></select></div><div class="field"><label>نوع کشور</label><select id="mCountryPremium"><option value="none" ${countryPremiumTier(c)==='none'?'selected':''}>عادی</option><option value="premium" ${countryPremiumTier(c)==='premium'?'selected':''}>Premium</option><option value="premium_plus" ${countryPremiumTier(c)==='premium_plus'?'selected':''}>Premium Plus</option></select></div>`);
  $('#modalSave').onclick=async()=>{
   try{
    const name=$('#mCountryName').value.trim();if(!name)throw Error('نام الزامی است');
    const {error}=await db.from('countries').update({
     name,ruler:$('#mCountryRuler').value.trim(),price:Number($('#mCountryPrice').value)||0,
+    is_major:$('#mCountryMajor').value==='true',
     is_premium:$('#mCountryPremium').value!=='none',premium_tier:$('#mCountryPremium').value,is_locked:$('#mCountryPremium').value==='none'?false:c.is_locked
    }).eq('id',id);
    if(error)throw error;closeModal();await logAction('country_updated','کشور ویرایش شد: '+name,c.world_id,id);toast('کشور ویرایش شد');await renderPage('countries');
@@ -1770,6 +1783,7 @@ function bindPageEvents(page){
  if(page==='countries'){
   on('#createCountry',createCountry);
   document.querySelectorAll('[data-edit-country]').forEach(b=>b.onclick=()=>editCountry(b.dataset.editCountry));
+  document.querySelectorAll('[data-toggle-major]').forEach(b=>b.onclick=()=>toggleCountryMajor(b.dataset.toggleMajor).catch(fail));
   document.querySelectorAll('[data-balance]').forEach(b=>b.onclick=()=>changeBalance(b.dataset.balance));
   document.querySelectorAll('[data-diamonds]').forEach(b=>b.onclick=()=>changeDiamonds(b.dataset.diamonds));
   document.querySelectorAll('[data-reset-country]').forEach(b=>b.onclick=()=>resetCountry(b.dataset.resetCountry).catch(fail));
