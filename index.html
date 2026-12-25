@@ -22819,7 +22819,7 @@ function startWorldExpiryWatcher(){
    Keep the original scenario roster and the explicitly requested additions;
    other newly imported directory entries stay out of player selection. */
 function isSelectableWorldCountry(country){
- return Boolean(String(country?.name||"").trim());
+ return Boolean(String(country?.name||"").trim()) && country?.is_major===true;
 }
 
 /* جهان‌ها */
@@ -22830,7 +22830,7 @@ try{
    صفحه انتخاب ورلد را بی‌دلیل معطل نکنند. */
 const [worldRows,countryRows]=await Promise.all([
  dbGet("worlds?select=id,name,description,status,created_at,game_state,is_listed,game_started_at,game_finished_at&status=eq.active&is_listed=eq.true&game_state=neq.finished&order=created_at.desc"),
- dbGet("countries?select=id,world_id,player_telegram_id,season")
+ dbGet("countries?select=id,world_id,player_telegram_id,season,is_major")
 ]);
 state.worlds=worldRows||[];
 renderWorlds(countryRows||[]);
@@ -23219,7 +23219,7 @@ const search=$("countrySearch");
 if(!box||!search)return;
 
 const q=search.value.trim().toLocaleLowerCase("fa");
-const list=state.countries.filter(c=>String(c.name||"").toLocaleLowerCase("fa").includes(q)).sort((a,b)=>{const majorOrder=Number(Boolean(b.is_major))-Number(Boolean(a.is_major));if(majorOrder)return majorOrder;const premiumOrder=Number(isPremium(b))-Number(isPremium(a));return premiumOrder||String(a.name||"").localeCompare(String(b.name||""),"fa");});
+const list=state.countries.filter(c=>String(c.name||"").toLocaleLowerCase("fa").includes(q)).sort((a,b)=>{const premiumOrder=Number(isPremium(b))-Number(isPremium(a));return premiumOrder||String(a.name||"").localeCompare(String(b.name||""),"fa");});
 
 if(!list.length){
 setBox("countryList","کشوری با این مشخصات پیدا نشد.");
@@ -23227,9 +23227,7 @@ return;
 }
 
 box.className="countries";
-const majorCount=state.countries.filter(c=>c.is_major).length;
-const secondaryCount=state.countries.length-majorCount;
-box.innerHTML='<div class="country-owner" style="grid-column:1/-1;text-align:center">⭐ '+fa(majorCount)+' کشور اصلی • '+fa(secondaryCount)+' کشور فرعی تاریخی؛ همه قابل انتخاب هستند.</div>'+list.map(c=>{
+box.innerHTML=list.map(c=>{
 const taken=isTaken(c);
 const mine=Boolean(state.player?.id)&&String(c.player_telegram_id)===String(state.player.id);
 const premium=isPremium(c);
@@ -23257,7 +23255,7 @@ return `
 <article class="country-card">
 <div class="country-title">
 <span class="flag">${historicalFlagUrl(c)||fallbackFlagUrl(c)?`<img src="${escapeHTML(historicalFlagUrl(c)||fallbackFlagUrl(c))}" data-fallback="${escapeHTML(fallbackFlagUrl(c))}" style="${flagImageStyle(c)}" alt="پرچم ${escapeHTML(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&!this.dataset.fallbackUsed&&this.src!==this.dataset.fallback){this.dataset.fallbackUsed=1;this.src=this.dataset.fallback;}else{this.parentNode.textContent='🏳️';}">`:""}</span>
-<span class="country-name">${escapeHTML(c.name)}</span><span class="country-tier-badge ${c.is_major?"premium":"free"}">${c.is_major?"اصلی":"فرعی"}</span>${tierBadge}${mine&&state.premiumActiveUntil&&new Date(state.premiumActiveUntil).getTime()>Date.now()?'<span class="vip-badge">VIP</span>':""}
+<span class="country-name">${escapeHTML(c.name)}</span>${tierBadge}${mine&&state.premiumActiveUntil&&new Date(state.premiumActiveUntil).getTime()>Date.now()?'<span class="vip-badge">VIP</span>':""}
 </div>
 <div class="country-status ${cls}">${status}</div>
 ${taken&&c.player_telegram_username?`<div class="country-owner">@${escapeHTML(c.player_telegram_username)}</div>`:""}
