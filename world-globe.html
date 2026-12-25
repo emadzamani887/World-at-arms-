@@ -690,7 +690,7 @@ async function addHistoricalProvinceBorders() {
       url: "https://demopast.it/data/geojson/province_1936.geojson"
     }
   ];
-  const cacheKey = "waa-historical-provinces-v2";
+  const cacheKey = "waa-historical-provinces-v3";
   const cacheRead = () => {
     try {
       const value = JSON.parse(localStorage.getItem(cacheKey) || "null");
@@ -778,10 +778,32 @@ async function addHistoricalProvinceBorders() {
     try {
       let geo=cache[source.country];
       if (!geo || !Array.isArray(geo.features) || !geo.features.length) {
-        const response=await fetch(source.url,{mode:"cors",cache:"no-cache",headers:{"Accept":"application/geo+json, application/json"}});
-        if(!response.ok) throw new Error("HTTP "+response.status);
-        geo=await response.json();
-        if(!Array.isArray(geo.features)||!geo.features.length) throw new Error("GeoJSON has no features");
+        const requestOptions={mode:"cors",cache:"no-store",headers:{"Accept":"application/geo+json, application/json"}};
+        const requests=[
+          source.url,
+          "https://api.allorigins.win/raw?url="+encodeURIComponent(source.url),
+          "https://corsproxy.io/?url="+encodeURIComponent(source.url)
+        ];
+        let lastError=null;
+        for(const requestUrl of requests){
+          try{
+            const response=await fetch(requestUrl,requestOptions);
+            if(!response.ok) throw new Error("HTTP "+response.status);
+            const candidate=await response.json();
+            if(!candidate || !Array.isArray(candidate.features) || !candidate.features.length)
+              throw new Error("Response is not a non-empty GeoJSON FeatureCollection");
+            const polygonCount=candidate.features.filter(feature =>
+              feature && feature.geometry &&
+              (feature.geometry.type==="Polygon" || feature.geometry.type==="MultiPolygon")
+            ).length;
+            if(!polygonCount) throw new Error("No polygon geometries in GeoJSON");
+            geo=candidate;
+            lastError=null;
+            break;
+          }catch(error){lastError=error;}
+        }
+        if(!geo || !Array.isArray(geo.features) || !geo.features.length)
+          throw lastError || new Error("GeoJSON unavailable");
         cache[source.country]=geo;
         cacheWrite(cache);
       }
@@ -801,7 +823,7 @@ async function addHistoricalProvinceBorders() {
     const geometry=new THREE.BufferGeometry();
     geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
     const lines=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({
-      color:0xb8c5d8,transparent:true,opacity:0.34,depthTest:true,depthWrite:false
+      color:0xb8c5d8,transparent:true,opacity:0.48,depthTest:true,depthWrite:false
     }));
     lines.userData.isHistoricalProvinceBorder=true;
     lines.renderOrder=1.5;
