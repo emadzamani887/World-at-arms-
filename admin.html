@@ -894,8 +894,9 @@ async function renderPage(page){
   html+=panel('تقویم و سال هر جهان',tableHTML(['جهان','وضعیت','سال بازی','فصل','پایان فصل','عملیات'],(cal||[]).map(x=>{const w=worlds.find(y=>y.id===x.world_id);return `<tr><td>${esc(worldName(x.world_id))}</td><td>${w?.game_state==='active'?'فعال':w?.game_state==='finished'?'پایان‌یافته':'در انتظار شروع'}</td><td>${fa(x.game_year)}</td><td>${esc(x.season)}</td><td>${w?.game_state==='active'?date(x.season_ends_at):'پس از فعال‌سازی'}</td><td><button class="btn small" data-edit-calendar="${x.world_id}">تنظیم سال و فصل</button></td></tr>`})));
  }
  if(page==='countries'){
-  const activeCountries=countries.filter(c=>c.player_telegram_id);
-  const freeCountries=countries.filter(c=>!c.player_telegram_id);
+  const historicalSort=(a,b)=>Number(Boolean(b.is_major))-Number(Boolean(a.is_major))||String(a.name||'').localeCompare(String(b.name||''),'fa');
+  const activeCountries=countries.filter(c=>c.player_telegram_id).sort(historicalSort);
+  const freeCountries=countries.filter(c=>!c.player_telegram_id).sort(historicalSort);
   const countryCard=c=>`<article class="country-admin-card" data-country-card>
    <div class="country-admin-head">
     <div><h3>${esc(c.name)}</h3><div class="country-admin-world">🌐 ${esc(worldName(c.world_id))}</div></div>
@@ -923,7 +924,7 @@ async function renderPage(page){
   </article>`;
   const countryGrid=list=>`<div class="country-admin-grid">${list.length?list.map(countryCard).join(''):'<div class="country-admin-empty">کشوری در این بخش وجود ندارد.</div>'}</div>`;
   html=panel('افزودن کشور',`<div class="grid2"><div class="field"><label>جهان</label>${worldSelect('newCountryWorld')}</div><div class="field"><label>نام کشور</label><input id="newCountryName" placeholder="نام کشور"></div><div class="field"><label>فرمانروا</label><input id="newCountryRuler" placeholder="نام فرمانروا"></div><div class="field"><label>موجودی اولیه</label><input id="newCountryBalance" type="number" value="0" min="0"></div><div class="field"><label>قیمت کشور پولی</label><input id="newCountryPrice" type="number" value="500000" min="0"></div><div class="field"><label>نوع تاریخی</label><select id="newCountryMajor"><option value="true">کشور اصلی</option><option value="false" selected>کشور فرعی</option></select></div><div class="field"><label>نوع کشور</label><select id="newCountryPremium"><option value="none">عادی</option><option value="premium">Premium</option><option value="premium_plus">Premium Plus</option></select></div></div><button class="btn primary" id="createCountry">+ افزودن کشور</button>`);
-  html+=panel('فهرست کشورها',`<input class="search" id="countrySearch" placeholder="جستجوی کشور، جهان، فرمانروا یا بازیکن..." style="width:100%;margin-bottom:14px">`+
+  html+=panel('فهرست کشورها',`<div class="notice">⭐ ${fa(countries.filter(c=>c.is_major).length)} کشور اصلی و ${fa(countries.filter(c=>!c.is_major).length)} کشور فرعی تاریخی ثبت شده‌اند. همه کشورها در صفحه انتخاب قابل دسترسی هستند و کشور‌های اصلی در ابتدای فهرست نمایش داده می‌شوند.</div><input class="search" id="countrySearch" placeholder="جستجوی کشور، جهان، فرمانروا یا بازیکن..." style="width:100%;margin-bottom:14px">`+
    `<section class="country-admin-section"><div class="country-admin-section-title"><h3>کشورهای فعال</h3><span>${fa(activeCountries.length)} کشور</span></div>${countryGrid(activeCountries)}</section>`+
    `<section class="country-admin-section"><div class="country-admin-section-title"><h3>سایر کشورها</h3><span>${fa(freeCountries.length)} کشور</span></div>${countryGrid(freeCountries)}</section>`);
  }
